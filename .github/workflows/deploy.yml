@@ -1,0 +1,16 @@
+# Despliega la asignatura en GitHub Pages con el flujo común de toolkit.
+name: Desplegar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    uses: computer-science-practice/toolkit/.github/workflows/deploy-subject.yml@main
