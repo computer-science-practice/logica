@@ -14,3 +14,4 @@ permissions:
 jobs:
   deploy:
     uses: computer-science-practice/toolkit/.github/workflows/deploy-subject.yml@main
+    secrets: inherit
