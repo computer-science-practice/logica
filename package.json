@@ -1,0 +1,17 @@
+{
+  "name": "logica",
+  "version": "0.0.0",
+  "description": "Lógica — asignatura de Computer Science Practice.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "@computer-science-practice/toolkit": "github:computer-science-practice/toolkit",
+    "astro": "^7.4.14"
+  }
+}

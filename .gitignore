@@ -1,0 +1,9 @@
+# Dependencias y compilación
+node_modules/
+dist/
+.astro/
+
+# Sistema y entorno
+.DS_Store
+.env
+.env.*
