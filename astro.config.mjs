@@ -4,4 +4,8 @@ import { defineSubject } from '@computer-science-practice/toolkit';
 export default defineSubject({
 	slug: 'logica',
 	name: { es: 'Lógica', en: 'Logic' },
+	description: {
+		es: 'Lógica proposicional y de primer orden: formalización, tablas de verdad, deducción y demostración.',
+		en: 'Propositional and first-order logic: formalisation, truth tables, deduction and proof.',
+	},
 });
