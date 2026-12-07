@@ -1,0 +1,43 @@
+# Logic
+
+The Logic course of **Computer Science Practice**, a project with study material for the
+Computer Engineering degree. The content follows the curricula of Spanish universities.
+
+Website: https://computer-science-practice.github.io/logica/en/
+
+## Content
+
+| Section | What it includes |
+|---|---|
+| Lessons | A full explanation of each topic. |
+| Concepts | One card per concept: definitions, laws, theorems… |
+| Summary | A condensed version of each topic, for review. |
+| Exercises | Interactive exercises linked to the concepts they practise. |
+| Resources | Videos, open notes and external tools. |
+
+Everything is available in Spanish and English. Spanish is the reference version.
+
+## Structure
+
+```
+src/content/docs/        ← pages in Spanish
+src/content/docs/en/     ← the same pages in English
+astro.config.mjs         ← course configuration
+```
+
+The shared configuration, header, footer and deployment come from the shared
+[toolkit](https://github.com/computer-science-practice/toolkit) repository.
+
+## Working locally
+
+Requires Node.js 22.23 or later.
+
+```sh
+npm install
+npm run dev       # local server with live reload
+npm run build     # builds the site into dist/
+```
+
+## Deployment
+
+Every push to `main` builds and publishes the site to GitHub Pages automatically.
