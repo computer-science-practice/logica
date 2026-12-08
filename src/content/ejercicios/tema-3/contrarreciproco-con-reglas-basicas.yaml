@@ -22,6 +22,8 @@ solucion: |
   (6) │ ¬P      I¬ 3-5
   (7) ¬Q → ¬P   I→ 2-6
 pistas:
+- es: 'La conclusión es una implicación: ¿qué supones para empezar y qué tienes que alcanzar?'
+  en: 'The conclusion is an implication: what do you assume to begin with, and what must you reach?'
 - es: Supón `¬Q`; para llegar a `¬P`, supón `P`.
   en: Assume `¬Q`; to reach `¬P`, assume `P`.
 explicacion:

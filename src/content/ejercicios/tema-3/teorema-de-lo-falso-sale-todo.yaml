@@ -23,6 +23,8 @@ solucion: |
   (8) │ P → Q        I→ 2-7
   (9) ¬P → (P → Q)   I→ 1-8
 pistas:
+- es: 'No hay premisas: todo tiene que salir de hipótesis que abras tú. ¿Cuál es la primera?'
+  en: 'There are no premises: everything must come from hypotheses you open. Which is the first one?'
 - es: 'Supón `¬P` y después `P`: ya hay contradicción.'
   en: 'Assume `¬P` and then `P`: there is already a contradiction.'
 - es: De una contradicción sale `Q` por reducción al absurdo.

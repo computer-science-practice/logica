@@ -22,6 +22,10 @@ solucion: |
   (6) ¬¬Q       I¬ 3-5
   (7) Q         E¬ 6
 pistas:
+- es: La conclusión no tiene ninguna conectiva que introducir. ¿Sale directamente de alguna premisa? Si no, piensa
+    qué otro camino queda.
+  en: The conclusion has no connective to introduce. Does it follow directly from a premise? If not, think about
+    what other route is left.
 - es: Para demostrar un átomo, supón su negación.
   en: To prove an atom, assume its negation.
 - es: Al cerrar con I¬ obtienes `¬¬Q`; quita las dos negaciones.

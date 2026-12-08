@@ -29,6 +29,10 @@ solucion: |
   (10) ¬¬∃x ¬P(x)      I¬ 2-9
   (11) ∃x ¬P(x)        E¬ 10
 pistas:
+- es: Para concluir un existencial hace falta un objeto que lo cumpla. ¿Lo puedes conseguir directamente? Si no,
+    piensa en otro camino.
+  en: To conclude an existential you need an object that satisfies it. Can you get one directly? If not, think of
+    another route.
 - es: 'Reducción al absurdo: supón `¬∃x ¬P(x)`.'
   en: 'Reductio: assume `¬∃x ¬P(x)`.'
 - es: Dentro, otra reducción al absurdo para llegar a `P(u)`.

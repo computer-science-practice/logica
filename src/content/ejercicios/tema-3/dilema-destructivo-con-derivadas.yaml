@@ -27,6 +27,10 @@ solucion: |
   (9)  │ ¬P ∨ ¬R   I∨ 8
   (10) ¬P ∨ ¬R     E∨ 3, 4-6, 7-9
 pistas:
+- es: Para introducir una disyunción hace falta uno de sus lados. ¿Puedes conseguir alguno directamente? Si no,
+    piensa en otro camino.
+  en: To introduce a disjunction you need one of its sides. Can you get either of them directly? If not, think of
+    another route.
 - es: Prueba por casos; dentro de cada caso, un atajo.
   en: Proof by cases; inside each case, a shortcut.
 explicacion:

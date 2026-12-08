@@ -28,6 +28,10 @@ solucion: |
   (11) │ Q      It 10
   (12) Q        E∨ 1, 4-9, 10-11
 pistas:
+- es: La conclusión no tiene ninguna conectiva que introducir. ¿Sale directamente de alguna premisa? Si no, piensa
+    qué otro camino queda.
+  en: The conclusion has no connective to introduce. Does it follow directly from a premise? If not, think about
+    what other route is left.
 - es: 'Sin MT ni SD: prueba por casos sobre `P ∨ Q`.'
   en: 'Without MT or SD: proof by cases on `P ∨ Q`.'
 - es: El caso `P` lleva a `R`, que choca con `¬R`.

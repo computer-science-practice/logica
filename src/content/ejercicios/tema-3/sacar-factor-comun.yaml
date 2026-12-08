@@ -26,6 +26,8 @@ solucion: |
   (11) │ P ∧ (Q ∨ R)       I∧ 8, 10
   (12) P ∧ (Q ∨ R)         E∨ 1, 2-6, 7-11
 pistas:
+- es: Demuestra cada parte de la conjunción por separado. ¿Alguna sale directamente?
+  en: Prove each part of the conjunction separately. Does either follow directly?
 - es: Prueba por casos; en cada uno, construye la conclusión entera.
   en: Proof by cases; in each one, build the whole conclusion.
 explicacion:

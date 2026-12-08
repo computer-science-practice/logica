@@ -27,6 +27,10 @@ solucion: |
   (10) │ P      E¬ 9
   (11) P        E∨ 1, 3-4, 5-10
 pistas:
+- es: La conclusión no tiene ninguna conectiva que introducir. ¿Sale directamente de alguna premisa? Si no, piensa
+    qué otro camino queda.
+  en: The conclusion has no connective to introduce. Does it follow directly from a premise? If not, think about
+    what other route is left.
 - es: Prueba por casos sobre `P ∨ Q`.
   en: Proof by cases on `P ∨ Q`.
 - es: 'El caso `Q` choca con `¬Q`: desde una contradicción se llega a `P` por reducción al absurdo.'

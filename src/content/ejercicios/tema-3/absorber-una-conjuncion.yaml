@@ -20,6 +20,10 @@ solucion: |
   (5) │ P           It 4
   (6) P             E∨ 1, 2-3, 4-5
 pistas:
+- es: La conclusión no tiene ninguna conectiva que introducir. ¿Sale directamente de alguna premisa? Si no, piensa
+    qué otro camino queda.
+  en: The conclusion has no connective to introduce. Does it follow directly from a premise? If not, think about
+    what other route is left.
 - es: Prueba por casos sobre la premisa.
   en: Proof by cases on the premise.
 explicacion:

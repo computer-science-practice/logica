@@ -23,6 +23,10 @@ solucion: |
   (6) ¬¬Q    I¬ 3-5
   (7) Q      E¬ 6
 pistas:
+- es: La conclusión no tiene ninguna conectiva que introducir. ¿Sale directamente de alguna premisa? Si no, piensa
+    qué otro camino queda.
+  en: The conclusion has no connective to introduce. Does it follow directly from a premise? If not, think about
+    what other route is left.
 - es: '`Q` no aparece en las premisas: supón su negación.'
   en: '`Q` does not appear in the premises: assume its negation.'
 - es: La contradicción ya la tienes en las premisas; métela en la subdeducción.

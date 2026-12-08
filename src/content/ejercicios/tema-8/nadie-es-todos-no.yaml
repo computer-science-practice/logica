@@ -23,6 +23,8 @@ solucion: |
   (5) ¬P(u)        I¬ 2-4
   (6) ∀x ¬P(x)     I∀ 5
 pistas:
+- es: Para concluir un universal hay que razonar con un objeto cualquiera. ¿Qué necesitas saber de él?
+  en: To conclude a universal you must reason about an arbitrary object. What do you need to know about it?
 - es: Supón `P(u)` y busca una contradicción.
   en: Assume `P(u)` and look for a contradiction.
 - es: Aplica I∀ cuando la hipótesis ya esté cerrada.

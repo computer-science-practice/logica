@@ -22,6 +22,10 @@ solucion: |
   (4) │ ¬P(a)     E∀ 1
   (5) ¬∃x P(x)    I¬ 2-4
 pistas:
+- es: 'Mira la conclusión: ¿sale directamente de alguna premisa? Si no, ¿qué regla puede introducir su conectiva
+    principal?'
+  en: 'Look at the conclusion: does it follow directly from a premise? If not, which rule can introduce its main
+    connective?'
 - es: Supón `∃x P(x)` y busca una contradicción.
   en: Assume `∃x P(x)` and look for a contradiction.
 - es: Elimina primero el existencial, con una constante nueva.

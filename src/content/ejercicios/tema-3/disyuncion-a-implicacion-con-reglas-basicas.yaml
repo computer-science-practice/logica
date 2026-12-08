@@ -27,6 +27,8 @@ solucion: |
   (11) │ Q        E∨ 1, 3-8, 9-10
   (12) P → Q      I→ 2-11
 pistas:
+- es: 'La conclusión es una implicación: ¿qué supones para empezar y qué tienes que alcanzar?'
+  en: 'The conclusion is an implication: what do you assume to begin with, and what must you reach?'
 - es: Supón `P` y haz una prueba por casos sobre la premisa.
   en: Assume `P` and do a proof by cases on the premise.
 - es: 'El caso `¬P` choca con `P`: de ahí sale `Q` por reducción al absurdo.'

@@ -24,6 +24,10 @@ solucion: |
   (7) │ ¬R    It 3
   (8) ¬P      I¬ 4-7
 pistas:
+- es: 'Mira la conclusión: ¿sale directamente de alguna premisa? Si no, ¿qué regla puede introducir su conectiva
+    principal?'
+  en: 'Look at the conclusion: does it follow directly from a premise? If not, which rule can introduce its main
+    connective?'
 - es: Supón `P` y avanza por la cadena.
   en: Assume `P` and move along the chain.
 - es: Llegarás a algo que choca con `¬R`.

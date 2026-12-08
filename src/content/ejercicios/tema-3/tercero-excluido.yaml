@@ -23,6 +23,8 @@ solucion: |
   (8) ¬¬(Q ∨ ¬Q)      I¬ 1-7
   (9) Q ∨ ¬Q          E¬ 8
 pistas:
+- es: 'No hay premisas: todo tiene que salir de hipótesis que abras tú. ¿Cuál es la primera?'
+  en: 'There are no premises: everything must come from hypotheses you open. Which is the first one?'
 - es: 'Supón que no se da ninguna de las dos: `¬(Q ∨ ¬Q)`.'
   en: 'Assume neither holds: `¬(Q ∨ ¬Q)`.'
 - es: Dentro, demuestra `¬Q` suponiendo `Q`.

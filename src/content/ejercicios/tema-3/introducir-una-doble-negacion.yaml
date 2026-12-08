@@ -18,6 +18,10 @@ solucion: |
   (3) │ P    It 1
   (4) ¬¬P    I¬ 2-3
 pistas:
+- es: 'Mira la conclusión: ¿sale directamente de alguna premisa? Si no, ¿qué regla puede introducir su conectiva
+    principal?'
+  en: 'Look at the conclusion: does it follow directly from a premise? If not, which rule can introduce its main
+    connective?'
 - es: '`¬¬P` es la negación de `¬P`: supón `¬P`.'
   en: '`¬¬P` is the negation of `¬P`: assume `¬P`.'
 explicacion:

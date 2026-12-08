@@ -27,6 +27,8 @@ solucion: |
   (11) │ (P ∨ Q) ∧ (P ∨ R)   I∧ 9, 10
   (12) (P ∨ Q) ∧ (P ∨ R)     E∨ 1, 2-5, 6-11
 pistas:
+- es: Demuestra cada parte de la conjunción por separado. ¿Alguna sale directamente?
+  en: Prove each part of the conjunction separately. Does either follow directly?
 - es: Prueba por casos sobre la premisa.
   en: Proof by cases on the premise.
 - es: En cada caso, construye las dos disyunciones y júntalas.

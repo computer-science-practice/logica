@@ -25,6 +25,10 @@ solucion: |
   (7) │ ¬Q(a)               E∧ 3
   (8) ¬∃x (P(x) ∧ ¬Q(x))    I¬ 2-7
 pistas:
+- es: 'Mira la conclusión: ¿sale directamente de alguna premisa? Si no, ¿qué regla puede introducir su conectiva
+    principal?'
+  en: 'Look at the conclusion: does it follow directly from a premise? If not, which rule can introduce its main
+    connective?'
 - es: Supón `∃x (P(x) ∧ ¬Q(x))`.
   en: Assume `∃x (P(x) ∧ ¬Q(x))`.
 - es: Elimina primero el existencial, con una constante nueva.

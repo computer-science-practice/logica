@@ -18,6 +18,8 @@ solucion: |
   (3) │ ¬P        E∧ 1
   (4) ¬(P ∧ ¬P)   I¬ 1-3
 pistas:
+- es: 'No hay premisas: todo tiene que salir de hipótesis que abras tú. ¿Cuál es la primera?'
+  en: 'There are no premises: everything must come from hypotheses you open. Which is the first one?'
 - es: Supón lo contrario de lo que quieres demostrar.
   en: Assume the opposite of what you want to prove.
 explicacion:

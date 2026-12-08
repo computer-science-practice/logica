@@ -31,6 +31,10 @@ solucion: |
   (13) │ ¬∃x (P(x) ∧ Q(x))    I¬ 9-12
   (14) ¬∃x (P(x) ∧ Q(x))      E∨ 1, 2-7, 8-13
 pistas:
+- es: 'Mira la conclusión: ¿sale directamente de alguna premisa? Si no, ¿qué regla puede introducir su conectiva
+    principal?'
+  en: 'Look at the conclusion: does it follow directly from a premise? If not, which rule can introduce its main
+    connective?'
 - es: 'Por casos: en cada uno, reducción al absurdo.'
   en: 'By cases: in each, a reductio.'
 - es: En el segundo caso, `a` ya ha aparecido.

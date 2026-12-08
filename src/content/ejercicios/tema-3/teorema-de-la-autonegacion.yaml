@@ -18,6 +18,8 @@ solucion: |
   (4) │ ¬P            I¬ 2-3
   (5) (P → ¬P) → ¬P   I→ 1-4
 pistas:
+- es: 'No hay premisas: todo tiene que salir de hipótesis que abras tú. ¿Cuál es la primera?'
+  en: 'There are no premises: everything must come from hypotheses you open. Which is the first one?'
 - es: Supón `P → ¬P` y, para llegar a `¬P`, supón `P`.
   en: Assume `P → ¬P` and, to reach `¬P`, assume `P`.
 explicacion:
