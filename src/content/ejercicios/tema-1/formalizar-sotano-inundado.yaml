@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- implicacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: L
+  significado:
+    es: Llueve
+    en: It rains
+- atomo: I
+  significado:
+    es: Se inunda el sótano
+    en: The basement floods
+- atomo: F
+  significado:
+    es: Llamo al fontanero
+    en: I call the plumber
+frases:
+- texto:
+    es: «Si siempre que llueve se inunda el sótano, llamo al fontanero».
+    en: «If the basement floods whenever it rains, I call the plumber».
+  solucion: (L → I) → F
+pistas:
+- es: 'La condición del principio es a su vez una implicación: va entre paréntesis.'
+  en: 'The opening condition is itself an implication: it goes in brackets.'
+explicacion:
+  es: 'Lo que hace llamar al fontanero no es la lluvia, sino que la lluvia siempre inunde: `(L → I) → F`. No es
+    lo mismo que `L → (I → F)`.'
+  en: 'What makes me call the plumber is not the rain, but that rain always floods: `(L → I) → F`. It is not the
+    same as `L → (I → F)`.'

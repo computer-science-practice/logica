@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- condicion-necesaria
+- negacion
+- implicacion
+enunciado:
+  es: 'Con C: «Como aquí» y R: «Reservo», ¿qué fórmulas formalizan «No hace falta reservar para comer aquí»? Puede
+    haber más de una.'
+  en: 'With E: «I eat here» and B: «I book», which formulas formalise «Booking is not needed to eat here»? There
+    may be more than one.'
+opciones:
+- texto:
+    es: '`¬(C → R)`'
+    en: '`¬(E → B)`'
+  correcta: true
+  porque:
+    es: Niega la condición necesaria «para comer aquí hace falta reservar».
+    en: It negates the necessary condition «to eat here you need to book».
+- texto:
+    es: '`C ∧ ¬R`'
+    en: '`E ∧ ¬B`'
+  correcta: true
+  porque:
+    es: 'Es equivalente: se come aquí sin reservar.'
+    en: 'It is equivalent: one eats here without booking.'
+- texto:
+    es: '`C → ¬R`'
+    en: '`E → ¬B`'
+  porque:
+    es: Eso diría que quien come aquí no ha reservado.
+    en: That would say whoever eats here has not booked.
+- texto:
+    es: '`¬(R → C)`'
+    en: '`¬(B → E)`'
+  porque:
+    es: 'Niega otra cosa: que reservar baste para comer.'
+    en: 'It negates something else: that booking is enough to eat.'
+pistas:
+- es: ¿Cuándo es falsa `C → R`?
+  en: When is `E → B` false?
+explicacion:
+  es: 'Negar una [[condicion-necesaria|condición necesaria]] es decir que se da lo uno sin lo otro: `¬(C → R)`,
+    equivalente a `C ∧ ¬R`.'
+  en: 'Negating a [[condicion-necesaria|necessary condition]] is saying one happens without the other: `¬(E → B)`,
+    equivalent to `E ∧ ¬B`.'

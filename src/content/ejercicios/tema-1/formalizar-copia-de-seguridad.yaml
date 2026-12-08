@@ -1,0 +1,43 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- disyuncion
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: S
+  significado:
+    es: El servidor falla
+    en: The server fails
+- atomo: L
+  significado:
+    es: Se corta la luz
+    en: The power goes out
+- atomo: P
+  significado:
+    es: Pierdo datos
+    en: I lose data
+- atomo: C
+  significado:
+    es: Tengo copia de seguridad
+    en: I have a backup
+frases:
+- texto:
+    es: «Si el servidor falla o se corta la luz, es necesario tener copia de seguridad para no perder datos».
+    en: «If the server fails or the power goes out, a backup is necessary in order not to lose data».
+  solucion: (S ∨ L) → (¬P → C)
+pistas:
+- es: Busca primero la condición que abarca toda la frase.
+  en: First find the condition that covers the whole sentence.
+- es: 'Lo que se quiere conseguir es «no perder datos»: `¬P`.'
+  en: 'What is to be achieved is «not losing data»: `¬P`.'
+explicacion:
+  es: 'Fuera, `S ∨ L`; dentro, la copia es [[condicion-necesaria|necesaria]] para no perder datos: `(S ∨ L) → (¬P
+    → C)`.'
+  en: 'Outside, `S ∨ L`; inside, the backup is [[condicion-necesaria|necessary]] not to lose data: `(S ∨ L) → (¬P
+    → C)`.'

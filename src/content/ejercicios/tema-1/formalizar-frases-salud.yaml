@@ -1,0 +1,56 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- condicion-necesaria
+- implicacion
+- conjuncion
+enunciado:
+  es: Formaliza cada frase con el diccionario.
+  en: Formalise each sentence using the dictionary.
+diccionario:
+- atomo: D
+  significado:
+    es: Hago deporte
+    en: I exercise
+- atomo: C
+  significado:
+    es: Como bien
+    en: I eat well
+- atomo: S
+  significado:
+    es: Estoy sano
+    en: I am healthy
+- atomo: E
+  significado:
+    es: Me estreso
+    en: I get stressed
+- atomo: R
+  significado:
+    es: Duermo bien
+    en: I sleep well
+frases:
+- texto:
+    es: «Si hago deporte y como bien, estoy sano, cuando no me estreso».
+    en: «If I exercise and eat well, I am healthy, when I do not get stressed».
+  solucion: ¬E → ((D ∧ C) → S)
+- texto:
+    es: «Para dormir bien es necesario no estresarse».
+    en: «Not getting stressed is necessary to sleep well».
+  solucion: R → ¬E
+- texto:
+    es: «Cuando no duermo bien, ni hago deporte ni como bien».
+    en: «When I do not sleep well, I neither exercise nor eat well».
+  solucion: ¬R → (¬D ∧ ¬C)
+- texto:
+    es: «Solo estoy sano si duermo bien».
+    en: «I am only healthy if I sleep well».
+  solucion: S → R
+pistas:
+- es: Cada frase se formaliza por separado, con los mismos átomos.
+  en: Each sentence is formalised separately, with the same atoms.
+explicacion:
+  es: 'En la primera, la condición del final abarca el resto: `¬E → ((D ∧ C) → S)`, equivalente a `((D ∧ C) ∧ ¬E)
+    → S`.'
+  en: 'In the first, the final condition covers the rest: `¬E → ((D ∧ C) → S)`, equivalent to `((D ∧ C) ∧ ¬E) →
+    S`.'

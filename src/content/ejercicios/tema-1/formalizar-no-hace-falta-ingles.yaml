@@ -1,0 +1,32 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- condicion-necesaria
+- negacion
+- implicacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: T
+  significado:
+    es: Trabajo aquí
+    en: I work here
+- atomo: I
+  significado:
+    es: Sé inglés
+    en: I speak English
+frases:
+- texto:
+    es: «No es necesario saber inglés para trabajar aquí».
+    en: «Speaking English is not necessary to work here».
+  solucion: ¬(T → I)
+pistas:
+- es: Formaliza primero la frase sin el «no» y después niégala entera.
+  en: First formalise the sentence without the «not» and then negate it as a whole.
+explicacion:
+  es: '«Es necesario saber inglés para trabajar aquí» sería `T → I`; la frase lo niega: `¬(T → I)`. Equivale a `T
+    ∧ ¬I`: se puede trabajar aquí sin inglés.'
+  en: '«Speaking English is necessary to work here» would be `T → I`; the sentence denies it: `¬(T → I)`. It is
+    equivalent to `T ∧ ¬I`: you can work here without English.'

@@ -1,0 +1,38 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- conjuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: I
+  significado:
+    es: Hay invitados
+    en: There are guests
+- atomo: F
+  significado:
+    es: Es fin de semana
+    en: It is the weekend
+- atomo: C
+  significado:
+    es: La cena sale bien
+    en: Dinner goes well
+- atomo: P
+  significado:
+    es: Compro postre
+    en: I buy dessert
+frases:
+- texto:
+    es: «Cuando hay invitados y es fin de semana, hace falta comprar postre para que la cena salga bien».
+    en: «When there are guests and it is the weekend, buying dessert is needed for dinner to go well».
+  solucion: (I ∧ F) → (C → P)
+pistas:
+- es: Busca primero la condición que abarca toda la frase.
+  en: First find the condition that covers the whole sentence.
+explicacion:
+  es: 'Fuera, `I ∧ F`; dentro, el postre es [[condicion-necesaria|necesario]]: `(I ∧ F) → (C → P)`.'
+  en: 'Outside, `I ∧ F`; inside, dessert is [[condicion-necesaria|necessary]]: `(I ∧ F) → (C → P)`.'

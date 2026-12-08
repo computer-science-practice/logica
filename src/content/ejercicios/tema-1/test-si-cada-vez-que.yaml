@@ -1,0 +1,35 @@
+tipo: test
+dificultad: alta
+conceptos:
+- implicacion
+enunciado:
+  es: 'Con L: «Llueve», M: «Me mojo» y P: «Llevo paraguas», ¿cómo se formaliza «Si cada vez que llueve me mojo,
+    llevaré paraguas»?'
+  en: 'With R: «It rains», W: «I get wet» and U: «I carry an umbrella», how is «If every time it rains I get wet,
+    I will carry an umbrella» formalised?'
+opciones:
+- texto:
+    es: '`(L → M) → P`'
+    en: '`(R → W) → U`'
+  correcta: true
+  porque:
+    es: La condición es «cada vez que llueve me mojo».
+    en: The condition is «every time it rains I get wet».
+- texto:
+    es: '`L → (M → P)`'
+    en: '`R → (W → U)`'
+  porque:
+    es: Eso pide que llueva y me moje, no que siempre pase.
+    en: That requires rain and getting wet, not that it always happens.
+- texto:
+    es: '`(L ∧ M) → P`'
+    en: '`(R ∧ W) → U`'
+  porque:
+    es: 'Equivale a la anterior: tampoco es lo que dice la frase.'
+    en: 'Equivalent to the previous one: not what the sentence says either.'
+pistas:
+- es: ¿La condición es un hecho o una regla?
+  en: Is the condition a fact or a rule?
+explicacion:
+  es: 'Cuando la condición es a su vez una implicación, va entre paréntesis como antecedente: `(L → M) → P`.'
+  en: 'When the condition is itself an implication, it goes in brackets as the antecedent: `(R → W) → U`.'

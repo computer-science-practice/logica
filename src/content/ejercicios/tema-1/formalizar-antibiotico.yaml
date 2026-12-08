@@ -1,0 +1,39 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- conjuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: F
+  significado:
+    es: El paciente tiene fiebre
+    en: The patient has a fever
+- atomo: T
+  significado:
+    es: El paciente tiene tos
+    en: The patient has a cough
+- atomo: R
+  significado:
+    es: El médico receta antibiótico
+    en: The doctor prescribes antibiotics
+- atomo: P
+  significado:
+    es: El análisis da positivo
+    en: The test is positive
+frases:
+- texto:
+    es: «Si el paciente tiene fiebre y tos, el médico solo receta antibiótico cuando el análisis da positivo».
+    en: «If the patient has a fever and a cough, the doctor only prescribes antibiotics when the test is positive».
+  solucion: (F ∧ T) → (R → P)
+pistas:
+- es: Busca primero la condición que abarca toda la frase.
+  en: First find the condition that covers the whole sentence.
+explicacion:
+  es: 'Fuera, `F ∧ T`; dentro, el positivo es [[condicion-necesaria|necesario]] para recetar: `(F ∧ T) → (R → P)`.'
+  en: 'Outside, `F ∧ T`; inside, a positive result is [[condicion-necesaria|necessary]] to prescribe: `(F ∧ T) →
+    (R → P)`.'

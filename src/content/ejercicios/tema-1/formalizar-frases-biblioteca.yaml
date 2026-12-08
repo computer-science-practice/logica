@@ -1,0 +1,54 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- condicion-necesaria
+- implicacion
+- disyuncion
+enunciado:
+  es: Formaliza cada frase con el diccionario.
+  en: Formalise each sentence using the dictionary.
+diccionario:
+- atomo: X
+  significado:
+    es: Tengo examen
+    en: I have an exam
+- atomo: E
+  significado:
+    es: Estudio en la biblioteca
+    en: I study in the library
+- atomo: A
+  significado:
+    es: La biblioteca está abierta
+    en: The library is open
+- atomo: S
+  significado:
+    es: Hay sitio
+    en: There is space
+- atomo: C
+  significado:
+    es: Llevo el carné
+    en: I carry my card
+- atomo: H
+  significado:
+    es: Estudio en casa
+    en: I study at home
+frases:
+- texto:
+    es: «Cuando tengo examen, estudio en la biblioteca si está abierta y hay sitio».
+    en: «When I have an exam, I study in the library if it is open and there is space».
+  solucion: X → ((A ∧ S) → E)
+- texto:
+    es: «Para estudiar en la biblioteca hace falta llevar el carné».
+    en: «To study in the library you need to carry your card».
+  solucion: E → C
+- texto:
+    es: «Solo estudio en casa si la biblioteca está cerrada o no hay sitio».
+    en: «I only study at home if the library is closed or there is no space».
+  solucion: H → (¬A ∨ ¬S)
+pistas:
+- es: Cada frase se formaliza por separado, con los mismos átomos.
+  en: Each sentence is formalised separately, with the same atoms.
+explicacion:
+  es: '«Está cerrada» es `¬A`: no hace falta un átomo nuevo para lo contrario de uno que ya existe.'
+  en: '«It is closed» is `¬A`: no new atom is needed for the opposite of an existing one.'

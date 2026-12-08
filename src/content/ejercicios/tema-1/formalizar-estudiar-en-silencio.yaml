@@ -1,0 +1,37 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: M
+  significado:
+    es: Estudio con música
+    en: I study with music
+- atomo: D
+  significado:
+    es: Me distraigo
+    en: I get distracted
+- atomo: C
+  significado:
+    es: Me concentro
+    en: I concentrate
+- atomo: S
+  significado:
+    es: Estudio en silencio
+    en: I study in silence
+frases:
+- texto:
+    es: «Si cada vez que estudio con música me distraigo, debo estudiar en silencio para concentrarme».
+    en: «If I get distracted every time I study with music, I must study in silence to concentrate».
+  solucion: (M → D) → (C → S)
+pistas:
+- es: 'La condición del principio es a su vez una implicación: va entre paréntesis.'
+  en: 'The opening condition is itself an implication: it goes in brackets.'
+explicacion:
+  es: '«Cada vez que» da `M → D`, que es la condición; después, «debo A para B» es `C → S`: `(M → D) → (C → S)`.'
+  en: '«Every time» gives `M → D`, which is the condition; then «I must A to B» is `C → S`: `(M → D) → (C → S)`.'

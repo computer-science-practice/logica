@@ -1,0 +1,35 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: B
+  significado:
+    es: Viajo en barco
+    en: I travel by boat
+- atomo: M
+  significado:
+    es: Me mareo
+    en: I get seasick
+- atomo: P
+  significado:
+    es: Llevo pastillas
+    en: I carry pills
+frases:
+- texto:
+    es: «Si siempre que viajo en barco me mareo, solo viajo en barco cuando llevo pastillas».
+    en: «If I get seasick whenever I travel by boat, I only travel by boat when I carry pills».
+  solucion: (B → M) → (B → P)
+pistas:
+- es: 'La condición del principio es a su vez una implicación: va entre paréntesis.'
+  en: 'The opening condition is itself an implication: it goes in brackets.'
+explicacion:
+  es: 'La condición es la regla `B → M`; lo que provoca es una [[condicion-necesaria|condición necesaria]], `B →
+    P`: `(B → M) → (B → P)`.'
+  en: 'The condition is the rule `B → M`; what it brings about is a [[condicion-necesaria|necessary condition]],
+    `B → P`: `(B → M) → (B → P)`.'

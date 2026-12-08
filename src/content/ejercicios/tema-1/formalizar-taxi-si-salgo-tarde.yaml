@@ -1,0 +1,40 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: L
+  significado:
+    es: Llueve
+    en: It is raining
+- atomo: S
+  significado:
+    es: Salgo tarde
+    en: I leave late
+- atomo: X
+  significado:
+    es: Cojo un taxi
+    en: I take a taxi
+- atomo: P
+  significado:
+    es: Pierdo el tren
+    en: I miss the train
+frases:
+- texto:
+    es: «Si salgo tarde cuando llueve, tengo que coger un taxi para no perder el tren».
+    en: «If I leave late when it rains, I have to take a taxi not to miss the train».
+  solucion: (L → S) → (¬P → X)
+pistas:
+- es: 'La condición del principio es a su vez una implicación: va entre paréntesis.'
+  en: 'The opening condition is itself an implication: it goes in brackets.'
+explicacion:
+  es: '«Salgo tarde cuando llueve» es `L → S`, y es la condición de todo; lo que sigue es una [[condicion-necesaria|condición
+    necesaria]]: `(L → S) → (¬P → X)`.'
+  en: '«I leave late when it rains» is `L → S`, and it is the condition of the whole; what follows is a [[condicion-necesaria|necessary
+    condition]]: `(L → S) → (¬P → X)`.'

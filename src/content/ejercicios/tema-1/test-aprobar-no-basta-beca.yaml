@@ -1,0 +1,34 @@
+tipo: test
+dificultad: alta
+conceptos:
+- condicion-suficiente
+- negacion
+enunciado:
+  es: 'Con A: «Apruebo» y B: «Consigo la beca», ¿cómo se formaliza «Aprobar no basta para conseguir la beca»?'
+  en: 'With P: «I pass» and G: «I get the grant», how is «Passing is not enough to get the grant» formalised?'
+opciones:
+- texto:
+    es: '`¬(A → B)`'
+    en: '`¬(P → G)`'
+  correcta: true
+  porque:
+    es: Niega que aprobar sea suficiente.
+    en: It denies that passing is sufficient.
+- texto:
+    es: '`A → ¬B`'
+    en: '`P → ¬G`'
+  porque:
+    es: Diría que aprobando no se consigue nunca.
+    en: It would say passing never gets the grant.
+- texto:
+    es: '`¬A → ¬B`'
+    en: '`¬P → ¬G`'
+  porque:
+    es: Eso es que aprobar sea necesario, otra cosa.
+    en: That says passing is necessary, which is something else.
+pistas:
+- es: «Basta» es suficiente; la frase lo niega entero.
+  en: «Enough» is sufficient; the sentence negates it as a whole.
+explicacion:
+  es: 'Negar una [[condicion-suficiente|condición suficiente]]: `¬(A → B)`.'
+  en: 'Negating a [[condicion-suficiente|sufficient condition]]: `¬(P → G)`.'

@@ -1,0 +1,40 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: E
+  significado:
+    es: Entreno
+    en: I train
+- atomo: L
+  significado:
+    es: Me lesiono
+    en: I get injured
+- atomo: G
+  significado:
+    es: Gano la carrera
+    en: I win the race
+- atomo: D
+  significado:
+    es: Duermo bien
+    en: I sleep well
+frases:
+- texto:
+    es: «Si cuando entreno no me lesiono, para ganar la carrera hace falta dormir bien».
+    en: «If I do not get injured when I train, sleeping well is needed to win the race».
+  solucion: (E → ¬L) → (G → D)
+pistas:
+- es: 'La condición del principio es a su vez una implicación: va entre paréntesis.'
+  en: 'The opening condition is itself an implication: it goes in brackets.'
+explicacion:
+  es: 'La condición es `E → ¬L`; lo que dice es que dormir es [[condicion-necesaria|necesario]] para ganar: `(E
+    → ¬L) → (G → D)`.'
+  en: 'The condition is `E → ¬L`; what it says is that sleep is [[condicion-necesaria|necessary]] to win: `(E →
+    ¬L) → (G → D)`.'

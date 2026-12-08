@@ -1,0 +1,35 @@
+tipo: test
+dificultad: alta
+conceptos:
+- condicion-necesaria
+- implicacion
+enunciado:
+  es: 'Con E: «Entro» y C: «Llevo el carné», ¿cómo se formaliza «Si para entrar hace falta el carné, lo llevaré»?'
+  en: 'With E: «I get in» and C: «I carry my card», how is «If my card is needed to get in, I will carry it» formalised?'
+opciones:
+- texto:
+    es: '`(E → C) → C`'
+    en: '`(E → C) → C`'
+  correcta: true
+  porque:
+    es: La condición es la condición necesaria entera.
+    en: The condition is the whole necessary condition.
+- texto:
+    es: '`E → C`'
+    en: '`E → C`'
+  porque:
+    es: Solo es la condición; falta lo que provoca.
+    en: It is only the condition; what it brings about is missing.
+- texto:
+    es: '`(C → E) → C`'
+    en: '`(C → E) → C`'
+  porque:
+    es: Dentro, la flecha va al revés.
+    en: Inside, the arrow is reversed.
+pistas:
+- es: «Para entrar hace falta el carné» es `E → C`, y es la condición.
+  en: «The card is needed to get in» is `E → C`, and it is the condition.
+explicacion:
+  es: 'Antecedente: la [[condicion-necesaria|condición necesaria]] `E → C`; consecuente: `C`. Queda `(E → C) → C`.'
+  en: 'Antecedent: the [[condicion-necesaria|necessary condition]] `E → C`; consequent: `C`. It becomes `(E → C)
+    → C`.'

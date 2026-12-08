@@ -1,0 +1,45 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- condicion-suficiente
+- conjuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: C
+  significado:
+    es: El equipo juega en casa
+    en: The team plays at home
+- atomo: M
+  significado:
+    es: El equipo marca primero
+    en: The team scores first
+- atomo: G
+  significado:
+    es: El equipo gana
+    en: The team wins
+- atomo: P
+  significado:
+    es: El equipo pierde
+    en: The team loses
+- atomo: L
+  significado:
+    es: Se lesiona el capitán
+    en: The captain gets injured
+frases:
+- texto:
+    es: «Cuando juega en casa, el equipo gana si marca primero, y solo pierde si se lesiona el capitán».
+    en: «When it plays at home, the team wins if it scores first, and it only loses if the captain gets injured».
+  solucion: C → ((M → G) ∧ (P → L))
+pistas:
+- es: Busca primero la condición que abarca toda la frase.
+  en: First find the condition that covers the whole sentence.
+explicacion:
+  es: '«Cuando juega en casa» abarca las dos partes: una suficiente y otra [[condicion-necesaria|necesaria]], `C
+    → ((M → G) ∧ (P → L))`.'
+  en: '«When it plays at home» covers both parts: one sufficient and one [[condicion-necesaria|necessary]], `C →
+    ((M → G) ∧ (P → L))`.'

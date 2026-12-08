@@ -1,0 +1,39 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- implicacion
+- bicondicional
+- conjuncion
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: O
+  significado:
+    es: Me ofrecen el trabajo
+    en: I am offered the job
+- atomo: A
+  significado:
+    es: Acepto el trabajo
+    en: I accept the job
+- atomo: S
+  significado:
+    es: El sueldo es bueno
+    en: The salary is good
+- atomo: M
+  significado:
+    es: Tengo que mudarme
+    en: I have to move house
+frases:
+- texto:
+    es: «Si me ofrecen el trabajo, lo acepto si y solo si el sueldo es bueno y no tengo que mudarme».
+    en: «If I am offered the job, I accept it if and only if the salary is good and I do not have to move».
+  solucion: O → (A ↔ (S ∧ ¬M))
+pistas:
+- es: Busca primero la condición que abarca toda la frase.
+  en: First find the condition that covers the whole sentence.
+explicacion:
+  es: 'Fuera, `O`; dentro, un [[bicondicional]] con una conjunción a la derecha: `O → (A ↔ (S ∧ ¬M))`.'
+  en: 'Outside, `O`; inside, a [[bicondicional|biconditional]] with a conjunction on the right: `O → (A ↔ (S ∧ ¬M))`.'

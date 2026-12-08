@@ -1,0 +1,56 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- condicion-necesaria
+- condicion-suficiente
+- negacion
+enunciado:
+  es: Formaliza cada frase con el diccionario.
+  en: Formalise each sentence using the dictionary.
+diccionario:
+- atomo: A
+  significado:
+    es: Publico la app
+    en: I release the app
+- atomo: P
+  significado:
+    es: La app pasa las pruebas
+    en: The app passes the tests
+- atomo: E
+  significado:
+    es: Hay errores
+    en: There are bugs
+- atomo: U
+  significado:
+    es: Los usuarios la descargan
+    en: Users download it
+- atomo: D
+  significado:
+    es: Doy soporte
+    en: I provide support
+frases:
+- texto:
+    es: «Solo publico la app si pasa las pruebas y no hay errores».
+    en: «I only release the app if it passes the tests and there are no bugs».
+  solucion: A → (P ∧ ¬E)
+- texto:
+    es: «Si publico la app y los usuarios la descargan, doy soporte».
+    en: «If I release the app and users download it, I provide support».
+  solucion: (A ∧ U) → D
+- texto:
+    es: «Cuando hay errores, no basta con pasar las pruebas para publicar».
+    en: «When there are bugs, passing the tests is not enough to release».
+  solucion: E → ¬(P → A)
+- texto:
+    es: «Si hay errores, para que los usuarios la descarguen hace falta dar soporte».
+    en: «If there are bugs, providing support is needed for users to download it».
+  solucion: E → (U → D)
+pistas:
+- es: Cada frase se formaliza por separado, con los mismos átomos.
+  en: Each sentence is formalised separately, with the same atoms.
+explicacion:
+  es: La tercera niega una [[condicion-suficiente|condición suficiente]] dentro de otra condición; la cuarta pone
+    una [[condicion-necesaria|necesaria]] dentro de otra.
+  en: The third negates a [[condicion-suficiente|sufficient condition]] inside another condition; the fourth puts
+    a [[condicion-necesaria|necessary]] one inside another.

@@ -1,0 +1,40 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- disyuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: J
+  significado:
+    es: El jefe aprueba el presupuesto
+    en: The boss approves the budget
+- atomo: S
+  significado:
+    es: El proyecto sigue
+    en: The project continues
+- atomo: C
+  significado:
+    es: Contratamos a alguien
+    en: We hire someone
+- atomo: A
+  significado:
+    es: Alargamos el plazo
+    en: We extend the deadline
+frases:
+- texto:
+    es: «Si el jefe aprueba el presupuesto, el proyecto solo sigue si contratamos a alguien o alargamos el plazo».
+    en: «If the boss approves the budget, the project only continues if we hire someone or extend the deadline».
+  solucion: J → (S → (C ∨ A))
+pistas:
+- es: Busca primero la condición que abarca toda la frase.
+  en: First find the condition that covers the whole sentence.
+explicacion:
+  es: 'Fuera, `J`; dentro, una [[condicion-necesaria|condición necesaria]] que es una disyunción: `J → (S → (C ∨
+    A))`.'
+  en: 'Outside, `J`; inside, a [[condicion-necesaria|necessary condition]] that is a disjunction: `J → (S → (C ∨
+    A))`.'

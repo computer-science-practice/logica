@@ -1,0 +1,36 @@
+tipo: test
+dificultad: alta
+conceptos:
+- condicion-necesaria
+- negacion
+enunciado:
+  es: 'Con M: «Madrugo» y T: «Llego a tiempo», «No hace falta madrugar para llegar a tiempo» es `¬(T → M)`. ¿Qué
+    situación la hace verdadera?'
+  en: 'With E: «I get up early» and T: «I arrive on time», «Getting up early is not needed to arrive on time» is
+    `¬(T → E)`. Which situation makes it true?'
+opciones:
+- texto:
+    es: Llego a tiempo sin madrugar.
+    en: I arrive on time without getting up early.
+  correcta: true
+  porque:
+    es: Demuestra que madrugar no hace falta.
+    en: It shows that getting up early is not needed.
+- texto:
+    es: Madrugo y llego tarde.
+    en: I get up early and arrive late.
+  porque:
+    es: No dice nada de si hace falta madrugar.
+    en: It says nothing about whether getting up early is needed.
+- texto:
+    es: No madrugo y llego tarde.
+    en: I do not get up early and arrive late.
+  porque:
+    es: 'Al contrario: encaja con que haga falta madrugar.'
+    en: 'On the contrary: it fits with getting up early being needed.'
+pistas:
+- es: '`¬(T → M)` equivale a `T ∧ ¬M`.'
+  en: '`¬(T → E)` is equivalent to `T ∧ ¬E`.'
+explicacion:
+  es: '`¬(T → M)` es `T ∧ ¬M`: llegar a tiempo sin haber madrugado.'
+  en: '`¬(T → E)` is `T ∧ ¬E`: arriving on time without getting up early.'

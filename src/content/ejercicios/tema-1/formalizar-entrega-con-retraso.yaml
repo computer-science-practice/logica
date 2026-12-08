@@ -1,0 +1,36 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- condicion-necesaria
+- condicion-suficiente
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: R
+  significado:
+    es: El proyecto se retrasa
+    en: The project is delayed
+- atomo: E
+  significado:
+    es: Lo entregamos a tiempo
+    en: We deliver it on time
+- atomo: C
+  significado:
+    es: Contratamos a alguien
+    en: We hire someone
+frases:
+- texto:
+    es: «Si el proyecto se retrasa, hace falta contratar a alguien para entregarlo a tiempo, pero no basta con eso».
+    en: «If the project is delayed, hiring someone is needed to deliver it on time, but that is not enough».
+  solucion: R → ((E → C) ∧ ¬(C → E))
+pistas:
+- es: Busca primero la condición que abarca toda la frase.
+  en: First find the condition that covers the whole sentence.
+explicacion:
+  es: 'Fuera, `R`; dentro, contratar es necesario (`E → C`) y no es suficiente (`¬(C → E)`): `R → ((E → C) ∧ ¬(C
+    → E))`.'
+  en: 'Outside, `R`; inside, hiring is necessary (`E → C`) and not sufficient (`¬(C → E)`): `R → ((E → C) ∧ ¬(C
+    → E))`.'

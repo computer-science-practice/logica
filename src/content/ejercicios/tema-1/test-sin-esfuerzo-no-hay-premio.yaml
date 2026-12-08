@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- condicion-necesaria
+- condicion-suficiente
+- negacion
+enunciado:
+  es: 'Con E: «Me esfuerzo» y P: «Consigo el premio», ¿qué fórmulas formalizan «Sin esfuerzo no hay premio, pero
+    esforzarse no lo garantiza»? Puede haber más de una.'
+  en: 'With E: «I make an effort» and P: «I win the prize», which formulas formalise «Without effort there is no
+    prize, but effort does not guarantee it»? There may be more than one.'
+opciones:
+- texto:
+    es: '`(P → E) ∧ ¬(E → P)`'
+    en: '`(P → E) ∧ ¬(E → P)`'
+  correcta: true
+  porque:
+    es: Necesario y no suficiente.
+    en: Necessary and not sufficient.
+- texto:
+    es: '`(¬E → ¬P) ∧ ¬(E → P)`'
+    en: '`(¬E → ¬P) ∧ ¬(E → P)`'
+  correcta: true
+  porque:
+    es: 'La primera parte está escrita de la otra forma: es equivalente.'
+    en: 'The first part is written the other way: it is equivalent.'
+- texto:
+    es: '`(E → P) ∧ ¬(P → E)`'
+    en: '`(E → P) ∧ ¬(P → E)`'
+  porque:
+    es: Tiene los papeles cambiados.
+    en: It has the roles swapped.
+pistas:
+- es: «Sin A no hay B» es una condición necesaria; «no garantiza», una suficiente negada.
+  en: «Without A there is no B» is a necessary condition; «does not guarantee», a negated sufficient one.
+explicacion:
+  es: El esfuerzo es [[condicion-necesaria|necesario]] (`P → E`, o `¬E → ¬P`) pero no [[condicion-suficiente|suficiente]]
+    (`¬(E → P)`).
+  en: Effort is [[condicion-necesaria|necessary]] (`P → E`, or `¬E → ¬P`) but not [[condicion-suficiente|sufficient]]
+    (`¬(E → P)`).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- condicion-necesaria
+- condicion-suficiente
+- negacion
+enunciado:
+  es: 'Con F: «Hay fuego» y O: «Hay oxígeno», ¿cómo se formaliza «El oxígeno es necesario, pero no suficiente, para
+    que haya fuego»?'
+  en: 'With F: «There is fire» and O: «There is oxygen», how is «Oxygen is necessary, but not sufficient, for fire»
+    formalised?'
+opciones:
+- texto:
+    es: '`(F → O) ∧ ¬(O → F)`'
+    en: '`(F → O) ∧ ¬(O → F)`'
+  correcta: true
+  porque:
+    es: 'Necesario: `F → O`; no suficiente: `¬(O → F)`.'
+    en: 'Necessary: `F → O`; not sufficient: `¬(O → F)`.'
+- texto:
+    es: '`(F → O) ∧ (O → F)`'
+    en: '`(F → O) ∧ (O → F)`'
+  porque:
+    es: Eso lo haría necesario y suficiente.
+    en: That would make it necessary and sufficient.
+- texto:
+    es: '`(O → F) ∧ ¬(F → O)`'
+    en: '`(O → F) ∧ ¬(F → O)`'
+  porque:
+    es: Tiene los papeles cambiados.
+    en: It has the roles swapped.
+pistas:
+- es: Separa la parte «necesario» de la parte «no suficiente».
+  en: Split the «necessary» part from the «not sufficient» part.
+explicacion:
+  es: 'Una [[condicion-necesaria|condición necesaria]] que no es [[condicion-suficiente|suficiente]]: `(F → O) ∧
+    ¬(O → F)`.'
+  en: 'A [[condicion-necesaria|necessary condition]] that is not [[condicion-suficiente|sufficient]]: `(F → O) ∧
+    ¬(O → F)`.'

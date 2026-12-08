@@ -1,0 +1,34 @@
+tipo: test
+dificultad: alta
+conceptos:
+- implicacion
+- negacion
+enunciado:
+  es: 'Con C: «Cojo el coche», L: «Llueve» y T: «Llego tarde», ¿qué frase dice `L → (¬C → T)`?'
+  en: 'With C: «I take the car», R: «It rains» and L: «I arrive late», which sentence does `R → (¬C → L)` say?'
+opciones:
+- texto:
+    es: «Cuando llueve, si no cojo el coche, llego tarde».
+    en: «When it rains, if I do not take the car, I arrive late».
+  correcta: true
+  porque:
+    es: La lluvia es la condición de fuera.
+    en: Rain is the outer condition.
+- texto:
+    es: «Si llueve y llego tarde, es que no he cogido el coche».
+    en: «If it rains and I arrive late, I have not taken the car».
+  porque:
+    es: Eso es `(L ∧ T) → ¬C`.
+    en: That is `(R ∧ L) → ¬C`.
+- texto:
+    es: «Si cuando llueve no cojo el coche, llego tarde».
+    en: «If when it rains I do not take the car, I arrive late».
+  porque:
+    es: Eso es `(L → ¬C) → T`.
+    en: That is `(R → ¬C) → L`.
+pistas:
+- es: La conectiva principal es la primera `→`.
+  en: The main connective is the first `→`.
+explicacion:
+  es: '`L → (¬C → T)`: si llueve, entonces (si no cojo el coche, llego tarde).'
+  en: '`R → (¬C → L)`: if it rains, then (if I do not take the car, I arrive late).'

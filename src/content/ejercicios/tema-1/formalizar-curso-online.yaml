@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- condicion-necesaria
+- negacion
+- implicacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: O
+  significado:
+    es: El curso es online
+    en: The course is online
+- atomo: M
+  significado:
+    es: Me matriculo
+    en: I enrol
+- atomo: V
+  significado:
+    es: Vivo en la ciudad
+    en: I live in the city
+frases:
+- texto:
+    es: «Si el curso es online, no hace falta vivir en la ciudad para matricularse».
+    en: «If the course is online, living in the city is not needed to enrol».
+  solucion: O → ¬(M → V)
+pistas:
+- es: Formaliza primero la frase sin el «no» y después niégala entera.
+  en: First formalise the sentence without the «not» and then negate it as a whole.
+explicacion:
+  es: 'Fuera, `O`; dentro, la negación de una [[condicion-necesaria|condición necesaria]]: `O → ¬(M → V)`.'
+  en: 'Outside, `O`; inside, the negation of a [[condicion-necesaria|necessary condition]]: `O → ¬(M → V)`.'

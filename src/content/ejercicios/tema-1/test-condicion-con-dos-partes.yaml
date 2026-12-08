@@ -1,0 +1,34 @@
+tipo: test
+dificultad: alta
+conceptos:
+- implicacion
+- conjuncion
+enunciado:
+  es: ¿Qué fórmula dice lo mismo que `(A ∧ B) → C`?
+  en: Which formula says the same as `(A ∧ B) → C`?
+opciones:
+- texto:
+    es: '`A → (B → C)`'
+    en: '`A → (B → C)`'
+  correcta: true
+  porque:
+    es: 'Si se da A, entonces, si además se da B, se da C: lo mismo.'
+    en: 'If A holds, then, if B also holds, C holds: the same.'
+- texto:
+    es: '`(A → B) → C`'
+    en: '`(A → B) → C`'
+  porque:
+    es: Aquí la condición es una implicación, no las dos cosas a la vez.
+    en: Here the condition is an implication, not both things at once.
+- texto:
+    es: '`(A → C) ∧ (B → C)`'
+    en: '`(A → C) ∧ (B → C)`'
+  porque:
+    es: Eso dice que cada una basta por sí sola.
+    en: That says each one is enough on its own.
+pistas:
+- es: 'Lee las dos en voz alta: «si A y B, C».'
+  en: 'Read both aloud: «if A and B, C».'
+explicacion:
+  es: '`(A ∧ B) → C` y `A → (B → C)` son equivalentes: por eso «si A, C, cuando B» admite las dos formas.'
+  en: '`(A ∧ B) → C` and `A → (B → C)` are equivalent: that is why «if A, C, when B» admits both forms.'

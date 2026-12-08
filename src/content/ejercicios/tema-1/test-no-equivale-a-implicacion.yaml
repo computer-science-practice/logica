@@ -1,0 +1,35 @@
+tipo: test
+dificultad: alta
+conceptos:
+- implicacion
+- negacion
+- condicion-necesaria
+enunciado:
+  es: ¿Cuál de estas fórmulas **no** dice lo mismo que `A → B`?
+  en: Which of these formulas does **not** say the same as `A → B`?
+opciones:
+- texto:
+    es: '`B → A`'
+    en: '`B → A`'
+  correcta: true
+  porque:
+    es: 'Le da la vuelta a la flecha: cambia lo necesario por lo suficiente.'
+    en: 'It turns the arrow around: it swaps necessary and sufficient.'
+- texto:
+    es: '`¬B → ¬A`'
+    en: '`¬B → ¬A`'
+  porque:
+    es: 'Equivale: si falta B, no hay A.'
+    en: 'Equivalent: if B is missing, there is no A.'
+- texto:
+    es: '`¬(A ∧ ¬B)`'
+    en: '`¬(A ∧ ¬B)`'
+  porque:
+    es: 'Equivale: no se da A sin B, que es justo lo que dice la implicación.'
+    en: 'Equivalent: A does not happen without B, which is exactly what the implication says.'
+pistas:
+- es: '`A → B` solo dice que no se da A sin B.'
+  en: '`A → B` only says A does not happen without B.'
+explicacion:
+  es: '`A → B`, `¬B → ¬A` y `¬(A ∧ ¬B)` dicen lo mismo; `B → A` es otra frase.'
+  en: '`A → B`, `¬B → ¬A` and `¬(A ∧ ¬B)` say the same; `B → A` is a different sentence.'

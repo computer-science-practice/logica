@@ -1,0 +1,39 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: A
+  significado:
+    es: Apruebo
+    en: I pass
+- atomo: P
+  significado:
+    es: Hago las prácticas
+    en: I do the assignments
+- atomo: M
+  significado:
+    es: Me matriculo
+    en: I enrol
+- atomo: T
+  significado:
+    es: Tengo tiempo
+    en: I have time
+frases:
+- texto:
+    es: «Si para aprobar hace falta hacer las prácticas, solo me matriculo cuando tengo tiempo».
+    en: «If passing requires doing the assignments, I only enrol when I have time».
+  solucion: (A → P) → (M → T)
+pistas:
+- es: 'La condición del principio es a su vez una implicación: va entre paréntesis.'
+  en: 'The opening condition is itself an implication: it goes in brackets.'
+explicacion:
+  es: 'La condición es una [[condicion-necesaria|condición necesaria]], `A → P`; lo que provoca es otra: `(A → P)
+    → (M → T)`.'
+  en: 'The condition is a [[condicion-necesaria|necessary condition]], `A → P`; what it brings about is another
+    one: `(A → P) → (M → T)`.'

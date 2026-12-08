@@ -1,0 +1,35 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- condicion-suficiente
+- negacion
+- implicacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: L
+  significado:
+    es: El restaurante está lleno
+    en: The restaurant is full
+- atomo: P
+  significado:
+    es: Llego pronto
+    en: I arrive early
+- atomo: M
+  significado:
+    es: Consigo mesa
+    en: I get a table
+frases:
+- texto:
+    es: «Si el restaurante está lleno, no basta con llegar pronto para conseguir mesa».
+    en: «If the restaurant is full, arriving early is not enough to get a table».
+  solucion: L → ¬(P → M)
+pistas:
+- es: Formaliza primero la frase sin el «no» y después niégala entera.
+  en: First formalise the sentence without the «not» and then negate it as a whole.
+explicacion:
+  es: 'Fuera, `L`; dentro, se niega que llegar pronto sea [[condicion-suficiente|suficiente]]: `L → ¬(P → M)`.'
+  en: 'Outside, `L`; inside, it is denied that arriving early is [[condicion-suficiente|sufficient]]: `L → ¬(P →
+    M)`.'

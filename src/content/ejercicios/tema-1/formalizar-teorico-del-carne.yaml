@@ -1,0 +1,31 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- condicion-necesaria
+- condicion-suficiente
+- negacion
+- conjuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: T
+  significado:
+    es: Apruebo el teórico
+    en: I pass the theory test
+- atomo: C
+  significado:
+    es: Tengo el carné
+    en: I have the licence
+frases:
+- texto:
+    es: «Aprobar el teórico es necesario, pero no suficiente, para tener el carné».
+    en: «Passing the theory test is necessary, but not sufficient, to have the licence».
+  solucion: (C → T) ∧ ¬(T → C)
+pistas:
+- es: 'La frase dice dos cosas: que es necesario y que no es suficiente.'
+  en: 'The sentence says two things: that it is necessary and that it is not sufficient.'
+explicacion:
+  es: 'Necesario: `C → T`. No suficiente: `¬(T → C)`. Juntas: `(C → T) ∧ ¬(T → C)`.'
+  en: 'Necessary: `C → T`. Not sufficient: `¬(T → C)`. Together: `(C → T) ∧ ¬(T → C)`.'
