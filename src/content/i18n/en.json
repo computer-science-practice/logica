@@ -41,5 +41,13 @@
   "logica.truthTable.true": "T",
   "logica.truthTable.false": "F",
   "logica.truthTable.cell": "Row {row}, column {column}",
-  "logica.truthTable.empty": "empty"
+  "logica.truthTable.empty": "empty",
+  "logica.counterexample.hint": "Choose a value for each atom that makes every premise true and the conclusion false, or mark the argument as valid.",
+  "logica.counterexample.validLabel": "It is valid: it has no counterexample",
+  "logica.counterexample.correct": "Correct.",
+  "logica.counterexample.missing": "{atoms} still needs a value.",
+  "logica.counterexample.premiseFalse": "With that interpretation, premise {n} is false: a counterexample needs every premise true.",
+  "logica.counterexample.conclusionTrue": "With that interpretation, the conclusion is true: a counterexample needs the conclusion false.",
+  "logica.counterexample.notValid": "It is not valid: it has at least one counterexample.",
+  "logica.counterexample.valid": "This argument is valid: it has no counterexample."
 }

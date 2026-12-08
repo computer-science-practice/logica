@@ -41,5 +41,13 @@
   "logica.truthTable.true": "V",
   "logica.truthTable.false": "F",
   "logica.truthTable.cell": "Fila {row}, columna {column}",
-  "logica.truthTable.empty": "vacía"
+  "logica.truthTable.empty": "vacía",
+  "logica.counterexample.hint": "Elige un valor para cada átomo que haga verdaderas todas las premisas y falsa la conclusión, o marca que el razonamiento es válido.",
+  "logica.counterexample.validLabel": "Es válido: no tiene contraejemplo",
+  "logica.counterexample.correct": "Correcto.",
+  "logica.counterexample.missing": "Falta dar valor a {atoms}.",
+  "logica.counterexample.premiseFalse": "Con esa interpretación, la premisa {n} es falsa: un contraejemplo necesita todas las premisas verdaderas.",
+  "logica.counterexample.conclusionTrue": "Con esa interpretación, la conclusión es verdadera: un contraejemplo necesita la conclusión falsa.",
+  "logica.counterexample.notValid": "No es válido: tiene al menos un contraejemplo.",
+  "logica.counterexample.valid": "Este razonamiento es válido: no tiene ningún contraejemplo."
 }

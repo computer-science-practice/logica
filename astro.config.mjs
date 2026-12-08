@@ -7,6 +7,7 @@ export default defineSubject({
 	exerciseTypes: {
 		formalizacion: './src/components/exercises/Formalization.astro',
 		tabla: './src/components/exercises/TruthTable.astro',
+		contraejemplo: './src/components/exercises/Counterexample.astro',
 	},
 	starlight: { customCss: ['./src/styles/logica.css'] },
 	name: { es: 'Lógica', en: 'Logic' },

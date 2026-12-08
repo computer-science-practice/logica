@@ -1,0 +1,256 @@
+---
+// Respuesta de un ejercicio de contraejemplo: el razonamiento, un selector V/F por átomo y una
+// casilla para decir que es válido. Vale cualquier contraejemplo; si falla, dice qué premisa
+// sale falsa o que la conclusión sale verdadera. La tarjeta común (toolkit) pone el resto.
+import { parse } from '../../logic/formula.js';
+import { atoms } from '../../logic/semantics.js';
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	inline: (text: string) => string;
+	id: string;
+}
+
+const { exercise, id } = Astro.props;
+const t = (key: string) => Astro.locals.t(key as any) as string;
+
+// Se muestran tal como están escritas: el convenio estricto ya se lee igual en todos.
+const premises: string[] = exercise.premisas;
+const conclusion: string = exercise.conclusion;
+const names = atoms(...[...exercise.premisas, exercise.conclusion].map((text: string) => parse(text, 'estricto')));
+const keys = ['correct', 'missing', 'premiseFalse', 'conclusionTrue', 'notValid', 'valid'];
+const messages = Object.fromEntries(keys.map((key) => [key, t(`logica.counterexample.${key}`)]));
+---
+
+<logica-counterexample-answer
+	class="logica-counterexample not-content"
+	data-csp-answer
+	data-premises={JSON.stringify(exercise.premisas)}
+	data-conclusion={exercise.conclusion}
+	data-atoms={JSON.stringify(names)}
+	data-messages={JSON.stringify(messages)}
+>
+	<p class="logica-argument">
+		{
+			premises.map((premise, index) => (
+				<>
+					<code>{premise}</code>
+					{index < premises.length - 1 ? ', ' : ' '}
+				</>
+			))
+		}
+		∴ <code>{conclusion}</code>
+	</p>
+
+	<p class="logica-counterexample-hint">{t('logica.counterexample.hint')}</p>
+	<div class="logica-atoms">
+		{
+			names.map((name) => (
+				<fieldset class="logica-atom" data-atom={name}>
+					<legend>{name}</legend>
+					<label>
+						<input type="radio" name={`${id}-${name}`} value="true" />
+						<span>{t('logica.truthTable.true')}</span>
+					</label>
+					<label>
+						<input type="radio" name={`${id}-${name}`} value="false" />
+						<span>{t('logica.truthTable.false')}</span>
+					</label>
+				</fieldset>
+			))
+		}
+	</div>
+	<label class="logica-valid">
+		<input type="checkbox" />
+		<span>{t('logica.counterexample.validLabel')}</span>
+	</label>
+	<p class="logica-counterexample-result" aria-live="polite"></p>
+</logica-counterexample-answer>
+
+<script>
+	import { parse } from '../../logic/formula.js';
+	import { checkCounterexample } from '../../logic/counterexample.js';
+	import { counterexample } from '../../logic/semantics.js';
+
+	class CounterexampleAnswer extends HTMLElement {
+		premises = JSON.parse(this.dataset.premises ?? '[]').map((text: string) => parse(text, 'estricto'));
+		conclusion = parse(this.dataset.conclusion ?? '', 'estricto');
+		names: string[] = JSON.parse(this.dataset.atoms ?? '[]');
+		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
+		validBox = this.querySelector('.logica-valid input') as HTMLInputElement;
+		result = this.querySelector('.logica-counterexample-result') as HTMLElement;
+
+		connectedCallback() {
+			// Si dice que es válido, no hay interpretación que dar.
+			this.validBox.addEventListener('change', () => this.sync());
+			this.addEventListener('change', () => this.show('', ''));
+		}
+
+		sync() {
+			for (const input of this.querySelectorAll<HTMLInputElement>('.logica-atom input')) {
+				input.disabled = this.validBox.checked;
+			}
+		}
+
+		chosen() {
+			const interpretation: Record<string, boolean> = {};
+			for (const name of this.names) {
+				const input = this.querySelector<HTMLInputElement>(`.logica-atom[data-atom="${name}"] input:checked`);
+				if (input) interpretation[name] = input.value === 'true';
+			}
+			return interpretation;
+		}
+
+		check() {
+			const interpretation = this.chosen();
+			if (!this.validBox.checked && Object.keys(interpretation).length === 0) return null;
+			const answer = this.validBox.checked ? { valid: true as const } : { interpretation };
+			const result = checkCounterexample(this.premises, this.conclusion, answer);
+			const message =
+				result.result === 'correct'
+					? this.messages.correct
+					: result.result === 'missing'
+						? this.messages.missing.replace('{atoms}', result.missing.join(', '))
+						: result.result === 'premise-false'
+							? this.messages.premiseFalse.replace('{n}', String(result.premise + 1))
+							: result.result === 'conclusion-true'
+								? this.messages.conclusionTrue
+								: result.result === 'not-valid'
+									? this.messages.notValid
+									: this.messages.valid;
+			const correct = result.result === 'correct';
+			this.show(message, correct ? 'correct' : 'incorrect');
+			return { correct, score: correct ? 1 : 0 };
+		}
+
+		reveal() {
+			const found = counterexample(this.premises, this.conclusion);
+			this.validBox.checked = found === null;
+			this.sync();
+			if (found) {
+				for (const name of this.names) {
+					const input = this.querySelector<HTMLInputElement>(
+						`.logica-atom[data-atom="${name}"] input[value="${found[name]}"]`,
+					);
+					if (input) input.checked = true;
+				}
+			}
+			this.show('', 'correct');
+		}
+
+		show(message: string, result: string) {
+			this.result.textContent = message;
+			if (result) this.dataset.result = result;
+			else delete this.dataset.result;
+		}
+	}
+
+	customElements.define('logica-counterexample-answer', CounterexampleAnswer);
+</script>
+
+<style>
+	.logica-counterexample {
+		display: block;
+		margin-top: 1rem;
+	}
+
+	.logica-argument {
+		margin: 0;
+		padding: 0.75rem 1rem;
+		font-size: var(--sl-text-lg);
+		background: var(--sl-color-gray-6);
+		border-radius: 0.5rem;
+	}
+
+	.logica-counterexample-hint {
+		margin: 0.75rem 0 0.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+
+	.logica-atoms {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.logica-atom {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+		margin: 0;
+		padding: 0.25rem 0.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+	}
+
+	.logica-atom legend {
+		float: left;
+		margin-inline-end: 0.5rem;
+		padding: 0;
+		font-weight: 700;
+		color: var(--sl-color-white);
+	}
+
+	.logica-atom label {
+		position: relative;
+	}
+
+	.logica-atom input {
+		position: absolute;
+		opacity: 0;
+	}
+
+	.logica-atom span {
+		display: inline-block;
+		min-width: 2rem;
+		padding: 0.25rem 0.5rem;
+		text-align: center;
+		font-weight: 700;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 0.375rem;
+		cursor: pointer;
+	}
+
+	.logica-atom input:checked + span {
+		color: var(--sl-color-black);
+		background: var(--sl-color-accent-high);
+		border-color: var(--sl-color-accent-high);
+	}
+
+	.logica-atom input:focus-visible + span {
+		outline: 2px solid var(--sl-color-accent);
+		outline-offset: 2px;
+	}
+
+	.logica-atom input:disabled + span {
+		opacity: 0.4;
+		cursor: not-allowed;
+	}
+
+	.logica-valid {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 0.75rem;
+		cursor: pointer;
+	}
+
+	.logica-counterexample-result {
+		margin: 0.5rem 0 0;
+		font-size: var(--sl-text-sm);
+	}
+
+	.logica-counterexample-result:empty {
+		display: none;
+	}
+
+	.logica-counterexample[data-result='correct'] .logica-counterexample-result {
+		color: var(--sl-color-green);
+	}
+
+	.logica-counterexample[data-result='incorrect'] .logica-counterexample-result {
+		color: var(--sl-color-red-high);
+	}
+</style>
