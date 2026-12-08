@@ -1,0 +1,16 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: Escribe una fórmula equivalente a esta en forma normal prenexa.
+  en: Write a formula equivalent to this one in prenex normal form.
+formula: ∀x (P(x) → ∃y A(x, y))
+forma: prenexa
+solucion: ∀x ∃y (¬P(x) ∨ A(x, y))
+pistas:
+- es: 'El `∃y` está en el consecuente: sale sin cambiar.'
+  en: 'The `∃y` is in the consequent: it comes out unchanged.'
+explicacion:
+  es: '`∀x ∃y (¬P(x) ∨ A(x, y))`, o `∀x ∃y (P(x) → A(x, y))`.'
+  en: '`∀x ∃y (¬P(x) ∨ A(x, y))`, or `∀x ∃y (P(x) → A(x, y))`.'

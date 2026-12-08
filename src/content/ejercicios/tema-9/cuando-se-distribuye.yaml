@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿En qué paso se distribuye `∨` sobre `∧`?
+  en: At which step is `∨` distributed over `∧`?
+opciones:
+- texto:
+    es: En el último, al pasar la matriz a FNC.
+    en: In the last one, when putting the matrix in CNF.
+  correcta: true
+  porque:
+    es: Paso 7.
+    en: Step 7.
+- texto:
+    es: Antes de eskolemizar.
+    en: Before skolemising.
+  porque:
+    es: Se hace al final, sobre la matriz.
+    en: It is done at the end, on the matrix.
+- texto:
+    es: Al quitar las flechas.
+    en: When removing the arrows.
+  porque:
+    es: Eso es el paso 3.
+    en: That is step 3.
+- texto:
+    es: Nunca.
+    en: Never.
+  porque:
+    es: La matriz tiene que acabar en FNC.
+    en: The matrix must end up in CNF.
+pistas:
+- es: Repasa el orden de los pasos.
+  en: Review the order of the steps.
+explicacion:
+  es: 'Paso 7: la matriz, ya sin cuantificadores, se pasa a FNC.'
+  en: 'Step 7: the matrix, now quantifier-free, is put in CNF.'

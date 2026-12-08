@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- eskolemizacion
+- funcion-de-skolem
+enunciado:
+  es: ¿Cuántos símbolos de Skolem (constantes y funciones) hacen falta para `∃x ∀y ∃z (A(x, y) ∧ A(y, z))`? Responde
+    con un número.
+  en: How many Skolem symbols (constants and functions) are needed for `∃x ∀y ∃z (A(x, y) ∧ A(y, z))`? Answer with
+    a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Uno por existencial.
+  en: One per existential.
+explicacion:
+  es: 'Dos: la constante `a` y la función `f`.'
+  en: 'Two: the constant `a` and the function `f`.'

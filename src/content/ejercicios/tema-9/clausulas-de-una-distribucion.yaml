@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuántas cláusulas tiene la matriz de la FNS de `∀x (P(x) ∨ (Q(x) ∧ R(x)))`? Responde con un número.
+  en: How many clauses does the matrix of the SNF of `∀x (P(x) ∨ (Q(x) ∧ R(x)))` have? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Distribuye.
+  en: Distribute.
+explicacion:
+  es: 'Dos: `P(x) ∨ Q(x)` y `P(x) ∨ R(x)`.'
+  en: 'Two: `P(x) ∨ Q(x)` and `P(x) ∨ R(x)`.'

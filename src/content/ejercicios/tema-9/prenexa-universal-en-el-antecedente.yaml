@@ -1,0 +1,16 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: Escribe una fórmula equivalente a esta en forma normal prenexa.
+  en: Write a formula equivalent to this one in prenex normal form.
+formula: ∀x P(x) → ∃y Q(y)
+forma: prenexa
+solucion: ∃x ∃y (¬P(x) ∨ Q(y))
+pistas:
+- es: 'Quita primero la flecha: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrow first: a quantifier in the antecedent ends up negated.'
+explicacion:
+  es: '`¬∀x P(x) ∨ ∃y Q(y)` ⊣⊢ `∃x ¬P(x) ∨ ∃y Q(y)` ⊣⊢ `∃x ∃y (¬P(x) ∨ Q(y))`.'
+  en: '`¬∀x P(x) ∨ ∃y Q(y)` ⊣⊢ `∃x ¬P(x) ∨ ∃y Q(y)` ⊣⊢ `∃x ∃y (¬P(x) ∨ Q(y))`.'

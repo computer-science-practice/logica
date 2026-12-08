@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- de-morgan-cuantificadores
+enunciado:
+  es: ¿Cuántos cuantificadores universales tiene la FNS de `∃x P(x) → ∀y Q(y)`? Responde con un número.
+  en: How many universal quantifiers does the SNF of `∃x P(x) → ∀y Q(y)` have? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: 'Quita primero la flecha: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrow first: a quantifier in the antecedent ends up negated.'
+explicacion:
+  es: 'Dos: `∀x ∀y (¬P(x) ∨ Q(y))`.'
+  en: 'Two: `∀x ∀y (¬P(x) ∨ Q(y))`.'

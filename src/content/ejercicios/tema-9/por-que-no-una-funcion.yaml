@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- eskolemizacion
+enunciado:
+  es: ¿Por qué la FNS de `∀x P(x) ∧ ∃y Q(y)` no es `∀x (P(x) ∧ Q(f(x)))`?
+  en: Why is the SNF of `∀x P(x) ∧ ∃y Q(y)` not `∀x (P(x) ∧ Q(f(x)))`?
+opciones:
+- texto:
+    es: 'Porque el `∃y` no está en el ámbito de `∀x`: se eskolemiza con una constante antes de sacar el `∀x`.'
+    en: 'Because `∃y` is not in the scope of `∀x`: it is skolemised with a constant before moving `∀x` out.'
+  correcta: true
+  porque:
+    es: Queda `∀x (P(x) ∧ Q(a))`.
+    en: It becomes `∀x (P(x) ∧ Q(a))`.
+- texto:
+    es: Porque las funciones no se pueden usar con `∧`.
+    en: Because functions cannot be used with `∧`.
+  porque:
+    es: Sí se pueden.
+    en: They can.
+- texto:
+    es: Sí es la FNS.
+    en: It is the SNF.
+  porque:
+    es: Sale de sacar los cuantificadores antes de eskolemizar.
+    en: It comes from moving the quantifiers out before skolemising.
+- texto:
+    es: Porque `Q` no tiene dos argumentos.
+    en: Because `Q` does not have two arguments.
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: ¿En qué orden van los pasos 5 y 6?
+  en: In which order do steps 5 and 6 go?
+explicacion:
+  es: Primero se eskolemiza (paso 5) y después se sacan los universales (paso 6).
+  en: First skolemise (step 5) and then move the universals out (step 6).

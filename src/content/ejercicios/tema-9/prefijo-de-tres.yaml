@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: ¿Cuántos cuantificadores tiene el prefijo de una forma prenexa de `∀x P(x) ∧ ∃y ∀z A(y, z)`? Responde con
+    un número.
+  en: How many quantifiers does the prefix of a prenex form of `∀x P(x) ∧ ∃y ∀z A(y, z)` have? Answer with a number.
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: Ninguno desaparece al sacarlos.
+  en: None disappears when moved out.
+explicacion:
+  es: 'Tres: `∀x ∃y ∀z`.'
+  en: 'Three: `∀x ∃y ∀z`.'

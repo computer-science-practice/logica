@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- funcion-de-skolem
+enunciado:
+  es: ¿Cuál es la FNS de `∃x P(x) ∧ ∃y Q(y)`?
+  en: What is the SNF of `∃x P(x) ∧ ∃y Q(y)`?
+opciones:
+- texto:
+    es: '`P(a) ∧ Q(b)`'
+    en: '`P(a) ∧ Q(b)`'
+  correcta: true
+  porque:
+    es: Una constante para cada existencial.
+    en: One constant for each existential.
+- texto:
+    es: '`P(a) ∧ Q(a)`'
+    en: '`P(a) ∧ Q(a)`'
+  porque:
+    es: Diría que el mismo objeto cumple las dos.
+    en: It would say the same object satisfies both.
+- texto:
+    es: '`∃x (P(x) ∧ Q(x))`'
+    en: '`∃x (P(x) ∧ Q(x))`'
+  porque:
+    es: Tiene un existencial y cambia el sentido.
+    en: It has an existential and changes the meaning.
+- texto:
+    es: '`P(a) ∨ Q(b)`'
+    en: '`P(a) ∨ Q(b)`'
+  porque:
+    es: Cambia la conectiva.
+    en: It changes the connective.
+pistas:
+- es: Cada constante de Skolem es nueva.
+  en: Each Skolem constant is new.
+explicacion:
+  es: '`P(a) ∧ Q(b)`.'
+  en: '`P(a) ∧ Q(b)`.'

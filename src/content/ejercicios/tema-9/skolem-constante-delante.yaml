@@ -1,0 +1,17 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ∃x ∀y (A(x, y) ∨ P(y))
+forma: fns
+solucion: ∀y (A(a, y) ∨ P(y))
+pistas:
+- es: Un `∃` que no está dentro de ningún `∀` se cambia por una constante nueva.
+  en: An `∃` not inside any `∀` is replaced with a new constant.
+explicacion:
+  es: '`∀y (A(a, y) ∨ P(y))`.'
+  en: '`∀y (A(a, y) ∨ P(y))`.'

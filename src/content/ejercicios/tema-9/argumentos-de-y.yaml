@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- funcion-de-skolem
+enunciado:
+  es: ¿Cuántos argumentos tiene la función de Skolem de `y` en `∀x ∃y ∀z ∃w (A(x, y) ∨ A(z, w))`? Responde con un
+    número.
+  en: How many arguments does the Skolem function of `y` in `∀x ∃y ∀z ∃w (A(x, y) ∨ A(z, w))` have? Answer with
+    a number.
+respuestas:
+  es:
+  - '1'
+  - uno
+  en:
+  - '1'
+  - one
+pistas:
+- es: El `∀z` va después del `∃y`.
+  en: '`∀z` comes after `∃y`.'
+explicacion:
+  es: 'Uno: `f(x)`.'
+  en: 'One: `f(x)`.'

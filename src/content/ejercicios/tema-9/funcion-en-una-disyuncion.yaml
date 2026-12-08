@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- eskolemizacion
+- funcion-de-skolem
+enunciado:
+  es: En `∀x (P(x) ∨ ∃y A(x, y))`, ¿por qué se cambia `y`?
+  en: In `∀x (P(x) ∨ ∃y A(x, y))`, what replaces `y`?
+opciones:
+- texto:
+    es: '`f(x)`'
+    en: '`f(x)`'
+  correcta: true
+  porque:
+    es: Está en el ámbito de `∀x`.
+    en: It is in the scope of `∀x`.
+- texto:
+    es: '`a`'
+    en: '`a`'
+  porque:
+    es: Está dentro del `∀x`.
+    en: It is inside `∀x`.
+- texto:
+    es: '`x`'
+    en: '`x`'
+  porque:
+    es: Hace falta un término nuevo.
+    en: A new term is needed.
+- texto:
+    es: '`f(y)`'
+    en: '`f(y)`'
+  porque:
+    es: Depende de `x`, no de `y`.
+    en: It depends on `x`, not on `y`.
+pistas:
+- es: Un `∃` dentro de uno o varios `∀` se cambia por una función de sus variables.
+  en: An `∃` inside one or more `∀` is replaced with a function of their variables.
+explicacion:
+  es: Queda `∀x (P(x) ∨ A(x, f(x)))`.
+  en: It becomes `∀x (P(x) ∨ A(x, f(x)))`.

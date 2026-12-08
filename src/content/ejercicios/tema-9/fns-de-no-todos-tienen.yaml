@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Cuál es la FNS de `¬∀x ∃y A(x, y)`?
+  en: What is the SNF of `¬∀x ∃y A(x, y)`?
+opciones:
+- texto:
+    es: '`∀y ¬A(a, y)`'
+    en: '`∀y ¬A(a, y)`'
+  correcta: true
+  porque:
+    es: '`∃x ∀y ¬A(x, y)` y `x` por una constante.'
+    en: '`∃x ∀y ¬A(x, y)` and `x` by a constant.'
+- texto:
+    es: '`∀x ¬A(x, f(x))`'
+    en: '`∀x ¬A(x, f(x))`'
+  porque:
+    es: Eso sale de `∀x ∃y ¬A(x, y)`.
+    en: That comes from `∀x ∃y ¬A(x, y)`.
+- texto:
+    es: '`¬A(a, f(a))`'
+    en: '`¬A(a, f(a))`'
+  porque:
+    es: El `∀y` desaparece sin motivo.
+    en: The `∀y` disappears for no reason.
+- texto:
+    es: '`∃x ∀y ¬A(x, y)`'
+    en: '`∃x ∀y ¬A(x, y)`'
+  porque:
+    es: Todavía tiene un existencial.
+    en: It still has an existential.
+pistas:
+- es: 'Lleva las negaciones hacia dentro: cada cuantificador que cruzan cambia.'
+  en: 'Move the negations inwards: each quantifier they cross flips.'
+- es: Un `∃` que no está dentro de ningún `∀` se cambia por una constante nueva.
+  en: An `∃` not inside any `∀` is replaced with a new constant.
+explicacion:
+  es: '`¬∀x ∃y` → `∃x ∀y ¬` → `∀y ¬A(a, y)`.'
+  en: '`¬∀x ∃y` → `∃x ∀y ¬` → `∀y ¬A(a, y)`.'

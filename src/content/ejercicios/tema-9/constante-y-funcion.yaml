@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- eskolemizacion
+- funcion-de-skolem
+enunciado:
+  es: Al eskolemizar `∃x ∀y ∃z (A(x, y) ∧ A(y, z))`, ¿por qué se cambian `x` y `z`?
+  en: When skolemising `∃x ∀y ∃z (A(x, y) ∧ A(y, z))`, what replace `x` and `z`?
+opciones:
+- texto:
+    es: '`x` por una constante y `z` por una función de `y`.'
+    en: '`x` by a constant and `z` by a function of `y`.'
+  correcta: true
+  porque:
+    es: '`x` no depende de nada; `z` depende de `y`.'
+    en: '`x` depends on nothing; `z` depends on `y`.'
+- texto:
+    es: Las dos por constantes.
+    en: Both by constants.
+  porque:
+    es: '`z` está dentro del `∀y`.'
+    en: '`z` is inside `∀y`.'
+- texto:
+    es: '`x` por una constante y `z` por una función de `x` y de `y`.'
+    en: '`x` by a constant and `z` by a function of `x` and `y`.'
+  porque:
+    es: '`x` no es de un `∀`.'
+    en: '`x` is not from a `∀`.'
+- texto:
+    es: Las dos por funciones de `y`.
+    en: Both by functions of `y`.
+  porque:
+    es: '`x` está fuera del `∀y`.'
+    en: '`x` is outside `∀y`.'
+pistas:
+- es: ¿De qué universales depende cada existencial?
+  en: Which universals does each existential depend on?
+explicacion:
+  es: Queda `∀y (A(a, y) ∧ A(y, f(y)))`.
+  en: It becomes `∀y (A(a, y) ∧ A(y, f(y)))`.

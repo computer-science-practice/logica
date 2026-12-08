@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Son equivalentes `∃x P(x)` y su FNS, `P(a)`?
+  en: Are `∃x P(x)` and its SNF, `P(a)`, equivalent?
+opciones:
+- texto:
+    es: 'No: `P(a)` habla de un objeto concreto.'
+    en: 'No: `P(a)` talks about a specific object.'
+  correcta: true
+  porque:
+    es: Puede haber interpretaciones en que `a` no cumpla `P`.
+    en: There can be interpretations where `a` does not satisfy `P`.
+- texto:
+    es: Sí.
+    en: Yes.
+  porque:
+    es: Una interpretación con `P(1)` V, `P(2)` F y `a = 2` las distingue.
+    en: An interpretation with `P(1)` T, `P(2)` F and `a = 2` tells them apart.
+- texto:
+    es: Solo con dominios de un objeto.
+    en: Only with one-object domains.
+  porque:
+    es: La pregunta es si lo son siempre.
+    en: The question is whether they always are.
+- texto:
+    es: Sí, por E∃.
+    en: Yes, by E∃.
+  porque:
+    es: E∃ es una regla con condiciones, no una equivalencia.
+    en: E∃ is a rule with conditions, not an equivalence.
+pistas:
+- es: Busca una interpretación en que `a` no cumpla `P`.
+  en: Look for an interpretation where `a` does not satisfy `P`.
+explicacion:
+  es: No son equivalentes, pero una es satisfacible si y solo si lo es la otra.
+  en: They are not equivalent, but one is satisfiable if and only if the other is.

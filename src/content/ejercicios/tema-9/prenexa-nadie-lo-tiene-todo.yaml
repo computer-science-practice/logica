@@ -1,0 +1,17 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+- de-morgan-cuantificadores
+enunciado:
+  es: Escribe una fórmula equivalente a esta en forma normal prenexa.
+  en: Write a formula equivalent to this one in prenex normal form.
+formula: ¬∃x ∀y A(x, y)
+forma: prenexa
+solucion: ∀x ∃y ¬A(x, y)
+pistas:
+- es: 'Lleva las negaciones hacia dentro: cada cuantificador que cruzan cambia.'
+  en: 'Move the negations inwards: each quantifier they cross flips.'
+explicacion:
+  es: '`∀x ∃y ¬A(x, y)`: la negación cambia los dos cuantificadores.'
+  en: '`∀x ∃y ¬A(x, y)`: the negation flips both quantifiers.'

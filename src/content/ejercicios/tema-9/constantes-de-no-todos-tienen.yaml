@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- eskolemizacion
+enunciado:
+  es: ¿Cuántas constantes de Skolem tiene la FNS de `¬∀x ∃y A(x, y)`? Responde con un número.
+  en: How many Skolem constants does the SNF of `¬∀x ∃y A(x, y)` have? Answer with a number.
+respuestas:
+  es:
+  - '1'
+  - uno
+  en:
+  - '1'
+  - one
+pistas:
+- es: 'Lleva las negaciones hacia dentro: cada cuantificador que cruzan cambia.'
+  en: 'Move the negations inwards: each quantifier they cross flips.'
+explicacion:
+  es: 'Una: `∀y ¬A(a, y)`.'
+  en: 'One: `∀y ¬A(a, y)`.'

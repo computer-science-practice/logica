@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: Después de eskolemizar, ¿importa el orden en que se sacan los universales?
+  en: After skolemising, does the order in which the universals are moved out matter?
+opciones:
+- texto:
+    es: 'No: cuantificadores del mismo tipo se pueden cambiar de orden.'
+    en: 'No: quantifiers of the same kind can be swapped.'
+  correcta: true
+  porque:
+    es: Es la conmutatividad del tema 8.
+    en: It is the commutativity of topic 8.
+- texto:
+    es: Sí, siempre.
+    en: Yes, always.
+  porque:
+    es: Solo importaría con `∃` de por medio.
+    en: It would only matter with an `∃` involved.
+- texto:
+    es: Solo si hay funciones de Skolem.
+    en: Only if there are Skolem functions.
+  porque:
+    es: Las dependencias ya están en las funciones.
+    en: The dependencies are already in the functions.
+- texto:
+    es: Solo si hay constantes.
+    en: Only if there are constants.
+  porque:
+    es: Tampoco.
+    en: Not then either.
+pistas:
+- es: Ya solo quedan `∀`.
+  en: Only `∀` are left.
+explicacion:
+  es: Las dependencias de los existenciales ya están escritas en los argumentos de las funciones.
+  en: The dependencies of the existentials are already written in the function arguments.

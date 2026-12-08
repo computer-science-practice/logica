@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- funcion-de-skolem
+enunciado:
+  es: ¿Cuál es la FNS de `∀x ∃y ∀z ∃w (A(x, y) ∨ A(z, w))`?
+  en: What is the SNF of `∀x ∃y ∀z ∃w (A(x, y) ∨ A(z, w))`?
+opciones:
+- texto:
+    es: '`∀x ∀z (A(x, f(x)) ∨ A(z, g(x, z)))`'
+    en: '`∀x ∀z (A(x, f(x)) ∨ A(z, g(x, z)))`'
+  correcta: true
+  porque:
+    es: '`w` está dentro de `∀x` y de `∀z`.'
+    en: '`w` is inside `∀x` and `∀z`.'
+- texto:
+    es: '`∀x ∀z (A(x, f(x)) ∨ A(z, g(z)))`'
+    en: '`∀x ∀z (A(x, f(x)) ∨ A(z, g(z)))`'
+  porque:
+    es: '`w` también depende de `x`.'
+    en: '`w` also depends on `x`.'
+- texto:
+    es: '`∀x ∀z (A(x, f(x)) ∨ A(z, f(x)))`'
+    en: '`∀x ∀z (A(x, f(x)) ∨ A(z, f(x)))`'
+  porque:
+    es: Cada existencial necesita su función.
+    en: Each existential needs its own function.
+- texto:
+    es: '`∀x ∀z (A(x, a) ∨ A(z, b))`'
+    en: '`∀x ∀z (A(x, a) ∨ A(z, b))`'
+  porque:
+    es: Los existenciales dependen de universales.
+    en: The existentials depend on universals.
+pistas:
+- es: Un `∃` dentro de uno o varios `∀` se cambia por una función de sus variables.
+  en: An `∃` inside one or more `∀` is replaced with a function of their variables.
+explicacion:
+  es: '`y` por `f(x)` y `w` por `g(x, z)`.'
+  en: '`y` by `f(x)` and `w` by `g(x, z)`.'

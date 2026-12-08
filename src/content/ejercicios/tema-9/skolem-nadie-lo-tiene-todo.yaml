@@ -1,0 +1,21 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+- funcion-de-skolem
+- de-morgan-cuantificadores
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ¬∃x ∀y A(x, y)
+forma: fns
+solucion: ∀x ¬A(x, f(x))
+pistas:
+- es: 'Lleva las negaciones hacia dentro: cada cuantificador que cruzan cambia.'
+  en: 'Move the negations inwards: each quantifier they cross flips.'
+- es: Un `∃` dentro de uno o varios `∀` se cambia por una función de sus variables.
+  en: An `∃` inside one or more `∀` is replaced with a function of their variables.
+explicacion:
+  es: '`∀x ∃y ¬A(x, y)` → `∀x ¬A(x, f(x))`.'
+  en: '`∀x ∃y ¬A(x, y)` → `∀x ¬A(x, f(x))`.'

@@ -1,0 +1,23 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+- funcion-de-skolem
+- forma-normal-conjuntiva
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ∀x (P(x) → ∃y (Q(y) ∧ A(x, y)))
+forma: fns
+solucion: ∀x ((¬P(x) ∨ Q(f(x))) ∧ (¬P(x) ∨ A(x, f(x))))
+pistas:
+- es: 'Quita primero la flecha: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrow first: a quantifier in the antecedent ends up negated.'
+- es: Un `∃` dentro de uno o varios `∀` se cambia por una función de sus variables.
+  en: An `∃` inside one or more `∀` is replaced with a function of their variables.
+- es: Al final, pasa la matriz a FNC.
+  en: Finally, put the matrix in CNF.
+explicacion:
+  es: '`∀x (¬P(x) ∨ (Q(f(x)) ∧ A(x, f(x))))` y, distribuyendo, `∀x ((¬P(x) ∨ Q(f(x))) ∧ (¬P(x) ∨ A(x, f(x))))`.'
+  en: '`∀x (¬P(x) ∨ (Q(f(x)) ∧ A(x, f(x))))` and, distributing, `∀x ((¬P(x) ∨ Q(f(x))) ∧ (¬P(x) ∨ A(x, f(x))))`.'

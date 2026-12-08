@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+- de-morgan-cuantificadores
+enunciado:
+  es: ¿Cuál es una forma prenexa de `¬∃x ∀y A(x, y)`?
+  en: Which is a prenex form of `¬∃x ∀y A(x, y)`?
+opciones:
+- texto:
+    es: '`∀x ∃y ¬A(x, y)`'
+    en: '`∀x ∃y ¬A(x, y)`'
+  correcta: true
+  porque:
+    es: La negación cambia los dos.
+    en: The negation flips both.
+- texto:
+    es: '`∃x ∀y ¬A(x, y)`'
+    en: '`∃x ∀y ¬A(x, y)`'
+  porque:
+    es: No ha cambiado ninguno.
+    en: Neither has flipped.
+- texto:
+    es: '`∀x ∀y ¬A(x, y)`'
+    en: '`∀x ∀y ¬A(x, y)`'
+  porque:
+    es: Solo ha cambiado uno.
+    en: Only one has flipped.
+- texto:
+    es: '`∃x ∃y ¬A(x, y)`'
+    en: '`∃x ∃y ¬A(x, y)`'
+  porque:
+    es: Solo ha cambiado uno.
+    en: Only one has flipped.
+pistas:
+- es: 'Lleva las negaciones hacia dentro: cada cuantificador que cruzan cambia.'
+  en: 'Move the negations inwards: each quantifier they cross flips.'
+explicacion:
+  es: '`∀x ¬∀y A(x, y)` → `∀x ∃y ¬A(x, y)`.'
+  en: '`∀x ¬∀y A(x, y)` → `∀x ∃y ¬A(x, y)`.'

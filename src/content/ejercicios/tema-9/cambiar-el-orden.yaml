@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- eskolemizacion
+enunciado:
+  es: Si `∀x ∃y A(x, y)` da `∀x A(x, f(x))`, ¿qué da `∃y ∀x A(x, y)`?
+  en: If `∀x ∃y A(x, y)` gives `∀x A(x, f(x))`, what does `∃y ∀x A(x, y)` give?
+opciones:
+- texto:
+    es: '`∀x A(x, a)`'
+    en: '`∀x A(x, a)`'
+  correcta: true
+  porque:
+    es: 'El `∃y` va primero: constante.'
+    en: 'The `∃y` comes first: constant.'
+- texto:
+    es: '`∀x A(x, f(x))`'
+    en: '`∀x A(x, f(x))`'
+  porque:
+    es: Ahora el `∃y` no está dentro del `∀x`.
+    en: Now `∃y` is not inside `∀x`.
+- texto:
+    es: '`∀y A(a, y)`'
+    en: '`∀y A(a, y)`'
+  porque:
+    es: Se ha eskolemizado la variable equivocada.
+    en: The wrong variable was skolemised.
+- texto:
+    es: '`A(a, b)`'
+    en: '`A(a, b)`'
+  porque:
+    es: El `∀x` se queda.
+    en: The `∀x` stays.
+pistas:
+- es: ¿Dentro de qué cuantificador está ahora el `∃`?
+  en: Inside which quantifier is the `∃` now?
+explicacion:
+  es: 'El mismo objeto para todos: una constante.'
+  en: 'The same object for all: a constant.'

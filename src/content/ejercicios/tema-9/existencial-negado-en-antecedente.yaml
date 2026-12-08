@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+- de-morgan-cuantificadores
+enunciado:
+  es: En `∀x (∃y A(x, y) → P(x))`, ¿en qué se convierte el `∃y` al quitar la flecha y llevar las negaciones?
+  en: In `∀x (∃y A(x, y) → P(x))`, what does `∃y` become after removing the arrow and moving negations?
+opciones:
+- texto:
+    es: En `∀y`.
+    en: Into `∀y`.
+  correcta: true
+  porque:
+    es: Queda negado y cambia.
+    en: It is negated and flips.
+- texto:
+    es: Sigue siendo `∃y`.
+    en: It stays `∃y`.
+  porque:
+    es: Al quedar negado, cambia.
+    en: Being negated, it flips.
+- texto:
+    es: Desaparece.
+    en: It disappears.
+  porque:
+    es: Sigue haciendo falta.
+    en: It is still needed.
+- texto:
+    es: En una constante.
+    en: Into a constant.
+  porque:
+    es: No hay que eskolemizarlo.
+    en: It does not need skolemising.
+pistas:
+- es: 'Quita primero la flecha: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrow first: a quantifier in the antecedent ends up negated.'
+explicacion:
+  es: '`∀x (∀y ¬A(x, y) ∨ P(x))`: «si alguien está relacionado con `x`» es «para todo `y`, o no está relacionado
+    o…».'
+  en: '`∀x (∀y ¬A(x, y) ∨ P(x))`: «if someone is related to `x`» is «for every `y`, either not related or…».'

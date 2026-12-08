@@ -1,0 +1,19 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ∃x P(x) ∧ ∃y Q(y)
+forma: fns
+solucion: P(a) ∧ Q(b)
+pistas:
+- es: Un `∃` que no está dentro de ningún `∀` se cambia por una constante nueva.
+  en: An `∃` not inside any `∀` is replaced with a new constant.
+- es: Cada existencial, su constante.
+  en: Each existential, its own constant.
+explicacion:
+  es: '`P(a) ∧ Q(b)`: dos constantes distintas.'
+  en: '`P(a) ∧ Q(b)`: two different constants.'

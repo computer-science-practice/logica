@@ -1,0 +1,19 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- de-morgan-cuantificadores
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ∀x (∃y A(x, y) → P(x))
+forma: fns
+solucion: ∀x ∀y (¬A(x, y) ∨ P(x))
+pistas:
+- es: 'Quita primero la flecha: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrow first: a quantifier in the antecedent ends up negated.'
+- es: El `∃y` del antecedente se convierte en `∀y`.
+  en: The `∃y` in the antecedent becomes `∀y`.
+explicacion:
+  es: '`∀x (¬∃y A(x, y) ∨ P(x))` → `∀x (∀y ¬A(x, y) ∨ P(x))` → `∀x ∀y (¬A(x, y) ∨ P(x))`. No hay nada que eskolemizar.'
+  en: '`∀x (¬∃y A(x, y) ∨ P(x))` → `∀x (∀y ¬A(x, y) ∨ P(x))` → `∀x ∀y (¬A(x, y) ∨ P(x))`. There is nothing to skolemise.'

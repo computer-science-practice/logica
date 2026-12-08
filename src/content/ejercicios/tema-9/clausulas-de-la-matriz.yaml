@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Cuántas cláusulas tiene la matriz de `∀x ((¬P(x) ∨ Q(f(x))) ∧ (¬P(x) ∨ A(x, f(x))))`? Responde con un número.
+  en: How many clauses does the matrix of `∀x ((¬P(x) ∨ Q(f(x))) ∧ (¬P(x) ∨ A(x, f(x))))` have? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Cuenta las partes de la conjunción.
+  en: Count the parts of the conjunction.
+explicacion:
+  es: 'Dos: `¬P(x) ∨ Q(f(x))` y `¬P(x) ∨ A(x, f(x))`.'
+  en: 'Two: `¬P(x) ∨ Q(f(x))` and `¬P(x) ∨ A(x, f(x))`.'

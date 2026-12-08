@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: Un conjunto de fórmulas es inconsistente. ¿Qué pasa con el conjunto de sus FNS?
+  en: A set of formulas is inconsistent. What about the set of their SNFs?
+opciones:
+- texto:
+    es: También es inconsistente.
+    en: It is inconsistent too.
+  correcta: true
+  porque:
+    es: Es lo que la FNS conserva.
+    en: That is what the SNF preserves.
+- texto:
+    es: Puede ser consistente.
+    en: It may be consistent.
+  porque:
+    es: La eskolemización conserva la inconsistencia.
+    en: Skolemisation preserves inconsistency.
+- texto:
+    es: Es equivalente al de partida.
+    en: It is equivalent to the original.
+  porque:
+    es: No es equivalente.
+    en: It is not equivalent.
+- texto:
+    es: No se puede saber.
+    en: It cannot be known.
+  porque:
+    es: 'Se sabe: también lo es.'
+    en: 'It is known: it is too.'
+pistas:
+- es: ¿Qué propiedad conserva la FNS?
+  en: What property does the SNF preserve?
+explicacion:
+  es: 'Inconsistente si y solo si lo son sus FNS: por eso sirve para la resolución.'
+  en: 'Inconsistent if and only if its SNFs are: that is why it works for resolution.'

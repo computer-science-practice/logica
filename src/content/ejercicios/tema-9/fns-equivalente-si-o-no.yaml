@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Es la FNS de una fórmula siempre equivalente a ella? Responde sí o no.
+  en: Is the SNF of a formula always equivalent to it? Answer yes or no.
+respuestas:
+  es:
+  - 'no'
+  en:
+  - 'no'
+pistas:
+- es: Compara `∃x P(x)` con `P(a)`.
+  en: Compare `∃x P(x)` with `P(a)`.
+explicacion:
+  es: 'No: solo conserva la inconsistencia.'
+  en: 'No: it only preserves inconsistency.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: ¿Cuál de estas es una forma prenexa de `∃x P(x) → Q(a)`?
+  en: Which of these is a prenex form of `∃x P(x) → Q(a)`?
+opciones:
+- texto:
+    es: '`∀x (P(x) → Q(a))`'
+    en: '`∀x (P(x) → Q(a))`'
+  correcta: true
+  porque:
+    es: El `∃` del antecedente sale como `∀`.
+    en: The `∃` in the antecedent comes out as `∀`.
+- texto:
+    es: '`∃x (P(x) → Q(a))`'
+    en: '`∃x (P(x) → Q(a))`'
+  porque:
+    es: Hay que cambiar el cuantificador.
+    en: The quantifier must flip.
+- texto:
+    es: '`∃x (P(x) ∧ Q(a))`'
+    en: '`∃x (P(x) ∧ Q(a))`'
+  porque:
+    es: Cambia el sentido.
+    en: It changes the meaning.
+- texto:
+    es: '`∀x P(x) → Q(a)`'
+    en: '`∀x P(x) → Q(a)`'
+  porque:
+    es: No está en forma prenexa y no es equivalente.
+    en: It is not prenex and not equivalent.
+pistas:
+- es: 'Quita primero la flecha: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrow first: a quantifier in the antecedent ends up negated.'
+explicacion:
+  es: «Si alguien es `P`, entonces `Q(a)`» es «para todo `x`, si `x` es `P`, `Q(a)`».
+  en: «If someone is `P`, then `Q(a)`» is «for every `x`, if `x` is `P`, `Q(a)`».

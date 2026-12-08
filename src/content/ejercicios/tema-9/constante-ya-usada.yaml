@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- funcion-de-skolem
+- eskolemizacion
+enunciado:
+  es: ¿Cuál es la FNS de `∃x P(x) ∧ Q(a)`?
+  en: What is the SNF of `∃x P(x) ∧ Q(a)`?
+opciones:
+- texto:
+    es: '`P(b) ∧ Q(a)`'
+    en: '`P(b) ∧ Q(a)`'
+  correcta: true
+  porque:
+    es: La constante de Skolem es nueva.
+    en: The Skolem constant is new.
+- texto:
+    es: '`P(a) ∧ Q(a)`'
+    en: '`P(a) ∧ Q(a)`'
+  porque:
+    es: '`a` ya está en la fórmula: no es nueva.'
+    en: '`a` is already in the formula: it is not new.'
+- texto:
+    es: '`P(b) ∧ Q(b)`'
+    en: '`P(b) ∧ Q(b)`'
+  porque:
+    es: La `a` de la fórmula no se puede cambiar.
+    en: The formula's `a` cannot be changed.
+- texto:
+    es: '`∃x (P(x) ∧ Q(a))`'
+    en: '`∃x (P(x) ∧ Q(a))`'
+  porque:
+    es: Todavía tiene un existencial.
+    en: It still has an existential.
+pistas:
+- es: La constante de Skolem no puede estar ya en la fórmula.
+  en: The Skolem constant cannot already be in the formula.
+explicacion:
+  es: Con `a` diría que el objeto que cumple `P` es justo `a`, y no lo sabemos.
+  en: With `a` it would say the object satisfying `P` is precisely `a`, which we do not know.

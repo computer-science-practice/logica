@@ -1,0 +1,18 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: Escribe una fórmula equivalente a esta en forma normal prenexa.
+  en: Write a formula equivalent to this one in prenex normal form.
+formula: ∀x P(x) ∧ ∃y ∀z A(y, z)
+forma: prenexa
+solucion: ∀x ∃y ∀z (P(x) ∧ A(y, z))
+pistas:
+- es: Saca los cuantificadores de izquierda a derecha.
+  en: Move the quantifiers out from left to right.
+explicacion:
+  es: '`∀x ∃y ∀z (P(x) ∧ A(y, z))`. Como las variables son distintas y las partes no comparten ninguna, el orden
+    entre `∀x` y los otros dos no importa.'
+  en: '`∀x ∃y ∀z (P(x) ∧ A(y, z))`. As the variables are different and the parts share none, the order between `∀x`
+    and the other two does not matter.'

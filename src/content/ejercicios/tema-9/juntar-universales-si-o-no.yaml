@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: ¿Se puede escribir `∀x P(x) ∨ ∀x Q(x)` como `∀x (P(x) ∨ Q(x))`? Responde sí o no.
+  en: Can `∀x P(x) ∨ ∀x Q(x)` be written as `∀x (P(x) ∨ Q(x))`? Answer yes or no.
+respuestas:
+  es:
+  - 'no'
+  en:
+  - 'no'
+pistas:
+- es: '`∀` no se reparte sobre `∨`.'
+  en: '`∀` does not distribute over `∨`.'
+explicacion:
+  es: 'No: hay que renombrar y queda `∀x ∀y (P(x) ∨ Q(y))`.'
+  en: 'No: rename first, giving `∀x ∀y (P(x) ∨ Q(y))`.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: Según el primer paso, ¿qué se hace si la fórmula de partida tiene variables libres?
+  en: According to the first step, what is done if the formula has free variables?
+opciones:
+- texto:
+    es: Se cuantifican existencialmente al principio (y suele ser un error de formalización).
+    en: They are existentially quantified at the beginning (and it is usually a formalisation error).
+  correcta: true
+  porque:
+    es: Así la fórmula queda cerrada.
+    en: That way the formula is closed.
+- texto:
+    es: Se cuantifican universalmente.
+    en: They are universally quantified.
+  porque:
+    es: El tema dice existencialmente.
+    en: The topic says existentially.
+- texto:
+    es: Se cambian por constantes.
+    en: They are replaced with constants.
+  porque:
+    es: No es lo que dice el paso.
+    en: That is not what the step says.
+- texto:
+    es: Se dejan así.
+    en: They are left as they are.
+  porque:
+    es: Una FNS no tiene variables libres.
+    en: An SNF has no free variables.
+pistas:
+- es: Repasa el paso 1.
+  en: Review step 1.
+explicacion:
+  es: 'Paso 1: comprobar que no hay variables libres; si las hay, se cuantifican existencialmente.'
+  en: 'Step 1: check there are no free variables; if there are, quantify them existentially.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- eskolemizacion
+- de-morgan-cuantificadores
+enunciado:
+  es: Alguien eskolemiza `¬∃x P(x)` directamente y obtiene `¬P(a)`. ¿Qué ha hecho mal?
+  en: Someone skolemises `¬∃x P(x)` directly and gets `¬P(a)`. What went wrong?
+opciones:
+- texto:
+    es: 'Eskolemizó antes de llevar la negación: el `∃` negado era un `∀`.'
+    en: 'They skolemised before moving the negation: the negated `∃` was a `∀`.'
+  correcta: true
+  porque:
+    es: Lo correcto es `∀x ¬P(x)`.
+    en: The correct result is `∀x ¬P(x)`.
+- texto:
+    es: Tenía que usar una función.
+    en: They should have used a function.
+  porque:
+    es: No hay que eskolemizar nada.
+    en: Nothing needs skolemising.
+- texto:
+    es: 'Nada: `¬P(a)` es correcto.'
+    en: 'Nothing: `¬P(a)` is correct.'
+  porque:
+    es: Diría solo que `a` no es `P`.
+    en: It would only say that `a` is not `P`.
+- texto:
+    es: Tenía que usar la constante `b`.
+    en: They should have used constant `b`.
+  porque:
+    es: El nombre no es el problema.
+    en: The name is not the problem.
+pistas:
+- es: ¿Qué dice `¬∃x P(x)`?
+  en: What does `¬∃x P(x)` say?
+explicacion:
+  es: 'El orden de los pasos importa: negaciones antes que eskolemización.'
+  en: 'The order of steps matters: negations before skolemisation.'

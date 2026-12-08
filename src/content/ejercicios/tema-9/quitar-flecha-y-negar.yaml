@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+- de-morgan-cuantificadores
+enunciado:
+  es: ¿Qué queda al quitar la flecha de `∃x P(x) → ∀y Q(y)` y llevar la negación hacia dentro?
+  en: What is left after removing the arrow from `∃x P(x) → ∀y Q(y)` and moving the negation inwards?
+opciones:
+- texto:
+    es: '`∀x ¬P(x) ∨ ∀y Q(y)`'
+    en: '`∀x ¬P(x) ∨ ∀y Q(y)`'
+  correcta: true
+  porque:
+    es: El `∃` negado pasa a ser `∀`.
+    en: The negated `∃` becomes `∀`.
+- texto:
+    es: '`∃x ¬P(x) ∨ ∀y Q(y)`'
+    en: '`∃x ¬P(x) ∨ ∀y Q(y)`'
+  porque:
+    es: Falta cambiar el cuantificador.
+    en: The quantifier was not flipped.
+- texto:
+    es: '`∃x P(x) ∨ ∀y Q(y)`'
+    en: '`∃x P(x) ∨ ∀y Q(y)`'
+  porque:
+    es: Falta la negación.
+    en: The negation is missing.
+- texto:
+    es: '`∀x P(x) ∨ ∀y Q(y)`'
+    en: '`∀x P(x) ∨ ∀y Q(y)`'
+  porque:
+    es: Falta la negación del predicado.
+    en: The predicate negation is missing.
+pistas:
+- es: 'Quita primero la flecha: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrow first: a quantifier in the antecedent ends up negated.'
+explicacion:
+  es: '`¬∃x P(x) ∨ ∀y Q(y)` y De Morgan.'
+  en: '`¬∃x P(x) ∨ ∀y Q(y)` and De Morgan.'

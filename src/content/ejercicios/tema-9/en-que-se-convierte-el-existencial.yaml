@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+- de-morgan-cuantificadores
+enunciado:
+  es: Al quitar la flecha, un `∃` que estaba en el antecedente de una implicación, ¿en qué tipo de cuantificador
+    se convierte? Responde con una palabra.
+  en: When removing the arrow, what kind of quantifier does an `∃` in the antecedent of an implication become? Answer
+    with one word.
+respuestas:
+  es:
+  - universal
+  - ∀
+  - para todo
+  en:
+  - universal
+  - ∀
+  - for all
+pistas:
+- es: 'Quita primero la flecha: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrow first: a quantifier in the antecedent ends up negated.'
+explicacion:
+  es: 'Universal: queda negado y De Morgan lo cambia.'
+  en: 'Universal: it is negated and De Morgan flips it.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuál es la matriz en FNC de `∀x (P(x) ∨ (Q(x) ∧ R(x)))`?
+  en: What is the CNF matrix of `∀x (P(x) ∨ (Q(x) ∧ R(x)))`?
+opciones:
+- texto:
+    es: '`(P(x) ∨ Q(x)) ∧ (P(x) ∨ R(x))`'
+    en: '`(P(x) ∨ Q(x)) ∧ (P(x) ∨ R(x))`'
+  correcta: true
+  porque:
+    es: Se distribuye `∨` sobre `∧`.
+    en: Distribute `∨` over `∧`.
+- texto:
+    es: '`P(x) ∨ (Q(x) ∧ R(x))`'
+    en: '`P(x) ∨ (Q(x) ∧ R(x))`'
+  porque:
+    es: Hay una `∧` dentro de la disyunción.
+    en: There is an `∧` inside the disjunction.
+- texto:
+    es: '`(P(x) ∧ Q(x)) ∨ (P(x) ∧ R(x))`'
+    en: '`(P(x) ∧ Q(x)) ∨ (P(x) ∧ R(x))`'
+  porque:
+    es: No es equivalente.
+    en: It is not equivalent.
+- texto:
+    es: '`P(x) ∧ Q(x) ∧ R(x)`'
+    en: '`P(x) ∧ Q(x) ∧ R(x)`'
+  porque:
+    es: No es equivalente.
+    en: It is not equivalent.
+pistas:
+- es: Como en el tema 4.
+  en: As in topic 4.
+explicacion:
+  es: La distributiva de siempre, con predicados en lugar de átomos.
+  en: The usual distribution, with predicates instead of atoms.

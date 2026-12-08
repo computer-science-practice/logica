@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: ¿Cuál de estas es una forma prenexa de `∀x P(x) → Q(a)`?
+  en: Which of these is a prenex form of `∀x P(x) → Q(a)`?
+opciones:
+- texto:
+    es: '`∃x (P(x) → Q(a))`'
+    en: '`∃x (P(x) → Q(a))`'
+  correcta: true
+  porque:
+    es: El `∀` del antecedente sale como `∃`.
+    en: The `∀` in the antecedent comes out as `∃`.
+- texto:
+    es: '`∀x (P(x) → Q(a))`'
+    en: '`∀x (P(x) → Q(a))`'
+  porque:
+    es: Diría que ningún objeto puede cumplir `P` sin `Q(a)`.
+    en: It would say no object can satisfy `P` without `Q(a)`.
+- texto:
+    es: '`∀x (P(x) ∧ Q(a))`'
+    en: '`∀x (P(x) ∧ Q(a))`'
+  porque:
+    es: Cambia la conectiva y el sentido.
+    en: It changes the connective and the meaning.
+- texto:
+    es: '`∃x P(x) → Q(a)`'
+    en: '`∃x P(x) → Q(a)`'
+  porque:
+    es: No está en forma prenexa.
+    en: It is not in prenex form.
+pistas:
+- es: 'Quita primero la flecha: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrow first: a quantifier in the antecedent ends up negated.'
+explicacion:
+  es: '`¬∀x P(x) ∨ Q(a)` ⊣⊢ `∃x ¬P(x) ∨ Q(a)` ⊣⊢ `∃x (¬P(x) ∨ Q(a))`.'
+  en: '`¬∀x P(x) ∨ Q(a)` ⊣⊢ `∃x ¬P(x) ∨ Q(a)` ⊣⊢ `∃x (¬P(x) ∨ Q(a))`.'

@@ -1,0 +1,19 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ∀x P(x) ∧ ∃y Q(y)
+forma: fns
+solucion: ∀x (P(x) ∧ Q(a))
+pistas:
+- es: Un `∃` que no está dentro de ningún `∀` se cambia por una constante nueva.
+  en: An `∃` not inside any `∀` is replaced with a new constant.
+- es: Eskolemiza antes de sacar el `∀x`.
+  en: Skolemise before moving `∀x` out.
+explicacion:
+  es: '`∀x (P(x) ∧ Q(a))`: el `∃y` no está en el ámbito de `∀x`, así que `y` se cambia por una constante.'
+  en: '`∀x (P(x) ∧ Q(a))`: `∃y` is not in the scope of `∀x`, so `y` is replaced with a constant.'

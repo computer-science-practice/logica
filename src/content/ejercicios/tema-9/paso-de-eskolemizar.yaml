@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+enunciado:
+  es: ¿Qué número de paso es la eskolemización en el procedimiento del tema? Responde con un número.
+  en: What step number is skolemisation in the topic's procedure? Answer with a number.
+respuestas:
+  es:
+  - '5'
+  - cinco
+  en:
+  - '5'
+  - five
+pistas:
+- es: Va después de las negaciones.
+  en: It comes after the negations.
+explicacion:
+  es: 'El 5: después de quitar flechas (3) y llevar negaciones (4).'
+  en: 'Step 5: after removing arrows (3) and moving negations (4).'

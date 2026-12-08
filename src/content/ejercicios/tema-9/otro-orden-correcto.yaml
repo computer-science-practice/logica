@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: ¿Cuál de estas es también una forma prenexa correcta de `∀x P(x) ∧ ∃y Q(y)`?
+  en: Which of these is also a correct prenex form of `∀x P(x) ∧ ∃y Q(y)`?
+opciones:
+- texto:
+    es: '`∃y ∀x (P(x) ∧ Q(y))`'
+    en: '`∃y ∀x (P(x) ∧ Q(y))`'
+  correcta: true
+  porque:
+    es: 'Las dos partes son independientes: el orden da igual.'
+    en: 'Both parts are independent: the order does not matter.'
+- texto:
+    es: '`∀x (P(x) ∧ Q(x))`'
+    en: '`∀x (P(x) ∧ Q(x))`'
+  porque:
+    es: Diría que todos cumplen `Q`.
+    en: It would say all satisfy `Q`.
+- texto:
+    es: '`∃x (P(x) ∧ Q(x))`'
+    en: '`∃x (P(x) ∧ Q(x))`'
+  porque:
+    es: Diría mucho menos de `P`.
+    en: It would say much less about `P`.
+- texto:
+    es: '`∀x ∀y (P(x) ∧ Q(y))`'
+    en: '`∀x ∀y (P(x) ∧ Q(y))`'
+  porque:
+    es: Diría que todos cumplen `Q`.
+    en: It would say all satisfy `Q`.
+pistas:
+- es: Como las variables son distintas, los cuantificadores salen en cualquier orden.
+  en: As the variables are different, the quantifiers come out in any order.
+explicacion:
+  es: Tanto `∀x ∃y` como `∃y ∀x` valen aquí.
+  en: Both `∀x ∃y` and `∃y ∀x` work here.

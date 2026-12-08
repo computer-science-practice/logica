@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: ¿Qué conviene hacer con `∀x P(x) ∧ ∃x Q(x)` antes de sacar los cuantificadores?
+  en: What should be done with `∀x P(x) ∧ ∃x Q(x)` before moving the quantifiers out?
+opciones:
+- texto:
+    es: Renombrar una de las variables, por ejemplo `∃y Q(y)`.
+    en: Rename one of the variables, for example `∃y Q(y)`.
+  correcta: true
+  porque:
+    es: Así no se confunden al sacarlos.
+    en: That way they do not get mixed up when moved out.
+- texto:
+    es: Eskolemizar primero el `∀x`.
+    en: Skolemise `∀x` first.
+  porque:
+    es: Solo se eskolemizan los `∃`.
+    en: Only `∃` are skolemised.
+- texto:
+    es: Nada.
+    en: Nothing.
+  porque:
+    es: Con la misma variable, al sacarlos se mezclarían.
+    en: With the same variable, they would get mixed up.
+- texto:
+    es: Juntar los dos en `∀x (P(x) ∧ Q(x))`.
+    en: Join both into `∀x (P(x) ∧ Q(x))`.
+  porque:
+    es: No es equivalente.
+    en: It is not equivalent.
+pistas:
+- es: Paso 2.
+  en: Step 2.
+explicacion:
+  es: Renombrar variables evita errores al sacar los cuantificadores.
+  en: Renaming variables avoids errors when moving the quantifiers out.
