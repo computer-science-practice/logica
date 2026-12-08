@@ -1,0 +1,52 @@
+tipo: resolucion
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+- resolucion-lineal
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∃x (P(x) ∧ ∀y (Q(y) → R(x, y)))
+- ∀x (P(x) → ∀y (S(y) → ¬R(x, y)))
+conclusion: ∀x (Q(x) → ¬S(x))
+clausulas:
+- P(a)
+- ¬Q(y) ∨ R(a, y)
+- ¬P(x) ∨ ¬S(y) ∨ ¬R(x, y)
+- Q(b)
+- S(b)
+predicados: true
+solucion:
+- - Q(b)
+  - ¬Q(y) ∨ R(a, y)
+  - '{y/b}'
+  - R(a, b)
+- - R(a, b)
+  - ¬P(x) ∨ ¬S(y) ∨ ¬R(x, y)
+  - '{x/a, y/b}'
+  - ¬P(a) ∨ ¬S(b)
+- - ¬P(a) ∨ ¬S(b)
+  - P(a)
+  - ''
+  - ¬S(b)
+- - ¬S(b)
+  - S(b)
+  - ''
+  - ■
+pistas:
+- es: Calcula la forma de Skolem de cada fórmula por separado, con constantes y funciones nuevas.
+  en: Compute the Skolem form of each formula separately, with new constants and functions.
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+- es: 'La conclusión negada es `∃x (Q(x) ∧ S(x))`: otra constante nueva.'
+  en: 'The negated conclusion is `∃x (Q(x) ∧ S(x))`: another new constant.'
+explicacion:
+  es: '`Q(b)` con `¬Q(y) ∨ R(a, y)` y `{y/b}` da `R(a, b)`; `R(a, b)` con `¬P(x) ∨ ¬S(y) ∨ ¬R(x, y)` y `{x/a, y/b}`
+    da `¬P(a) ∨ ¬S(b)`; `¬P(a) ∨ ¬S(b)` con `P(a)` da `¬S(b)`; `¬S(b)` con `S(b)` da ■. Se llega a ■, así que el
+    razonamiento es válido.'
+  en: '`Q(b)` with `¬Q(y) ∨ R(a, y)` and `{y/b}` gives `R(a, b)`; `R(a, b)` with `¬P(x) ∨ ¬S(y) ∨ ¬R(x, y)` and
+    `{x/a, y/b}` gives `¬P(a) ∨ ¬S(b)`; `¬P(a) ∨ ¬S(b)` with `P(a)` gives `¬S(b)`; `¬S(b)` with `S(b)` gives ■.
+    We reach ■, so the argument is valid.'

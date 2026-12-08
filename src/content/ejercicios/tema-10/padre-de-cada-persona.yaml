@@ -1,0 +1,39 @@
+tipo: resolucion
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+- resolucion-lineal
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x (H(x) → ∃y (H(y) ∧ P(y, x)))
+- H(a)
+conclusion: ∃y P(y, a)
+clausulas:
+- ¬H(x) ∨ H(f(x))
+- ¬H(x) ∨ P(f(x), x)
+- H(a)
+- ¬P(y, a)
+predicados: true
+solucion:
+- - ¬P(y, a)
+  - ¬H(x) ∨ P(f(x), x)
+  - '{y/f(a), x/a}'
+  - ¬H(a)
+- - ¬H(a)
+  - H(a)
+  - ''
+  - ■
+pistas:
+- es: Calcula la forma de Skolem de cada fórmula por separado, con constantes y funciones nuevas.
+  en: Compute the Skolem form of each formula separately, with new constants and functions.
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+explicacion:
+  es: '`¬P(y, a)` con `¬H(x) ∨ P(f(x), x)` y `{y/f(a), x/a}` da `¬H(a)`; `¬H(a)` con `H(a)` da ■. Se llega a ■,
+    así que el razonamiento es válido.'
+  en: '`¬P(y, a)` with `¬H(x) ∨ P(f(x), x)` and `{y/f(a), x/a}` gives `¬H(a)`; `¬H(a)` with `H(a)` gives ■. We reach
+    ■, so the argument is valid.'

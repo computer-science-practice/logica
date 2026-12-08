@@ -1,0 +1,44 @@
+tipo: resolucion
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+- resolucion-lineal
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x (P(x) ∨ Q(x))
+- ∀x (P(x) → R(x))
+- ∀x ¬R(x)
+conclusion: ∀x Q(x)
+clausulas:
+- P(x) ∨ Q(x)
+- ¬P(x) ∨ R(x)
+- ¬R(x)
+- ¬Q(a)
+predicados: true
+solucion:
+- - ¬Q(a)
+  - P(x) ∨ Q(x)
+  - '{x/a}'
+  - P(a)
+- - P(a)
+  - ¬P(x) ∨ R(x)
+  - '{x/a}'
+  - R(a)
+- - R(a)
+  - ¬R(x)
+  - '{x/a}'
+  - ■
+pistas:
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+- es: En cada paso, busca la sustitución que hace contrarios un literal de la troncal y uno de la lateral.
+  en: In each step, look for the substitution that makes a trunk literal and a side literal complementary.
+explicacion:
+  es: '`¬Q(a)` con `P(x) ∨ Q(x)` y `{x/a}` da `P(a)`; `P(a)` con `¬P(x) ∨ R(x)` y `{x/a}` da `R(a)`; `R(a)` con
+    `¬R(x)` y `{x/a}` da ■. Se llega a ■, así que el razonamiento es válido.'
+  en: '`¬Q(a)` with `P(x) ∨ Q(x)` and `{x/a}` gives `P(a)`; `P(a)` with `¬P(x) ∨ R(x)` and `{x/a}` gives `R(a)`;
+    `R(a)` with `¬R(x)` and `{x/a}` gives ■. We reach ■, so the argument is valid.'

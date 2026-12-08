@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- eskolemizacion
+enunciado:
+  es: ¿Por qué hay que negar la conclusión antes de calcular su forma de Skolem, y no al revés?
+  en: Why must the conclusion be negated before computing its Skolem form, and not the other way round?
+opciones:
+- texto:
+    es: Porque la negación cambia los cuantificadores, y la forma de Skolem depende de cuáles son existenciales.
+    en: Because negation flips the quantifiers, and the Skolem form depends on which are existential.
+  correcta: true
+  porque:
+    es: Por ejemplo, `¬∃x A(x)` es `∀x ¬A(x)`, sin constantes de Skolem.
+    en: For instance, `¬∃x A(x)` is `∀x ¬A(x)`, with no Skolem constants.
+- texto:
+    es: Da igual el orden.
+    en: The order does not matter.
+  porque:
+    es: '`∃x A(x)` da `A(a)`, y negarla daría `¬A(a)`, que no es lo mismo que `∀x ¬A(x)`.'
+    en: '`∃x A(x)` gives `A(a)`, and negating it would give `¬A(a)`, which is not the same as `∀x ¬A(x)`.'
+- texto:
+    es: Porque la forma de Skolem no se puede negar.
+    en: Because the Skolem form cannot be negated.
+  porque:
+    es: Se puede negar, pero no da lo que se necesita.
+    en: It can be negated, but it does not give what is needed.
+- texto:
+    es: Porque así hay menos cláusulas.
+    en: Because that way there are fewer clauses.
+  porque:
+    es: No es el motivo.
+    en: That is not the reason.
+pistas:
+- es: Compara `¬∃x A(x)` con `¬A(a)`.
+  en: Compare `¬∃x A(x)` with `¬A(a)`.
+explicacion:
+  es: 'La forma de Skolem solo conserva la consistencia, no la equivalencia: hay que calcularla de la fórmula que
+    de verdad entra en el conjunto, la conclusión ya negada.'
+  en: 'The Skolem form only preserves consistency, not equivalence: it must be computed from the formula that actually
+    goes into the set, the already negated conclusion.'

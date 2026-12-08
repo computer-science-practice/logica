@@ -1,0 +1,56 @@
+tipo: resolucion
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+- resolucion-lineal
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x (P(x) → Q(x) ∨ R(x))
+- ∀x (Q(x) → S(x))
+- ∀x (R(x) → S(x))
+- P(a)
+conclusion: S(a)
+clausulas:
+- ¬P(x) ∨ Q(x) ∨ R(x)
+- ¬Q(x) ∨ S(x)
+- ¬R(x) ∨ S(x)
+- P(a)
+- ¬S(a)
+predicados: true
+solucion:
+- - ¬S(a)
+  - ¬Q(x) ∨ S(x)
+  - '{x/a}'
+  - ¬Q(a)
+- - ¬Q(a)
+  - ¬P(x) ∨ Q(x) ∨ R(x)
+  - '{x/a}'
+  - ¬P(a) ∨ R(a)
+- - ¬P(a) ∨ R(a)
+  - ¬R(x) ∨ S(x)
+  - '{x/a}'
+  - ¬P(a) ∨ S(a)
+- - ¬P(a) ∨ S(a)
+  - P(a)
+  - ''
+  - S(a)
+- - S(a)
+  - ¬S(a)
+  - ''
+  - ■
+pistas:
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+- es: Puede que tengas que usar una troncal anterior como lateral.
+  en: You may need to use an earlier trunk as a side clause.
+explicacion:
+  es: '`¬S(a)` con `¬Q(x) ∨ S(x)` y `{x/a}` da `¬Q(a)`; `¬Q(a)` con `¬P(x) ∨ Q(x) ∨ R(x)` y `{x/a}` da `¬P(a) ∨
+    R(a)`; `¬P(a) ∨ R(a)` con `¬R(x) ∨ S(x)` y `{x/a}` da `¬P(a) ∨ S(a)`; `¬P(a) ∨ S(a)` con `P(a)` da `S(a)`; `S(a)`
+    con `¬S(a)` da ■. Se llega a ■, así que el razonamiento es válido.'
+  en: '`¬S(a)` with `¬Q(x) ∨ S(x)` and `{x/a}` gives `¬Q(a)`; `¬Q(a)` with `¬P(x) ∨ Q(x) ∨ R(x)` and `{x/a}` gives
+    `¬P(a) ∨ R(a)`; `¬P(a) ∨ R(a)` with `¬R(x) ∨ S(x)` and `{x/a}` gives `¬P(a) ∨ S(a)`; `¬P(a) ∨ S(a)` with `P(a)`
+    gives `S(a)`; `S(a)` with `¬S(a)` gives ■. We reach ■, so the argument is valid.'

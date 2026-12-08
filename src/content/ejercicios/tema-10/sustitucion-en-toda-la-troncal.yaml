@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sustitucion
+- resolucion-en-predicados
+enunciado:
+  es: Resuelves la troncal `¬P(x) ∨ Q(x)` con la lateral `P(a)`. ¿Qué resolvente queda?
+  en: You resolve the trunk `¬P(x) ∨ Q(x)` with the side clause `P(a)`. What resolvent remains?
+opciones:
+- texto:
+    es: '`Q(a)`'
+    en: '`Q(a)`'
+  correcta: true
+  porque:
+    es: La sustitución `{x/a}` se aplica a toda la troncal.
+    en: The substitution `{x/a}` is applied to the whole trunk.
+- texto:
+    es: '`Q(x)`'
+    en: '`Q(x)`'
+  porque:
+    es: 'La `x` de `Q(x)` es la misma que la de `¬P(x)`: también cambia.'
+    en: 'The `x` in `Q(x)` is the same as the one in `¬P(x)`: it changes too.'
+- texto:
+    es: '`■`'
+    en: '`■`'
+  porque:
+    es: Queda `Q`.
+    en: '`Q` remains.'
+- texto:
+    es: '`¬Q(a)`'
+    en: '`¬Q(a)`'
+  porque:
+    es: El literal que queda no cambia de signo.
+    en: The remaining literal does not change sign.
+pistas:
+- es: Dentro de una cláusula, la misma variable es el mismo objeto.
+  en: Within a clause, the same variable is the same object.
+explicacion:
+  es: '`Q(a)`: `{x/a}` cambia todas las `x` de la troncal.'
+  en: '`Q(a)`: `{x/a}` changes every `x` in the trunk.'

@@ -1,0 +1,46 @@
+tipo: resolucion
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+- resolucion-lineal
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x ∀y ∀z (M(x, y) ∧ M(y, z) → M(x, z))
+- M(a, b)
+- M(b, c)
+conclusion: M(a, c)
+clausulas:
+- ¬M(x, y) ∨ ¬M(y, z) ∨ M(x, z)
+- M(a, b)
+- M(b, c)
+- ¬M(a, c)
+predicados: true
+solucion:
+- - ¬M(a, c)
+  - ¬M(x, y) ∨ ¬M(y, z) ∨ M(x, z)
+  - '{x/a, z/c}'
+  - ¬M(a, y) ∨ ¬M(y, c)
+- - ¬M(a, y) ∨ ¬M(y, c)
+  - M(a, b)
+  - '{y/b}'
+  - ¬M(b, c)
+- - ¬M(b, c)
+  - M(b, c)
+  - ''
+  - ■
+pistas:
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+- es: En cada paso, busca la sustitución que hace contrarios un literal de la troncal y uno de la lateral.
+  en: In each step, look for the substitution that makes a trunk literal and a side literal complementary.
+explicacion:
+  es: '`¬M(a, c)` con `¬M(x, y) ∨ ¬M(y, z) ∨ M(x, z)` y `{x/a, z/c}` da `¬M(a, y) ∨ ¬M(y, c)`; `¬M(a, y) ∨ ¬M(y,
+    c)` con `M(a, b)` y `{y/b}` da `¬M(b, c)`; `¬M(b, c)` con `M(b, c)` da ■. Se llega a ■, así que el razonamiento
+    es válido.'
+  en: '`¬M(a, c)` with `¬M(x, y) ∨ ¬M(y, z) ∨ M(x, z)` and `{x/a, z/c}` gives `¬M(a, y) ∨ ¬M(y, c)`; `¬M(a, y) ∨
+    ¬M(y, c)` with `M(a, b)` and `{y/b}` gives `¬M(b, c)`; `¬M(b, c)` with `M(b, c)` gives ■. We reach ■, so the
+    argument is valid.'

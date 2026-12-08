@@ -1,0 +1,45 @@
+tipo: resolucion
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+- resolucion-lineal
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x (E(x) → ∃y (C(y) ∧ T(x, y)))
+- ∀x ∀y (T(x, y) → ¬A(x))
+- E(a)
+conclusion: ¬A(a)
+clausulas:
+- ¬E(x) ∨ C(f(x))
+- ¬E(x) ∨ T(x, f(x))
+- ¬T(x, y) ∨ ¬A(x)
+- E(a)
+- A(a)
+predicados: true
+solucion:
+- - A(a)
+  - ¬T(x, y) ∨ ¬A(x)
+  - '{x/a}'
+  - ¬T(a, y)
+- - ¬T(a, y)
+  - ¬E(x) ∨ T(x, f(x))
+  - '{x/a, y/f(a)}'
+  - ¬E(a)
+- - ¬E(a)
+  - E(a)
+  - ''
+  - ■
+pistas:
+- es: Calcula la forma de Skolem de cada fórmula por separado, con constantes y funciones nuevas.
+  en: Compute the Skolem form of each formula separately, with new constants and functions.
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+explicacion:
+  es: '`A(a)` con `¬T(x, y) ∨ ¬A(x)` y `{x/a}` da `¬T(a, y)`; `¬T(a, y)` con `¬E(x) ∨ T(x, f(x))` y `{x/a, y/f(a)}`
+    da `¬E(a)`; `¬E(a)` con `E(a)` da ■. Se llega a ■, así que el razonamiento es válido.'
+  en: '`A(a)` with `¬T(x, y) ∨ ¬A(x)` and `{x/a}` gives `¬T(a, y)`; `¬T(a, y)` with `¬E(x) ∨ T(x, f(x))` and `{x/a,
+    y/f(a)}` gives `¬E(a)`; `¬E(a)` with `E(a)` gives ■. We reach ■, so the argument is valid.'

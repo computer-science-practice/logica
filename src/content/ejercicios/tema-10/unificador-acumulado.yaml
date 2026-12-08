@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- algoritmo-de-unificacion
+enunciado:
+  es: ¿Cuál es el unificador más general de `P(x, y)` y `P(f(y), a)`?
+  en: What is the most general unifier of `P(x, y)` and `P(f(y), a)`?
+opciones:
+- texto:
+    es: '`{x/f(a), y/a}`'
+    en: '`{x/f(a), y/a}`'
+  correcta: true
+  porque:
+    es: Al añadir `y/a`, el cambio anterior `x/f(y)` pasa a ser `x/f(a)`.
+    en: When `y/a` is added, the earlier change `x/f(y)` becomes `x/f(a)`.
+- texto:
+    es: '`{x/f(y), y/a}`'
+    en: '`{x/f(y), y/a}`'
+  porque:
+    es: Aplicada de una vez, deja `P(f(y), a)` y `P(f(a), a)`.
+    en: Applied all at once, it leaves `P(f(y), a)` and `P(f(a), a)`.
+- texto:
+    es: '`{x/f(y)}`'
+    en: '`{x/f(y)}`'
+  porque:
+    es: Queda la discrepancia `⟨y, a⟩`.
+    en: The disagreement `⟨y, a⟩` remains.
+- texto:
+    es: '`{y/a}`'
+    en: '`{y/a}`'
+  porque:
+    es: Queda la discrepancia `⟨x, f(a)⟩`.
+    en: The disagreement `⟨x, f(a)⟩` remains.
+pistas:
+- es: Cada cambio que añades se aplica también a las discrepancias que quedan y a los cambios anteriores.
+  en: Each change you add is also applied to the remaining disagreements and to the earlier changes.
+explicacion:
+  es: '`{x/f(a), y/a}`. Cada cambio nuevo se aplica a los que ya estaban.'
+  en: '`{x/f(a), y/a}`. Each new change is applied to those already there.'

@@ -1,0 +1,64 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- algoritmo-de-unificacion
+enunciado:
+  es: Escribe el unificador más general de `P(x, y, z)` y `P(y, z, a)`.
+  en: Write the most general unifier of `P(x, y, z)` and `P(y, z, a)`.
+respuestas:
+  es:
+  - x/a, y/a, z/a
+  - '{x/a, y/a, z/a}'
+  - x/a,y/a,z/a
+  - '{x/a,y/a,z/a}'
+  - x/a, z/a, y/a
+  - '{x/a, z/a, y/a}'
+  - x/a,z/a,y/a
+  - '{x/a,z/a,y/a}'
+  - y/a, x/a, z/a
+  - '{y/a, x/a, z/a}'
+  - y/a,x/a,z/a
+  - '{y/a,x/a,z/a}'
+  - y/a, z/a, x/a
+  - '{y/a, z/a, x/a}'
+  - y/a,z/a,x/a
+  - '{y/a,z/a,x/a}'
+  - z/a, x/a, y/a
+  - '{z/a, x/a, y/a}'
+  - z/a,x/a,y/a
+  - '{z/a,x/a,y/a}'
+  - z/a, y/a, x/a
+  - '{z/a, y/a, x/a}'
+  - z/a,y/a,x/a
+  - '{z/a,y/a,x/a}'
+  en:
+  - x/a, y/a, z/a
+  - '{x/a, y/a, z/a}'
+  - x/a,y/a,z/a
+  - '{x/a,y/a,z/a}'
+  - x/a, z/a, y/a
+  - '{x/a, z/a, y/a}'
+  - x/a,z/a,y/a
+  - '{x/a,z/a,y/a}'
+  - y/a, x/a, z/a
+  - '{y/a, x/a, z/a}'
+  - y/a,x/a,z/a
+  - '{y/a,x/a,z/a}'
+  - y/a, z/a, x/a
+  - '{y/a, z/a, x/a}'
+  - y/a,z/a,x/a
+  - '{y/a,z/a,x/a}'
+  - z/a, x/a, y/a
+  - '{z/a, x/a, y/a}'
+  - z/a,x/a,y/a
+  - '{z/a,x/a,y/a}'
+  - z/a, y/a, x/a
+  - '{z/a, y/a, x/a}'
+  - z/a,y/a,x/a
+  - '{z/a,y/a,x/a}'
+pistas:
+- es: Cada cambio que añades se aplica también a las discrepancias que quedan y a los cambios anteriores.
+  en: Each change you add is also applied to the remaining disagreements and to the earlier changes.
+explicacion:
+  es: '`{x/a, y/a, z/a}`: `x/y`, luego `y/z` (y `x` pasa a ser `z`), luego `z/a`, que arrastra a todas.'
+  en: '`{x/a, y/a, z/a}`: `x/y`, then `y/z` (and `x` becomes `z`), then `z/a`, which carries all of them along.'

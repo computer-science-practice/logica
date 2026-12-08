@@ -1,0 +1,44 @@
+tipo: resolucion
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+- resolucion-lineal
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x (N(x) → N(s(x)))
+- N(a)
+conclusion: N(s(s(a)))
+clausulas:
+- ¬N(x) ∨ N(s(x))
+- N(a)
+- ¬N(s(s(a)))
+predicados: true
+solucion:
+- - ¬N(s(s(a)))
+  - ¬N(x) ∨ N(s(x))
+  - '{x/s(a)}'
+  - ¬N(s(a))
+- - ¬N(s(a))
+  - ¬N(x) ∨ N(s(x))
+  - '{x/a}'
+  - ¬N(a)
+- - ¬N(a)
+  - N(a)
+  - ''
+  - ■
+pistas:
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+- es: Una cláusula del conjunto se puede usar varias veces, con sustituciones distintas.
+  en: A clause from the set can be used several times, with different substitutions.
+explicacion:
+  es: '`¬N(s(s(a)))` con `¬N(x) ∨ N(s(x))` y `{x/s(a)}` da `¬N(s(a))`; `¬N(s(a))` con `¬N(x) ∨ N(s(x))` y `{x/a}`
+    da `¬N(a)`; `¬N(a)` con `N(a)` da ■. Se llega a ■, así que el razonamiento es válido. La misma cláusula `¬N(x)
+    ∨ N(s(x))` se usa dos veces, primero con `{x/s(a)}` y después con `{x/a}`: la original no cambia.'
+  en: '`¬N(s(s(a)))` with `¬N(x) ∨ N(s(x))` and `{x/s(a)}` gives `¬N(s(a))`; `¬N(s(a))` with `¬N(x) ∨ N(s(x))` and
+    `{x/a}` gives `¬N(a)`; `¬N(a)` with `N(a)` gives ■. We reach ■, so the argument is valid. The same clause `¬N(x)
+    ∨ N(s(x))` is used twice, first with `{x/s(a)}` and then with `{x/a}`: the original does not change.'

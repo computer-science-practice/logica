@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- algoritmo-de-unificacion
+enunciado:
+  es: Al unificar `P(x, f(x))` y `P(f(y), z)`, ¿por qué término se cambia `z`?
+  en: When unifying `P(x, f(x))` and `P(f(y), z)`, what term replaces `z`?
+respuestas:
+  es:
+  - f(f(y))
+  en:
+  - f(f(y))
+pistas:
+- es: Cada cambio que añades se aplica también a las discrepancias que quedan y a los cambios anteriores.
+  en: Each change you add is also applied to the remaining disagreements and to the earlier changes.
+explicacion:
+  es: '`f(f(y))`: primero `x/f(y)`, y la segunda discrepancia pasa a ser `⟨f(f(y)), z⟩`.'
+  en: '`f(f(y))`: first `x/f(y)`, and the second disagreement becomes `⟨f(f(y)), z⟩`.'

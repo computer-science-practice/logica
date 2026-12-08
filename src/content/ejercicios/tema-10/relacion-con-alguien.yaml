@@ -1,0 +1,48 @@
+tipo: resolucion
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+- resolucion-lineal
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x (P(x) → ∃y R(x, y))
+- ∀x ∀y (R(x, y) → Q(y))
+- P(a)
+conclusion: ∃y Q(y)
+clausulas:
+- ¬P(x) ∨ R(x, f(x))
+- ¬R(x, y) ∨ Q(y)
+- P(a)
+- ¬Q(z)
+predicados: true
+solucion:
+- - ¬Q(z)
+  - ¬R(x, y) ∨ Q(y)
+  - '{z/y}'
+  - ¬R(x, y)
+- - ¬R(x, y)
+  - ¬P(z) ∨ R(z, f(z))
+  - '{x/z, y/f(z)}'
+  - ¬P(z)
+- - ¬P(z)
+  - P(a)
+  - '{z/a}'
+  - ■
+pistas:
+- es: Calcula la forma de Skolem de cada fórmula por separado, con constantes y funciones nuevas.
+  en: Compute the Skolem form of each formula separately, with new constants and functions.
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+explicacion:
+  es: '`¬Q(z)` con `¬R(x, y) ∨ Q(y)` y `{z/y}` da `¬R(x, y)`; `¬R(x, y)` con `¬P(z) ∨ R(z, f(z))` y `{x/z, y/f(z)}`
+    da `¬P(z)`; `¬P(z)` con `P(a)` y `{z/a}` da ■. Se llega a ■, así que el razonamiento es válido. En el paso 2,
+    la lateral es una copia de una cláusula del conjunto con las variables renombradas, para que no choquen con
+    las de la troncal.'
+  en: '`¬Q(z)` with `¬R(x, y) ∨ Q(y)` and `{z/y}` gives `¬R(x, y)`; `¬R(x, y)` with `¬P(z) ∨ R(z, f(z))` and `{x/z,
+    y/f(z)}` gives `¬P(z)`; `¬P(z)` with `P(a)` and `{z/a}` gives ■. We reach ■, so the argument is valid. In step
+    2, the side clause is a copy of a clause from the set with its variables renamed, so that they do not clash
+    with the trunk''s.'

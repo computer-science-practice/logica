@@ -1,0 +1,40 @@
+tipo: resolucion
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+- resolucion-lineal
+enunciado:
+  es: Llega a ■ con una resolución lineal a partir de este conjunto de cláusulas.
+  en: Reach ■ with a linear resolution from this set of clauses.
+clausulas:
+- ¬A(x) ∨ B(x)
+- ¬C(x) ∨ ¬B(x)
+- A(a)
+- C(a)
+predicados: true
+solucion:
+- - A(a)
+  - ¬A(x) ∨ B(x)
+  - '{x/a}'
+  - B(a)
+- - B(a)
+  - ¬C(x) ∨ ¬B(x)
+  - '{x/a}'
+  - ¬C(a)
+- - ¬C(a)
+  - C(a)
+  - ''
+  - ■
+pistas:
+- es: En cada paso, busca la sustitución que hace contrarios un literal de la troncal y uno de la lateral.
+  en: In each step, look for the substitution that makes a trunk literal and a side literal complementary.
+- es: Empieza por `A(a)`.
+  en: Start with `A(a)`.
+explicacion:
+  es: '`A(a)` con `¬A(x) ∨ B(x)` y `{x/a}` da `B(a)`; `B(a)` con `¬C(x) ∨ ¬B(x)` y `{x/a}` da `¬C(a)`; `¬C(a)` con
+    `C(a)` da ■. Se llega a ■, así que el conjunto es inconsistente. Estas cláusulas salen de `∀x (A(x) → B(x))`,
+    `∀x (C(x) → ¬B(x))` y `∃x (A(x) ∧ C(x))`, que no pueden ser verdad a la vez.'
+  en: '`A(a)` with `¬A(x) ∨ B(x)` and `{x/a}` gives `B(a)`; `B(a)` with `¬C(x) ∨ ¬B(x)` and `{x/a}` gives `¬C(a)`;
+    `¬C(a)` with `C(a)` gives ■. We reach ■, so the set is inconsistent. These clauses come from `∀x (A(x) → B(x))`,
+    `∀x (C(x) → ¬B(x))` and `∃x (A(x) ∧ C(x))`, which cannot all be true.'

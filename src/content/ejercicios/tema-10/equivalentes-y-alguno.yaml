@@ -1,0 +1,54 @@
+tipo: resolucion
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+- resolucion-lineal
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x (P(x) → Q(x))
+- ∀x (Q(x) → P(x))
+- ∃x (P(x) ∨ Q(x))
+conclusion: ∃x (P(x) ∧ Q(x))
+clausulas:
+- ¬P(x) ∨ Q(x)
+- ¬Q(x) ∨ P(x)
+- P(a) ∨ Q(a)
+- ¬P(y) ∨ ¬Q(y)
+predicados: true
+solucion:
+- - ¬P(y) ∨ ¬Q(y)
+  - ¬P(x) ∨ Q(x)
+  - '{y/x}'
+  - ¬P(x)
+- - ¬P(x)
+  - P(y) ∨ ¬Q(y)
+  - '{x/y}'
+  - ¬Q(y)
+- - ¬Q(y)
+  - P(a) ∨ Q(a)
+  - '{y/a}'
+  - P(a)
+- - P(a)
+  - ¬P(x)
+  - '{x/a}'
+  - ■
+pistas:
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+- es: Puede que tengas que usar una troncal anterior como lateral.
+  en: You may need to use an earlier trunk as a side clause.
+- es: Al aplicar la sustitución, dos literales iguales se quedan en uno.
+  en: When the substitution is applied, two equal literals become one.
+explicacion:
+  es: '`¬P(y) ∨ ¬Q(y)` con `¬P(x) ∨ Q(x)` y `{y/x}` da `¬P(x)`; `¬P(x)` con `P(y) ∨ ¬Q(y)` y `{x/y}` da `¬Q(y)`;
+    `¬Q(y)` con `P(a) ∨ Q(a)` y `{y/a}` da `P(a)`; `P(a)` con `¬P(x)` y `{x/a}` da ■. Se llega a ■, así que el razonamiento
+    es válido. En el paso 2, la lateral es una copia de una cláusula del conjunto con las variables renombradas,
+    para que no choquen con las de la troncal.'
+  en: '`¬P(y) ∨ ¬Q(y)` with `¬P(x) ∨ Q(x)` and `{y/x}` gives `¬P(x)`; `¬P(x)` with `P(y) ∨ ¬Q(y)` and `{x/y}` gives
+    `¬Q(y)`; `¬Q(y)` with `P(a) ∨ Q(a)` and `{y/a}` gives `P(a)`; `P(a)` with `¬P(x)` and `{x/a}` gives ■. We reach
+    ■, so the argument is valid. In step 2, the side clause is a copy of a clause from the set with its variables
+    renamed, so that they do not clash with the trunk''s.'

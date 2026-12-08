@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- unificacion
+enunciado:
+  es: Para `∀y ∃x A(x, y) ∴ ∃x ∀y A(x, y)` salen las cláusulas `A(f(y), y)` y `¬A(x, g(x))`. ¿Qué pasa al intentar
+    resolverlas?
+  en: For `∀y ∃x A(x, y) ∴ ∃x ∀y A(x, y)` you get the clauses `A(f(y), y)` and `¬A(x, g(x))`. What happens when
+    you try to resolve them?
+opciones:
+- texto:
+    es: No se unifican, así que no se llega a ■.
+    en: They do not unify, so ■ is not reached.
+  correcta: true
+  porque:
+    es: Tras `x/f(y)` habría que cambiar `y` por `g(f(y))`, que contiene `y`.
+    en: After `x/f(y)`, `y` would have to be replaced by `g(f(y))`, which contains `y`.
+- texto:
+    es: Se llega a ■ con `{x/f(y), y/g(x)}`.
+    en: ■ is reached with `{x/f(y), y/g(x)}`.
+  porque:
+    es: Con esa sustitución quedan `A(f(g(x)), g(x))` y `A(f(y), g(f(y)))`, que no son iguales.
+    en: With that substitution you get `A(f(g(x)), g(x))` and `A(f(y), g(f(y)))`, which are not equal.
+- texto:
+    es: Se llega a ■ sin sustitución.
+    en: ■ is reached without a substitution.
+  porque:
+    es: Los argumentos son distintos.
+    en: The arguments are different.
+- texto:
+    es: No se puede saber.
+    en: It cannot be known.
+  porque:
+    es: 'Aquí sí: solo hay dos cláusulas y no se pueden resolver.'
+    en: 'Here it can: there are only two clauses and they cannot be resolved.'
+pistas:
+- es: Una variable no se puede cambiar por un término que la contiene.
+  en: A variable cannot be replaced by a term that contains it.
+explicacion:
+  es: 'No se unifican: es la versión con cláusulas de que de `∀y ∃x` no se pasa a `∃x ∀y`. El razonamiento no es
+    válido.'
+  en: 'They do not unify: it is the clause version of the fact that `∀y ∃x` does not lead to `∃x ∀y`. The argument
+    is not valid.'

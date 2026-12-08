@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sustitucion
+- resolucion-en-predicados
+- unificacion
+enunciado:
+  es: La troncal es `¬P(f(x))` y la lateral, `P(x) ∨ R(x)`. ¿Se pueden resolver?
+  en: The trunk is `¬P(f(x))` and the side clause is `P(x) ∨ R(x)`. Can they be resolved?
+opciones:
+- texto:
+    es: 'Sí: se copia la lateral como `P(y) ∨ R(y)` y con `{y/f(x)}` queda `R(f(x))`.'
+    en: 'Yes: copy the side clause as `P(y) ∨ R(y)` and with `{y/f(x)}` you get `R(f(x))`.'
+  correcta: true
+  porque:
+    es: Las variables de las dos cláusulas son independientes.
+    en: The variables of the two clauses are independent.
+- texto:
+    es: 'No: habría que usar `{x/f(x)}`.'
+    en: 'No: you would need `{x/f(x)}`.'
+  porque:
+    es: Eso pasaría si las dos `x` fueran la misma, y no lo son.
+    en: That would be so if the two `x`s were the same, and they are not.
+- texto:
+    es: Sí, con `{x/f(x)}`.
+    en: Yes, with `{x/f(x)}`.
+  porque:
+    es: Esa sustitución no está permitida.
+    en: That substitution is not allowed.
+- texto:
+    es: 'Sí, sin sustitución: queda `R(x)`.'
+    en: 'Yes, without a substitution: `R(x)` remains.'
+  porque:
+    es: '`P(f(x))` y `P(x)` no son iguales.'
+    en: '`P(f(x))` and `P(x)` are not equal.'
+pistas:
+- es: Las variables de cláusulas distintas son independientes.
+  en: Variables of different clauses are independent.
+explicacion:
+  es: 'Sí: renombrando la variable de la lateral se evita el choque, y la resolvente es `R(f(x))`.'
+  en: 'Yes: renaming the side clause''s variable avoids the clash, and the resolvent is `R(f(x))`.'

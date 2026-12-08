@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- eskolemizacion
+- resolucion-en-predicados
+enunciado:
+  es: Las premisas son `P(a)` y `∃x Q(x)`. ¿Qué cláusula sale de la segunda?
+  en: The premises are `P(a)` and `∃x Q(x)`. Which clause comes from the second?
+opciones:
+- texto:
+    es: '`Q(b)`'
+    en: '`Q(b)`'
+  correcta: true
+  porque:
+    es: Una constante nueva, que no esté ya en el problema.
+    en: A new constant, not already in the problem.
+- texto:
+    es: '`Q(a)`'
+    en: '`Q(a)`'
+  porque:
+    es: Diría que el objeto que cumple `Q` es justo `a`, y eso no se sabe.
+    en: It would say that the object satisfying `Q` is exactly `a`, which is not known.
+- texto:
+    es: '`Q(x)`'
+    en: '`Q(x)`'
+  porque:
+    es: Diría que todos cumplen `Q`.
+    en: It would say that everything satisfies `Q`.
+- texto:
+    es: '`Q(f(a))`'
+    en: '`Q(f(a))`'
+  porque:
+    es: No hay ningún `∀` del que dependa.
+    en: There is no `∀` it depends on.
+pistas:
+- es: Calcula la forma de Skolem de cada fórmula por separado, con constantes y funciones nuevas.
+  en: Compute the Skolem form of each formula separately, with new constants and functions.
+explicacion:
+  es: '`Q(b)`: la constante de Skolem tiene que ser nueva en todo el conjunto.'
+  en: '`Q(b)`: the Skolem constant must be new in the whole set.'
