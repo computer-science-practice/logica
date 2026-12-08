@@ -1,0 +1,33 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: V
+  significado:
+    es: Es verano
+    en: It is summer
+- atomo: P
+  significado:
+    es: Voy a la playa
+    en: I go to the beach
+- atomo: S
+  significado:
+    es: Hace sol
+    en: It is sunny
+frases:
+- texto:
+    es: «Si es verano, solo voy a la playa cuando hace sol».
+    en: «If it is summer, I only go to the beach when it is sunny».
+  solucion: V → (P → S)
+pistas:
+- es: La condición de fuera es «si es verano»; dentro hay un «solo cuando».
+  en: The outer condition is «if it is summer»; inside there is an «only when».
+explicacion:
+  es: 'En verano, el sol es [[condicion-necesaria|necesario]] para ir a la playa: `V → (P → S)`.'
+  en: 'In summer, sun is [[condicion-necesaria|necessary]] to go to the beach: `V → (P → S)`.'

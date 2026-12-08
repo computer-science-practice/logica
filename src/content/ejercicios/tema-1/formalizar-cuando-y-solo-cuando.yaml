@@ -1,0 +1,28 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- bicondicional
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: C
+  significado:
+    es: Me quedo en casa
+    en: I stay at home
+- atomo: E
+  significado:
+    es: Estoy enfermo
+    en: I am ill
+frases:
+- texto:
+    es: «Me quedo en casa cuando y solo cuando estoy enfermo».
+    en: «I stay at home when and only when I am ill».
+  solucion: C ↔ E
+pistas:
+- es: «Cuando y solo cuando» es lo mismo que «si y solo si».
+  en: «When and only when» is the same as «if and only if».
+explicacion:
+  es: 'Estar enfermo es suficiente y necesario para quedarme: [[bicondicional]], `C ↔ E`.'
+  en: 'Being ill is sufficient and necessary for staying in: [[bicondicional|biconditional]], `C ↔ E`.'

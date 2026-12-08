@@ -1,0 +1,38 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicion-necesaria
+- implicacion
+- negacion
+enunciado:
+  es: 'Con P: «Paso el control» y B: «Llevo la tarjeta de embarque», ¿qué fórmulas formalizan «Sin la tarjeta de
+    embarque no paso el control»? Puede haber más de una.'
+  en: 'With P: «I get through security» and B: «I have my boarding pass», which formulas formalise «Without my boarding
+    pass I do not get through security»? There may be more than one.'
+opciones:
+- texto:
+    es: '`¬B → ¬P`'
+    en: '`¬B → ¬P`'
+  correcta: true
+  porque:
+    es: 'Es la frase tal cual: si no la llevo, no paso.'
+    en: 'It is the sentence as it is: if I do not have it, I do not get through.'
+- texto:
+    es: '`P → B`'
+    en: '`P → B`'
+  correcta: true
+  porque:
+    es: 'Es equivalente: si paso, es que la llevo.'
+    en: 'It is equivalent: if I get through, I have it.'
+- texto:
+    es: '`B → P`'
+    en: '`B → P`'
+  porque:
+    es: Eso diría que con la tarjeta paso seguro.
+    en: That would say that with the pass I definitely get through.
+pistas:
+- es: «Sin A, no B» es una condición necesaria.
+  en: «Without A, no B» is a necessary condition.
+explicacion:
+  es: 'La tarjeta es [[condicion-necesaria|necesaria]] para pasar: `¬B → ¬P`, o `P → B`.'
+  en: 'The pass is [[condicion-necesaria|necessary]] to get through: `¬B → ¬P`, or `P → B`.'

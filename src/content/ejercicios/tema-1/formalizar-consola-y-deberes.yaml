@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- conjuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: J
+  significado:
+    es: Juego a la consola
+    en: I play video games
+- atomo: D
+  significado:
+    es: Termino los deberes
+    en: I finish my homework
+- atomo: H
+  significado:
+    es: Recojo la habitación
+    en: I tidy my room
+frases:
+- texto:
+    es: «Solo cuando termino los deberes y recojo la habitación juego a la consola».
+    en: «Only when I finish my homework and tidy my room do I play video games».
+  solucion: J → (D ∧ H)
+pistas:
+- es: Lo necesario son dos cosas a la vez.
+  en: What is necessary is two things at once.
+explicacion:
+  es: 'Las dos tareas son [[condicion-necesaria|necesarias]] para jugar: `J → (D ∧ H)`.'
+  en: 'Both tasks are [[condicion-necesaria|necessary]] to play: `J → (D ∧ H)`.'

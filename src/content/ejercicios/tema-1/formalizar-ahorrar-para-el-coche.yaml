@@ -1,0 +1,30 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: A
+  significado:
+    es: Ahorro
+    en: I save money
+- atomo: C
+  significado:
+    es: Me compro el coche
+    en: I buy the car
+frases:
+- texto:
+    es: «Debo ahorrar para comprarme el coche».
+    en: «I must save money to buy the car».
+  solucion: C → A
+pistas:
+- es: «Debo A para B» dice que A es necesaria para B.
+  en: «I must A to B» says A is necessary for B.
+explicacion:
+  es: 'Ahorrar es [[condicion-necesaria|necesario]] para comprar el coche: si lo compro, es que he ahorrado, `C
+    → A`.'
+  en: 'Saving is [[condicion-necesaria|necessary]] to buy the car: if I buy it, I have saved, `C → A`.'

@@ -1,0 +1,31 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: V
+  significado:
+    es: Voto
+    en: I vote
+- atomo: D
+  significado:
+    es: Llevo el DNI
+    en: I carry my ID card
+frases:
+- texto:
+    es: «Sin el DNI, no voto».
+    en: «Without my ID card, I do not vote».
+  solucion: ¬D → ¬V
+pistas:
+- es: «Sin A, no B» dice que A es necesaria para B.
+  en: «Without A, no B» says A is necessary for B.
+explicacion:
+  es: 'Es una [[condicion-necesaria|condición necesaria]]: `¬D → ¬V`, que equivale a `V → D`. Las dos valen.'
+  en: 'It is a [[condicion-necesaria|necessary condition]]: `¬D → ¬V`, which is equivalent to `V → D`. Both are
+    right.'

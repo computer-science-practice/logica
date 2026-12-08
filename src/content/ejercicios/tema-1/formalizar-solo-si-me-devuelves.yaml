@@ -1,0 +1,31 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: P
+  significado:
+    es: Te presto otro libro
+    en: I lend you another book
+- atomo: D
+  significado:
+    es: Me devuelves el libro
+    en: You give me back the book
+frases:
+- texto:
+    es: «Solo si me devuelves el libro, te presto otro».
+    en: «Only if you give me back the book will I lend you another».
+  solucion: P → D
+pistas:
+- es: Aunque vaya al principio, lo que sigue a «solo si» es lo necesario.
+  en: Even at the start, what follows «only if» is the necessary part.
+explicacion:
+  es: 'Devolver el libro es [[condicion-necesaria|necesario]] para el préstamo: `P → D`. El orden de la frase no
+    cambia la fórmula.'
+  en: 'Returning the book is [[condicion-necesaria|necessary]] for the loan: `P → D`. The order of the sentence
+    does not change the formula.'

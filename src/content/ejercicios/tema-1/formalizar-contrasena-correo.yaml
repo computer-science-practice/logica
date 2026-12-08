@@ -1,0 +1,29 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: E
+  significado:
+    es: Entro en el correo
+    en: I log into my email
+- atomo: C
+  significado:
+    es: Sé la contraseña
+    en: I know the password
+frases:
+- texto:
+    es: «Es necesario saber la contraseña para entrar en el correo».
+    en: «Knowing the password is necessary to log into the email».
+  solucion: E → C
+pistas:
+- es: Busca qué es lo necesario y para qué.
+  en: Find what is necessary and for what.
+explicacion:
+  es: 'Saber la contraseña es [[condicion-necesaria|necesario]] para entrar: `E → C` (o `¬C → ¬E`).'
+  en: 'Knowing the password is [[condicion-necesaria|necessary]] to log in: `E → C` (or `¬C → ¬E`).'

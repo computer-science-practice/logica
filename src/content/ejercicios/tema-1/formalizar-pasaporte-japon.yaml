@@ -1,0 +1,29 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: J
+  significado:
+    es: Viajo a Japón
+    en: I travel to Japan
+- atomo: P
+  significado:
+    es: Tengo pasaporte
+    en: I have a passport
+frases:
+- texto:
+    es: «Para viajar a Japón hace falta tener pasaporte».
+    en: «To travel to Japan you need a passport».
+  solucion: J → P
+pistas:
+- es: '«Para B hace falta A»: A es necesaria para B.'
+  en: '«To B you need A»: A is necessary for B.'
+explicacion:
+  es: 'El pasaporte es [[condicion-necesaria|necesario]] para el viaje: `J → P`.'
+  en: 'The passport is [[condicion-necesaria|necessary]] for the trip: `J → P`.'

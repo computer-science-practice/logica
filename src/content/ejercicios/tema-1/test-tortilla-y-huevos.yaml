@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicion-necesaria
+- condicion-suficiente
+- implicacion
+enunciado:
+  es: 'Con T: «Hago tortilla» y H: «Hay huevos», ¿qué frase dice `T → H`?'
+  en: 'With T: «I make an omelette» and E: «There are eggs», which sentence does `T → E` say?'
+opciones:
+- texto:
+    es: «Para hacer tortilla hacen falta huevos».
+    en: «To make an omelette you need eggs».
+  correcta: true
+  porque:
+    es: 'Los huevos son necesarios: si hago tortilla, hay huevos.'
+    en: 'Eggs are necessary: if I make an omelette, there are eggs.'
+- texto:
+    es: «Si hay huevos, hago tortilla».
+    en: «If there are eggs, I make an omelette».
+  porque:
+    es: Eso es `H → T`.
+    en: That is `E → T`.
+- texto:
+    es: «Basta con que haya huevos para hacer tortilla».
+    en: «Having eggs is enough to make an omelette».
+  porque:
+    es: 'Eso también es `H → T`: los huevos serían suficientes.'
+    en: 'That is also `E → T`: eggs would be sufficient.'
+pistas:
+- es: En `T → H`, ¿qué es H para T?
+  en: In `T → E`, what is E for T?
+explicacion:
+  es: 'En `T → H`, H es [[condicion-necesaria|necesaria]] para T: «para hacer tortilla hacen falta huevos».'
+  en: 'In `T → E`, E is [[condicion-necesaria|necessary]] for T: «to make an omelette you need eggs».'

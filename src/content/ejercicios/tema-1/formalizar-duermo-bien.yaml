@@ -1,0 +1,29 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- bicondicional
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: D
+  significado:
+    es: Duermo bien
+    en: I sleep well
+- atomo: C
+  significado:
+    es: Tomo café por la tarde
+    en: I drink coffee in the afternoon
+frases:
+- texto:
+    es: «Duermo bien si y solo si no tomo café por la tarde».
+    en: «I sleep well if and only if I do not drink coffee in the afternoon».
+  solucion: D ↔ ¬C
+pistas:
+- es: Una de las dos partes está negada.
+  en: One of the two parts is negated.
+explicacion:
+  es: 'Es un [[bicondicional]] con la segunda parte negada: `D ↔ ¬C`.'
+  en: 'It is a [[bicondicional|biconditional]] with the second part negated: `D ↔ ¬C`.'

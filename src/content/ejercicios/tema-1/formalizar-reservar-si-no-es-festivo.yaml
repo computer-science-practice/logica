@@ -1,0 +1,36 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: F
+  significado:
+    es: Es festivo
+    en: It is a holiday
+- atomo: C
+  significado:
+    es: Ceno en ese restaurante
+    en: I have dinner at that restaurant
+- atomo: R
+  significado:
+    es: Reservo
+    en: I book a table
+frases:
+- texto:
+    es: «Cuando no es festivo, hace falta reservar para cenar en ese restaurante».
+    en: «When it is not a holiday, you need to book to have dinner at that restaurant».
+  solucion: ¬F → (C → R)
+pistas:
+- es: Primero la condición de fuera, «cuando no es festivo»; dentro, una condición necesaria.
+  en: First the outer condition, «when it is not a holiday»; inside, a necessary condition.
+explicacion:
+  es: 'Fuera hay una implicación con `¬F`; dentro, reservar es [[condicion-necesaria|necesario]] para cenar: `¬F
+    → (C → R)`.'
+  en: 'Outside there is an implication with `¬F`; inside, booking is [[condicion-necesaria|necessary]] for dinner:
+    `¬F → (C → R)`.'

@@ -1,0 +1,29 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: C
+  significado:
+    es: Entro al concierto
+    en: I get into the concert
+- atomo: E
+  significado:
+    es: Tengo entrada
+    en: I have a ticket
+frases:
+- texto:
+    es: «Solo entro al concierto si tengo entrada».
+    en: «I get into the concert only if I have a ticket».
+  solucion: C → E
+pistas:
+- es: «Solo si» marca lo que no puede faltar.
+  en: «Only if» marks what cannot be missing.
+explicacion:
+  es: 'Tener entrada es [[condicion-necesaria|necesario]] para entrar: si entro, es que tengo entrada, `C → E`.'
+  en: 'Having a ticket is [[condicion-necesaria|necessary]] to get in: if I get in, I have a ticket, `C → E`.'

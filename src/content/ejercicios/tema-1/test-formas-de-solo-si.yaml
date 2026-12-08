@@ -1,0 +1,38 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicion-necesaria
+- implicacion
+- negacion
+enunciado:
+  es: 'Con V: «Voy a la cena» e I: «Me invitan», ¿qué fórmulas formalizan «Solo voy a la cena si me invitan»? Puede
+    haber más de una.'
+  en: 'With D: «I go to the dinner» and I: «I am invited», which formulas formalise «I only go to the dinner if
+    I am invited»? There may be more than one.'
+opciones:
+- texto:
+    es: '`V → I`'
+    en: '`D → I`'
+  correcta: true
+  porque:
+    es: Si voy, es que me han invitado.
+    en: If I go, I have been invited.
+- texto:
+    es: '`¬I → ¬V`'
+    en: '`¬I → ¬D`'
+  correcta: true
+  porque:
+    es: 'Si no me invitan, no voy: es la otra forma de la condición necesaria.'
+    en: 'If I am not invited, I do not go: it is the other form of the necessary condition.'
+- texto:
+    es: '`I → V`'
+    en: '`I → D`'
+  porque:
+    es: Eso diría que si me invitan, voy seguro.
+    en: That would say that if I am invited, I definitely go.
+pistas:
+- es: Una condición necesaria se puede escribir de dos formas.
+  en: A necessary condition can be written in two ways.
+explicacion:
+  es: 'Que me inviten es [[condicion-necesaria|necesario]]: `V → I`, o lo que es lo mismo, `¬I → ¬V`.'
+  en: 'Being invited is [[condicion-necesaria|necessary]]: `D → I`, or equivalently, `¬I → ¬D`.'

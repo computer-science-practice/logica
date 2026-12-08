@@ -1,0 +1,34 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicion-necesaria
+- implicacion
+enunciado:
+  es: 'Con C: «Cobro» y T: «Trabajo», ¿cómo se formaliza «Solo cobro si trabajo»?'
+  en: 'With P: «I get paid» and W: «I work», how is «I only get paid if I work» formalised?'
+opciones:
+- texto:
+    es: '`C → T`'
+    en: '`P → W`'
+  correcta: true
+  porque:
+    es: 'Si cobro, es que he trabajado: trabajar es necesario.'
+    en: 'If I get paid, I have worked: working is necessary.'
+- texto:
+    es: '`T → C`'
+    en: '`W → P`'
+  porque:
+    es: Eso diría que trabajar basta para cobrar.
+    en: That would say working is enough to get paid.
+- texto:
+    es: '`C ↔ T`'
+    en: '`P ↔ W`'
+  porque:
+    es: La frase no dice que trabajar baste.
+    en: The sentence does not say working is enough.
+pistas:
+- es: Con «solo si», lo que va detrás es lo necesario.
+  en: With «only if», what follows is the necessary part.
+explicacion:
+  es: '«Solo A si B» hace de B una [[condicion-necesaria|condición necesaria]]: `C → T`.'
+  en: '«Only A if B» makes B a [[condicion-necesaria|necessary condition]]: `P → W`.'

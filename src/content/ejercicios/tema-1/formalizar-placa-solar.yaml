@@ -1,0 +1,31 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: P
+  significado:
+    es: La placa solar produce energía
+    en: The solar panel produces energy
+- atomo: L
+  significado:
+    es: Hay luz
+    en: There is light
+frases:
+- texto:
+    es: «La placa solar solo produce energía cuando hay luz».
+    en: «The solar panel only produces energy when there is light».
+  solucion: P → L
+pistas:
+- es: «Solo cuando» funciona como «solo si».
+  en: «Only when» works like «only if».
+explicacion:
+  es: 'La luz es [[condicion-necesaria|necesaria]]: si produce energía, hay luz, `P → L`. Escribir `L → P` diría
+    que con luz siempre produce.'
+  en: 'Light is [[condicion-necesaria|necessary]]: if it produces energy, there is light, `P → L`. Writing `L →
+    P` would say it always produces with light.'

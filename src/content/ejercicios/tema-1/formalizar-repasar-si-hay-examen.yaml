@@ -1,0 +1,35 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: X
+  significado:
+    es: Mañana hay examen
+    en: There is an exam tomorrow
+- atomo: R
+  significado:
+    es: Repaso
+    en: I revise
+- atomo: A
+  significado:
+    es: Apruebo
+    en: I pass
+frases:
+- texto:
+    es: «Si mañana hay examen, debo repasar para aprobar».
+    en: «If there is an exam tomorrow, I must revise to pass».
+  solucion: X → (A → R)
+pistas:
+- es: Dentro de la condición hay un «debo A para B».
+  en: Inside the condition there is an «I must A to B».
+explicacion:
+  es: 'La condición es `X`; lo que dice es que repasar es [[condicion-necesaria|necesario]] para aprobar: `X → (A
+    → R)`.'
+  en: 'The condition is `X`; what it says is that revising is [[condicion-necesaria|necessary]] to pass: `X → (A
+    → R)`.'

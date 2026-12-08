@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- conjuncion
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: E
+  significado:
+    es: Eva viene
+    en: Eva comes
+- atomo: J
+  significado:
+    es: Juan viene
+    en: Juan comes
+- atomo: A
+  significado:
+    es: La reunión se aplaza
+    en: The meeting is postponed
+frases:
+- texto:
+    es: «Si Eva viene, Juan no viene, y si Juan no viene, la reunión se aplaza».
+    en: «If Eva comes, Juan does not come, and if Juan does not come, the meeting is postponed».
+  solucion: (E → ¬J) ∧ (¬J → A)
+pistas:
+- es: Separa los dos condicionales por la «y» del medio.
+  en: Split the two conditionals at the «and» in the middle.
+explicacion:
+  es: 'Dos condicionales unidos por [[conjuncion|conjunción]]: `(E → ¬J) ∧ (¬J → A)`.'
+  en: 'Two conditionals joined by [[conjuncion|conjunction]]: `(E → ¬J) ∧ (¬J → A)`.'

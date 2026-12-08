@@ -1,0 +1,34 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicion-necesaria
+- condicion-suficiente
+enunciado:
+  es: En «Para que haya fuego hace falta oxígeno», ¿qué es el oxígeno para el fuego?
+  en: In «For there to be fire, oxygen is needed», what is oxygen for fire?
+opciones:
+- texto:
+    es: Una condición necesaria.
+    en: A necessary condition.
+  correcta: true
+  porque:
+    es: Sin oxígeno no hay fuego.
+    en: Without oxygen there is no fire.
+- texto:
+    es: Una condición suficiente.
+    en: A sufficient condition.
+  porque:
+    es: 'Con oxígeno solo no basta: hace falta algo que arda.'
+    en: 'Oxygen alone is not enough: something has to burn.'
+- texto:
+    es: Una condición necesaria y suficiente.
+    en: A necessary and sufficient condition.
+  porque:
+    es: La frase no dice que baste.
+    en: The sentence does not say it is enough.
+pistas:
+- es: ¿Basta con que haya oxígeno para que haya fuego?
+  en: Is oxygen enough for there to be fire?
+explicacion:
+  es: '«Hace falta» marca una [[condicion-necesaria|condición necesaria]]: si hay fuego, hay oxígeno.'
+  en: '«Is needed» marks a [[condicion-necesaria|necessary condition]]: if there is fire, there is oxygen.'
