@@ -1,0 +1,8 @@
+nombre: { es: "Cláusula vacía", en: "Empty clause" }
+tipo: definicion
+definicion:
+  es: "Cláusula sin ningún literal, que se escribe ■. Es siempre falsa y aparece al resolver dos cláusulas contrarias, como P y ¬P: encontrarla es encontrar una contradicción."
+  en: "A clause with no literals, written ■. It is always false and appears when resolving two opposite clauses, such as P and ¬P: finding it means finding a contradiction."
+formula: "P, ¬P ⊢ ■"
+alias: { es: ["■", "□", "contradicción"], en: ["■", "□", "contradiction"] }
+relacionados: [clausula, regla-de-resolucion, metodo-de-resolucion]

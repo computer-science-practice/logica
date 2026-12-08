@@ -1,0 +1,14 @@
+nombre: { es: "Regla de resolución", en: "Resolution rule" }
+tipo: regla
+definicion:
+  es: "De dos cláusulas que contienen un literal y su contrario se obtiene una nueva, la resolvente, que une el resto de los literales de las dos."
+  en: "From two clauses that contain a literal and its opposite you get a new one, the resolvent, which joins the remaining literals of both."
+formula: "A ∨ B, ¬A ∨ C ⊢ B ∨ C"
+ejemplo:
+  es: "De P ∨ Q y ¬P ∨ R sale Q ∨ R."
+  en: "From P ∨ Q and ¬P ∨ R you get Q ∨ R."
+alias: { es: ["Res", "resolvente"], en: ["Res", "resolvent"] }
+relacionados: [metodo-de-resolucion, clausula, regla-derivada]
+errores:
+  - es: "Eliminar dos parejas de literales a la vez: de P ∨ Q y ¬P ∨ ¬Q no sale ■. Cada paso elimina una sola pareja."
+    en: "Removing two pairs of literals at once: ■ does not follow from P ∨ Q and ¬P ∨ ¬Q. Each step removes a single pair."

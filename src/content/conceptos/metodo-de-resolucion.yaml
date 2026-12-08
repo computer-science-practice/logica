@@ -1,0 +1,10 @@
+nombre: { es: "Método de resolución", en: "Resolution method" }
+tipo: metodo
+definicion:
+  es: "Método para decidir si un razonamiento es válido con una sola regla, la de resolución. Se pasan a cláusulas las premisas y la negación de la conclusión y se busca la cláusula vacía: si se llega a ella, es válido; si no hay forma de llegar, no lo es."
+  en: "A method for deciding whether an argument is valid with a single rule, resolution. The premises and the negated conclusion are turned into clauses and the empty clause is sought: if it is reached, the argument is valid; if there is no way to reach it, it is not."
+alias: { es: ["resolución", "refutación por resolución"], en: ["resolution", "resolution refutation"] }
+relacionados: [regla-de-resolucion, clausula, clausula-vacia, resolucion-lineal, introduccion-de-la-negacion]
+errores:
+  - es: "Olvidar negar la conclusión. Se añade ¬C, no C: se busca una contradicción entre las premisas y la negación de la conclusión."
+    en: "Forgetting to negate the conclusion. You add ¬C, not C: you look for a contradiction between the premises and the negated conclusion."

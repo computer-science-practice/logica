@@ -1,0 +1,10 @@
+nombre: { es: "Resolución lineal", en: "Linear resolution" }
+tipo: metodo
+definicion:
+  es: "Forma ordenada de aplicar la resolución: cada resolvente pasa a ser la siguiente cláusula troncal y se resuelve con una cláusula lateral del conjunto o aparecida antes. Si se bloquea, se replantea la última decisión."
+  en: "An orderly way of applying resolution: each resolvent becomes the next main (trunk) clause and is resolved with a side clause from the set or one that appeared earlier. If it gets stuck, the last decision is revised."
+alias: { es: ["cláusula troncal", "cláusula lateral", "árbol de resolución", "replanteamiento de la última decisión"], en: ["trunk clause", "side clause", "resolution tree", "backtracking"] }
+relacionados: [metodo-de-resolucion, conjunto-de-apoyo]
+errores:
+  - es: "Dar el razonamiento por no válido en cuanto un intento se bloquea. Antes hay que probar todas las alternativas."
+    en: "Declaring the argument invalid as soon as one attempt gets stuck. All the alternatives must be tried first."

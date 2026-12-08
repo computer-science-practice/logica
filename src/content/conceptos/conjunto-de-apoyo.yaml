@@ -1,0 +1,7 @@
+nombre: { es: "Conjunto de apoyo", en: "Set of support" }
+tipo: definicion
+definicion:
+  es: "Cláusulas que salen de la negación de la conclusión. La estrategia del conjunto de apoyo empieza la resolución por ellas, porque la contradicción, si existe, suele necesitarlas."
+  en: "The clauses that come from the negated conclusion. The set-of-support strategy starts resolution with them, because the contradiction, if there is one, usually needs them."
+alias: { es: ["estrategia del conjunto de apoyo"], en: ["set-of-support strategy"] }
+relacionados: [resolucion-lineal, metodo-de-resolucion, premisas-inconsistentes]

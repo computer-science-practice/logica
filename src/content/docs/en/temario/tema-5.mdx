@@ -1,0 +1,221 @@
+---
+title: 'Topic 5. Resolution'
+description: The resolution method for validating and refuting arguments, linear resolution, the set-of-support strategy and the pure literal and subsumption rules.
+sidebar:
+  label: '5. Resolution'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+We now have two ways of studying an argument. Truth tables are mechanical but huge. Natural
+deduction is shorter, but it takes ideas, and if we do not find a proof we do not know whether
+one exists. The **resolution method** (J. A. Robinson, 1965) combines the best of both: it is
+mechanical, like tables, but usually much shorter.
+
+That is why programs use it: automated theorem provers and languages such as Prolog are based
+on it. It has three ingredients:
+
+1. **A single rule**, resolution.
+2. **A single strategy**, reductio ad absurdum.
+3. **A single way of writing statements**, the conjunctive normal form of topic 4.
+
+## Clauses
+
+<Explica concepto="clausula">
+
+A **clause** is a disjunction of [[literal|literals]], such as `¬P ∨ Q ∨ R`. A single literal
+(`P`, `¬Q`) is also a clause.
+
+A [[forma-normal-conjuntiva|CNF]] is a conjunction of clauses. Since a conjunction is only true if
+all its parts are, saying `(P ∨ Q) ∧ ¬R` is the same as saying both clauses separately. That is
+why, in this method, a CNF is treated as a **set of clauses**: \{P ∨ Q, ¬R\}.
+
+</Explica>
+
+## The resolution rule
+
+<Explica concepto="regla-de-resolucion">
+
+The **resolution rule** says that, if two clauses contain a literal and its opposite, you can
+get a new clause, the **resolvent**, with the remaining literals of both:
+
+```text
+A ∨ B
+¬A ∨ C
+──────
+B ∨ C
+```
+
+The idea: `A` is either true or false. If it is true, the second clause forces `C`; if it is
+false, the first forces `B`. Either way `B ∨ C` holds. For example, from `P ∨ Q` and `¬P ∨ R` you
+get `Q ∨ R`.
+
+Each step removes **a single** pair of opposite literals. From `P ∨ Q` and `¬P ∨ ¬Q` you get
+`Q ∨ ¬Q` (or `P ∨ ¬P`), not the empty clause.
+
+This rule can also be used in natural deduction, as a derived rule (Res).
+
+</Explica>
+
+<Explica concepto="clausula-vacia">
+
+When two opposite single-literal clauses are resolved, such as `P` and `¬P`, no literal is left.
+The result is the **empty clause**, written ■. A disjunction with nothing in it is always false,
+so getting ■ means you have found a **contradiction**: we had both `P` and `¬P`.
+
+</Explica>
+
+## The method
+
+<Explica concepto="metodo-de-resolucion">
+
+The **resolution method** uses the strategy of
+[[introduccion-de-la-negacion|reductio ad absurdum]]: to see whether the premises lead to the
+conclusion, assume the opposite of the conclusion and look for a contradiction. It rests on this
+idea from topic 2:
+
+> `A₁, …, Aₙ ⊨ B` if and only if `A₁, …, Aₙ, ¬B` are
+> [[premisas-inconsistentes|inconsistent]].
+
+If no interpretation has the premises true and the conclusion false, then the premises together
+with `¬B` cannot all be true at once. The steps are:
+
+1. Take the premises and the **negation of the conclusion**.
+2. Put each one in CNF and split the clauses: you get a set of clauses `S`.
+3. Apply the resolution rule to the clauses of `S` and to those that come out. Repeated clauses
+   and those containing a literal and its opposite (they are tautologies) add nothing and are
+   discarded.
+4. If ■ is obtained, the argument is **valid**. If every possibility is exhausted without
+   getting it, it is **not valid**.
+
+That last part is the big difference from natural deduction: here, not finding the
+contradiction after trying everything **does** show that the argument is not valid.
+
+**Example.** `P → (Q ∨ R), P, ¬Q ∴ R`. The premises and the negated conclusion, in CNF:
+
+| Statement | CNF |
+|---|---|
+| `P → (Q ∨ R)` | `¬P ∨ Q ∨ R` |
+| `P` | `P` |
+| `¬Q` | `¬Q` |
+| `¬R` (negated conclusion) | `¬R` |
+
+The set is `S` = \{¬P ∨ Q ∨ R, P, ¬Q, ¬R\}. Resolving:
+
+1. `¬R` with `¬P ∨ Q ∨ R` gives `¬P ∨ Q`.
+2. `¬P ∨ Q` with `¬Q` gives `¬P`.
+3. `¬P` with `P` gives ■.
+
+We have reached ■: the argument is valid.
+
+</Explica>
+
+## Linear resolution
+
+<Explica concepto="resolucion-lineal">
+
+With many clauses there are a great many possible pairs, and resolving at random may never end.
+**Linear resolution** brings order. You start from one clause and each step resolves **the last
+clause obtained**, the **trunk** clause, with another one, the **side** clause:
+
+- The side clause can be any clause of `S` or any earlier trunk clause.
+- The **rightmost** literal of the trunk clause is always the one removed.
+- The resolvent (what is left of the trunk clause, followed by what is left of the side clause)
+  is the next trunk clause.
+
+The result is drawn as a staircase-shaped tree. Here we write it as a table, with one row per
+step. The previous example was linear:
+
+| Trunk | Side | Resolvent |
+|---|---|---|
+| `¬R` | `¬P ∨ Q ∨ R` | `¬P ∨ Q` |
+| `¬P ∨ Q` | `¬Q` | `¬P` |
+| `¬P` | `P` | ■ |
+
+**Revising the last decision.** Sometimes you have to choose between several side clauses, and a
+choice can lead to a dead end. Then you go back to the last choice and try another, as when
+looking for the way out of a maze. The last decision must be revised when:
+
+- no clause can remove the rightmost literal of the trunk clause;
+- the trunk clause is a tautology (it contains a literal and its opposite);
+- the trunk clause repeats one that already appeared in the same tree.
+
+If **every** alternative has been tried without reaching ■, the argument is not valid.
+
+**Example.** `P ∨ S, ¬S, P → Q, T → Q ∴ Q`. The set of clauses is
+`S` = \{P ∨ S, ¬S, ¬P ∨ Q, ¬T ∨ Q, ¬Q\}. We start with `¬Q`, which can be resolved with two side
+clauses. We try `¬T ∨ Q` first:
+
+| Trunk | Side | Resolvent |
+|---|---|---|
+| `¬Q` | `¬T ∨ Q` | `¬T` |
+| `¬T` | — | No clause contains `T`: stuck |
+
+We revise the last decision and choose the other side clause:
+
+| Trunk | Side | Resolvent |
+|---|---|---|
+| `¬Q` | `¬P ∨ Q` | `¬P` |
+| `¬P` | `P ∨ S` | `S` |
+| `S` | `¬S` | ■ |
+
+The argument is valid.
+
+</Explica>
+
+<Explica concepto="conjunto-de-apoyo">
+
+Which clause should you start with? The **set-of-support strategy** recommends starting with the
+ones that come from the **negated conclusion**, which form the **set of support**. The reason is
+that, if the premises are consistent, the contradiction cannot come from them alone: the negated
+conclusion has to take part. Starting there avoids many useless paths.
+
+If starting from the set of support does not reach ■, but starting from a premise does, the
+argument is valid for a special reason: its premises are inconsistent.
+
+</Explica>
+
+## Simplifying before you start
+
+Not every clause helps to reach ■. Discarding the useless ones before starting saves work and,
+sometimes, solves the problem without applying the rule even once.
+
+<Explica concepto="regla-del-literal-puro">
+
+**Pure literal rule.** A literal is **pure** if its opposite appears in no clause. A clause with a
+pure literal is useless: that literal can never be removed, so it will never lead to ■. It can be
+discarded.
+
+In the previous example, `T` appears in no clause, so `¬T` is pure and `¬T ∨ Q` could have been
+discarded from the start. We would have saved ourselves the dead end.
+
+Discarding clauses can create new pure literals, so the rule is repeated until none are left.
+
+**Example.** `P ∨ Q, P → R ∴ R`. The set is \{P ∨ Q, ¬P ∨ R, ¬R\}.
+
+1. `¬Q` appears in no clause, so `Q` is pure: `P ∨ Q` is discarded. \{¬P ∨ R, ¬R\} is left.
+2. Now `P` does not appear, so `¬P` is pure: `¬P ∨ R` is discarded. \{¬R\} is left.
+3. With a single clause nothing can be resolved: ■ is not reached.
+
+The argument is **not valid**, and we have not applied the resolution rule even once. Indeed,
+\{P = F, Q = T, R = F\} is a [[contraejemplo|counterexample]].
+
+</Explica>
+
+<Explica concepto="regla-de-subsuncion">
+
+**Subsumption rule.** If all the literals of one clause are also in a longer one, the longer one
+can be discarded. For example, if `P ∨ Q` and `P ∨ Q ∨ ¬R` are both there, the second is
+redundant: `P ∨ Q` already requires at least as much, and anything achieved with the long one is
+also achieved with the short one. It is the [[absorcion|absorption]] of topic 4 applied to
+clauses: `(P ∨ Q) ∧ (P ∨ Q ∨ ¬R) ≡ P ∨ Q`.
+
+</Explica>
+
+## Practice
+
+- Show by resolution that `P ∨ Q, P → R, Q → R ∴ R` is valid.
+- Is `P → Q, ¬P ∴ ¬Q` valid? Check it with the pure literal rule and with resolution.
+- Simplify the set \{P ∨ Q, P ∨ Q ∨ R, ¬Q ∨ S, ¬P, ¬S\} with the rules of this topic and look for
+  ■.

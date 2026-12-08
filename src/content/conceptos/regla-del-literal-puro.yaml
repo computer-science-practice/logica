@@ -1,0 +1,7 @@
+nombre: { es: "Regla del literal puro", en: "Pure literal rule" }
+tipo: regla
+definicion:
+  es: "Si un literal aparece en el conjunto de cláusulas pero su contrario no aparece en ninguna, las cláusulas que lo contienen se pueden descartar: nunca ayudarán a llegar a ■."
+  en: "If a literal appears in the set of clauses but its opposite appears in none, the clauses containing it can be discarded: they will never help reach ■."
+alias: { es: ["literal puro", "literal no eliminable"], en: ["pure literal"] }
+relacionados: [regla-de-subsuncion, metodo-de-resolucion]

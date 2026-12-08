@@ -1,0 +1,226 @@
+---
+title: 'Tema 5. Resolución'
+description: El método de resolución para validar y refutar razonamientos, la resolución lineal, la estrategia del conjunto de apoyo y las reglas del literal puro y de subsunción.
+sidebar:
+  label: '5. Resolución'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Ya tenemos dos formas de estudiar un razonamiento. Las tablas de verdad son mecánicas pero
+enormes. La deducción natural es más corta, pero hay que tener ideas, y si no encontramos la
+demostración no sabemos si es que no existe. El **método de resolución** (J. A. Robinson, 1965)
+combina lo mejor de las dos: es mecánico, como las tablas, pero suele ser mucho más corto.
+
+Por eso es el método que usan los programas: los demostradores automáticos y lenguajes como
+Prolog se basan en él. Tiene tres ingredientes:
+
+1. **Una sola regla**, la de resolución.
+2. **Una sola estrategia**, la reducción al absurdo.
+3. **Una sola forma de escribir los enunciados**, la forma normal conjuntiva del tema 4.
+
+## Cláusulas
+
+<Explica concepto="clausula">
+
+Una **cláusula** es una disyunción de [[literal|literales]], como `¬P ∨ Q ∨ R`. Un literal solo
+(`P`, `¬Q`) también es una cláusula.
+
+Una [[forma-normal-conjuntiva|FNC]] es una conjunción de cláusulas. Como una conjunción solo es
+verdadera si lo son todas sus partes, decir `(P ∨ Q) ∧ ¬R` es lo mismo que decir las dos
+cláusulas por separado. Por eso, en este método, una FNC se trata como un **conjunto de
+cláusulas**: \{P ∨ Q, ¬R\}.
+
+</Explica>
+
+## La regla de resolución
+
+<Explica concepto="regla-de-resolucion">
+
+La **regla de resolución** dice que, si dos cláusulas contienen un literal y su contrario, se
+puede obtener una cláusula nueva, la **resolvente**, con el resto de los literales de las dos:
+
+```text
+A ∨ B
+¬A ∨ C
+──────
+B ∨ C
+```
+
+La idea: `A` es verdadero o falso. Si es verdadero, la segunda cláusula obliga a `C`; si es
+falso, la primera obliga a `B`. En cualquier caso se cumple `B ∨ C`. Por ejemplo, de `P ∨ Q` y
+`¬P ∨ R` sale `Q ∨ R`.
+
+Cada paso elimina **una sola** pareja de literales contrarios. De `P ∨ Q` y `¬P ∨ ¬Q` sale
+`Q ∨ ¬Q` (o `P ∨ ¬P`), no la cláusula vacía.
+
+Esta regla también se puede usar en la deducción natural, como regla derivada (Res).
+
+</Explica>
+
+<Explica concepto="clausula-vacia">
+
+Al resolver dos cláusulas de un solo literal contrarias, como `P` y `¬P`, no queda ningún
+literal. El resultado es la **cláusula vacía**, que se escribe ■. Una disyunción sin nada es
+siempre falsa, así que obtener ■ significa haber encontrado una **contradicción**: teníamos a
+la vez `P` y `¬P`.
+
+</Explica>
+
+## El método
+
+<Explica concepto="metodo-de-resolucion">
+
+El **método de resolución** usa la estrategia de la
+[[introduccion-de-la-negacion|reducción al absurdo]]: para ver si las premisas llevan a la
+conclusión, se supone lo contrario de la conclusión y se busca una contradicción. Se basa en
+esta idea del tema 2:
+
+> `A₁, …, Aₙ ⊨ B` si y solo si `A₁, …, Aₙ, ¬B` son
+> [[premisas-inconsistentes|inconsistentes]].
+
+Si no hay ninguna interpretación con las premisas verdaderas y la conclusión falsa, entonces
+las premisas junto con `¬B` no pueden ser verdaderas a la vez. Los pasos son:
+
+1. Tomar las premisas y la **negación de la conclusión**.
+2. Pasar cada una a FNC y separar las cláusulas: queda un conjunto de cláusulas `S`.
+3. Aplicar la regla de resolución a las cláusulas de `S` y a las que vayan saliendo. Las
+   cláusulas repetidas y las que contienen un literal y su contrario (son tautologías) no
+   aportan nada y se descartan.
+4. Si se obtiene ■, el razonamiento es **válido**. Si se agotan todas las posibilidades sin
+   obtenerla, **no es válido**.
+
+Esta última parte es la gran diferencia con la deducción natural: aquí, no encontrar la
+contradicción tras probarlo todo **sí** demuestra que el razonamiento no es válido.
+
+**Ejemplo.** `P → (Q ∨ R), P, ¬Q ∴ R`. Las premisas y la negación de la conclusión, en FNC:
+
+| Enunciado | FNC |
+|---|---|
+| `P → (Q ∨ R)` | `¬P ∨ Q ∨ R` |
+| `P` | `P` |
+| `¬Q` | `¬Q` |
+| `¬R` (conclusión negada) | `¬R` |
+
+El conjunto es `S` = \{¬P ∨ Q ∨ R, P, ¬Q, ¬R\}. Resolviendo:
+
+1. `¬R` con `¬P ∨ Q ∨ R` da `¬P ∨ Q`.
+2. `¬P ∨ Q` con `¬Q` da `¬P`.
+3. `¬P` con `P` da ■.
+
+Hemos llegado a ■: el razonamiento es válido.
+
+</Explica>
+
+## Resolución lineal
+
+<Explica concepto="resolucion-lineal">
+
+Con muchas cláusulas hay muchísimas parejas posibles, y resolver al azar puede no acabar nunca.
+La **resolución lineal** pone orden. Se parte de una cláusula y cada paso resuelve **la última
+cláusula obtenida**, la **troncal**, con otra, la **lateral**:
+
+- La lateral puede ser cualquier cláusula de `S` o cualquier troncal anterior.
+- Se elimina siempre el literal **de más a la derecha** de la troncal.
+- La resolvente (lo que queda de la troncal, seguido de lo que queda de la lateral) es la
+  troncal siguiente.
+
+El resultado se dibuja como un árbol con forma de escalera. Aquí lo escribimos como una tabla,
+con una fila por paso. El ejemplo anterior era lineal:
+
+| Troncal | Lateral | Resolvente |
+|---|---|---|
+| `¬R` | `¬P ∨ Q ∨ R` | `¬P ∨ Q` |
+| `¬P ∨ Q` | `¬Q` | `¬P` |
+| `¬P` | `P` | ■ |
+
+**Replantear la última decisión.** A veces hay que elegir entre varias laterales, y una elección
+puede llevar a un callejón sin salida. Entonces se vuelve a la última elección y se prueba otra,
+como al buscar la salida de un laberinto. Hay que replantearse la última decisión cuando:
+
+- ninguna cláusula permite eliminar el literal de más a la derecha de la troncal;
+- la troncal es una tautología (contiene un literal y su contrario);
+- la troncal repite una que ya había salido en el mismo árbol.
+
+Si se han probado **todas** las alternativas sin llegar a ■, el razonamiento no es válido.
+
+**Ejemplo.** `P ∨ S, ¬S, P → Q, T → Q ∴ Q`. El conjunto de cláusulas es
+`S` = \{P ∨ S, ¬S, ¬P ∨ Q, ¬T ∨ Q, ¬Q\}. Empezamos por `¬Q`, que puede resolverse con dos
+laterales. Probamos primero con `¬T ∨ Q`:
+
+| Troncal | Lateral | Resolvente |
+|---|---|---|
+| `¬Q` | `¬T ∨ Q` | `¬T` |
+| `¬T` | — | Ninguna cláusula contiene `T`: bloqueo |
+
+Replanteamos la última decisión y elegimos la otra lateral:
+
+| Troncal | Lateral | Resolvente |
+|---|---|---|
+| `¬Q` | `¬P ∨ Q` | `¬P` |
+| `¬P` | `P ∨ S` | `S` |
+| `S` | `¬S` | ■ |
+
+El razonamiento es válido.
+
+</Explica>
+
+<Explica concepto="conjunto-de-apoyo">
+
+¿Por qué cláusula conviene empezar? La **estrategia del conjunto de apoyo** recomienda empezar
+por las que salen de la **negación de la conclusión**, que forman el **conjunto de apoyo**. La
+razón es que, si las premisas son consistentes, la contradicción no puede salir solo de ellas:
+la negación de la conclusión tiene que intervenir. Empezando por ahí se evitan muchos caminos
+inútiles.
+
+Si empezando por el conjunto de apoyo no se llega a ■, pero sí empezando por una premisa, el
+razonamiento es válido por un motivo especial: sus premisas son inconsistentes.
+
+</Explica>
+
+## Simplificar antes de empezar
+
+No todas las cláusulas sirven para llegar a ■. Descartar las inútiles antes de empezar ahorra
+trabajo y, a veces, resuelve el problema sin aplicar la regla ni una vez.
+
+<Explica concepto="regla-del-literal-puro">
+
+**Regla del literal puro.** Un literal es **puro** si su contrario no aparece en ninguna cláusula.
+Una cláusula con un literal puro no sirve: ese literal nunca se podrá eliminar, así que nunca
+llevará a ■. Se puede descartar.
+
+En el ejemplo anterior, `T` no aparece en ninguna cláusula, así que `¬T` es puro y `¬T ∨ Q` se
+podía haber descartado desde el principio. Nos habríamos ahorrado el bloqueo.
+
+Al descartar cláusulas pueden aparecer literales puros nuevos, así que la regla se repite hasta
+que no quede ninguno.
+
+**Ejemplo.** `P ∨ Q, P → R ∴ R`. El conjunto es \{P ∨ Q, ¬P ∨ R, ¬R\}.
+
+1. `¬Q` no aparece en ninguna cláusula, así que `Q` es puro: se descarta `P ∨ Q`. Queda
+   \{¬P ∨ R, ¬R\}.
+2. Ahora `P` no aparece, así que `¬P` es puro: se descarta `¬P ∨ R`. Queda \{¬R\}.
+3. Con una sola cláusula no se puede resolver nada: no se llega a ■.
+
+El razonamiento **no es válido**, y no hemos aplicado la regla de resolución ni una vez. En
+efecto, \{P = F, Q = V, R = F\} es un [[contraejemplo|contraejemplo]].
+
+</Explica>
+
+<Explica concepto="regla-de-subsuncion">
+
+**Regla de subsunción.** Si todos los literales de una cláusula están también en otra más larga,
+la larga se puede descartar. Por ejemplo, si están `P ∨ Q` y `P ∨ Q ∨ ¬R`, la segunda sobra:
+`P ∨ Q` ya exige al menos lo mismo, y todo lo que se consiga con la larga se consigue también
+con la corta. Es la [[absorcion|absorción]] del tema 4 aplicada a cláusulas:
+`(P ∨ Q) ∧ (P ∨ Q ∨ ¬R) ≡ P ∨ Q`.
+
+</Explica>
+
+## Para practicar
+
+- Demuestra por resolución que `P ∨ Q, P → R, Q → R ∴ R` es válido.
+- ¿Es válido `P → Q, ¬P ∴ ¬Q`? Compruébalo con la regla del literal puro y con la resolución.
+- Simplifica el conjunto \{P ∨ Q, P ∨ Q ∨ R, ¬Q ∨ S, ¬P, ¬S\} con las reglas de este tema y
+  busca ■.

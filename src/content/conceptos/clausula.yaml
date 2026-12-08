@@ -1,0 +1,10 @@
+nombre: { es: "Cláusula", en: "Clause" }
+tipo: definicion
+definicion:
+  es: "Disyunción de literales. Una FNC es una conjunción de cláusulas, así que se puede ver como un conjunto de cláusulas."
+  en: "A disjunction of literals. A CNF is a conjunction of clauses, so it can be seen as a set of clauses."
+ejemplo:
+  es: "¬P ∨ Q ∨ R es una cláusula; P y ¬Q también (de un solo literal)."
+  en: "¬P ∨ Q ∨ R is a clause; so are P and ¬Q (with a single literal)."
+alias: { es: ["conjunto de cláusulas"], en: ["set of clauses"] }
+relacionados: [literal, forma-normal-conjuntiva, clausula-vacia]

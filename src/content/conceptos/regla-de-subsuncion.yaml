@@ -1,0 +1,10 @@
+nombre: { es: "Regla de subsunción", en: "Subsumption rule" }
+tipo: regla
+definicion:
+  es: "Si todos los literales de una cláusula están también en otra, la más larga se puede descartar: la corta ya dice lo mismo o más."
+  en: "If all the literals of one clause are also in another, the longer one can be discarded: the short one already says as much or more."
+ejemplo:
+  es: "P ∨ Q subsume a P ∨ Q ∨ ¬R, que se puede descartar."
+  en: "P ∨ Q subsumes P ∨ Q ∨ ¬R, which can be discarded."
+alias: { es: ["subsunción"], en: ["subsumption"] }
+relacionados: [regla-del-literal-puro, absorcion, clausula]
