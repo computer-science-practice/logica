@@ -19,3 +19,4 @@ Interactive exercises, each linked to the concepts it practises.
 7. [Interpretations and counterexamples](tema-7/) · [exam](tema-7/examen/)
 8. [Deduction with quantifiers](tema-8/) · [exam](tema-8/examen/)
 9. [Skolem normal form](tema-9/) · [exam](tema-9/examen/)
+10. [Resolution and unification](tema-10/) · [exam](tema-10/examen/)
