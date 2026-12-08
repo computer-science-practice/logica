@@ -5,6 +5,15 @@
 .sl-markdown-content :not(pre) > code {
 	font-family: inherit;
 	font-size: 1em;
-	padding: 0.05em 0.4em;
 	white-space: nowrap;
+}
+
+/* En el texto corrido, con su recuadro; en controles (opciones de test…), sin él. */
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+	padding: 0.05em 0.4em;
+}
+
+.sl-markdown-content :where(.not-content) code {
+	padding: 0;
+	background: none;
 }
