@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-de-resolucion
+- clausula
+enunciado:
+  es: La conclusión es `Q ∨ R`. ¿Qué cláusulas salen de negarla?
+  en: The conclusion is `Q ∨ R`. Which clauses come from negating it?
+opciones:
+- texto:
+    es: '`¬Q` y `¬R`'
+    en: '`¬Q` and `¬R`'
+  correcta: true
+  porque:
+    es: '`¬(Q ∨ R) ≡ ¬Q ∧ ¬R`: dos cláusulas.'
+    en: '`¬(Q ∨ R) ≡ ¬Q ∧ ¬R`: two clauses.'
+- texto:
+    es: '`¬Q ∨ ¬R`'
+    en: '`¬Q ∨ ¬R`'
+  porque:
+    es: De Morgan cambia `∨` por `∧`.
+    en: De Morgan changes `∨` into `∧`.
+- texto:
+    es: '`Q ∨ R`'
+    en: '`Q ∨ R`'
+  porque:
+    es: Falta negarla.
+    en: It has not been negated.
+- texto:
+    es: '`¬Q ∨ R`'
+    en: '`¬Q ∨ R`'
+  porque:
+    es: Hay que negar los dos literales.
+    en: Both literals must be negated.
+pistas:
+- es: Niega la conclusión y aplica De Morgan.
+  en: Negate the conclusion and apply De Morgan.
+explicacion:
+  es: '`¬(Q ∨ R) ≡ ¬Q ∧ ¬R`, que en cláusulas es \{¬Q, ¬R\}.'
+  en: '`¬(Q ∨ R) ≡ ¬Q ∧ ¬R`, which as clauses is \{¬Q, ¬R\}.'

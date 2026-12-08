@@ -1,0 +1,28 @@
+tipo: resolucion
+dificultad: baja
+conceptos:
+- regla-de-resolucion
+- resolucion-lineal
+- clausula-vacia
+enunciado:
+  es: Llega a ■ con una resolución lineal a partir de este conjunto de cláusulas.
+  en: Reach ■ with a linear resolution from this set of clauses.
+clausulas:
+- ¬P ∨ ¬Q
+- P
+- Q
+solucion:
+- - ¬P ∨ ¬Q
+  - P
+  - ¬Q
+- - ¬Q
+  - Q
+  - ■
+pistas:
+- es: Empieza por `¬P ∨ ¬Q`.
+  en: Start with `¬P ∨ ¬Q`.
+explicacion:
+  es: 'Empezando por `¬P ∨ ¬Q`: `¬P ∨ ¬Q` con `P` da `¬Q`; `¬Q` con `Q` da ■. Se llega a ■, así que el conjunto
+    es inconsistente.'
+  en: 'Starting with `¬P ∨ ¬Q`: `¬P ∨ ¬Q` with `P` gives `¬Q`; `¬Q` with `Q` gives ■. We reach ■, so the set is
+    inconsistent.'

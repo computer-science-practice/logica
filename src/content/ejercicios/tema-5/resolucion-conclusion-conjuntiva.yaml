@@ -1,0 +1,41 @@
+tipo: resolucion
+dificultad: baja
+conceptos:
+- metodo-de-resolucion
+- resolucion-lineal
+- clausula-vacia
+enunciado:
+  es: 'Demuestra por resolución lineal que el razonamiento es válido. Las cláusulas ya están calculadas: son las
+    de las premisas y las de la conclusión negada.'
+  en: 'Prove by linear resolution that the argument is valid. The clauses are already worked out: they are those
+    of the premises and of the negated conclusion.'
+premisas:
+- P → Q
+- P → R
+- P
+conclusion: Q ∧ R
+clausulas:
+- ¬P ∨ Q
+- ¬P ∨ R
+- P
+- ¬Q ∨ ¬R
+solucion:
+- - ¬Q ∨ ¬R
+  - ¬P ∨ Q
+  - ¬P ∨ ¬R
+- - ¬P ∨ ¬R
+  - ¬P ∨ R
+  - ¬P
+- - ¬P
+  - P
+  - ■
+pistas:
+- es: Empieza por la cláusula que sale de negar la conclusión.
+  en: Start with the clause that comes from negating the conclusion.
+- es: 'Negar `Q ∧ R` da una sola cláusula: `¬Q ∨ ¬R`.'
+  en: 'Negating `Q ∧ R` gives a single clause: `¬Q ∨ ¬R`.'
+explicacion:
+  es: 'Se empieza por `¬Q ∨ ¬R`, que sale de negar la conclusión: `¬Q ∨ ¬R` con `¬P ∨ Q` da `¬P ∨ ¬R`; `¬P ∨ ¬R`
+    con `¬P ∨ R` da `¬P`; `¬P` con `P` da ■. Se llega a ■, así que el razonamiento es válido.'
+  en: 'Start with `¬Q ∨ ¬R`, which comes from negating the conclusion: `¬Q ∨ ¬R` with `¬P ∨ Q` gives `¬P ∨ ¬R`;
+    `¬P ∨ ¬R` with `¬P ∨ R` gives `¬P`; `¬P` with `P` gives ■. We reach ■, so the argument is valid.'

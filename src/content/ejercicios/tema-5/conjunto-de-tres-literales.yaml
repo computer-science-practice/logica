@@ -1,0 +1,32 @@
+tipo: resolucion
+dificultad: baja
+conceptos:
+- regla-de-resolucion
+- resolucion-lineal
+- clausula-vacia
+enunciado:
+  es: Llega a ■ con una resolución lineal a partir de este conjunto de cláusulas.
+  en: Reach ■ with a linear resolution from this set of clauses.
+clausulas:
+- ¬P ∨ ¬Q ∨ ¬R
+- P
+- Q
+- R
+solucion:
+- - ¬P ∨ ¬Q ∨ ¬R
+  - P
+  - ¬Q ∨ ¬R
+- - ¬Q ∨ ¬R
+  - Q
+  - ¬R
+- - ¬R
+  - R
+  - ■
+pistas:
+- es: Cada paso quita un literal de la cláusula larga.
+  en: Each step removes one literal from the long clause.
+explicacion:
+  es: 'Empezando por `¬P ∨ ¬Q ∨ ¬R`: `¬P ∨ ¬Q ∨ ¬R` con `P` da `¬Q ∨ ¬R`; `¬Q ∨ ¬R` con `Q` da `¬R`; `¬R` con `R`
+    da ■. Se llega a ■, así que el conjunto es inconsistente.'
+  en: 'Starting with `¬P ∨ ¬Q ∨ ¬R`: `¬P ∨ ¬Q ∨ ¬R` with `P` gives `¬Q ∨ ¬R`; `¬Q ∨ ¬R` with `Q` gives `¬R`; `¬R`
+    with `R` gives ■. We reach ■, so the set is inconsistent.'

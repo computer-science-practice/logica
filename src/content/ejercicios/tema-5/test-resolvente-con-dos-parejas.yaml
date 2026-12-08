@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regla-de-resolucion
+enunciado:
+  es: ¿Qué sale al resolver `P ∨ Q` con `¬P ∨ ¬Q`?
+  en: What comes from resolving `P ∨ Q` with `¬P ∨ ¬Q`?
+opciones:
+- texto:
+    es: '`Q ∨ ¬Q` (o `P ∨ ¬P`), una tautología'
+    en: '`Q ∨ ¬Q` (or `P ∨ ¬P`), a tautology'
+  correcta: true
+  porque:
+    es: Cada paso elimina una sola pareja.
+    en: Each step removes a single pair.
+- texto:
+    es: '`■`'
+    en: '`■`'
+  porque:
+    es: No se pueden eliminar las dos parejas a la vez.
+    en: The two pairs cannot be removed at once.
+- texto:
+    es: '`P ∨ Q`'
+    en: '`P ∨ Q`'
+  porque:
+    es: Hay que eliminar una pareja.
+    en: A pair must be removed.
+- texto:
+    es: No se pueden resolver.
+    en: They cannot be resolved.
+  porque:
+    es: 'Sí: tienen literales contrarios.'
+    en: 'They can: they have complementary literals.'
+pistas:
+- es: Cada paso de resolución elimina **una** pareja de contrarios.
+  en: Each resolution step removes **one** complementary pair.
+explicacion:
+  es: Eliminando `P` sale `Q ∨ ¬Q`; eliminando `Q`, `P ∨ ¬P`. Las dos son tautologías y no sirven para llegar a
+    ■.
+  en: Removing `P` gives `Q ∨ ¬Q`; removing `Q`, `P ∨ ¬P`. Both are tautologies and do not help to reach ■.

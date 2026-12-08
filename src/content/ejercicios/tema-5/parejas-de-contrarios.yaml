@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- regla-de-resolucion
+enunciado:
+  es: ¿Cuántas parejas de literales contrarios hay entre `P ∨ ¬Q` y `¬P ∨ Q`? Responde con un número.
+  en: How many pairs of complementary literals are there between `P ∨ ¬Q` and `¬P ∨ Q`? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Mira cada literal de la primera.
+  en: Check each literal of the first one.
+explicacion:
+  es: 'Dos: `P` con `¬P` y `¬Q` con `Q`. Por eso, al resolverlas, sale una tautología, sea cual sea la pareja elegida.'
+  en: 'Two: `P` with `¬P` and `¬Q` with `Q`. That is why resolving them gives a tautology, whichever pair is chosen.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clausula
+enunciado:
+  es: ¿Cuál de estos enunciados es una cláusula?
+  en: Which of these statements is a clause?
+opciones:
+- texto:
+    es: '`¬P ∨ Q ∨ R`'
+    en: '`¬P ∨ Q ∨ R`'
+  correcta: true
+  porque:
+    es: Es una disyunción de literales.
+    en: It is a disjunction of literals.
+- texto:
+    es: '`P ∧ Q`'
+    en: '`P ∧ Q`'
+  porque:
+    es: 'Es una conjunción: son dos cláusulas, `P` y `Q`.'
+    en: 'It is a conjunction: two clauses, `P` and `Q`.'
+- texto:
+    es: '`¬(P ∨ Q)`'
+    en: '`¬(P ∨ Q)`'
+  porque:
+    es: La negación no está sobre un átomo.
+    en: The negation is not on an atom.
+- texto:
+    es: '`P → Q`'
+    en: '`P → Q`'
+  porque:
+    es: 'Hay que quitar la `→`: la cláusula es `¬P ∨ Q`.'
+    en: 'The `→` must be removed: the clause is `¬P ∨ Q`.'
+pistas:
+- es: Una cláusula es una disyunción de literales.
+  en: A clause is a disjunction of literals.
+explicacion:
+  es: Una [[clausula|cláusula]] es una disyunción de literales; un literal solo también lo es.
+  en: A [[clausula|clause]] is a disjunction of literals; a single literal is one too.

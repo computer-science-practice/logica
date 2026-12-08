@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- regla-de-resolucion
+enunciado:
+  es: ¿Qué resolvente sale de `¬P ∨ R` y `P`? Escribe la cláusula, o ■ si es la vacía.
+  en: Which resolvent comes from `¬P ∨ R` and `P`? Write the clause, or ■ if it is the empty one.
+respuestas:
+  es:
+  - R
+  en:
+  - R
+pistas:
+- es: Elimina `¬P` y `P`.
+  en: Remove `¬P` and `P`.
+explicacion:
+  es: Queda `R`. Como `¬P ∨ R` es `P → R`, es el modus ponens.
+  en: It leaves `R`. Since `¬P ∨ R` is `P → R`, it is modus ponens.

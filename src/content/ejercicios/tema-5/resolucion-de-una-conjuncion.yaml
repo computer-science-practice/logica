@@ -1,0 +1,33 @@
+tipo: resolucion
+dificultad: baja
+conceptos:
+- metodo-de-resolucion
+- resolucion-lineal
+- clausula-vacia
+- clausula
+enunciado:
+  es: 'Demuestra por resolución lineal que el razonamiento es válido. Las cláusulas ya están calculadas: son las
+    de las premisas y las de la conclusión negada.'
+  en: 'Prove by linear resolution that the argument is valid. The clauses are already worked out: they are those
+    of the premises and of the negated conclusion.'
+premisas:
+- P ∧ Q
+conclusion: Q
+clausulas:
+- P
+- Q
+- ¬Q
+solucion:
+- - ¬Q
+  - Q
+  - ■
+pistas:
+- es: Empieza por la cláusula que sale de negar la conclusión.
+  en: Start with the clause that comes from negating the conclusion.
+- es: '`P ∧ Q` da dos cláusulas: `P` y `Q`.'
+  en: '`P ∧ Q` gives two clauses: `P` and `Q`.'
+explicacion:
+  es: 'Se empieza por `¬Q`, que sale de negar la conclusión: `¬Q` con `Q` da ■. Se llega a ■, así que el razonamiento
+    es válido. La cláusula `P` no hace falta.'
+  en: 'Start with `¬Q`, which comes from negating the conclusion: `¬Q` with `Q` gives ■. We reach ■, so the argument
+    is valid. The clause `P` is not needed.'

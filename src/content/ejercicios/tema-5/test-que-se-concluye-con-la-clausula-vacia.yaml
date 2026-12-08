@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-de-resolucion
+- razonamiento-valido
+enunciado:
+  es: Aplicas el método y llegas a ■. ¿Qué concluyes?
+  en: You apply the method and reach ■. What do you conclude?
+opciones:
+- texto:
+    es: El razonamiento es válido.
+    en: The argument is valid.
+  correcta: true
+  porque:
+    es: Las premisas con la conclusión negada son inconsistentes.
+    en: The premises with the negated conclusion are inconsistent.
+- texto:
+    es: El razonamiento no es válido.
+    en: The argument is not valid.
+  porque:
+    es: Es al revés.
+    en: The other way round.
+- texto:
+    es: Las premisas son falsas.
+    en: The premises are false.
+  porque:
+    es: El método no dice nada de si las premisas son verdaderas.
+    en: The method says nothing about whether the premises are true.
+- texto:
+    es: Hay que probar otra estrategia.
+    en: Another strategy must be tried.
+  porque:
+    es: 'Ya está: ■ es el objetivo.'
+    en: 'It is done: ■ is the goal.'
+pistas:
+- es: ■ es una contradicción.
+  en: ■ is a contradiction.
+explicacion:
+  es: Si las premisas y la conclusión negada no pueden ser verdaderas a la vez, la conclusión se sigue de las premisas.
+  en: If the premises and the negated conclusion cannot all be true, the conclusion follows from the premises.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clausula-vacia
+- metodo-de-resolucion
+enunciado:
+  es: ¿Qué significa obtener ■ en el método de resolución?
+  en: What does obtaining ■ mean in the resolution method?
+opciones:
+- texto:
+    es: Que las cláusulas de partida son contradictorias.
+    en: That the starting clauses are contradictory.
+  correcta: true
+  porque:
+    es: ■ sale de tener a la vez un literal y su contrario.
+    en: ■ comes from having a literal and its complement at once.
+- texto:
+    es: Que el razonamiento no es válido.
+    en: That the argument is not valid.
+  porque:
+    es: 'Es al revés: si sale ■, es válido.'
+    en: 'The other way round: if ■ appears, it is valid.'
+- texto:
+    es: Que hay que replantear la última decisión.
+    en: That the last choice must be reconsidered.
+  porque:
+    es: Eso pasa en un bloqueo, no al llegar a ■.
+    en: That happens when you get stuck, not when you reach ■.
+- texto:
+    es: Que la conclusión es una tautología.
+    en: That the conclusion is a tautology.
+  porque:
+    es: 'No hace falta: basta con que se siga de las premisas.'
+    en: 'Not necessarily: it only has to follow from the premises.'
+pistas:
+- es: '■ es una disyunción sin nada: siempre falsa.'
+  en: '■ is an empty disjunction: always false.'
+explicacion:
+  es: ■ es siempre falsa, así que llegar a ella prueba que las cláusulas no pueden ser verdaderas a la vez.
+  en: ■ is always false, so reaching it proves that the clauses cannot all be true at once.

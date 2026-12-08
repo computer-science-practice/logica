@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regla-de-subsuncion
+enunciado:
+  es: Están `P ∨ Q` y `P ∨ Q ∨ ¬R`. ¿Cuál se puede descartar?
+  en: There are `P ∨ Q` and `P ∨ Q ∨ ¬R`. Which one can be discarded?
+opciones:
+- texto:
+    es: '`P ∨ Q ∨ ¬R`'
+    en: '`P ∨ Q ∨ ¬R`'
+  correcta: true
+  porque:
+    es: 'Contiene todos los literales de la otra: sobra.'
+    en: 'It contains all the literals of the other one: it is redundant.'
+- texto:
+    es: '`P ∨ Q`'
+    en: '`P ∨ Q`'
+  porque:
+    es: Se descarta la larga, no la corta.
+    en: The long one is discarded, not the short one.
+- texto:
+    es: Las dos.
+    en: Both.
+  porque:
+    es: Hay que quedarse con una.
+    en: One of them must stay.
+- texto:
+    es: Ninguna.
+    en: Neither.
+  porque:
+    es: La regla de subsunción permite descartar una.
+    en: The subsumption rule lets you discard one.
+pistas:
+- es: ¿Cuál exige más?
+  en: Which one requires more?
+explicacion:
+  es: 'Por la [[regla-de-subsuncion|regla de subsunción]], la cláusula larga sobra: `(P ∨ Q) ∧ (P ∨ Q ∨ ¬R) ≡ P
+    ∨ Q`.'
+  en: 'By the [[regla-de-subsuncion|subsumption rule]], the long clause is redundant: `(P ∨ Q) ∧ (P ∨ Q ∨ ¬R) ≡
+    P ∨ Q`.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-de-resolucion
+enunciado:
+  es: En el método de resolución, ¿qué se añade a las premisas?
+  en: In the resolution method, what is added to the premises?
+opciones:
+- texto:
+    es: La negación de la conclusión.
+    en: The negation of the conclusion.
+  correcta: true
+  porque:
+    es: Es una reducción al absurdo.
+    en: It is a reductio ad absurdum.
+- texto:
+    es: La conclusión.
+    en: The conclusion.
+  porque:
+    es: Con la conclusión no se busca ninguna contradicción.
+    en: With the conclusion there is no contradiction to look for.
+- texto:
+    es: La negación de cada premisa.
+    en: The negation of each premise.
+  porque:
+    es: Las premisas se quedan como están.
+    en: The premises stay as they are.
+- texto:
+    es: Nada.
+    en: Nothing.
+  porque:
+    es: Sin la conclusión negada, solo se estudia si las premisas son consistentes.
+    en: Without the negated conclusion, only the consistency of the premises is studied.
+pistas:
+- es: Se busca una contradicción.
+  en: A contradiction is sought.
+explicacion:
+  es: '`A₁, …, Aₙ ⊨ B` si y solo si `A₁, …, Aₙ, ¬B` son inconsistentes: por eso se añade `¬B`.'
+  en: '`A₁, …, Aₙ ⊨ B` if and only if `A₁, …, Aₙ, ¬B` are inconsistent: that is why `¬B` is added.'

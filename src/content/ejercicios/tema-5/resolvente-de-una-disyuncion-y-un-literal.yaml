@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- regla-de-resolucion
+enunciado:
+  es: ¿Qué resolvente sale de `P ∨ Q` y `¬Q`? Escribe la cláusula, o ■ si es la vacía.
+  en: Which resolvent comes from `P ∨ Q` and `¬Q`? Write the clause, or ■ if it is the empty one.
+respuestas:
+  es:
+  - P
+  en:
+  - P
+pistas:
+- es: Elimina `Q` y `¬Q`.
+  en: Remove `Q` and `¬Q`.
+explicacion:
+  es: Al eliminar la pareja `Q`, `¬Q` queda `P`. Es el silogismo disyuntivo.
+  en: Removing the pair `Q`, `¬Q` leaves `P`. It is disjunctive syllogism.

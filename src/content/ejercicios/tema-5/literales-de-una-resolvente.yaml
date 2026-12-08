@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- regla-de-resolucion
+enunciado:
+  es: ¿Cuántos literales tiene la resolvente de `P ∨ Q ∨ R` y `¬P ∨ S`? Responde con un número.
+  en: How many literals does the resolvent of `P ∨ Q ∨ R` and `¬P ∨ S` have? Answer with a number.
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: Quita `P` y `¬P` y junta el resto.
+  en: Remove `P` and `¬P` and join the rest.
+explicacion:
+  es: 'La resolvente es `Q ∨ R ∨ S`: 3 literales.'
+  en: 'The resolvent is `Q ∨ R ∨ S`: 3 literals.'

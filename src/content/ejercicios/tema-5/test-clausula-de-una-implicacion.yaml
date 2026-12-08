@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clausula
+- implicacion
+enunciado:
+  es: ¿Qué cláusula sale de la premisa `P → Q`?
+  en: Which clause comes from the premise `P → Q`?
+opciones:
+- texto:
+    es: '`¬P ∨ Q`'
+    en: '`¬P ∨ Q`'
+  correcta: true
+  porque:
+    es: '`P → Q ≡ ¬P ∨ Q`.'
+    en: '`P → Q ≡ ¬P ∨ Q`.'
+- texto:
+    es: '`P ∨ ¬Q`'
+    en: '`P ∨ ¬Q`'
+  porque:
+    es: Esa es la de `Q → P`.
+    en: That is the one for `Q → P`.
+- texto:
+    es: '`P ∨ Q`'
+    en: '`P ∨ Q`'
+  porque:
+    es: Falta negar el antecedente.
+    en: The antecedent has not been negated.
+- texto:
+    es: '`¬P ∧ Q`'
+    en: '`¬P ∧ Q`'
+  porque:
+    es: No es una disyunción.
+    en: It is not a disjunction.
+pistas:
+- es: Quita la implicación como en el tema 4.
+  en: Remove the implication as in topic 4.
+explicacion:
+  es: '`P → Q ≡ ¬P ∨ Q`, que ya es una cláusula.'
+  en: '`P → Q ≡ ¬P ∨ Q`, which is already a clause.'

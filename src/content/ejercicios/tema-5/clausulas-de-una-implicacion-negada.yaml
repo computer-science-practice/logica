@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- clausula
+- metodo-de-resolucion
+enunciado:
+  es: La conclusión es `P → Q`. ¿Cuántas cláusulas salen de negarla? Responde con un número.
+  en: The conclusion is `P → Q`. How many clauses come from negating it? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: '`¬(P → Q) ≡ P ∧ ¬Q`.'
+  en: '`¬(P → Q) ≡ P ∧ ¬Q`.'
+explicacion:
+  es: '`¬(P → Q) ≡ P ∧ ¬Q`, que da dos cláusulas: `P` y `¬Q`.'
+  en: '`¬(P → Q) ≡ P ∧ ¬Q`, which gives two clauses: `P` and `¬Q`.'

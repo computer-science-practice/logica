@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- resolucion-lineal
+enunciado:
+  es: En la resolución lineal, ¿qué troncal se usa en cada paso (salvo el primero)?
+  en: In linear resolution, which trunk is used in each step (except the first)?
+opciones:
+- texto:
+    es: La resolvente del paso anterior.
+    en: The resolvent of the previous step.
+  correcta: true
+  porque:
+    es: Por eso el árbol tiene forma de escalera.
+    en: That is why the tree is shaped like a staircase.
+- texto:
+    es: Cualquier cláusula del conjunto.
+    en: Any clause of the set.
+  porque:
+    es: Eso vale para la lateral, no para la troncal.
+    en: That holds for the side clause, not the trunk.
+- texto:
+    es: La primera cláusula del conjunto.
+    en: The first clause of the set.
+  porque:
+    es: Solo se elige al empezar.
+    en: It is only chosen at the start.
+- texto:
+    es: La cláusula más corta.
+    en: The shortest clause.
+  porque:
+    es: No hay ninguna regla así.
+    en: There is no such rule.
+pistas:
+- es: '«Lineal»: cada paso sigue al anterior.'
+  en: '«Linear»: each step follows the previous one.'
+explicacion:
+  es: En la [[resolucion-lineal|resolución lineal]], cada resolvente es la troncal siguiente; la lateral puede ser
+    del conjunto o una troncal anterior.
+  en: In [[resolucion-lineal|linear resolution]], each resolvent is the next trunk; the side clause may come from
+    the set or be an earlier trunk.

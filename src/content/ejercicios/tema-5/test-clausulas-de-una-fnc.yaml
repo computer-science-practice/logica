@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clausula
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Qué conjunto de cláusulas corresponde a `(P ∨ Q) ∧ ¬R`?
+  en: Which set of clauses corresponds to `(P ∨ Q) ∧ ¬R`?
+opciones:
+- texto:
+    es: '{P ∨ Q, ¬R}'
+    en: '{P ∨ Q, ¬R}'
+  correcta: true
+  porque:
+    es: Cada parte de la conjunción es una cláusula.
+    en: Each part of the conjunction is a clause.
+- texto:
+    es: '{P, Q, ¬R}'
+    en: '{P, Q, ¬R}'
+  porque:
+    es: '`P ∨ Q` es una sola cláusula: no se separa.'
+    en: '`P ∨ Q` is a single clause: it is not split.'
+- texto:
+    es: '{(P ∨ Q) ∧ ¬R}'
+    en: '{(P ∨ Q) ∧ ¬R}'
+  porque:
+    es: Una conjunción no es una cláusula.
+    en: A conjunction is not a clause.
+- texto:
+    es: '{P ∨ Q ∨ ¬R}'
+    en: '{P ∨ Q ∨ ¬R}'
+  porque:
+    es: Eso sería la disyunción de todo, que dice menos.
+    en: That would be the disjunction of everything, which says less.
+pistas:
+- es: Una FNC es una conjunción de cláusulas.
+  en: A CNF is a conjunction of clauses.
+explicacion:
+  es: 'Se separan las partes de la `∧`: \{P ∨ Q, ¬R\}.'
+  en: 'The parts of the `∧` are separated: \{P ∨ Q, ¬R\}.'

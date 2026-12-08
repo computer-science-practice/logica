@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regla-de-resolucion
+enunciado:
+  es: ¿Qué resolvente sale de `P ∨ Q` y `¬P ∨ R`?
+  en: Which resolvent comes from `P ∨ Q` and `¬P ∨ R`?
+opciones:
+- texto:
+    es: '`Q ∨ R`'
+    en: '`Q ∨ R`'
+  correcta: true
+  porque:
+    es: Se elimina la pareja `P`, `¬P` y se junta el resto.
+    en: The pair `P`, `¬P` is removed and the rest is joined.
+- texto:
+    es: '`Q ∧ R`'
+    en: '`Q ∧ R`'
+  porque:
+    es: La resolvente es una disyunción.
+    en: The resolvent is a disjunction.
+- texto:
+    es: '`P ∨ Q ∨ R`'
+    en: '`P ∨ Q ∨ R`'
+  porque:
+    es: Hay que eliminar también `P`.
+    en: '`P` must be removed too.'
+- texto:
+    es: '`■`'
+    en: '`■`'
+  porque:
+    es: Solo sale ■ al resolver dos literales contrarios solos.
+    en: ■ only comes from resolving two single complementary literals.
+pistas:
+- es: Busca un literal en una y su contrario en la otra.
+  en: Look for a literal in one and its complement in the other.
+explicacion:
+  es: 'De `A ∨ B` y `¬A ∨ C` sale `B ∨ C`: aquí, `Q ∨ R`.'
+  en: 'From `A ∨ B` and `¬A ∨ C` comes `B ∨ C`: here, `Q ∨ R`.'

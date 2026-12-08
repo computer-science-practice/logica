@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conjunto-de-apoyo
+enunciado:
+  es: ¿Qué cláusulas forman el conjunto de apoyo?
+  en: Which clauses form the set of support?
+opciones:
+- texto:
+    es: Las que salen de la negación de la conclusión.
+    en: Those that come from the negation of the conclusion.
+  correcta: true
+  porque:
+    es: La contradicción tiene que usarlas si las premisas son consistentes.
+    en: The contradiction must use them if the premises are consistent.
+- texto:
+    es: Las que salen de las premisas.
+    en: Those that come from the premises.
+  porque:
+    es: Si son consistentes, solas no llevan a ■.
+    en: If they are consistent, on their own they do not lead to ■.
+- texto:
+    es: Las de un solo literal.
+    en: The one-literal clauses.
+  porque:
+    es: Son útiles, pero no son el conjunto de apoyo.
+    en: They are useful, but they are not the set of support.
+- texto:
+    es: Todas las cláusulas.
+    en: All the clauses.
+  porque:
+    es: El conjunto de apoyo es una parte.
+    en: The set of support is a part of them.
+pistas:
+- es: ¿Por dónde aconseja empezar la estrategia?
+  en: Where does the strategy advise starting?
+explicacion:
+  es: La estrategia del [[conjunto-de-apoyo|conjunto de apoyo]] empieza por las cláusulas de la conclusión negada.
+  en: The [[conjunto-de-apoyo|set-of-support]] strategy starts with the clauses of the negated conclusion.

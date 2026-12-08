@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clausula-vacia
+enunciado:
+  es: ¿Qué sale al resolver `P` con `¬P`?
+  en: What comes from resolving `P` with `¬P`?
+opciones:
+- texto:
+    es: ■, la cláusula vacía
+    en: ■, the empty clause
+  correcta: true
+  porque:
+    es: No queda ningún literal.
+    en: No literal is left.
+- texto:
+    es: '`P ∨ ¬P`'
+    en: '`P ∨ ¬P`'
+  porque:
+    es: Eso es una tautología, no la resolvente.
+    en: That is a tautology, not the resolvent.
+- texto:
+    es: '`P`'
+    en: '`P`'
+  porque:
+    es: La regla elimina `P` y `¬P`.
+    en: The rule removes `P` and `¬P`.
+- texto:
+    es: No se pueden resolver.
+    en: They cannot be resolved.
+  porque:
+    es: 'Sí: son un literal y su contrario.'
+    en: 'They can: they are a literal and its complement.'
+pistas:
+- es: ¿Qué queda al quitar la pareja de contrarios?
+  en: What is left after removing the complementary pair?
+explicacion:
+  es: 'Al quitar `P` y `¬P` no queda nada: la [[clausula-vacia|cláusula vacía]] ■, que indica una contradicción.'
+  en: 'Removing `P` and `¬P` leaves nothing: the [[clausula-vacia|empty clause]] ■, which signals a contradiction.'

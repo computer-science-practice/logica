@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regla-del-literal-puro
+enunciado:
+  es: ¿Cuándo es puro un literal en un conjunto de cláusulas?
+  en: When is a literal pure in a set of clauses?
+opciones:
+- texto:
+    es: Cuando su contrario no aparece en ninguna cláusula.
+    en: When its complement appears in no clause.
+  correcta: true
+  porque:
+    es: Entonces nunca se podrá eliminar.
+    en: Then it can never be removed.
+- texto:
+    es: Cuando aparece solo, como cláusula de un literal.
+    en: When it appears alone, as a one-literal clause.
+  porque:
+    es: Eso es una cláusula unitaria, no un literal puro.
+    en: That is a unit clause, not a pure literal.
+- texto:
+    es: Cuando no tiene negación.
+    en: When it has no negation.
+  porque:
+    es: '`¬P` también puede ser puro.'
+    en: '`¬P` can be pure too.'
+- texto:
+    es: Cuando aparece en todas las cláusulas.
+    en: When it appears in every clause.
+  porque:
+    es: Lo que importa es si aparece su contrario.
+    en: What matters is whether its complement appears.
+pistas:
+- es: Piensa en si se podrá eliminar alguna vez.
+  en: Think about whether it can ever be removed.
+explicacion:
+  es: Un [[regla-del-literal-puro|literal puro]] no se puede eliminar nunca, así que las cláusulas que lo tienen
+    no llevan a ■ y se descartan.
+  en: A [[regla-del-literal-puro|pure literal]] can never be removed, so clauses containing it do not lead to ■
+    and are discarded.
