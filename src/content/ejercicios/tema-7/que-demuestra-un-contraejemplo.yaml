@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contraejemplo
+- razonamiento-valido
+enunciado:
+  es: Has encontrado un contraejemplo de un razonamiento. ¿Qué demuestra?
+  en: You have found a counterexample of an argument. What does it prove?
+opciones:
+- texto:
+    es: Que el razonamiento no es válido.
+    en: That the argument is not valid.
+  correcta: true
+  porque:
+    es: Las premisas pueden ser V y la conclusión F.
+    en: The premises can be T and the conclusion F.
+- texto:
+    es: Que la conclusión es siempre falsa.
+    en: That the conclusion is always false.
+  porque:
+    es: Solo es falsa en esa interpretación.
+    en: It is only false in that interpretation.
+- texto:
+    es: Que las premisas son falsas.
+    en: That the premises are false.
+  porque:
+    es: En el contraejemplo son verdaderas.
+    en: In the counterexample they are true.
+- texto:
+    es: Que el razonamiento es válido.
+    en: That the argument is valid.
+  porque:
+    es: Es al revés.
+    en: It is the opposite.
+pistas:
+- es: Recuerda la definición de razonamiento válido.
+  en: Recall the definition of a valid argument.
+explicacion:
+  es: Basta un contraejemplo para refutar un razonamiento.
+  en: One counterexample is enough to refute an argument.

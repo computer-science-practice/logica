@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contraejemplo
+- razonamiento-valido
+enunciado:
+  es: No encuentras ningún contraejemplo con dominios de uno y de dos objetos. ¿Qué puedes concluir?
+  en: You find no counterexample with domains of one and two objects. What can you conclude?
+opciones:
+- texto:
+    es: 'Nada seguro: podría haber uno con más objetos.'
+    en: 'Nothing for sure: there could be one with more objects.'
+  correcta: true
+  porque:
+    es: No se pueden probar todas las interpretaciones.
+    en: Not every interpretation can be tried.
+- texto:
+    es: Que el razonamiento es válido.
+    en: That the argument is valid.
+  porque:
+    es: Faltan los dominios más grandes.
+    en: The larger domains are missing.
+- texto:
+    es: Que no es válido.
+    en: That it is not valid.
+  porque:
+    es: Para eso hace falta un contraejemplo.
+    en: That needs a counterexample.
+- texto:
+    es: Que las premisas son contradictorias.
+    en: That the premises are contradictory.
+  porque:
+    es: No se sigue.
+    en: It does not follow.
+pistas:
+- es: ¿Cuántas interpretaciones hay?
+  en: How many interpretations are there?
+explicacion:
+  es: Con predicados hay infinitas interpretaciones; un contraejemplo refuta, pero no encontrarlo no demuestra nada.
+  en: With predicates there are infinitely many interpretations; a counterexample refutes, but not finding one proves
+    nothing.

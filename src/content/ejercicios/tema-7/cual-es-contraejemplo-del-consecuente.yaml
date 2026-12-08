@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-universal
+enunciado:
+  es: ¿Cuál de estas interpretaciones es un contraejemplo de `∀x (P(x) → Q(x)), ∃x Q(x) ∴ ∃x P(x)`?
+  en: Which of these interpretations is a counterexample of `∀x (P(x) → Q(x)), ∃x Q(x) ∴ ∃x P(x)`?
+opciones:
+- texto:
+    es: '`D = {1}`; `P(1)` = F; `Q(1)` = V'
+    en: '`D = {1}`; `P(1)` = F; `Q(1)` = T'
+  correcta: true
+  porque:
+    es: Las premisas son V y la conclusión F.
+    en: The premises are T and the conclusion F.
+- texto:
+    es: '`D = {1}`; `P(1)` = V; `Q(1)` = V'
+    en: '`D = {1}`; `P(1)` = T; `Q(1)` = T'
+  porque:
+    es: La conclusión es V.
+    en: The conclusion is T.
+- texto:
+    es: '`D = {1}`; `P(1)` = F; `Q(1)` = F'
+    en: '`D = {1}`; `P(1)` = F; `Q(1)` = F'
+  porque:
+    es: La segunda premisa es F.
+    en: The second premise is F.
+- texto:
+    es: '`D = {1}`; `P(1)` = V; `Q(1)` = F'
+    en: '`D = {1}`; `P(1)` = T; `Q(1)` = F'
+  porque:
+    es: La primera premisa es F.
+    en: The first premise is F.
+pistas:
+- es: 'La conclusión tiene que ser F: nadie cumple `P`.'
+  en: 'The conclusion must be F: nobody satisfies `P`.'
+explicacion:
+  es: Un objeto que cumple `Q` sin cumplir `P`.
+  en: An object that satisfies `Q` without satisfying `P`.

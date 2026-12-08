@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuantificador-existencial
+enunciado:
+  es: ¿Cuándo es falsa `∃x P(x)`?
+  en: When is `∃x P(x)` false?
+opciones:
+- texto:
+    es: Cuando ningún objeto cumple `P`.
+    en: When no object satisfies `P`.
+  correcta: true
+  porque:
+    es: Tienen que fallar todos.
+    en: All of them must fail.
+- texto:
+    es: Cuando algún objeto no cumple `P`.
+    en: When some object does not satisfy `P`.
+  porque:
+    es: Otro podría cumplirla.
+    en: Another could satisfy it.
+- texto:
+    es: Cuando todos cumplen `P`.
+    en: When all satisfy `P`.
+  porque:
+    es: Entonces es verdadera.
+    en: Then it is true.
+- texto:
+    es: Cuando el dominio tiene un solo objeto.
+    en: When the domain has a single object.
+  porque:
+    es: Depende de si ese objeto cumple `P`.
+    en: It depends on whether that object satisfies `P`.
+pistas:
+- es: Es una gran disyunción.
+  en: It is a big disjunction.
+explicacion:
+  es: '`∃x P(x)` es falsa solo si `P` es F con todos los objetos.'
+  en: '`∃x P(x)` is false only if `P` is F for every object.'

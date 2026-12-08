@@ -1,0 +1,33 @@
+tipo: modelo
+dificultad: baja
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: 'Construye un contraejemplo del razonamiento: una interpretación que haga verdaderas las premisas y falsa
+    la conclusión.'
+  en: 'Build a counterexample of the argument: an interpretation that makes the premises true and the conclusion
+    false.'
+premisas:
+- ∀x (P(x) → Q(x))
+- ∃x Q(x)
+conclusion: ∃x P(x)
+solucion:
+  dominio: 1
+  predicados:
+    P: []
+    Q:
+    - '1'
+  constantes: {}
+pistas:
+- es: Empieza con un dominio de un solo objeto.
+  en: Start with a one-object domain.
+- es: Haz falsa primero la conclusión y luego mira qué piden las premisas.
+  en: Make the conclusion false first and then see what the premises need.
+explicacion:
+  es: 'Un contraejemplo: `D = {1}`; `P(1)` = F; `Q(1)` = V. Para la conclusión, `P(1)` = F; para la segunda premisa,
+    `Q(1)` = V. La primera queda `F → V` = V. Vale cualquier otro contraejemplo.'
+  en: 'A counterexample: `D = {1}`; `P(1)` = F; `Q(1)` = T. For the conclusion, `P(1)` = F; for the second premise,
+    `Q(1)` = T. The first becomes `F → T` = T. Any other counterexample is also accepted.'

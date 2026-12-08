@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interpretacion-en-predicados
+enunciado:
+  es: ¿Cuántas interpretaciones tiene `∀x P(x)`?
+  en: How many interpretations does `∀x P(x)` have?
+opciones:
+- texto:
+    es: Infinitas.
+    en: Infinitely many.
+  correcta: true
+  porque:
+    es: El dominio puede tener cualquier tamaño.
+    en: The domain can have any size.
+- texto:
+    es: Dos.
+    en: Two.
+  porque:
+    es: Eso sería un átomo suelto.
+    en: That would be a single atom.
+- texto:
+    es: Cuatro.
+    en: Four.
+  porque:
+    es: No hay un número fijo de objetos.
+    en: There is no fixed number of objects.
+- texto:
+    es: Una por cada objeto.
+    en: One per object.
+  porque:
+    es: Los objetos los elige cada interpretación.
+    en: Each interpretation chooses its objects.
+pistas:
+- es: ¿Cuántos objetos puede tener el dominio?
+  en: How many objects can the domain have?
+explicacion:
+  es: Como hay dominios de todos los tamaños, hay infinitas interpretaciones.
+  en: As there are domains of every size, there are infinitely many interpretations.

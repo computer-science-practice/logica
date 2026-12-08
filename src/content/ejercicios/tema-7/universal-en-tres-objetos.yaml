@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: Con `D = {1, 2, 3}`, ¿a qué equivale `∀x P(x)`?
+  en: With `D = {1, 2, 3}`, what is `∀x P(x)` equivalent to?
+opciones:
+- texto:
+    es: '`P(1) ∧ P(2) ∧ P(3)`'
+    en: '`P(1) ∧ P(2) ∧ P(3)`'
+  correcta: true
+  porque:
+    es: El universal es una conjunción.
+    en: The universal is a conjunction.
+- texto:
+    es: '`P(1) ∨ P(2) ∨ P(3)`'
+    en: '`P(1) ∨ P(2) ∨ P(3)`'
+  porque:
+    es: Eso es el existencial.
+    en: That is the existential.
+- texto:
+    es: '`P(1)`'
+    en: '`P(1)`'
+  porque:
+    es: Faltan los demás objetos.
+    en: The other objects are missing.
+- texto:
+    es: '`P(3)`'
+    en: '`P(3)`'
+  porque:
+    es: Faltan los demás objetos.
+    en: The other objects are missing.
+pistas:
+- es: «Todos» es «el 1, y el 2, y el 3».
+  en: «All» is «1, and 2, and 3».
+explicacion:
+  es: '`∀` se convierte en una conjunción con un término por objeto.'
+  en: '`∀` becomes a conjunction with one term per object.'

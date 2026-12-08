@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuantificador-universal
+enunciado:
+  es: ¿Cuándo es falsa `∀x P(x)`?
+  en: When is `∀x P(x)` false?
+opciones:
+- texto:
+    es: Cuando algún objeto no cumple `P`.
+    en: When some object does not satisfy `P`.
+  correcta: true
+  porque:
+    es: Basta con uno.
+    en: One is enough.
+- texto:
+    es: Cuando ningún objeto cumple `P`.
+    en: When no object satisfies `P`.
+  porque:
+    es: También es falsa, pero no hace falta tanto.
+    en: It is also false then, but that much is not needed.
+- texto:
+    es: Cuando algún objeto cumple `P`.
+    en: When some object satisfies `P`.
+  porque:
+    es: Eso no la hace falsa.
+    en: That does not make it false.
+- texto:
+    es: Nunca.
+    en: Never.
+  porque:
+    es: Basta un objeto sin `P`.
+    en: One object without `P` is enough.
+pistas:
+- es: ¿Qué hace falta para que deje de ser verdad que todos cumplen `P`?
+  en: What is needed for it to stop being true that all satisfy `P`?
+explicacion:
+  es: Un solo objeto que no cumpla `P` hace falsa la fórmula.
+  en: A single object that does not satisfy `P` makes the formula false.

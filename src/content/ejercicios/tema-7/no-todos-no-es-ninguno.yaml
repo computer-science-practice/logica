@@ -1,0 +1,31 @@
+tipo: modelo
+dificultad: baja
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-universal
+- negacion
+enunciado:
+  es: 'Construye un contraejemplo del razonamiento: una interpretación que haga verdaderas las premisas y falsa
+    la conclusión.'
+  en: 'Build a counterexample of the argument: an interpretation that makes the premises true and the conclusion
+    false.'
+premisas:
+- ¬∀x P(x)
+conclusion: ∀x ¬P(x)
+solucion:
+  dominio: 2
+  predicados:
+    P:
+    - '1'
+  constantes: {}
+pistas:
+- es: 'Con un solo objeto no basta: prueba con dos.'
+  en: 'One object is not enough: try two.'
+- es: «No todos» deja que alguno cumpla `P`.
+  en: «Not all» lets some object satisfy `P`.
+explicacion:
+  es: 'Un contraejemplo: `D = {1, 2}`; `P(1)` = V, `P(2)` = F. El objeto 2 no cumple `P`, así que no todos la cumplen;
+    el 1 sí, así que la conclusión es F. Vale cualquier otro contraejemplo.'
+  en: 'A counterexample: `D = {1, 2}`; `P(1)` = T, `P(2)` = F. Object 2 does not satisfy `P`, so not all do; object
+    1 does, so the conclusion is F. Any other counterexample is also accepted.'

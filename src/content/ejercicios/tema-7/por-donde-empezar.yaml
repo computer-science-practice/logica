@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contraejemplo
+enunciado:
+  es: Al buscar un contraejemplo, ¿qué conviene hacer primero?
+  en: When looking for a counterexample, what is best done first?
+opciones:
+- texto:
+    es: Hacer falsa la conclusión.
+    en: Make the conclusion false.
+  correcta: true
+  porque:
+    es: Suele imponer más condiciones.
+    en: It usually imposes more conditions.
+- texto:
+    es: Elegir un dominio grande.
+    en: Choose a large domain.
+  porque:
+    es: Conviene empezar con uno pequeño.
+    en: It is best to start with a small one.
+- texto:
+    es: Hacer falsas las premisas.
+    en: Make the premises false.
+  porque:
+    es: Las premisas tienen que ser verdaderas.
+    en: The premises must be true.
+- texto:
+    es: Dar valor a las variables.
+    en: Give values to the variables.
+  porque:
+    es: Las variables ligadas no reciben valor.
+    en: Bound variables get no value.
+pistas:
+- es: ¿Qué parte del razonamiento suele imponer más condiciones?
+  en: Which part of the argument usually imposes more conditions?
+explicacion:
+  es: Primero la conclusión falsa, con un dominio pequeño; después, las premisas verdaderas.
+  en: First the false conclusion, with a small domain; then the true premises.

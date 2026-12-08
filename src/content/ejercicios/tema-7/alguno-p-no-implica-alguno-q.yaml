@@ -1,0 +1,29 @@
+tipo: modelo
+dificultad: baja
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-existencial
+enunciado:
+  es: 'Construye un contraejemplo del razonamiento: una interpretación que haga verdaderas las premisas y falsa
+    la conclusión.'
+  en: 'Build a counterexample of the argument: an interpretation that makes the premises true and the conclusion
+    false.'
+premisas:
+- ∃x P(x)
+conclusion: ∃x Q(x)
+solucion:
+  dominio: 1
+  predicados:
+    P:
+    - '1'
+    Q: []
+  constantes: {}
+pistas:
+- es: Empieza con un dominio de un solo objeto.
+  en: Start with a one-object domain.
+explicacion:
+  es: 'Un contraejemplo: `D = {1}`; `P(1)` = V; `Q(1)` = F. El objeto cumple `P` y nadie cumple `Q`. Vale cualquier
+    otro contraejemplo.'
+  en: 'A counterexample: `D = {1}`; `P(1)` = T; `Q(1)` = F. The object satisfies `P` and nobody satisfies `Q`. Any
+    other counterexample is also accepted.'

@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- cuantificadores-en-un-dominio-finito
+- constante
+enunciado:
+  es: ¿Qué valor tiene `P(a) → Q(a)` en esta interpretación? `D = {1, 2}`; `P(1)` = V, `P(2)` = F; `Q(1)` = F, `Q(2)`
+    = V; `a = 1`. Responde V o F.
+  en: What is the value of `P(a) → Q(a)` in this interpretation? `D = {1, 2}`; `P(1)` = T, `P(2)` = F; `Q(1)` =
+    F, `Q(2)` = T; `a = 1`. Answer T or F.
+respuestas:
+  es:
+  - F
+  - falsa
+  - falso
+  en:
+  - F
+  - 'false'
+pistas:
+- es: '`a` nombra al 1.'
+  en: '`a` names 1.'
+explicacion:
+  es: '`P(1) → Q(1)` = `V → F` = F.'
+  en: '`P(1) → Q(1)` = `T → F` = F.'

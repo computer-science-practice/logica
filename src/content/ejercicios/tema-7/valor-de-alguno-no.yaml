@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Qué valor tiene `∃x ¬P(x)` en esta interpretación? `D = {1, 2, 3}`; `P(1)` = V, `P(2)` = V, `P(3)` = F. Responde
+    V o F.
+  en: What is the value of `∃x ¬P(x)` in this interpretation? `D = {1, 2, 3}`; `P(1)` = T, `P(2)` = T, `P(3)` =
+    F. Answer T or F.
+respuestas:
+  es:
+  - V
+  - verdadera
+  - verdadero
+  - verdad
+  en:
+  - T
+  - 'true'
+pistas:
+- es: ¿Hay algún objeto sin `P`?
+  en: Is there any object without `P`?
+explicacion:
+  es: El 3 no cumple `P`, así que `¬P(3)` = V y la disyunción es V.
+  en: Object 3 does not satisfy `P`, so `¬P(3)` = T and the disjunction is T.

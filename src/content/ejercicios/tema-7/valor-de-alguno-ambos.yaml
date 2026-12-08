@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Qué valor tiene `∃x (P(x) ∧ Q(x))` en esta interpretación? `D = {1, 2}`; `P(1)` = V, `P(2)` = F; `Q(1)` =
+    F, `Q(2)` = V. Responde V o F.
+  en: What is the value of `∃x (P(x) ∧ Q(x))` in this interpretation? `D = {1, 2}`; `P(1)` = T, `P(2)` = F; `Q(1)`
+    = F, `Q(2)` = T. Answer T or F.
+respuestas:
+  es:
+  - F
+  - falsa
+  - falso
+  en:
+  - F
+  - 'false'
+pistas:
+- es: Es `(P(1) ∧ Q(1)) ∨ (P(2) ∧ Q(2))`.
+  en: It is `(P(1) ∧ Q(1)) ∨ (P(2) ∧ Q(2))`.
+explicacion:
+  es: '`(V ∧ F) ∨ (F ∧ V)` = F: ningún objeto cumple las dos.'
+  en: '`(T ∧ F) ∨ (F ∧ T)` = F: no object satisfies both.'

@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- interpretacion-en-predicados
+enunciado:
+  es: Con `D = {1, 2, 3}`, ¿cuántos valores hay que dar para interpretar un predicado `Q(x, y)`? Responde con un
+    número.
+  en: With `D = {1, 2, 3}`, how many values must be given to interpret a predicate `Q(x, y)`? Answer with a number.
+respuestas:
+  es:
+  - '9'
+  - nueve
+  en:
+  - '9'
+  - nine
+pistas:
+- es: Uno por pareja de objetos, contando el orden.
+  en: One per pair of objects, counting the order.
+explicacion:
+  es: 3 × 3 = 9.
+  en: 3 × 3 = 9.

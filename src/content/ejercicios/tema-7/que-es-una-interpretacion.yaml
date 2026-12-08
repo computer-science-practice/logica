@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interpretacion-en-predicados
+enunciado:
+  es: ¿Qué hay que dar para tener una interpretación de una fórmula con predicados?
+  en: What must be given to have an interpretation of a formula with predicates?
+opciones:
+- texto:
+    es: Un dominio, el valor de cada predicado con cada objeto y el objeto de cada constante.
+    en: A domain, the value of each predicate for each object and the object of each constant.
+  correcta: true
+  porque:
+    es: Son las tres piezas.
+    en: Those are the three pieces.
+- texto:
+    es: Un valor V o F para cada predicado.
+    en: A T or F value for each predicate.
+  porque:
+    es: Un predicado tiene un valor con cada objeto, no uno solo.
+    en: A predicate has a value for each object, not a single one.
+- texto:
+    es: Solo el dominio.
+    en: Only the domain.
+  porque:
+    es: Faltan los predicados y las constantes.
+    en: The predicates and constants are missing.
+- texto:
+    es: Un valor para cada variable.
+    en: A value for each variable.
+  porque:
+    es: 'Las variables de una fórmula cerrada están ligadas: no se interpretan.'
+    en: 'The variables of a closed formula are bound: they are not interpreted.'
+pistas:
+- es: Piensa en el trío `⟨D, Ip, Ic⟩`.
+  en: Think of the triple `⟨D, Ip, Ic⟩`.
+explicacion:
+  es: Dominio, predicados y constantes.
+  en: Domain, predicates and constants.

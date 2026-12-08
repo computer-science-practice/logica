@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Cuál de estas fórmulas es verdadera en esta interpretación? `D = {1, 2}`; `P(1)` = V, `P(2)` = F.
+  en: Which of these formulas is true in this interpretation? `D = {1, 2}`; `P(1)` = T, `P(2)` = F.
+opciones:
+- texto:
+    es: '`∀x P(x)`'
+    en: '`∀x P(x)`'
+  porque:
+    es: '`P(2)` = F.'
+    en: '`P(2)` = F.'
+- texto:
+    es: '`∃x P(x)`'
+    en: '`∃x P(x)`'
+  correcta: true
+  porque:
+    es: '`P(1)` = V.'
+    en: '`P(1)` = T.'
+- texto:
+    es: '`∀x ¬P(x)`'
+    en: '`∀x ¬P(x)`'
+  porque:
+    es: '`¬P(1)` = F.'
+    en: '`¬P(1)` = F.'
+- texto:
+    es: '`¬∃x P(x)`'
+    en: '`¬∃x P(x)`'
+  porque:
+    es: '`∃x P(x)` es V.'
+    en: '`∃x P(x)` is T.'
+pistas:
+- es: '`∀` pide todos; `∃`, alguno.'
+  en: '`∀` requires all; `∃`, some.'
+explicacion:
+  es: 'Solo uno de los dos objetos cumple `P`: es verdad que alguno la cumple, pero no que la cumplan todos.'
+  en: 'Only one of the two objects satisfies `P`: it is true that some do, but not that all do.'

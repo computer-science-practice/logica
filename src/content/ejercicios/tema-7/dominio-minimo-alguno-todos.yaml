@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- contraejemplo
+- dominio
+enunciado:
+  es: ¿Cuántos objetos tiene, como mínimo, el dominio de un contraejemplo de `∃x P(x) ∴ ∀x P(x)`? Responde con un
+    número.
+  en: How many objects, at least, does the domain of a counterexample of `∃x P(x) ∴ ∀x P(x)` have? Answer with a
+    number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Uno tiene que cumplir `P` y otro no.
+  en: One must satisfy `P` and another must not.
+explicacion:
+  es: 'Dos: con uno solo, la premisa y la conclusión dirían lo mismo.'
+  en: 'Two: with only one, the premise and the conclusion would say the same.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuantificadores-en-un-dominio-finito
+- constante
+enunciado:
+  es: ¿Cuál de estas fórmulas es verdadera en esta interpretación? `D = {1, 2}`; `P(1)` = F, `P(2)` = V; `a = 1`.
+  en: Which of these formulas is true in this interpretation? `D = {1, 2}`; `P(1)` = F, `P(2)` = T; `a = 1`.
+opciones:
+- texto:
+    es: '`P(a)`'
+    en: '`P(a)`'
+  porque:
+    es: '`a` nombra al 1 y `P(1)` = F.'
+    en: '`a` names 1 and `P(1)` = F.'
+- texto:
+    es: '`∀x P(x)`'
+    en: '`∀x P(x)`'
+  porque:
+    es: '`P(1)` = F.'
+    en: '`P(1)` = F.'
+- texto:
+    es: '`∃x P(x)`'
+    en: '`∃x P(x)`'
+  correcta: true
+  porque:
+    es: '`P(2)` = V.'
+    en: '`P(2)` = T.'
+- texto:
+    es: '`¬∃x P(x)`'
+    en: '`¬∃x P(x)`'
+  porque:
+    es: '`∃x P(x)` es V.'
+    en: '`∃x P(x)` is T.'
+pistas:
+- es: Sustituye `a` por el objeto que nombra.
+  en: Replace `a` with the object it names.
+explicacion:
+  es: Solo el objeto 2 cumple `P`, y `a` no lo nombra.
+  en: Only object 2 satisfies `P`, and `a` does not name it.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: Con `D = {1, 2}`, ¿a qué equivale `∃x (P(x) ∧ Q(x))`?
+  en: With `D = {1, 2}`, what is `∃x (P(x) ∧ Q(x))` equivalent to?
+opciones:
+- texto:
+    es: '`(P(1) ∧ Q(1)) ∨ (P(2) ∧ Q(2))`'
+    en: '`(P(1) ∧ Q(1)) ∨ (P(2) ∧ Q(2))`'
+  correcta: true
+  porque:
+    es: Una disyunción con un término por objeto.
+    en: A disjunction with one term per object.
+- texto:
+    es: '`(P(1) ∨ P(2)) ∧ (Q(1) ∨ Q(2))`'
+    en: '`(P(1) ∨ P(2)) ∧ (Q(1) ∨ Q(2))`'
+  porque:
+    es: Eso es `∃x P(x) ∧ ∃x Q(x)`.
+    en: That is `∃x P(x) ∧ ∃x Q(x)`.
+- texto:
+    es: '`(P(1) ∧ Q(1)) ∧ (P(2) ∧ Q(2))`'
+    en: '`(P(1) ∧ Q(1)) ∧ (P(2) ∧ Q(2))`'
+  porque:
+    es: Eso es el universal.
+    en: That is the universal.
+- texto:
+    es: '`P(1) ∧ Q(2)`'
+    en: '`P(1) ∧ Q(2)`'
+  porque:
+    es: Mezcla objetos distintos.
+    en: It mixes different objects.
+pistas:
+- es: Sustituye `x` por cada objeto en toda la fórmula de dentro.
+  en: Replace `x` with each object throughout the inner formula.
+explicacion:
+  es: Cada término es `P(x) ∧ Q(x)` con `x` cambiada por un objeto.
+  en: Each term is `P(x) ∧ Q(x)` with `x` replaced by an object.

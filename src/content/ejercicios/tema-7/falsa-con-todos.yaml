@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Cuál de estas fórmulas es falsa en esta interpretación? `D = {1, 2}`; `P(1)` = V, `P(2)` = V; `Q(1)` = V,
+    `Q(2)` = F.
+  en: Which of these formulas is false in this interpretation? `D = {1, 2}`; `P(1)` = T, `P(2)` = T; `Q(1)` = T,
+    `Q(2)` = F.
+opciones:
+- texto:
+    es: '`∀x P(x)`'
+    en: '`∀x P(x)`'
+  porque:
+    es: Los dos cumplen `P`.
+    en: Both satisfy `P`.
+- texto:
+    es: '`∃x Q(x)`'
+    en: '`∃x Q(x)`'
+  porque:
+    es: '`Q(1)` = V.'
+    en: '`Q(1)` = T.'
+- texto:
+    es: '`∀x Q(x)`'
+    en: '`∀x Q(x)`'
+  correcta: true
+  porque:
+    es: '`Q(2)` = F.'
+    en: '`Q(2)` = F.'
+- texto:
+    es: '`∃x (P(x) ∧ Q(x))`'
+    en: '`∃x (P(x) ∧ Q(x))`'
+  porque:
+    es: El 1 cumple las dos.
+    en: Object 1 satisfies both.
+pistas:
+- es: Busca un objeto que haga fallar la fórmula.
+  en: Look for an object that makes the formula fail.
+explicacion:
+  es: '`∀x Q(x)` es falsa porque el 2 no cumple `Q`.'
+  en: '`∀x Q(x)` is false because object 2 does not satisfy `Q`.'

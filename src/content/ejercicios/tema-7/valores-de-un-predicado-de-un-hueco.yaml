@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- interpretacion-en-predicados
+enunciado:
+  es: Con `D = {1, 2, 3}`, ¿cuántos valores hay que dar para interpretar un predicado `P(x)`? Responde con un número.
+  en: With `D = {1, 2, 3}`, how many values must be given to interpret a predicate `P(x)`? Answer with a number.
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: Uno por objeto.
+  en: One per object.
+explicacion:
+  es: 'Tres: `P(1)`, `P(2)` y `P(3)`.'
+  en: 'Three: `P(1)`, `P(2)` and `P(3)`.'

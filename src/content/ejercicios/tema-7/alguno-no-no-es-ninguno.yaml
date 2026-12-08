@@ -1,0 +1,29 @@
+tipo: modelo
+dificultad: baja
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-existencial
+- negacion
+enunciado:
+  es: 'Construye un contraejemplo del razonamiento: una interpretación que haga verdaderas las premisas y falsa
+    la conclusión.'
+  en: 'Build a counterexample of the argument: an interpretation that makes the premises true and the conclusion
+    false.'
+premisas:
+- ∃x ¬P(x)
+conclusion: ¬∃x P(x)
+solucion:
+  dominio: 2
+  predicados:
+    P:
+    - '1'
+  constantes: {}
+pistas:
+- es: 'Con un solo objeto no basta: prueba con dos.'
+  en: 'One object is not enough: try two.'
+explicacion:
+  es: 'Un contraejemplo: `D = {1, 2}`; `P(1)` = V, `P(2)` = F. El 2 no cumple `P` (premisa V) y el 1 sí la cumple
+    (conclusión F). Vale cualquier otro contraejemplo.'
+  en: 'A counterexample: `D = {1, 2}`; `P(1)` = T, `P(2)` = F. Object 2 does not satisfy `P` (premise T) and object
+    1 does (conclusion F). Any other counterexample is also accepted.'

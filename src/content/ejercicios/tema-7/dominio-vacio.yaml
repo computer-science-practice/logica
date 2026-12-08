@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dominio
+- interpretacion-en-predicados
+enunciado:
+  es: ¿Puede una interpretación tener el dominio vacío?
+  en: Can an interpretation have an empty domain?
+opciones:
+- texto:
+    es: 'No: el dominio tiene al menos un objeto.'
+    en: 'No: the domain has at least one object.'
+  correcta: true
+  porque:
+    es: Es parte de la definición.
+    en: It is part of the definition.
+- texto:
+    es: Sí, siempre.
+    en: Yes, always.
+  porque:
+    es: El dominio no puede estar vacío.
+    en: The domain cannot be empty.
+- texto:
+    es: Solo si no hay constantes.
+    en: Only if there are no constants.
+  porque:
+    es: Nunca está vacío.
+    en: It is never empty.
+- texto:
+    es: Solo si no hay cuantificadores.
+    en: Only if there are no quantifiers.
+  porque:
+    es: Nunca está vacío.
+    en: It is never empty.
+pistas:
+- es: Repasa la definición de interpretación.
+  en: Review the definition of interpretation.
+explicacion:
+  es: El dominio es un conjunto **no vacío** de objetos.
+  en: The domain is a **non-empty** set of objects.
