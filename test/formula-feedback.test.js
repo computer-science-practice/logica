@@ -75,3 +75,12 @@ describe('borrar hacia atrás', () => {
 	});
 	test('vacío', () => assert.deepEqual(deleteBefore('', 0, 0), { text: '', cursor: 0 }));
 });
+
+test('con predicados: el cuantificador va pegado a la variable y la coma lleva espacio', async () => {
+	const { insertAt, formulaFeedback } = await import('../src/scripts/formula-feedback.js');
+	assert.equal(insertAt('P(x) ∧', 6, 6, '∀').text, 'P(x) ∧ ∀');
+	assert.equal(insertAt('¬', 1, 1, '∃').text, '¬∃');
+	assert.equal(insertAt('P(x', 3, 3, ',').text, 'P(x, ');
+	const result = formulaFeedback('forall x P(x)', 'estricto', {}, { predicates: true });
+	assert.equal(result.ok && result.reading, '∀x P(x)');
+});

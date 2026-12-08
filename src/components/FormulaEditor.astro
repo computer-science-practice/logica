@@ -15,9 +15,11 @@ interface Props {
 	value?: string;
 	/** Si muestra la línea de ayuda del teclado (con varios editores seguidos, basta en el primero). */
 	keyboardHint?: boolean;
+	/** Lógica de predicados: botones de los cuantificadores y de la coma. */
+	predicates?: boolean;
 }
 
-const { label, atoms = [], value = '', keyboardHint = true } = Astro.props;
+const { label, atoms = [], value = '', keyboardHint = true, predicates = false } = Astro.props;
 const t = Astro.locals.t;
 
 const id = `logica-formula-${Math.random().toString(36).slice(2, 9)}`;
@@ -28,20 +30,31 @@ const connectives = [
 	{ symbol: '∨', name: 'or' },
 	{ symbol: '→', name: 'imp' },
 	{ symbol: '↔', name: 'iff' },
+	...(predicates
+		? [
+				{ symbol: '∀', name: 'forall' },
+				{ symbol: '∃', name: 'exists' },
+			]
+		: []),
 	{ symbol: '(', name: 'open' },
 	{ symbol: ')', name: 'close' },
+	...(predicates ? [{ symbol: ',', name: 'comma' }] : []),
 ].map((item) => ({ ...item, label: t(`logica.formula.symbol.${item.name}` as any) }));
 
 const messageKeys = [
 	'logica.formula.reading',
-	...['empty', 'invalid-character', 'unexpected-token', 'unexpected-end', 'unclosed-paren', 'ambiguous-mix', 'ambiguous-chain'].map(
+	...['empty', 'invalid-character', 'unexpected-token', 'unexpected-end', 'unclosed-paren', 'ambiguous-mix', 'ambiguous-chain', 'expected-variable', 'predicates-off'].map(
 		(code) => `logica.formula.error.${code}`,
 	),
 ];
 const messages = Object.fromEntries(messageKeys.map((key) => [key, t(key as any)]));
 ---
 
-<logica-formula-editor class="logica-formula-editor not-content" data-messages={JSON.stringify(messages)}>
+<logica-formula-editor
+	class="logica-formula-editor not-content"
+	data-messages={JSON.stringify(messages)}
+	data-predicates={predicates ? '' : undefined}
+>
 	<label class="logica-formula-label" for={id}>{label ?? t('logica.formula.label' as any)}</label>
 	<input
 		id={id}
@@ -81,7 +94,7 @@ const messages = Object.fromEntries(messageKeys.map((key) => [key, t(key as any)
 		</span>
 	</div>
 
-	{keyboardHint && <p class="logica-formula-keyboard" id={`${id}-keyboard`}>{t('logica.formula.keyboard' as any)}</p>}
+	{keyboardHint && <p class="logica-formula-keyboard" id={`${id}-keyboard`}>{t((predicates ? 'logica.formula.keyboardPredicates' : 'logica.formula.keyboard') as any)}</p>}
 	<p class="logica-formula-feedback" id={`${id}-feedback`} aria-live="polite"></p>
 </logica-formula-editor>
 
@@ -255,7 +268,9 @@ const messages = Object.fromEntries(messageKeys.map((key) => [key, t(key as any)
 
 		#update(input: HTMLInputElement, feedback: HTMLElement) {
 			this.text = input.value;
-			const result = formulaFeedback(input.value, this.#convention, this.#messages);
+			const result = formulaFeedback(input.value, this.#convention, this.#messages, {
+				predicates: this.hasAttribute('data-predicates'),
+			});
 			this.formula = result.ok ? result.formula : null;
 
 			feedback.replaceChildren();

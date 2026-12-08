@@ -2,7 +2,7 @@
 // Qué ve el alumno mientras escribe una fórmula: cómo se lee o qué falla. Es puro (sin
 // navegador) para poder probarlo; el editor de fórmulas lo usa con los textos traducidos.
 
-import { format, FormulaError, parse, SYMBOLS } from '../logic/formula.js';
+import { format, FormulaError, parse, QUANTIFIERS, SYMBOLS } from '../logic/formula.js';
 
 /**
  * Textos traducidos que necesita el editor. Las variables van entre llaves: `{a}`.
@@ -23,7 +23,11 @@ function fill(template, values) {
 }
 
 /** @param {string} op */
-const symbolOf = (op) => SYMBOLS[/** @type {keyof typeof SYMBOLS} */ (op)]?.[0] ?? op;
+const symbolOf = (op) =>
+	SYMBOLS[/** @type {keyof typeof SYMBOLS} */ (op)]?.[0] ?? QUANTIFIERS[/** @type {keyof typeof QUANTIFIERS} */ (op)]?.[0] ?? op;
+
+/** Todos los símbolos, los largos primero (para no partir `<->` ni `forall`). */
+const ALL_SYMBOLS = [...Object.values(SYMBOLS).flat(), ...Object.values(QUANTIFIERS).flat()].sort((a, b) => b.length - a.length);
 
 /**
  * Lee el texto con el convenio dado y explica el resultado.
@@ -33,11 +37,12 @@ const symbolOf = (op) => SYMBOLS[/** @type {keyof typeof SYMBOLS} */ (op)]?.[0] 
  * @param {string} text
  * @param {string} convention
  * @param {Messages} messages
+ * @param {{ predicates?: boolean }} [options] `predicates`: lógica de predicados.
  * @returns {Feedback}
  */
-export function formulaFeedback(text, convention, messages) {
+export function formulaFeedback(text, convention, messages, options = {}) {
 	try {
-		const formula = parse(text, convention);
+		const formula = parse(text, convention, options);
 		return { ok: true, formula, reading: format(formula, 'estricto') };
 	} catch (error) {
 		if (!(error instanceof FormulaError)) throw error;
@@ -67,10 +72,7 @@ export function formulaFeedback(text, convention, messages) {
  */
 function tokenLength(text, position) {
 	if (position >= text.length) return 0;
-	const symbol = Object.values(SYMBOLS)
-		.flat()
-		.sort((a, b) => b.length - a.length)
-		.find((s) => text.startsWith(s, position));
+	const symbol = ALL_SYMBOLS.find((s) => text.startsWith(s, position));
 	if (symbol) return symbol.length;
 	const atom = /^[A-Za-z][0-9]*/.exec(text.slice(position));
 	return atom ? atom[0].length : 1;
@@ -89,6 +91,16 @@ export function insertAt(text, start, end, insert) {
 	const after = text.slice(end);
 	// Espacios alrededor de las conectivas binarias para que se lea mejor.
 	const binary = ['∧', '∨', '→', '↔'].includes(insert);
+	if (insert === ',') {
+		const piece = after.startsWith(' ') ? ',' : ', ';
+		return { text: before + piece + after, cursor: before.length + piece.length };
+	}
+	// Un cuantificador va pegado a su variable, pero separado de lo que le precede.
+	if (insert === '∀' || insert === '∃') {
+		const space = before && !/[\s(¬∀∃]$/.test(before) ? ' ' : '';
+		const piece = `${space}${insert}`;
+		return { text: before + piece + after, cursor: before.length + piece.length };
+	}
 	const left = binary && before && !before.endsWith(' ') ? ' ' : '';
 	const right = binary && !after.startsWith(' ') ? ' ' : '';
 	const piece = `${left}${insert}${right}`;
@@ -108,10 +120,7 @@ export function deleteBefore(text, start, end) {
 	const after = text.slice(end);
 	let before = text.slice(0, start).replace(/\s+$/, '');
 	if (!before) return { text: after, cursor: 0 };
-	const symbol = Object.values(SYMBOLS)
-		.flat()
-		.sort((a, b) => b.length - a.length)
-		.find((s) => before.endsWith(s));
+	const symbol = ALL_SYMBOLS.find((s) => before.endsWith(s));
 	const atom = /[A-Za-z][0-9]*$/.exec(before);
 	const length = symbol ? symbol.length : atom ? atom[0].length : 1;
 	before = before.slice(0, before.length - length).replace(/\s+$/, '');

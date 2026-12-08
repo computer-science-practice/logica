@@ -144,3 +144,55 @@ describe('escritura', () => {
 		}
 	});
 });
+
+describe('predicados', () => {
+	const read = (text) => format(parse(text, 'estricto', { predicates: true }));
+
+	test('lee predicados, funciones y cuantificadores, y los escribe igual', () => {
+		for (const text of [
+			'∀x (P(x) → Q(x))',
+			'∃x ∀y C(x, y)',
+			'¬∃x (E(x) ∧ S(x))',
+			'∀x M(x, f(x))',
+			'P(a) ∧ Q',
+			'∀x P(x) → Q(a)',
+			'∀y P(a, y, g(a, y))',
+		]) {
+			assert.equal(read(text), text);
+		}
+	});
+
+	test('el cuantificador afecta solo a lo que va justo detrás', () => {
+		const formula = parse('∀x P(x) → Q(x)', 'estricto', { predicates: true });
+		assert.equal(formula.type, 'imp');
+		assert.equal(formula.left.type, 'forall');
+	});
+
+	test('constantes al principio del alfabeto, variables al final', () => {
+		const formula = parse('P(a, x, u1, f(b))', 'estricto', { predicates: true });
+		assert.deepEqual(
+			formula.args.map((term) => term.type),
+			['const', 'var', 'var', 'fn'],
+		);
+	});
+
+	test('acepta el teclado normal', () => {
+		assert.equal(read('forall x exists y (P(x) & ~Q(y))'), '∀x ∃y (P(x) ∧ ¬Q(y))');
+	});
+
+	test('detrás del cuantificador va una variable', () => {
+		assert.throws(() => parse('∀a P(a)', 'estricto', { predicates: true }), (error) => error.code === 'expected-variable');
+	});
+
+	test('sin la opción, los cuantificadores no se aceptan', () => {
+		assert.throws(() => parse('∀x P(x)'), (error) => error.code === 'predicates-off');
+	});
+
+	test('fórmulas idénticas', () => {
+		const a = parse('∀x (P(x) → Q(x, f(a)))', 'estricto', { predicates: true });
+		const b = parse('forall x (P(x) -> Q(x, f(a)))', 'estricto', { predicates: true });
+		const c = parse('∀y (P(y) → Q(y, f(a)))', 'estricto', { predicates: true });
+		assert.ok(sameFormula(a, b));
+		assert.ok(!sameFormula(a, c));
+	});
+});
