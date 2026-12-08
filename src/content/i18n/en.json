@@ -146,5 +146,10 @@
   "logica.resolution.error.tautology": "Step {n}: the resolvent is a tautology (it has a literal and its complement) and does not lead to ■. Reconsider the last choice.",
   "logica.resolution.error.repeated": "Step {n}: the resolvent repeats an earlier trunk. Reconsider the last choice.",
   "logica.resolution.error.after-empty": "Step {n}: you had already reached ■; remove the extra steps.",
-  "logica.resolution.error.not-finished": "You have not reached ■ yet: add more steps."
+  "logica.resolution.error.not-finished": "You have not reached ■ yet: add more steps.",
+  "logica.formalization.free": "It has free variables ({variables}): a formalisation must be a closed formula. Quantify every variable.",
+  "logica.formalization.differentModel": "It does not say the same as the sentence. In the interpretation {model}, your formula is {answer}, and it should be {solution}.",
+  "logica.formalization.truthLetter": "T",
+  "logica.formalization.falsityLetter": "F",
+  "logica.formalization.unknownSymbols": "{atoms} is not in the dictionary, or does not take that number of arguments: use the predicates and constants as they appear."
 }

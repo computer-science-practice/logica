@@ -14,9 +14,11 @@ export const formalizationExercise = z
 	.object({
 		tipo: z.literal('formalizacion'),
 		...exerciseFields,
-		/** Átomos del ejercicio y la frase que formaliza cada uno. */
+		/** Lógica de predicados: el diccionario tiene predicados (`E(x)`, `A(x, y)`) y constantes (`a`). */
+		predicados: z.boolean().default(false),
+		/** Átomos del ejercicio (o predicados y constantes) y lo que significa cada uno. */
 		diccionario: z
-			.array(z.object({ atomo: z.string().regex(/^[A-Z][0-9]*$/), significado: text }).strict())
+			.array(z.object({ atomo: z.string().regex(/^[A-Z][0-9]*$|^[A-Z][0-9]*\([u-z][0-9]*(, [u-z][0-9]*)*\)$|^[a-t][0-9]*$/), significado: text }).strict())
 			.min(1),
 		frases: z
 			.array(
@@ -35,11 +37,14 @@ export const formalizationExercise = z
 	.strict()
 	.superRefine((exercise, context) => {
 		const dictionary = exercise.diccionario.map((entry) => entry.atomo);
+		if (!exercise.predicados && dictionary.some((symbol) => !/^[A-Z][0-9]*$/.test(symbol))) {
+			context.addIssue({ code: 'custom', path: ['diccionario'], message: 'Sin predicados, el diccionario solo tiene átomos.' });
+		}
 		if (new Set(dictionary).size !== dictionary.length) {
 			context.addIssue({ code: 'custom', path: ['diccionario'], message: 'Hay átomos repetidos en el diccionario.' });
 		}
 		exercise.frases.forEach((sentence, index) => {
-			const problem = solutionProblem(sentence.solucion, dictionary);
+			const problem = solutionProblem(sentence.solucion, dictionary, { predicates: exercise.predicados });
 			if (problem) context.addIssue({ code: 'custom', path: ['frases', index, 'solucion'], message: problem });
 		});
 		const roles = exercise.frases.map((sentence) => sentence.rol);

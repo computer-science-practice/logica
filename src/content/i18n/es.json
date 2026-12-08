@@ -146,5 +146,10 @@
   "logica.resolution.error.tautology": "Paso {n}: la resolvente es una tautología (tiene un literal y su contrario) y no lleva a ■. Replantea la última decisión.",
   "logica.resolution.error.repeated": "Paso {n}: la resolvente repite una troncal anterior. Replantea la última decisión.",
   "logica.resolution.error.after-empty": "Paso {n}: ya habías llegado a ■; quita los pasos que sobran.",
-  "logica.resolution.error.not-finished": "Todavía no has llegado a ■: añade más pasos."
+  "logica.resolution.error.not-finished": "Todavía no has llegado a ■: añade más pasos.",
+  "logica.formalization.free": "Tiene variables libres ({variables}): una formalización tiene que ser una fórmula cerrada. Cuantifica cada variable.",
+  "logica.formalization.differentModel": "No dice lo mismo que la frase. En la interpretación {model}, tu fórmula es {answer}, y debería ser {solution}.",
+  "logica.formalization.truthLetter": "V",
+  "logica.formalization.falsityLetter": "F",
+  "logica.formalization.unknownSymbols": "{atoms} no está en el diccionario, o no tiene ese número de argumentos: usa los predicados y constantes tal como aparecen."
 }

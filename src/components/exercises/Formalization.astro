@@ -15,6 +15,9 @@ const { exercise, lang, inline } = Astro.props;
 const t = (key: string) => Astro.locals.t(key as any) as string;
 
 const dictionary: string[] = exercise.diccionario.map((entry: any) => entry.atomo);
+const predicates: boolean = exercise.predicados;
+// Con predicados, los botones escriben solo el nombre (`E`, `a`): los argumentos los pone el alumno.
+const buttons = dictionary.map((symbol) => symbol.replace(/\(.*$/, ''));
 const sentences = exercise.frases as { texto: { es: string; en: string }; rol?: string; solucion: string }[];
 let premise = 0;
 const labels = sentences.map((sentence, index) => {
@@ -23,7 +26,7 @@ const labels = sentences.map((sentence, index) => {
 	return sentences.length > 1 ? t('logica.formalization.sentence').replace('{n}', String(index + 1)) : '';
 });
 
-const messageKeys = ['correct', 'empty', 'invalid', 'unknown', 'different', 'value', 'and', 'true', 'false'];
+const messageKeys = ['correct', 'empty', 'invalid', 'unknown', 'different', 'value', 'and', 'true', 'false', 'free', 'differentModel', 'truthLetter', 'falsityLetter', 'unknownSymbols'];
 const messages = Object.fromEntries(messageKeys.map((key) => [key, t(`logica.formalization.${key}`)]));
 ---
 
@@ -31,6 +34,7 @@ const messages = Object.fromEntries(messageKeys.map((key) => [key, t(`logica.for
 	class="logica-formalization not-content"
 	data-csp-answer
 	data-dictionary={JSON.stringify(dictionary)}
+	data-predicates={predicates ? '' : undefined}
 	data-solutions={JSON.stringify(sentences.map((sentence) => sentence.solucion))}
 	data-messages={JSON.stringify(messages)}
 >
@@ -56,8 +60,9 @@ const messages = Object.fromEntries(messageKeys.map((key) => [key, t(`logica.for
 					<p class="logica-sentence-text" set:html={inline(sentence.texto[lang])} />
 					<FormulaEditor
 						label={t('logica.formalization.formula')}
-						atoms={dictionary}
+						atoms={buttons}
 						keyboardHint={index === 0}
+						predicates={predicates}
 					/>
 					<p class="logica-sentence-result" aria-live="polite" />
 				</li>
@@ -68,14 +73,16 @@ const messages = Object.fromEntries(messageKeys.map((key) => [key, t(`logica.for
 
 <script>
 	import { format, parse, type Formula } from '../../logic/formula.js';
-	import { checkSentence } from '../../logic/formalization.js';
+	import { checkPredicateSentence, checkSentence } from '../../logic/formalization.js';
+	import { describeModel, signatureOf } from '../../logic/models.js';
 	import { loadConvention } from '../../scripts/convention.js';
 
 	type Editor = HTMLElement & { formula: Formula | null; text: string };
 
 	class FormalizationAnswer extends HTMLElement {
 		dictionary: string[] = JSON.parse(this.dataset.dictionary ?? '[]');
-		solutions: Formula[] = JSON.parse(this.dataset.solutions ?? '[]').map((text: string) => parse(text, 'estricto'));
+		predicates = this.hasAttribute('data-predicates');
+		solutions: Formula[] = JSON.parse(this.dataset.solutions ?? '[]').map((text: string) => parse(text, 'estricto', { predicates: this.predicates }));
 		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
 		sentences = [...this.querySelectorAll<HTMLElement>('.logica-sentence')];
 
@@ -98,13 +105,27 @@ const messages = Object.fromEntries(messageKeys.map((key) => [key, t(`logica.for
 				const editor = this.editor(sentence);
 				if (!editor.text.trim()) return this.show(sentence, this.messages.empty, 'incorrect');
 				if (!editor.formula) return this.show(sentence, this.messages.invalid, 'incorrect');
-				const result = checkSentence(editor.formula, this.solutions[index], this.dictionary);
+				const result = this.predicates
+					? checkPredicateSentence(editor.formula, this.solutions[index], this.dictionary)
+					: checkSentence(editor.formula, this.solutions[index], this.dictionary);
 				if (result.result === 'correct') {
 					right += 1;
 					return this.show(sentence, this.messages.correct, 'correct');
 				}
 				if (result.result === 'unknown-atoms') {
-					return this.show(sentence, this.messages.unknown.replace('{atoms}', result.unknown.join(', ')), 'incorrect');
+					return this.show(sentence, (this.predicates ? this.messages.unknownSymbols : this.messages.unknown).replace('{atoms}', result.unknown.join(', ')), 'incorrect');
+				}
+				if (result.result === 'free') {
+					return this.show(sentence, this.messages.free.replace('{variables}', result.variables.join(', ')), 'incorrect');
+				}
+				if (result.result === 'different-model') {
+					const letters = { truth: this.messages.truthLetter, falsity: this.messages.falsityLetter };
+					const model = describeModel(result.model, signatureOf(editor.formula, this.solutions[index]), letters);
+					const text = this.messages.differentModel
+						.replace('{model}', model)
+						.replace('{answer}', this.value(result.answer))
+						.replace('{solution}', this.value(result.solution));
+					return this.show(sentence, text, 'incorrect');
 				}
 				const message = this.messages.different
 					.replace('{interpretation}', this.describe(result.interpretation))
