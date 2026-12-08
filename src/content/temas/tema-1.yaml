@@ -1,0 +1,6 @@
+# Tema 1. Lenguaje y formalización.
+# Cuántos ejercicios de cada nivel se sortean en la página de práctica.
+practica:
+  baja: 3
+  media: 4
+  alta: 3
