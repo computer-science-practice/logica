@@ -1,0 +1,13 @@
+nombre: { es: "Valor de verdad", en: "Truth value" }
+tipo: definicion
+definicion:
+  es: "Lo que vale un enunciado: verdadero (V) o falso (F). En la lógica clásica cada enunciado tiene uno de los dos, nunca los dos a la vez."
+  en: "What a statement is worth: true (T) or false (F). In classical logic every statement has one of the two, never both at once."
+ejemplo:
+  es: "Si P es V y Q es F, el valor de verdad de P ∧ Q es F."
+  en: "If P is T and Q is F, the truth value of P ∧ Q is F."
+alias: { es: ["verdadero", "falso", "V", "F"], en: ["true", "false", "T", "F"] }
+relacionados: [tabla-de-verdad, interpretacion]
+errores:
+  - es: "Pensar que la lógica decide si un átomo es verdad en el mundo real. La lógica considera todas las posibilidades; qué pasa de verdad lo dicen otras ciencias."
+    en: "Thinking that logic decides whether an atom is true in the real world. Logic considers every possibility; what actually happens is for other sciences to say."

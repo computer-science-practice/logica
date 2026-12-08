@@ -1,0 +1,13 @@
+nombre: { es: "Contraejemplo", en: "Counterexample" }
+tipo: definicion
+definicion:
+  es: "Interpretación que hace verdaderas todas las premisas de un razonamiento y falsa la conclusión. Basta uno para demostrar que el razonamiento no es válido."
+  en: "An interpretation that makes every premise of an argument true and the conclusion false. One is enough to show the argument is not valid."
+ejemplo:
+  es: "Para L → M, M ∴ L, la interpretación {L = F, M = V} es un contraejemplo."
+  en: "For L → M, M ∴ L, the interpretation {L = F, M = T} is a counterexample."
+alias: { es: ["refutación", "contramodelo"], en: ["refutation", "countermodel"] }
+relacionados: [razonamiento-valido, interpretacion]
+errores:
+  - es: "Dar como contraejemplo una fila en la que alguna premisa es falsa. Tienen que ser verdaderas todas."
+    en: "Giving as a counterexample a row where some premise is false. All of them must be true."

@@ -1,0 +1,15 @@
+nombre: { es: "Tabla de verdad", en: "Truth table" }
+tipo: metodo
+definicion:
+  es: "Tabla con una fila por cada interpretación de los átomos y una columna por cada parte del enunciado, que muestra cuándo es verdadero y cuándo falso."
+  en: "A table with one row for each interpretation of the atoms and one column for each part of the statement, showing when it is true and when false."
+ejemplo:
+  es: "P → Q solo es falsa en la fila en la que P es V y Q es F."
+  en: "P → Q is only false in the row where P is T and Q is F."
+alias: { es: ["tablas de verdad", "tabla"], en: ["truth tables"] }
+relacionados: [valor-de-verdad, interpretacion, tautologia, enunciados-equivalentes]
+errores:
+  - es: "Olvidar filas. Con n átomos hay 2ⁿ filas: 4 con dos átomos, 8 con tres, 16 con cuatro."
+    en: "Missing rows. With n atoms there are 2ⁿ rows: 4 with two atoms, 8 with three, 16 with four."
+  - es: "Calcular la fórmula de fuera hacia dentro. Hay que empezar por las partes más pequeñas y acabar por la conectiva principal."
+    en: "Working the formula from the outside in. Start from the smallest parts and finish with the main connective."

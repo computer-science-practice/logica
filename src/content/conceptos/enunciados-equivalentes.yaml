@@ -1,0 +1,14 @@
+nombre: { es: "Enunciados equivalentes", en: "Equivalent statements" }
+tipo: definicion
+definicion:
+  es: "Dos enunciados son equivalentes si tienen el mismo valor de verdad en todas las interpretaciones, es decir, la misma tabla de verdad."
+  en: "Two statements are equivalent if they have the same truth value in every interpretation, that is, the same truth table."
+formula: "A ≡ B"
+ejemplo:
+  es: "P → Q y ¬Q → ¬P son equivalentes; P → Q y Q → P no lo son."
+  en: "P → Q and ¬Q → ¬P are equivalent; P → Q and Q → P are not."
+alias: { es: ["equivalencia", "equivalencia lógica"], en: ["equivalence", "logical equivalence"] }
+relacionados: [tabla-de-verdad, interpretacion]
+errores:
+  - es: "Comparar solo algunas filas. Basta una fila con valores distintos para que no sean equivalentes."
+    en: "Comparing only some rows. A single row with different values means they are not equivalent."

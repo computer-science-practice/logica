@@ -1,0 +1,13 @@
+nombre: { es: "Premisas inconsistentes", en: "Inconsistent premises" }
+tipo: definicion
+definicion:
+  es: "Premisas que no pueden ser verdaderas a la vez en ninguna interpretación. Un razonamiento con premisas inconsistentes es válido, sea cual sea la conclusión."
+  en: "Premises that cannot all be true at once in any interpretation. An argument with inconsistent premises is valid, whatever the conclusion."
+ejemplo:
+  es: "P → Q, P y ¬Q no son nunca verdaderas a la vez, así que P → Q, P, ¬Q ∴ R es válido."
+  en: "P → Q, P and ¬Q are never true at once, so P → Q, P, ¬Q ∴ R is valid."
+alias: { es: ["inconsistencia", "premisas contradictorias", "consistencia"], en: ["inconsistency", "contradictory premises", "consistency"] }
+relacionados: [razonamiento-valido, contraejemplo, antinomia]
+errores:
+  - es: "Pensar que un razonamiento así no es válido porque la conclusión «no tiene que ver». Sin filas con las premisas verdaderas no puede haber contraejemplo."
+    en: "Thinking such an argument is not valid because the conclusion «has nothing to do with it». With no rows where the premises are true there can be no counterexample."

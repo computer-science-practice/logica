@@ -1,0 +1,10 @@
+nombre: { es: "Interpretación", en: "Interpretation" }
+tipo: definicion
+definicion:
+  es: "Asignación de un valor de verdad a cada átomo. Cada fila de una tabla de verdad es una interpretación; con n átomos hay 2ⁿ."
+  en: "An assignment of a truth value to each atom. Each row of a truth table is an interpretation; with n atoms there are 2ⁿ."
+ejemplo:
+  es: "{P = V, Q = F} es una de las cuatro interpretaciones de P ∧ Q, y hace falso el enunciado."
+  en: "{P = T, Q = F} is one of the four interpretations of P ∧ Q, and it makes the statement false."
+alias: { es: ["asignación", "fila"], en: ["assignment", "valuation", "row"] }
+relacionados: [valor-de-verdad, tabla-de-verdad, contraejemplo]

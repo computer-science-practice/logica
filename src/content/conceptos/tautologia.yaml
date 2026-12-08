@@ -1,0 +1,14 @@
+nombre: { es: "Tautología", en: "Tautology" }
+tipo: definicion
+definicion:
+  es: "Enunciado verdadero en todas las interpretaciones: la columna final de su tabla de verdad es toda V."
+  en: "A statement true in every interpretation: the final column of its truth table is all T."
+formula: "P ∨ ¬P"
+ejemplo:
+  es: "(P ∧ Q) → P es una tautología: si pasan P y Q, seguro que pasa P."
+  en: "(P ∧ Q) → P is a tautology: if P and Q hold, P certainly holds."
+alias: { es: ["enunciado válido", "verdad lógica"], en: ["valid statement", "logical truth"] }
+relacionados: [antinomia, enunciado-contingente, tabla-de-verdad]
+errores:
+  - es: "Confundir «verdadero en alguna fila» con tautología. Basta una F en la columna final para que no lo sea."
+    en: "Confusing «true in some row» with tautology. A single F in the final column means it is not one."

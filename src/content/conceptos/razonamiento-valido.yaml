@@ -1,0 +1,16 @@
+nombre: { es: "Razonamiento válido", en: "Valid argument" }
+tipo: definicion
+definicion:
+  es: "Razonamiento en el que todas las interpretaciones que hacen verdaderas a la vez las premisas hacen verdadera también la conclusión."
+  en: "An argument in which every interpretation that makes all the premises true at once also makes the conclusion true."
+formula: "A₁, …, Aₙ ⊨ B"
+ejemplo:
+  es: "T → E, ¬E ∴ ¬T es válido: en la única fila con las dos premisas verdaderas, ¬T también lo es."
+  en: "T → E, ¬E ∴ ¬T is valid: in the only row with both premises true, ¬T is true too."
+alias: { es: ["validez", "razonamiento correcto", "consecuencia lógica"], en: ["validity", "correct argument", "logical consequence"] }
+relacionados: [razonamiento, premisa, conclusion, contraejemplo, premisas-inconsistentes]
+errores:
+  - es: "Pensar que un razonamiento válido tiene la conclusión verdadera. Solo garantiza que, si las premisas son verdaderas, la conclusión también lo es."
+    en: "Thinking that a valid argument has a true conclusion. It only guarantees that, if the premises are true, so is the conclusion."
+  - es: "Mirar filas en las que alguna premisa es falsa. Para decidir la validez solo cuentan las filas con todas las premisas verdaderas."
+    en: "Looking at rows where some premise is false. To decide validity only the rows with every premise true count."

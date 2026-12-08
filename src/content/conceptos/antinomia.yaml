@@ -1,0 +1,14 @@
+nombre: { es: "Antinomia", en: "Contradiction" }
+tipo: definicion
+definicion:
+  es: "Enunciado falso en todas las interpretaciones: la columna final de su tabla de verdad es toda F."
+  en: "A statement false in every interpretation: the final column of its truth table is all F."
+formula: "P ∧ ¬P"
+ejemplo:
+  es: "¬(P → Q) ∧ Q es una antinomia: ¬(P → Q) exige que Q sea falsa."
+  en: "¬(P → Q) ∧ Q is a contradiction: ¬(P → Q) requires Q to be false."
+alias: { es: ["contradicción", "enunciado insatisfactible"], en: ["antinomy", "unsatisfiable statement"] }
+relacionados: [tautologia, enunciado-contingente, premisas-inconsistentes]
+errores:
+  - es: "Pensar que la negación de una antinomia es otra antinomia. Es al revés: negar una antinomia da una tautología."
+    en: "Thinking that the negation of a contradiction is another contradiction. It is the opposite: negating a contradiction gives a tautology."
