@@ -17,3 +17,4 @@ Interactive exercises, each linked to the concepts it practises.
 5. [Resolution](tema-5/) · [exam](tema-5/examen/)
 6. [Predicate language](tema-6/) · [exam](tema-6/examen/)
 7. [Interpretations and counterexamples](tema-7/) · [exam](tema-7/examen/)
+8. [Deduction with quantifiers](tema-8/) · [exam](tema-8/examen/)
