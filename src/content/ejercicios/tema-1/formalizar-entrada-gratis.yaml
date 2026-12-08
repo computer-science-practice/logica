@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- implicacion
+- disyuncion
+- condicion-suficiente
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: G
+  significado:
+    es: La entrada es gratis
+    en: Admission is free
+- atomo: E
+  significado:
+    es: Eres estudiante
+    en: You are a student
+- atomo: M
+  significado:
+    es: Tienes más de 65 años
+    en: You are over 65
+frases:
+- texto:
+    es: «La entrada es gratis si eres estudiante o tienes más de 65 años».
+    en: «Admission is free if you are a student or you are over 65».
+  solucion: (E ∨ M) → G
+pistas:
+- es: La condición va detrás del «si», aunque esté al final.
+  en: The condition is what follows «if», even at the end.
+explicacion:
+  es: 'Cualquiera de las dos cosas es [[condicion-suficiente|suficiente]] para entrar gratis: `(E ∨ M) → G`.'
+  en: 'Either of the two is [[condicion-suficiente|sufficient]] for free admission: `(E ∨ M) → G`.'

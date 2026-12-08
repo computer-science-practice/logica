@@ -1,0 +1,33 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- implicacion
+- conjuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: P
+  significado:
+    es: Llaman a la puerta
+    en: Someone knocks at the door
+- atomo: L
+  significado:
+    es: El perro ladra
+    en: The dog barks
+- atomo: G
+  significado:
+    es: El gato se esconde
+    en: The cat hides
+frases:
+- texto:
+    es: «Cuando llaman a la puerta, el perro ladra y el gato se esconde».
+    en: «When someone knocks at the door, the dog barks and the cat hides».
+  solucion: P → (L ∧ G)
+pistas:
+- es: «Cuando» funciona como «si».
+  en: «When» works like «if».
+explicacion:
+  es: '«Cuando» introduce la condición y las dos reacciones van juntas: `P → (L ∧ G)`.'
+  en: '«When» introduces the condition and both reactions go together: `P → (L ∧ G)`.'

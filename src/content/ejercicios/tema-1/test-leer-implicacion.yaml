@@ -1,0 +1,35 @@
+tipo: test
+dificultad: baja
+conceptos:
+- implicacion
+- negacion
+enunciado:
+  es: 'Con S: «Hace sol» y P: «Voy a la playa», ¿qué frase dice `¬S → ¬P`?'
+  en: 'With S: «It is sunny» and B: «I go to the beach», which sentence does `¬S → ¬B` say?'
+opciones:
+- texto:
+    es: «Si no hace sol, no voy a la playa».
+    en: «If it is not sunny, I do not go to the beach».
+  correcta: true
+  porque:
+    es: La condición es que no haga sol y lo que sigue es no ir.
+    en: The condition is that it is not sunny, and what follows is not going.
+- texto:
+    es: «Si hace sol, voy a la playa».
+    en: «If it is sunny, I go to the beach».
+  porque:
+    es: 'Es otra frase, `S → P`: no dice lo mismo.'
+    en: 'It is a different sentence, `S → B`: it does not say the same.'
+- texto:
+    es: «No hace sol y no voy a la playa».
+    en: «It is not sunny and I do not go to the beach».
+  porque:
+    es: Eso es una conjunción, `¬S ∧ ¬P`.
+    en: That is a conjunction, `¬S ∧ ¬B`.
+pistas:
+- es: '`→` se lee «si…, entonces…».'
+  en: '`→` reads «if…, then…».'
+explicacion:
+  es: '`¬S → ¬P` se lee «si no hace sol, no voy a la playa». No equivale a `S → P`: con sol, podría no ir.'
+  en: '`¬S → ¬B` reads «if it is not sunny, I do not go to the beach». It is not equivalent to `S → B`: with sun,
+    I might still not go.'

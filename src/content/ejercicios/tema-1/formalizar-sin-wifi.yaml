@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- implicacion
+- disyuncion
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: W
+  significado:
+    es: Hay wifi
+    en: There is wifi
+- atomo: A
+  significado:
+    es: Se me acaban los datos
+    en: I run out of data
+- atomo: C
+  significado:
+    es: Trabajo desde casa
+    en: I work from home
+frases:
+- texto:
+    es: «Si no hay wifi o se me acaban los datos, no trabajo desde casa».
+    en: «If there is no wifi or I run out of data, I do not work from home».
+  solucion: (¬W ∨ A) → ¬C
+pistas:
+- es: La condición tiene dos partes unidas por «o».
+  en: The condition has two parts joined by «or».
+explicacion:
+  es: 'Basta con que pase una de las dos cosas: la condición es una [[disyuncion|disyunción]], `(¬W ∨ A) → ¬C`.'
+  en: 'Either of the two is enough: the condition is a [[disyuncion|disjunction]], `(¬W ∨ A) → ¬C`.'

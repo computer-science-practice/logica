@@ -1,0 +1,29 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- negacion
+- conjuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: F
+  significado:
+    es: Hace frío
+    en: It is cold
+- atomo: C
+  significado:
+    es: Hace calor
+    en: It is hot
+frases:
+- texto:
+    es: «Hoy no hace ni frío ni calor».
+    en: «Today it is neither cold nor hot».
+  solucion: ¬F ∧ ¬C
+pistas:
+- es: «Ni… ni…» niega las dos cosas.
+  en: «Neither… nor…» denies both things.
+explicacion:
+  es: 'No hace frío **y** no hace calor: `¬F ∧ ¬C`.'
+  en: 'It is not cold **and** it is not hot: `¬F ∧ ¬C`.'

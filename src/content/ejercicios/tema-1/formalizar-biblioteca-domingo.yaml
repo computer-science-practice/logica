@@ -1,0 +1,41 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- razonamiento
+- premisa
+- conclusion
+enunciado:
+  es: 'Formaliza el razonamiento: cada premisa y la conclusión.'
+  en: 'Formalise the argument: each premise and the conclusion.'
+diccionario:
+- atomo: D
+  significado:
+    es: Es domingo
+    en: It is Sunday
+- atomo: C
+  significado:
+    es: La biblioteca está cerrada
+    en: The library is closed
+frases:
+- texto:
+    es: «Si es domingo, la biblioteca está cerrada».
+    en: «If it is Sunday, the library is closed».
+  rol: premisa
+  solucion: D → C
+- texto:
+    es: «Hoy es domingo».
+    en: «Today is Sunday».
+  rol: premisa
+  solucion: D
+- texto:
+    es: «Así que la biblioteca está cerrada».
+    en: «So the library is closed».
+  rol: conclusion
+  solucion: C
+pistas:
+- es: «Así que» señala la conclusión.
+  en: «So» marks the conclusion.
+explicacion:
+  es: El [[razonamiento]] queda `D → C, D ∴ C`.
+  en: The [[razonamiento|argument]] becomes `D → C, D ∴ C`.

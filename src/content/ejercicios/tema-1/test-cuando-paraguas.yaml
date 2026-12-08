@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- implicacion
+- condicion-suficiente
+enunciado:
+  es: 'Con L: «Llueve» y P: «Llevo paraguas», ¿cómo se formaliza «Llevo paraguas cuando llueve»?'
+  en: 'With R: «It is raining» and U: «I carry an umbrella», how is «I carry an umbrella when it rains» formalised?'
+opciones:
+- texto:
+    es: '`L → P`'
+    en: '`R → U`'
+  correcta: true
+  porque:
+    es: 'La lluvia es la condición: cuando llueve, llevo paraguas.'
+    en: 'Rain is the condition: when it rains, I carry an umbrella.'
+- texto:
+    es: '`P → L`'
+    en: '`U → R`'
+  porque:
+    es: Eso diría que si llevo paraguas es que llueve.
+    en: That would say that if I carry an umbrella, it is raining.
+- texto:
+    es: '`L ∧ P`'
+    en: '`R ∧ U`'
+  porque:
+    es: Eso afirma que llueve ahora, y la frase no lo dice.
+    en: That asserts it is raining now, and the sentence does not say so.
+pistas:
+- es: ¿Qué va detrás de «cuando»?
+  en: What follows «when»?
+explicacion:
+  es: '«Cuando» introduce la condición aunque vaya al final: `L → P`.'
+  en: '«When» introduces the condition even at the end: `R → U`.'

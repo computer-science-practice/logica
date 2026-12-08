@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- implicacion
+- conjuncion
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: A
+  significado:
+    es: El ordenador arranca
+    en: The computer starts
+- atomo: N
+  significado:
+    es: La pantalla está en negro
+    en: The screen is black
+- atomo: S
+  significado:
+    es: Llamo al servicio técnico
+    en: I call technical support
+frases:
+- texto:
+    es: «Si el ordenador no arranca y la pantalla está en negro, llamo al servicio técnico».
+    en: «If the computer does not start and the screen is black, I call technical support».
+  solucion: (¬A ∧ N) → S
+pistas:
+- es: Tienen que pasar las dos cosas para que llame.
+  en: Both things have to happen for me to call.
+explicacion:
+  es: 'La condición es una [[conjuncion|conjunción]]: `(¬A ∧ N) → S`.'
+  en: 'The condition is a [[conjuncion|conjunction]]: `(¬A ∧ N) → S`.'

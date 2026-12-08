@@ -1,0 +1,35 @@
+tipo: test
+dificultad: baja
+conceptos:
+- disyuncion-exclusiva
+- disyuncion
+enunciado:
+  es: 'Con P: «Pido pescado» y C: «Pido carne», ¿cómo se formaliza «Pido pescado o carne, pero no las dos cosas»?'
+  en: 'With F: «I order fish» and M: «I order meat», how is «I order fish or meat, but not both» formalised?'
+opciones:
+- texto:
+    es: '`(P ∨ C) ∧ ¬(P ∧ C)`'
+    en: '`(F ∨ M) ∧ ¬(F ∧ M)`'
+  correcta: true
+  porque:
+    es: 'Una de las dos y no ambas: o exclusiva.'
+    en: 'One of the two and not both: exclusive or.'
+- texto:
+    es: '`P ∨ C`'
+    en: '`F ∨ M`'
+  porque:
+    es: Le falta descartar que pida las dos.
+    en: It fails to rule out ordering both.
+- texto:
+    es: '`¬P ∧ ¬C`'
+    en: '`¬F ∧ ¬M`'
+  porque:
+    es: Eso diría que no pido ninguna.
+    en: That would say I order neither.
+pistas:
+- es: La frase añade algo a la «o» normal.
+  en: The sentence adds something to the ordinary «or».
+explicacion:
+  es: '«Pero no las dos cosas» convierte la «o» en [[disyuncion-exclusiva|disyunción exclusiva]]: `(P ∨ C) ∧ ¬(P
+    ∧ C)`.'
+  en: '«But not both» turns the «or» into an [[disyuncion-exclusiva|exclusive disjunction]]: `(F ∨ M) ∧ ¬(F ∧ M)`.'

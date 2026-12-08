@@ -1,0 +1,35 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- implicacion
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: S
+  significado:
+    es: Hace sol
+    en: It is sunny
+- atomo: B
+  significado:
+    es: Salgo en bici
+    en: I go out on my bike
+- atomo: T
+  significado:
+    es: Tengo que trabajar
+    en: I have to work
+frases:
+- texto:
+    es: «Si hace sol, salgo en bici, cuando no tengo que trabajar».
+    en: «If it is sunny, I go out on my bike, when I do not have to work».
+  solucion: ¬T → (S → B)
+pistas:
+- es: 'Hay dos condiciones: «si hace sol» y «cuando no tengo que trabajar», que va al final y afecta a todo lo anterior.'
+  en: 'There are two conditions: «if it is sunny» and «when I do not have to work», which comes last and applies
+    to everything before it.'
+explicacion:
+  es: 'La condición del final abarca toda la frase: `¬T → (S → B)`. También vale `(¬T ∧ S) → B`, que es equivalente.'
+  en: 'The final condition covers the whole sentence: `¬T → (S → B)`. `(¬T ∧ S) → B`, which is equivalent, is also
+    right.'

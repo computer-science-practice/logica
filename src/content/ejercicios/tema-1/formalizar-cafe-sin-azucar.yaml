@@ -1,0 +1,29 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- conjuncion
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: C
+  significado:
+    es: Tomo café
+    en: I drink coffee
+- atomo: A
+  significado:
+    es: Le pongo azúcar
+    en: I add sugar
+frases:
+- texto:
+    es: «Tomo café, pero no le pongo azúcar».
+    en: «I drink coffee, but I do not add sugar».
+  solucion: C ∧ ¬A
+pistas:
+- es: «Pero» une dos cosas que pasan a la vez, como «y».
+  en: «But» joins two things that hold at once, like «and».
+explicacion:
+  es: '«Pero» marca un contraste, pero lógicamente es una [[conjuncion|conjunción]]: `C ∧ ¬A`.'
+  en: '«But» marks a contrast, but logically it is a [[conjuncion|conjunction]]: `C ∧ ¬A`.'

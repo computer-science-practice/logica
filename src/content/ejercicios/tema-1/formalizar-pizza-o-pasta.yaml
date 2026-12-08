@@ -1,0 +1,33 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- disyuncion
+- conjuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: P
+  significado:
+    es: Ceno pizza
+    en: I have pizza for dinner
+- atomo: A
+  significado:
+    es: Ceno pasta
+    en: I have pasta for dinner
+- atomo: F
+  significado:
+    es: Tomo fruta de postre
+    en: I have fruit for dessert
+frases:
+- texto:
+    es: «Ceno pizza o pasta, y de postre tomo fruta».
+    en: «I have pizza or pasta for dinner, and I have fruit for dessert».
+  solucion: (P ∨ A) ∧ F
+pistas:
+- es: 'La coma separa las dos partes: primero la «o», después la «y».'
+  en: 'The comma separates the two parts: first the «or», then the «and».'
+explicacion:
+  es: 'La fruta va en cualquier caso; la elección es entre pizza y pasta: `(P ∨ A) ∧ F`.'
+  en: 'The fruit comes in any case; the choice is between pizza and pasta: `(P ∨ A) ∧ F`.'
