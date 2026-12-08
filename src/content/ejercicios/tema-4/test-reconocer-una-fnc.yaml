@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuál de estos enunciados está en FNC?
+  en: Which of these statements is in CNF?
+opciones:
+- texto:
+    es: '`(P ∨ ¬Q) ∧ R`'
+    en: '`(P ∨ ¬Q) ∧ R`'
+  correcta: true
+  porque:
+    es: Es una conjunción de disyunciones de literales (`R` cuenta como disyunción de un literal).
+    en: It is a conjunction of disjunctions of literals (`R` counts as a one-literal disjunction).
+- texto:
+    es: '`(P ∧ Q) ∨ R`'
+    en: '`(P ∧ Q) ∨ R`'
+  porque:
+    es: 'La `∧` está dentro y la `∨` fuera: es una FND.'
+    en: 'The `∧` is inside and the `∨` outside: it is a DNF.'
+- texto:
+    es: '`¬(P ∨ Q)`'
+    en: '`¬(P ∨ Q)`'
+  porque:
+    es: La negación no está sobre un átomo.
+    en: The negation is not on an atom.
+- texto:
+    es: '`P → Q`'
+    en: '`P → Q`'
+  porque:
+    es: Las formas normales no tienen `→`.
+    en: Normal forms have no `→`.
+pistas:
+- es: 'FNC: «y» por fuera, «o» por dentro.'
+  en: 'CNF: «and» outside, «or» inside.'
+explicacion:
+  es: Una [[forma-normal-conjuntiva|FNC]] es una conjunción de disyunciones de literales. Solo `(P ∨ ¬Q) ∧ R` tiene
+    esa estructura.
+  en: A [[forma-normal-conjuntiva|CNF]] is a conjunction of disjunctions of literals. Only `(P ∨ ¬Q) ∧ R` has that
+    structure.

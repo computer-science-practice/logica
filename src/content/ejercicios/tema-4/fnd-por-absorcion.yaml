@@ -1,0 +1,17 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-disyuntiva
+- absorcion
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: P ∨ (P ∧ Q)
+forma: fnd
+solucion: P
+pistas:
+- es: Ya está en FND, pero se puede simplificar.
+  en: It is already in DNF, but it can be simplified.
+explicacion:
+  es: Por absorción, `P ∨ (P ∧ Q) ≡ P`. La propia `P ∨ (P ∧ Q)` también se aceptaba, porque ya es una FND.
+  en: By absorption, `P ∨ (P ∧ Q) ≡ P`. `P ∨ (P ∧ Q)` itself was also accepted, since it is already a DNF.

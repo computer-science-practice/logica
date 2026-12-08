@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algebra-de-boole
+- idempotencia
+enunciado:
+  es: ¿Qué ley dice que `P ∨ P ≡ P`?
+  en: Which law says that `P ∨ P ≡ P`?
+opciones:
+- texto:
+    es: Absorción
+    en: Absorption
+  porque:
+    es: Haría falta algo como `P ∨ (P ∧ Q)`.
+    en: It would need something like `P ∨ (P ∧ Q)`.
+- texto:
+    es: Idempotencia
+    en: Idempotence
+  correcta: true
+  porque:
+    es: Quita la repetición de `P`.
+    en: It removes the repetition of `P`.
+- texto:
+    es: Distributividad
+    en: Distributivity
+  porque:
+    es: No se reparte nada.
+    en: Nothing is distributed.
+- texto:
+    es: Complementariedad
+    en: Complementarity
+  porque:
+    es: No aparece `¬P`.
+    en: '`¬P` does not appear.'
+pistas:
+- es: Fíjate en qué desaparece al aplicarla.
+  en: Look at what disappears when it is applied.
+explicacion:
+  es: 'Es la [[idempotencia|idempotencia]]: decir algo dos veces no cambia nada.'
+  en: 'It is [[idempotencia|idempotence]]: saying something twice changes nothing.'

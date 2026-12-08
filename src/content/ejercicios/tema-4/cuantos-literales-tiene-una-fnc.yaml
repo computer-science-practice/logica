@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- literal
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuántos literales tiene `(P ∨ ¬Q) ∧ (¬P ∨ R ∨ S) ∧ Q`, contando las repeticiones? Responde con un número.
+  en: How many literals does `(P ∨ ¬Q) ∧ (¬P ∨ R ∨ S) ∧ Q` have, counting repetitions? Answer with a number.
+respuestas:
+  es:
+  - '6'
+  - seis
+  en:
+  - '6'
+  - six
+pistas:
+- es: Cuenta cada aparición de un átomo, con su negación si la tiene.
+  en: Count each occurrence of an atom, with its negation if it has one.
+explicacion:
+  es: 'Hay 2 + 3 + 1 = 6 literales: `P`, `¬Q`, `¬P`, `R`, `S` y `Q`.'
+  en: 'There are 2 + 3 + 1 = 6 literals: `P`, `¬Q`, `¬P`, `R`, `S` and `Q`.'

@@ -1,0 +1,17 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-disyuntiva
+- implicacion
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: P → Q
+forma: fnd
+solucion: ¬P ∨ Q
+pistas:
+- es: 'Empieza por quitar la implicación: `A → B ≡ ¬A ∨ B`.'
+  en: 'Start by removing the implication: `A → B ≡ ¬A ∨ B`.'
+explicacion:
+  es: '`P → Q ≡ ¬P ∨ Q`. También es una FND: una disyunción de dos conjunciones de un solo literal cada una.'
+  en: '`P → Q ≡ ¬P ∨ Q`. It is also a DNF: a disjunction of two conjunctions with one literal each.'

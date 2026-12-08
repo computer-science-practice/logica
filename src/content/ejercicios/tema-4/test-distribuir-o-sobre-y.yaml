@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- distributividad
+enunciado:
+  es: ¿A qué es equivalente `A ∨ (B ∧ C)`?
+  en: What is `A ∨ (B ∧ C)` equivalent to?
+opciones:
+- texto:
+    es: '`(A ∨ B) ∧ (A ∨ C)`'
+    en: '`(A ∨ B) ∧ (A ∨ C)`'
+  correcta: true
+  porque:
+    es: Es la distributividad de `∨` sobre `∧`.
+    en: It is the distributivity of `∨` over `∧`.
+- texto:
+    es: '`(A ∧ B) ∨ (A ∧ C)`'
+    en: '`(A ∧ B) ∨ (A ∧ C)`'
+  porque:
+    es: Eso es `A ∧ (B ∨ C)`.
+    en: That is `A ∧ (B ∨ C)`.
+- texto:
+    es: '`(A ∨ B) ∧ C`'
+    en: '`(A ∨ B) ∧ C`'
+  porque:
+    es: Falta repartir `A` sobre `C`.
+    en: '`A` has not been distributed over `C`.'
+- texto:
+    es: '`A ∨ B ∨ C`'
+    en: '`A ∨ B ∨ C`'
+  porque:
+    es: Con `A`, `B` falsos y `C` verdadero, esta vale V y la original F.
+    en: With `A`, `B` false and `C` true, this one is T and the original F.
+pistas:
+- es: '`A ∨` se reparte sobre cada lado de la conjunción.'
+  en: '`A ∨` is distributed over each side of the conjunction.'
+explicacion:
+  es: '`A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C)`. Es la ley que saca las `∧` fuera de los paréntesis para llegar a una FNC.'
+  en: '`A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C)`. It is the law that brings the `∧` outside the brackets to reach a CNF.'

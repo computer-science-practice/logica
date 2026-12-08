@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- absorcion
+enunciado:
+  es: Completa la última columna de la tabla de `(P ∨ (P ∧ Q)) ↔ P`. Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of `(P ∨ (P ∧ Q)) ↔ P`. The intermediate columns are already worked
+    out.
+formula: (P ∨ (P ∧ Q)) ↔ P
+columnas: pasos
+pistas:
+- es: Compara la columna de `P ∨ (P ∧ Q)` con la de `P`.
+  en: Compare the column of `P ∨ (P ∧ Q)` with that of `P`.
+explicacion:
+  es: 'Todas las filas valen V: es la otra versión de la absorción, `A ∨ (A ∧ B) ≡ A`.'
+  en: 'Every row is T: this is the other version of absorption, `A ∨ (A ∧ B) ≡ A`.'

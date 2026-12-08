@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuál es el primer paso para pasar un enunciado a FNC?
+  en: What is the first step to turn a statement into CNF?
+opciones:
+- texto:
+    es: Quitar `→` y `↔`.
+    en: Remove `→` and `↔`.
+  correcta: true
+  porque:
+    es: 'Es el paso 1: el álgebra solo trabaja con `∧`, `∨` y `¬`.'
+    en: 'It is step 1: the algebra only works with `∧`, `∨` and `¬`.'
+- texto:
+    es: Aplicar De Morgan.
+    en: Apply De Morgan.
+  porque:
+    es: Es el paso 2; hacerlo antes obliga a negar implicaciones.
+    en: It is step 2; doing it earlier forces you to negate implications.
+- texto:
+    es: Distribuir `∨` sobre `∧`.
+    en: Distribute `∨` over `∧`.
+  porque:
+    es: Es el paso 4.
+    en: It is step 4.
+- texto:
+    es: Simplificar con la absorción.
+    en: Simplify with absorption.
+  porque:
+    es: Es el último paso.
+    en: It is the last step.
+pistas:
+- es: Las leyes del álgebra de Boole no hablan de `→`.
+  en: The laws of Boolean algebra say nothing about `→`.
+explicacion:
+  es: 'Los pasos son: quitar `→` y `↔`, llevar las negaciones a los átomos, quitar dobles negaciones, distribuir
+    y simplificar.'
+  en: 'The steps are: remove `→` and `↔`, push negations to the atoms, remove double negations, distribute and simplify.'

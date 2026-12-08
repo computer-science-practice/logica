@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- leyes-de-morgan
+enunciado:
+  es: Completa la última columna de la tabla de `¬(P ∧ Q) ↔ (¬P ∨ ¬Q)`. Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of `¬(P ∧ Q) ↔ (¬P ∨ ¬Q)`. The intermediate columns are already worked
+    out.
+formula: ¬(P ∧ Q) ↔ (¬P ∨ ¬Q)
+columnas: pasos
+pistas:
+- es: Un bicondicional vale V cuando sus dos lados coinciden.
+  en: A biconditional is T when its two sides match.
+explicacion:
+  es: 'Todas las filas valen V: es una de las leyes de De Morgan.'
+  en: 'Every row is T: it is one of De Morgan''s laws.'

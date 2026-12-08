@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-conjuntiva
+enunciado:
+  es: En una FNC, ¿qué conectiva une los paréntesis entre sí?
+  en: In a CNF, which connective joins the brackets together?
+opciones:
+- texto:
+    es: '`∧`'
+    en: '`∧`'
+  correcta: true
+  porque:
+    es: «Y» por fuera, «o» por dentro.
+    en: «And» outside, «or» inside.
+- texto:
+    es: '`∨`'
+    en: '`∨`'
+  porque:
+    es: '`∨` es la conectiva de dentro de cada paréntesis.'
+    en: '`∨` is the connective inside each bracket.'
+- texto:
+    es: '`→`'
+    en: '`→`'
+  porque:
+    es: Las formas normales no tienen `→`.
+    en: Normal forms have no `→`.
+- texto:
+    es: '`¬`'
+    en: '`¬`'
+  porque:
+    es: '`¬` solo aparece delante de los átomos.'
+    en: '`¬` only appears in front of atoms.'
+pistas:
+- es: 'Recuerda el nombre: forma normal *conjuntiva*.'
+  en: 'Remember the name: *conjunctive* normal form.'
+explicacion:
+  es: Una FNC es una conjunción (`∧`) de disyunciones (`∨`) de literales.
+  en: A CNF is a conjunction (`∧`) of disjunctions (`∨`) of literals.

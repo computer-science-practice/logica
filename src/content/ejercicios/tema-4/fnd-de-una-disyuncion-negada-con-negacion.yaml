@@ -1,0 +1,18 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-disyuntiva
+- leyes-de-morgan
+- doble-negacion
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: ¬(¬P ∨ Q)
+forma: fnd
+solucion: P ∧ ¬Q
+pistas:
+- es: Lleva la negación hasta los átomos con De Morgan.
+  en: Push the negation down to the atoms with De Morgan.
+explicacion:
+  es: '`¬(¬P ∨ Q) ≡ ¬¬P ∧ ¬Q ≡ P ∧ ¬Q`.'
+  en: '`¬(¬P ∨ Q) ≡ ¬¬P ∧ ¬Q ≡ P ∧ ¬Q`.'

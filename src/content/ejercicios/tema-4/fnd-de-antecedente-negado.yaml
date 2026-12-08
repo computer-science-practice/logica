@@ -1,0 +1,20 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-disyuntiva
+- implicacion
+- doble-negacion
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: ¬P → Q
+forma: fnd
+solucion: P ∨ Q
+pistas:
+- es: 'Empieza por quitar la implicación: `A → B ≡ ¬A ∨ B`.'
+  en: 'Start by removing the implication: `A → B ≡ ¬A ∨ B`.'
+- es: 'El antecedente ya tiene una negación: al negarlo otra vez aparece `¬¬P`.'
+  en: 'The antecedent already has a negation: negating it again gives `¬¬P`.'
+explicacion:
+  es: '`¬P → Q ≡ ¬¬P ∨ Q ≡ P ∨ Q`.'
+  en: '`¬P → Q ≡ ¬¬P ∨ Q ≡ P ∨ Q`.'

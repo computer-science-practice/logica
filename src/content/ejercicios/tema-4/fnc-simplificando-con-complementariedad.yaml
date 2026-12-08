@@ -1,0 +1,22 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-conjuntiva
+- complementariedad
+- distributividad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: (P ∨ Q) ∧ (P ∨ ¬Q)
+forma: fnc
+solucion: P
+pistas:
+- es: Saca `P` factor común con la distributividad al revés.
+  en: Take `P` out as a common factor with distributivity in reverse.
+- es: '`Q ∧ ¬Q` siempre es falso.'
+  en: '`Q ∧ ¬Q` is always false.'
+explicacion:
+  es: '`(P ∨ Q) ∧ (P ∨ ¬Q) ≡ P ∨ (Q ∧ ¬Q) ≡ P ∨ ⊥ ≡ P`. El enunciado de partida ya era una FNC, así que también
+    se aceptaba.'
+  en: '`(P ∨ Q) ∧ (P ∨ ¬Q) ≡ P ∨ (Q ∧ ¬Q) ≡ P ∨ ⊥ ≡ P`. The starting statement was already a CNF, so it was also
+    accepted.'

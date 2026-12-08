@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-conjuntiva
+- forma-normal-disyuntiva
+enunciado:
+  es: ¿En qué forma normal está `P ∧ Q`?
+  en: Which normal form is `P ∧ Q` in?
+opciones:
+- texto:
+    es: 'En las dos: FNC y FND.'
+    en: 'Both: CNF and DNF.'
+  correcta: true
+  porque:
+    es: Es una FNC de dos disyunciones de un literal y una FND de una sola conjunción.
+    en: It is a CNF with two one-literal disjunctions and a DNF with a single conjunction.
+- texto:
+    es: Solo en FNC.
+    en: Only CNF.
+  porque:
+    es: También es una FND con un solo término.
+    en: It is also a DNF with a single term.
+- texto:
+    es: Solo en FND.
+    en: Only DNF.
+  porque:
+    es: 'También es una FNC: cada literal cuenta como una disyunción.'
+    en: 'It is also a CNF: each literal counts as a disjunction.'
+- texto:
+    es: En ninguna.
+    en: Neither.
+  porque:
+    es: Solo tiene literales y una conectiva `∧`.
+    en: It only has literals and one `∧`.
+pistas:
+- es: Un literal solo cuenta como una disyunción (o una conjunción) de un elemento.
+  en: A single literal counts as a one-element disjunction (or conjunction).
+explicacion:
+  es: '`P ∧ Q` está en las dos formas a la vez, igual que `P ∨ ¬Q` o un literal solo.'
+  en: '`P ∧ Q` is in both forms at once, like `P ∨ ¬Q` or a single literal.'

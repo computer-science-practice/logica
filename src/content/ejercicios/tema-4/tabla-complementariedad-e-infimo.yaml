@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- complementariedad
+enunciado:
+  es: Completa la última columna de la tabla de `(P ∧ ¬P) ∨ Q`. Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of `(P ∧ ¬P) ∨ Q`. The intermediate columns are already worked out.
+formula: (P ∧ ¬P) ∨ Q
+columnas: pasos
+pistas:
+- es: '`P ∧ ¬P` vale F en todas las filas.'
+  en: '`P ∧ ¬P` is F in every row.'
+explicacion:
+  es: 'La columna final es igual que la de `Q`: `(P ∧ ¬P) ∨ Q ≡ ⊥ ∨ Q ≡ Q`, por complementariedad y la ley del ínfimo.'
+  en: 'The final column is the same as that of `Q`: `(P ∧ ¬P) ∨ Q ≡ ⊥ ∨ Q ≡ Q`, by complementarity and the bottom
+    law.'

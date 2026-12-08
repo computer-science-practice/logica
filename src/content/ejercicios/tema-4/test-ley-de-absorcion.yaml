@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algebra-de-boole
+- absorcion
+enunciado:
+  es: ¿Qué ley dice que `P ∧ (P ∨ Q) ≡ P`?
+  en: Which law says that `P ∧ (P ∨ Q) ≡ P`?
+opciones:
+- texto:
+    es: Absorción
+    en: Absorption
+  correcta: true
+  porque:
+    es: '`P` está sola y también dentro de la disyunción.'
+    en: '`P` appears on its own and also inside the disjunction.'
+- texto:
+    es: Idempotencia
+    en: Idempotence
+  porque:
+    es: La idempotencia quita repeticiones como `P ∧ P`.
+    en: Idempotence removes repetitions such as `P ∧ P`.
+- texto:
+    es: Distributividad
+    en: Distributivity
+  porque:
+    es: La distributividad reparte una operación sobre la otra; no hace desaparecer nada.
+    en: Distributivity spreads one operation over the other; it does not make anything disappear.
+- texto:
+    es: Complementariedad
+    en: Complementarity
+  porque:
+    es: La complementariedad trata `P` con `¬P`.
+    en: Complementarity deals with `P` together with `¬P`.
+pistas:
+- es: Fíjate en qué desaparece al aplicarla.
+  en: Look at what disappears when it is applied.
+explicacion:
+  es: 'Es la [[absorcion|absorción]]: si ya se exige `P`, exigir «`P` o `Q`» no añade nada.'
+  en: 'It is [[absorcion|absorption]]: if `P` is already required, requiring «`P` or `Q`» adds nothing.'

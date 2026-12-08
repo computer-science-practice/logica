@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-disyuntiva
+enunciado:
+  es: ¿Cuál de estos enunciados está en FND?
+  en: Which of these statements is in DNF?
+opciones:
+- texto:
+    es: '`(P ∧ Q) ∨ ¬R`'
+    en: '`(P ∧ Q) ∨ ¬R`'
+  correcta: true
+  porque:
+    es: Es una disyunción de conjunciones de literales.
+    en: It is a disjunction of conjunctions of literals.
+- texto:
+    es: '`(P ∨ Q) ∧ R`'
+    en: '`(P ∨ Q) ∧ R`'
+  porque:
+    es: 'La `∨` está dentro y la `∧` fuera: es una FNC.'
+    en: 'The `∨` is inside and the `∧` outside: it is a CNF.'
+- texto:
+    es: '`¬(P ∧ Q) ∨ R`'
+    en: '`¬(P ∧ Q) ∨ R`'
+  porque:
+    es: La negación no está sobre un átomo.
+    en: The negation is not on an atom.
+- texto:
+    es: '`P ↔ Q`'
+    en: '`P ↔ Q`'
+  porque:
+    es: Las formas normales no tienen `↔`.
+    en: Normal forms have no `↔`.
+pistas:
+- es: 'FND: «o» por fuera, «y» por dentro.'
+  en: 'DNF: «or» outside, «and» inside.'
+explicacion:
+  es: Una [[forma-normal-disyuntiva|FND]] es una disyunción de conjunciones de literales.
+  en: A [[forma-normal-disyuntiva|DNF]] is a disjunction of conjunctions of literals.

@@ -1,0 +1,17 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-conjuntiva
+- leyes-de-morgan
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: ¬(P ∧ Q)
+forma: fnc
+solucion: ¬P ∨ ¬Q
+pistas:
+- es: Lleva la negación hasta los átomos con De Morgan.
+  en: Push the negation down to the atoms with De Morgan.
+explicacion:
+  es: 'Por De Morgan, `¬(P ∧ Q) ≡ ¬P ∨ ¬Q`: una disyunción de literales, que es una FNC.'
+  en: 'By De Morgan, `¬(P ∧ Q) ≡ ¬P ∨ ¬Q`: a disjunction of literals, which is a CNF.'

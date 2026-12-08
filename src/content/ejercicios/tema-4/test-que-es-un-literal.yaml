@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- literal
+enunciado:
+  es: ¿Cuál de estos enunciados es un literal?
+  en: Which of these statements is a literal?
+opciones:
+- texto:
+    es: '`¬P`'
+    en: '`¬P`'
+  correcta: true
+  porque:
+    es: Es un átomo negado.
+    en: It is a negated atom.
+- texto:
+    es: '`¬¬P`'
+    en: '`¬¬P`'
+  porque:
+    es: 'Tiene dos negaciones: antes hay que quitar la doble negación.'
+    en: 'It has two negations: the double negation has to be removed first.'
+- texto:
+    es: '`P ∧ Q`'
+    en: '`P ∧ Q`'
+  porque:
+    es: Es una conjunción de dos literales, no un literal.
+    en: It is a conjunction of two literals, not a literal.
+- texto:
+    es: '`¬(P ∨ Q)`'
+    en: '`¬(P ∨ Q)`'
+  porque:
+    es: La negación no está sobre un átomo.
+    en: The negation is not on an atom.
+pistas:
+- es: Un literal es un átomo o un átomo negado.
+  en: A literal is an atom or a negated atom.
+explicacion:
+  es: 'Los [[literal|literales]] son las piezas de las formas normales: `P`, `¬P`, `Q`, `¬Q`…'
+  en: '[[literal|Literals]] are the building blocks of normal forms: `P`, `¬P`, `Q`, `¬Q`…'

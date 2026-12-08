@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algebra-de-boole
+enunciado:
+  es: ¿A qué es equivalente `P ∧ ⊤`?
+  en: What is `P ∧ ⊤` equivalent to?
+opciones:
+- texto:
+    es: '`P`'
+    en: '`P`'
+  correcta: true
+  porque:
+    es: El lado `⊤` siempre se cumple, así que todo depende de `P`.
+    en: The `⊤` side always holds, so everything depends on `P`.
+- texto:
+    es: '`⊤`'
+    en: '`⊤`'
+  porque:
+    es: Si `P` es falso, la conjunción es falsa.
+    en: If `P` is false, the conjunction is false.
+- texto:
+    es: '`⊥`'
+    en: '`⊥`'
+  porque:
+    es: Si `P` es verdadero, la conjunción es verdadera.
+    en: If `P` is true, the conjunction is true.
+- texto:
+    es: '`¬P`'
+    en: '`¬P`'
+  porque:
+    es: No aparece ninguna negación.
+    en: No negation appears.
+pistas:
+- es: '`⊤` es un enunciado siempre verdadero.'
+  en: '`⊤` is an always-true statement.'
+explicacion:
+  es: 'Ley del supremo: `A ∧ ⊤ ≡ A`.'
+  en: 'Top law: `A ∧ ⊤ ≡ A`.'

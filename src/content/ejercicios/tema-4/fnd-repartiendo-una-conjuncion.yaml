@@ -1,0 +1,19 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-disyuntiva
+- distributividad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: P ∧ (Q ∨ R)
+forma: fnd
+solucion: (P ∧ Q) ∨ (P ∧ R)
+pistas:
+- es: 'En una FND las `∨` van fuera: reparte `P ∧` sobre la disyunción.'
+  en: 'In a DNF the `∨` go outside: distribute `P ∧` over the disjunction.'
+explicacion:
+  es: Por distributividad, `P ∧ (Q ∨ R) ≡ (P ∧ Q) ∨ (P ∧ R)`. Hay que fijarse en que `P ∧ (Q ∨ R)` ya es una FNC,
+    pero no una FND.
+  en: By distributivity, `P ∧ (Q ∨ R) ≡ (P ∧ Q) ∨ (P ∧ R)`. Note that `P ∧ (Q ∨ R)` is already a CNF, but not a
+    DNF.

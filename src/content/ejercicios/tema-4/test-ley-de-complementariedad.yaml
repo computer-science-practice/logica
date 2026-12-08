@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algebra-de-boole
+- complementariedad
+enunciado:
+  es: ¿Qué ley dice que `P ∧ ¬P ≡ ⊥`?
+  en: Which law says that `P ∧ ¬P ≡ ⊥`?
+opciones:
+- texto:
+    es: Absorción
+    en: Absorption
+  porque:
+    es: No hay ninguna parte que contenga a la otra.
+    en: No part contains the other.
+- texto:
+    es: Idempotencia
+    en: Idempotence
+  porque:
+    es: '`P` y `¬P` no son el mismo enunciado.'
+    en: '`P` and `¬P` are not the same statement.'
+- texto:
+    es: Distributividad
+    en: Distributivity
+  porque:
+    es: No se reparte nada.
+    en: Nothing is distributed.
+- texto:
+    es: Complementariedad
+    en: Complementarity
+  correcta: true
+  porque:
+    es: Un enunciado y su negación no pueden ser verdaderos a la vez.
+    en: A statement and its negation cannot both be true.
+pistas:
+- es: Fíjate en qué desaparece al aplicarla.
+  en: Look at what disappears when it is applied.
+explicacion:
+  es: 'Es la [[complementariedad|complementariedad]]: `A ∧ ¬A` es siempre falso.'
+  en: 'It is [[complementariedad|complementarity]]: `A ∧ ¬A` is always false.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algebra-de-boole
+enunciado:
+  es: ¿A qué es equivalente `P ∨ ⊤`?
+  en: What is `P ∨ ⊤` equivalent to?
+opciones:
+- texto:
+    es: '`⊤`'
+    en: '`⊤`'
+  correcta: true
+  porque:
+    es: Una disyunción con un lado siempre verdadero es siempre verdadera.
+    en: A disjunction with an always-true side is always true.
+- texto:
+    es: '`P`'
+    en: '`P`'
+  porque:
+    es: Eso pasa con `P ∧ ⊤` o con `P ∨ ⊥`.
+    en: That happens with `P ∧ ⊤` or with `P ∨ ⊥`.
+- texto:
+    es: '`⊥`'
+    en: '`⊥`'
+  porque:
+    es: Si `⊤` es uno de los lados, la disyunción no puede ser falsa.
+    en: If `⊤` is one of the sides, the disjunction cannot be false.
+- texto:
+    es: '`¬P`'
+    en: '`¬P`'
+  porque:
+    es: No aparece ninguna negación.
+    en: No negation appears.
+pistas:
+- es: '`⊤` es un enunciado siempre verdadero.'
+  en: '`⊤` is an always-true statement.'
+explicacion:
+  es: 'Ley del supremo: `A ∨ ⊤ ≡ ⊤`.'
+  en: 'Top law: `A ∨ ⊤ ≡ ⊤`.'

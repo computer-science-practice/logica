@@ -1,0 +1,17 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-conjuntiva
+- distributividad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: P ∨ (Q ∧ R)
+forma: fnc
+solucion: (P ∨ Q) ∧ (P ∨ R)
+pistas:
+- es: 'En una FNC las `∧` van fuera: reparte `P ∨` sobre la conjunción.'
+  en: 'In a CNF the `∧` go outside: distribute `P ∨` over the conjunction.'
+explicacion:
+  es: Por distributividad, `P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R)`. `P ∨ (Q ∧ R)` ya era una FND, pero no una FNC.
+  en: By distributivity, `P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R)`. `P ∨ (Q ∧ R)` was already a DNF, but not a CNF.

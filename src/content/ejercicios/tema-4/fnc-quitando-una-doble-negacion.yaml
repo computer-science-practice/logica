@@ -1,0 +1,18 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-conjuntiva
+- doble-negacion
+- literal
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: ¬¬P ∧ Q
+forma: fnc
+solucion: P ∧ Q
+pistas:
+- es: '`¬¬P` no es un literal.'
+  en: '`¬¬P` is not a literal.'
+explicacion:
+  es: 'Basta con quitar la doble negación: `¬¬P ≡ P`. Queda `P ∧ Q`, una conjunción de dos literales.'
+  en: 'It is enough to remove the double negation: `¬¬P ≡ P`. We get `P ∧ Q`, a conjunction of two literals.'

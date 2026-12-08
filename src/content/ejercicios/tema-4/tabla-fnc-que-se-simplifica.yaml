@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- complementariedad
+- forma-normal-conjuntiva
+enunciado:
+  es: Completa la última columna de la tabla de `(P ∨ Q) ∧ (P ∨ ¬Q)`. Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of `(P ∨ Q) ∧ (P ∨ ¬Q)`. The intermediate columns are already worked
+    out.
+formula: (P ∨ Q) ∧ (P ∨ ¬Q)
+columnas: pasos
+pistas:
+- es: Fíjate en qué filas vale V cada disyunción.
+  en: Look at which rows make each disjunction T.
+explicacion:
+  es: 'La columna final coincide con la de `P`: esta FNC de dos disyunciones es equivalente a `P`.'
+  en: 'The final column matches that of `P`: this two-clause CNF is equivalent to `P`.'
