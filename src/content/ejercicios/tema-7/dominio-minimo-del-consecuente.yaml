@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- contraejemplo
+- dominio
+enunciado:
+  es: ¿Cuántos objetos tiene, como mínimo, el dominio de un contraejemplo de `∀x (P(x) → Q(x)), ∃x Q(x) ∴ ∃x P(x)`?
+    Responde con un número.
+  en: How many objects, at least, does the domain of a counterexample of `∀x (P(x) → Q(x)), ∃x Q(x) ∴ ∃x P(x)` have?
+    Answer with a number.
+respuestas:
+  es:
+  - '1'
+  - uno
+  en:
+  - '1'
+  - one
+pistas:
+- es: Prueba con uno.
+  en: Try one.
+explicacion:
+  es: 'Uno: un objeto con `Q` y sin `P`.'
+  en: 'One: an object with `Q` and without `P`.'

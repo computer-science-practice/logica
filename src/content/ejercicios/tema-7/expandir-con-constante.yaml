@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+- constante
+enunciado:
+  es: Con `D = {1, 2}` y `a = 2`, ¿a qué equivale `∀x A(x, a)`?
+  en: With `D = {1, 2}` and `a = 2`, what is `∀x A(x, a)` equivalent to?
+opciones:
+- texto:
+    es: '`A(1, 2) ∧ A(2, 2)`'
+    en: '`A(1, 2) ∧ A(2, 2)`'
+  correcta: true
+  porque:
+    es: Solo cambia `x`; `a` es siempre el 2.
+    en: Only `x` changes; `a` is always 2.
+- texto:
+    es: '`A(2, 1) ∧ A(2, 2)`'
+    en: '`A(2, 1) ∧ A(2, 2)`'
+  porque:
+    es: Ese es `∀x A(a, x)`.
+    en: That is `∀x A(a, x)`.
+- texto:
+    es: '`A(1, 2) ∨ A(2, 2)`'
+    en: '`A(1, 2) ∨ A(2, 2)`'
+  porque:
+    es: Eso es el existencial.
+    en: That is the existential.
+- texto:
+    es: '`A(1, 1) ∧ A(2, 2)`'
+    en: '`A(1, 1) ∧ A(2, 2)`'
+  porque:
+    es: El segundo hueco es siempre `a`.
+    en: The second slot is always `a`.
+pistas:
+- es: Las constantes no cambian al expandir.
+  en: Constants do not change when expanding.
+explicacion:
+  es: '`A(1, 2) ∧ A(2, 2)`.'
+  en: '`A(1, 2) ∧ A(2, 2)`.'

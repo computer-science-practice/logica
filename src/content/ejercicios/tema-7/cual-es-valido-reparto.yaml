@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- razonamiento-valido
+enunciado:
+  es: ¿Cuál de estos razonamientos es válido?
+  en: Which of these arguments is valid?
+opciones:
+- texto:
+    es: '`∀x (P(x) ∧ Q(x)) ∴ ∀x P(x)`'
+    en: '`∀x (P(x) ∧ Q(x)) ∴ ∀x P(x)`'
+  correcta: true
+  porque:
+    es: Si todos cumplen las dos, todos cumplen `P`.
+    en: If all satisfy both, all satisfy `P`.
+- texto:
+    es: '`∃x P(x), ∃x Q(x) ∴ ∃x (P(x) ∧ Q(x))`'
+    en: '`∃x P(x), ∃x Q(x) ∴ ∃x (P(x) ∧ Q(x))`'
+  porque:
+    es: Pueden ser objetos distintos.
+    en: They can be different objects.
+- texto:
+    es: '`∀x (P(x) ∨ Q(x)) ∴ ∀x P(x) ∨ ∀x Q(x)`'
+    en: '`∀x (P(x) ∨ Q(x)) ∴ ∀x P(x) ∨ ∀x Q(x)`'
+  porque:
+    es: Cada objeto puede cumplir una distinta.
+    en: Each object can satisfy a different one.
+- texto:
+    es: '`∃x P(x) ∴ P(a)`'
+    en: '`∃x P(x) ∴ P(a)`'
+  porque:
+    es: '`a` puede nombrar a otro objeto.'
+    en: '`a` can name another object.'
+pistas:
+- es: '`∀` se reparte sobre `∧`.'
+  en: '`∀` distributes over `∧`.'
+explicacion:
+  es: Solo el primero es válido.
+  en: Only the first is valid.

@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- contraejemplo
+- dominio
+enunciado:
+  es: ¿Cuántos objetos tiene, como mínimo, el dominio de un contraejemplo de `∀x ∃y A(x, y) ∴ ∃y ∀x A(x, y)`? Responde
+    con un número.
+  en: How many objects, at least, does the domain of a counterexample of `∀x ∃y A(x, y) ∴ ∃y ∀x A(x, y)` have? Answer
+    with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Con uno solo, las dos fórmulas son `A(1, 1)`.
+  en: With only one, both formulas are `A(1, 1)`.
+explicacion:
+  es: Dos, como en el Ejemplo 2 del tema.
+  en: Two, as in Example 2 of the topic.

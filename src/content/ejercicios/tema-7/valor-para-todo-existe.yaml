@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Qué valor tiene `∀x ∃y A(x, y)` en esta interpretación? `D = {1, 2}`; `A(1, 1)` y `A(2, 2)` son V y las demás
+    parejas de `A`, F. Responde V o F.
+  en: What is the value of `∀x ∃y A(x, y)` in this interpretation? `D = {1, 2}`; `A(1, 1)` and `A(2, 2)` are T and
+    the other pairs of `A` are F. Answer T or F.
+respuestas:
+  es:
+  - V
+  - verdadera
+  - verdadero
+  - verdad
+  en:
+  - T
+  - 'true'
+pistas:
+- es: Es `(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))`.
+  en: It is `(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))`.
+explicacion:
+  es: '`(V ∨ F) ∧ (F ∨ V)` = V.'
+  en: '`(T ∨ F) ∧ (F ∨ T)` = T.'

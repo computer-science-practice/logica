@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- interpretacion-en-predicados
+- razonamiento-valido
+enunciado:
+  es: ¿Por qué no se puede comprobar que un razonamiento con predicados es válido probando todas sus interpretaciones?
+  en: Why can the validity of an argument with predicates not be checked by trying all its interpretations?
+opciones:
+- texto:
+    es: Porque hay infinitas.
+    en: Because there are infinitely many.
+  correcta: true
+  porque:
+    es: Hay dominios de todos los tamaños.
+    en: There are domains of every size.
+- texto:
+    es: Porque las variables no tienen valor.
+    en: Because variables have no value.
+  porque:
+    es: No es el motivo.
+    en: That is not the reason.
+- texto:
+    es: Porque los predicados no son V ni F.
+    en: Because predicates are neither T nor F.
+  porque:
+    es: Con los huecos llenos sí lo son.
+    en: With their slots filled they are.
+- texto:
+    es: Sí se puede, con una tabla de verdad.
+    en: It can, with a truth table.
+  porque:
+    es: La tabla tendría infinitas filas.
+    en: The table would have infinitely many rows.
+pistas:
+- es: ¿Cuántas interpretaciones hay?
+  en: How many interpretations are there?
+explicacion:
+  es: Hay infinitas interpretaciones, así que no se pueden recorrer todas.
+  en: There are infinitely many interpretations, so they cannot all be checked.

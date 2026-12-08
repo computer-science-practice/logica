@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: Con `D = {1, 2}`, ¿a qué equivale `∃y ∀x A(x, y)`?
+  en: With `D = {1, 2}`, what is `∃y ∀x A(x, y)` equivalent to?
+opciones:
+- texto:
+    es: '`(A(1, 1) ∧ A(2, 1)) ∨ (A(1, 2) ∧ A(2, 2))`'
+    en: '`(A(1, 1) ∧ A(2, 1)) ∨ (A(1, 2) ∧ A(2, 2))`'
+  correcta: true
+  porque:
+    es: Una disyunción por `y` de conjunciones por `x`.
+    en: A disjunction over `y` of conjunctions over `x`.
+- texto:
+    es: '`(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))`'
+    en: '`(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))`'
+  porque:
+    es: Eso es `∀x ∃y A(x, y)`.
+    en: That is `∀x ∃y A(x, y)`.
+- texto:
+    es: '`(A(1, 1) ∧ A(1, 2)) ∨ (A(2, 1) ∧ A(2, 2))`'
+    en: '`(A(1, 1) ∧ A(1, 2)) ∨ (A(2, 1) ∧ A(2, 2))`'
+  porque:
+    es: 'Eso es `∃x ∀y A(x, y)`: cambia el hueco.'
+    en: 'That is `∃x ∀y A(x, y)`: the slot changes.'
+- texto:
+    es: '`A(1, 1) ∨ A(2, 2)`'
+    en: '`A(1, 1) ∨ A(2, 2)`'
+  porque:
+    es: Eso es `∃x A(x, x)`.
+    en: That is `∃x A(x, x)`.
+pistas:
+- es: 'Expande de fuera adentro: primero `y`.'
+  en: 'Expand from the outside in: `y` first.'
+explicacion:
+  es: '`∃y` da una disyunción con `y` = 1 e `y` = 2, y cada `∀x` una conjunción.'
+  en: '`∃y` gives a disjunction with `y` = 1 and `y` = 2, and each `∀x` a conjunction.'

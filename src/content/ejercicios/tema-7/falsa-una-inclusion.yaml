@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificador-universal
+enunciado:
+  es: ¿Qué hace falta para que `∀x (P(x) → Q(x))` sea falsa?
+  en: What is needed for `∀x (P(x) → Q(x))` to be false?
+opciones:
+- texto:
+    es: Un objeto que cumpla `P` y no `Q`.
+    en: An object that satisfies `P` and not `Q`.
+  correcta: true
+  porque:
+    es: Hace falsa su implicación.
+    en: It makes its implication false.
+- texto:
+    es: Un objeto que no cumpla `P`.
+    en: An object that does not satisfy `P`.
+  porque:
+    es: Con `P` falso la implicación es V.
+    en: With `P` false the implication is T.
+- texto:
+    es: Que ningún objeto cumpla `Q`.
+    en: That no object satisfies `Q`.
+  porque:
+    es: Si tampoco cumplen `P`, es V.
+    en: If they do not satisfy `P` either, it is T.
+- texto:
+    es: Que todos cumplan `Q`.
+    en: That all satisfy `Q`.
+  porque:
+    es: Entonces es V.
+    en: Then it is T.
+pistas:
+- es: ¿Cuándo es falsa una implicación?
+  en: When is an implication false?
+explicacion:
+  es: Basta un objeto con `P(x)` = V y `Q(x)` = F.
+  en: One object with `P(x)` = T and `Q(x)` = F is enough.

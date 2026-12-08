@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+- constante
+enunciado:
+  es: ¿Qué valor tiene `∃x A(x, a)` en esta interpretación? `D = {1, 2}`; `A(1, 2)` es V y las demás parejas de
+    `A`, F; `a = 1`. Responde V o F.
+  en: What is the value of `∃x A(x, a)` in this interpretation? `D = {1, 2}`; `A(1, 2)` is T and the other pairs
+    of `A` are F; `a = 1`. Answer T or F.
+respuestas:
+  es:
+  - F
+  - falsa
+  - falso
+  en:
+  - F
+  - 'false'
+pistas:
+- es: '`a` va en el segundo hueco.'
+  en: '`a` goes in the second slot.'
+explicacion:
+  es: '`A(1, 1) ∨ A(2, 1)` = `F ∨ F` = F.'
+  en: '`A(1, 1) ∨ A(2, 1)` = `F ∨ F` = F.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+- constante
+enunciado:
+  es: ¿Cuál de estas fórmulas es verdadera en esta interpretación? `D = {1, 2}`; `A(1, 2)` es V y las demás parejas
+    de `A`, F; `a = 1`; `b = 2`.
+  en: Which of these formulas is true in this interpretation? `D = {1, 2}`; `A(1, 2)` is T and the other pairs of
+    `A` are F; `a = 1`; `b = 2`.
+opciones:
+- texto:
+    es: '`A(b, a)`'
+    en: '`A(b, a)`'
+  porque:
+    es: '`A(2, 1)` = F.'
+    en: '`A(2, 1)` = F.'
+- texto:
+    es: '`∃x A(x, a)`'
+    en: '`∃x A(x, a)`'
+  porque:
+    es: '`A(1, 1)` y `A(2, 1)` son F.'
+    en: '`A(1, 1)` and `A(2, 1)` are F.'
+- texto:
+    es: '`∃x A(a, x)`'
+    en: '`∃x A(a, x)`'
+  correcta: true
+  porque:
+    es: '`A(1, 2)` = V.'
+    en: '`A(1, 2)` = T.'
+- texto:
+    es: '`∀x A(a, x)`'
+    en: '`∀x A(a, x)`'
+  porque:
+    es: '`A(1, 1)` = F.'
+    en: '`A(1, 1)` = F.'
+pistas:
+- es: Sustituye las constantes y fíjate en qué hueco va cada una.
+  en: Replace the constants and watch which slot each goes in.
+explicacion:
+  es: Solo `A(1, 2)` es V, y en ella `a` = 1 va en el primer hueco.
+  en: Only `A(1, 2)` is T, and in it `a` = 1 is in the first slot.

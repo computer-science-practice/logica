@@ -1,0 +1,38 @@
+tipo: modelo
+dificultad: media
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-universal
+- constante
+- negacion
+enunciado:
+  es: 'Construye un contraejemplo del razonamiento: una interpretación que haga verdaderas las premisas y falsa
+    la conclusión.'
+  en: 'Build a counterexample of the argument: an interpretation that makes the premises true and the conclusion
+    false.'
+premisas:
+- ∀x (P(x) → Q(x))
+- ¬Q(a)
+conclusion: ∀x ¬P(x)
+solucion:
+  dominio: 2
+  predicados:
+    P:
+    - '1'
+    Q:
+    - '1'
+  constantes:
+    a: 2
+pistas:
+- es: 'Con un solo objeto no basta: prueba con dos.'
+  en: 'One object is not enough: try two.'
+- es: El modus tollens solo dice algo de `a`.
+  en: Modus tollens only says something about `a`.
+explicacion:
+  es: 'Un contraejemplo: `D = {1, 2}`; `P(1)` = V, `P(2)` = F; `Q(1)` = V, `Q(2)` = F; `a = 2`. `a` nombra al 2,
+    que no cumple `Q` ni `P`; el 1 cumple las dos, así que la primera premisa es V y la conclusión F. Vale cualquier
+    otro contraejemplo.'
+  en: 'A counterexample: `D = {1, 2}`; `P(1)` = T, `P(2)` = F; `Q(1)` = T, `Q(2)` = F; `a = 2`. `a` names 2, which
+    satisfies neither `Q` nor `P`; object 1 satisfies both, so the first premise is T and the conclusion F. Any
+    other counterexample is also accepted.'

@@ -1,0 +1,33 @@
+tipo: modelo
+dificultad: media
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-universal
+- constante
+enunciado:
+  es: '«Ningún perro maúlla. Pluto no maúlla. Por tanto, Pluto es un perro.» Con `P(x)`: «x es un perro», `M(x)`:
+    «x maúlla» y `a`: Pluto, construye un contraejemplo.'
+  en: '«No dog meows. Pluto does not meow. Therefore, Pluto is a dog.» With `P(x)`: «x is a dog», `M(x)`: «x meows»
+    and `a`: Pluto, build a counterexample.'
+premisas:
+- ∀x (P(x) → ¬M(x))
+- ¬M(a)
+conclusion: P(a)
+solucion:
+  dominio: 1
+  predicados:
+    M: []
+    P: []
+  constantes:
+    a: 1
+pistas:
+- es: Empieza con un dominio de un solo objeto.
+  en: Start with a one-object domain.
+- es: Haz falsa primero la conclusión y luego mira qué piden las premisas.
+  en: Make the conclusion false first and then see what the premises need.
+explicacion:
+  es: 'Un contraejemplo: `D = {1}`; `M(1)` = F; `P(1)` = F; `a = 1`. Pluto no es un perro ni maúlla: la conclusión
+    es F, la segunda premisa V y la primera `F → V` = V. Vale cualquier otro contraejemplo.'
+  en: 'A counterexample: `D = {1}`; `M(1)` = F; `P(1)` = F; `a = 1`. Pluto is not a dog and does not meow: the conclusion
+    is F, the second premise T and the first `F → T` = T. Any other counterexample is also accepted.'

@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Qué valor tiene `∀x (P(x) ∨ Q(x) ∨ R(x))` en esta interpretación? `D = {1, 2, 3}`; `P(1)` = V, `P(2)` = F,
+    `P(3)` = F; `Q(1)` = F, `Q(2)` = V, `Q(3)` = F; `R(1)` = F, `R(2)` = F, `R(3)` = V. Responde V o F.
+  en: What is the value of `∀x (P(x) ∨ Q(x) ∨ R(x))` in this interpretation? `D = {1, 2, 3}`; `P(1)` = T, `P(2)`
+    = F, `P(3)` = F; `Q(1)` = F, `Q(2)` = T, `Q(3)` = F; `R(1)` = F, `R(2)` = F, `R(3)` = T. Answer T or F.
+respuestas:
+  es:
+  - V
+  - verdadera
+  - verdadero
+  - verdad
+  en:
+  - T
+  - 'true'
+pistas:
+- es: Mira cada objeto por separado.
+  en: Look at each object separately.
+explicacion:
+  es: 'El 1 cumple `P`, el 2 `Q` y el 3 `R`: todos cumplen alguna, así que es V.'
+  en: 'Object 1 satisfies `P`, 2 `Q` and 3 `R`: each satisfies one, so it is T.'

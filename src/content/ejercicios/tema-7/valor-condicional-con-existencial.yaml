@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Qué valor tiene `∀x (P(x) → ∃y A(x, y))` en esta interpretación? `D = {1, 2}`; `A(1, 2)` y `A(2, 1)` son
+    V y las demás parejas de `A`, F; `P(1)` = V, `P(2)` = F. Responde V o F.
+  en: What is the value of `∀x (P(x) → ∃y A(x, y))` in this interpretation? `D = {1, 2}`; `A(1, 2)` and `A(2, 1)`
+    are T and the other pairs of `A` are F; `P(1)` = T, `P(2)` = F. Answer T or F.
+respuestas:
+  es:
+  - V
+  - verdadera
+  - verdadero
+  - verdad
+  en:
+  - T
+  - 'true'
+pistas:
+- es: Solo importa el objeto que cumple `P`.
+  en: Only the object that satisfies `P` matters.
+explicacion:
+  es: Para el 1, `∃y A(1, y)` es V por `A(1, 2)`; para el 2, `P(2)` = F y la implicación es V. Queda V.
+  en: For 1, `∃y A(1, y)` is T because of `A(1, 2)`; for 2, `P(2)` = F and the implication is T. It is T.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- dominio
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Qué fórmula es verdadera en todas las interpretaciones de un solo objeto?
+  en: Which formula is true in every one-object interpretation?
+opciones:
+- texto:
+    es: '`∃x P(x) → ∀x P(x)`'
+    en: '`∃x P(x) → ∀x P(x)`'
+  correcta: true
+  porque:
+    es: Con un objeto es `P(1) → P(1)`.
+    en: With one object it is `P(1) → P(1)`.
+- texto:
+    es: '`∀x P(x)`'
+    en: '`∀x P(x)`'
+  porque:
+    es: Es F si `P(1)` = F.
+    en: It is F if `P(1)` = F.
+- texto:
+    es: '`∃x P(x)`'
+    en: '`∃x P(x)`'
+  porque:
+    es: Es F si `P(1)` = F.
+    en: It is F if `P(1)` = F.
+- texto:
+    es: '`∃x (P(x) ∧ ¬P(x))`'
+    en: '`∃x (P(x) ∧ ¬P(x))`'
+  porque:
+    es: Es siempre F.
+    en: It is always F.
+pistas:
+- es: Expande cada una con `D = {1}`.
+  en: Expand each with `D = {1}`.
+explicacion:
+  es: Con un objeto, `∃` y `∀` coinciden, así que queda `P(1) → P(1)`.
+  en: With one object, `∃` and `∀` coincide, so it becomes `P(1) → P(1)`.

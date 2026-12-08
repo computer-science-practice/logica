@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificador-universal
+- cuantificador-existencial
+- contraejemplo
+enunciado:
+  es: Una interpretación hace verdadera `∀x ∃y A(x, y)` y falsa `∃y ∀x A(x, y)`. ¿Qué demuestra?
+  en: An interpretation makes `∀x ∃y A(x, y)` true and `∃y ∀x A(x, y)` false. What does it prove?
+opciones:
+- texto:
+    es: Que `∀x ∃y A(x, y) ∴ ∃y ∀x A(x, y)` no es válido.
+    en: That `∀x ∃y A(x, y) ∴ ∃y ∀x A(x, y)` is not valid.
+  correcta: true
+  porque:
+    es: Es un contraejemplo.
+    en: It is a counterexample.
+- texto:
+    es: Que `∃y ∀x A(x, y) ∴ ∀x ∃y A(x, y)` no es válido.
+    en: That `∃y ∀x A(x, y) ∴ ∀x ∃y A(x, y)` is not valid.
+  porque:
+    es: Ese es válido.
+    en: That one is valid.
+- texto:
+    es: Que las dos fórmulas son equivalentes.
+    en: That both formulas are equivalent.
+  porque:
+    es: Tienen valores distintos.
+    en: They have different values.
+- texto:
+    es: Que `∀x ∃y A(x, y)` es siempre verdadera.
+    en: That `∀x ∃y A(x, y)` is always true.
+  porque:
+    es: Solo lo es en esa interpretación.
+    en: It is only true in that interpretation.
+pistas:
+- es: 'Premisa V y conclusión F: ¿cómo se llama eso?'
+  en: 'Premise T and conclusion F: what is that called?'
+explicacion:
+  es: 'Es un contraejemplo: el orden de los cuantificadores importa.'
+  en: 'It is a counterexample: the order of quantifiers matters.'

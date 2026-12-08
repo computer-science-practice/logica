@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: ¿Cuál de estas interpretaciones es un contraejemplo de `∀x ∃y A(x, y) ∴ ∃y ∀x A(x, y)`?
+  en: Which of these interpretations is a counterexample of `∀x ∃y A(x, y) ∴ ∃y ∀x A(x, y)`?
+opciones:
+- texto:
+    es: '`D = {1, 2}`; `A(1, 1)` y `A(2, 2)` son V y las demás parejas de `A`, F'
+    en: '`D = {1, 2}`; `A(1, 1)` and `A(2, 2)` are T and the other pairs of `A` are F'
+  correcta: true
+  porque:
+    es: La premisa es V y la conclusión F.
+    en: The premise is T and the conclusion F.
+- texto:
+    es: '`D = {1, 2}`; `A(1, 1)` y `A(2, 1)` son V y las demás parejas de `A`, F'
+    en: '`D = {1, 2}`; `A(1, 1)` and `A(2, 1)` are T and the other pairs of `A` are F'
+  porque:
+    es: Con `y` = 1 la conclusión es V.
+    en: With `y` = 1 the conclusion is T.
+- texto:
+    es: '`D = {1}`; `A` es V con todas las parejas'
+    en: '`D = {1}`; `A` is T for every pair'
+  porque:
+    es: La conclusión es V.
+    en: The conclusion is T.
+- texto:
+    es: '`D = {1, 2}`; `A(1, 2)` es V y las demás parejas de `A`, F'
+    en: '`D = {1, 2}`; `A(1, 2)` is T and the other pairs of `A` are F'
+  porque:
+    es: 'El 2 no está relacionado con nadie: la premisa es F.'
+    en: 'Object 2 is related to nobody: the premise is F.'
+pistas:
+- es: Comprueba primero la conclusión.
+  en: Check the conclusion first.
+explicacion:
+  es: Cada uno relacionado consigo mismo y con nadie más.
+  en: Each related to itself and to nobody else.

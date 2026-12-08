@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Cuál de estas fórmulas es falsa en esta interpretación? `D = {1, 2}`; `A(1, 1)`, `A(1, 2)` y `A(2, 2)` son
+    V y las demás parejas de `A`, F.
+  en: Which of these formulas is false in this interpretation? `D = {1, 2}`; `A(1, 1)`, `A(1, 2)` and `A(2, 2)`
+    are T and the other pairs of `A` are F.
+opciones:
+- texto:
+    es: '`∀x ∃y A(x, y)`'
+    en: '`∀x ∃y A(x, y)`'
+  porque:
+    es: Los dos tienen alguna pareja.
+    en: Both have some pair.
+- texto:
+    es: '`∃y ∀x A(x, y)`'
+    en: '`∃y ∀x A(x, y)`'
+  porque:
+    es: 'Con `y` = 2: `A(1, 2)` y `A(2, 2)`.'
+    en: 'With `y` = 2: `A(1, 2)` and `A(2, 2)`.'
+- texto:
+    es: '`∃x ∀y A(x, y)`'
+    en: '`∃x ∀y A(x, y)`'
+  porque:
+    es: 'Con `x` = 1: `A(1, 1)` y `A(1, 2)`.'
+    en: 'With `x` = 1: `A(1, 1)` and `A(1, 2)`.'
+- texto:
+    es: '`∀x ∀y A(x, y)`'
+    en: '`∀x ∀y A(x, y)`'
+  correcta: true
+  porque:
+    es: '`A(2, 1)` = F.'
+    en: '`A(2, 1)` = F.'
+pistas:
+- es: Busca la pareja que es F.
+  en: Look for the pair that is F.
+explicacion:
+  es: Solo falta `A(2, 1)`, y eso basta para hacer falsa `∀x ∀y A(x, y)`.
+  en: Only `A(2, 1)` is missing, and that is enough to make `∀x ∀y A(x, y)` false.

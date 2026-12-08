@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Cuál de estas fórmulas es verdadera en esta interpretación? `D = {1, 2, 3}`; `P(1)` = V, `P(2)` = F, `P(3)`
+    = F; `Q(1)` = V, `Q(2)` = V, `Q(3)` = F.
+  en: Which of these formulas is true in this interpretation? `D = {1, 2, 3}`; `P(1)` = T, `P(2)` = F, `P(3)` =
+    F; `Q(1)` = T, `Q(2)` = T, `Q(3)` = F.
+opciones:
+- texto:
+    es: '`∀x (P(x) → Q(x))`'
+    en: '`∀x (P(x) → Q(x))`'
+  correcta: true
+  porque:
+    es: El único que cumple `P` cumple `Q`.
+    en: The only one that satisfies `P` satisfies `Q`.
+- texto:
+    es: '`∀x (Q(x) → P(x))`'
+    en: '`∀x (Q(x) → P(x))`'
+  porque:
+    es: El 2 cumple `Q` y no `P`.
+    en: Object 2 satisfies `Q` and not `P`.
+- texto:
+    es: '`∃x (Q(x) ∧ ¬Q(x))`'
+    en: '`∃x (Q(x) ∧ ¬Q(x))`'
+  porque:
+    es: Es siempre falsa.
+    en: It is always false.
+- texto:
+    es: '`∀x Q(x)`'
+    en: '`∀x Q(x)`'
+  porque:
+    es: El 3 no cumple `Q`.
+    en: Object 3 does not satisfy `Q`.
+pistas:
+- es: Mira qué objetos cumplen cada predicado.
+  en: Look at which objects satisfy each predicate.
+explicacion:
+  es: Los que cumplen `P` son una parte de los que cumplen `Q`.
+  en: Those that satisfy `P` are a part of those that satisfy `Q`.

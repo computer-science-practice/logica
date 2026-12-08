@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: Con `D = {1, 2}`, ¿a qué equivale `∀x ∃y A(x, y)`?
+  en: With `D = {1, 2}`, what is `∀x ∃y A(x, y)` equivalent to?
+opciones:
+- texto:
+    es: '`(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))`'
+    en: '`(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))`'
+  correcta: true
+  porque:
+    es: Una conjunción por `x` de disyunciones por `y`.
+    en: A conjunction over `x` of disjunctions over `y`.
+- texto:
+    es: '`(A(1, 1) ∧ A(2, 1)) ∨ (A(1, 2) ∧ A(2, 2))`'
+    en: '`(A(1, 1) ∧ A(2, 1)) ∨ (A(1, 2) ∧ A(2, 2))`'
+  porque:
+    es: Eso es `∃y ∀x A(x, y)`.
+    en: That is `∃y ∀x A(x, y)`.
+- texto:
+    es: '`(A(1, 1) ∨ A(1, 2)) ∨ (A(2, 1) ∨ A(2, 2))`'
+    en: '`(A(1, 1) ∨ A(1, 2)) ∨ (A(2, 1) ∨ A(2, 2))`'
+  porque:
+    es: Eso es `∃x ∃y A(x, y)`.
+    en: That is `∃x ∃y A(x, y)`.
+- texto:
+    es: '`A(1, 1) ∧ A(2, 2)`'
+    en: '`A(1, 1) ∧ A(2, 2)`'
+  porque:
+    es: Eso es `∀x A(x, x)`.
+    en: That is `∀x A(x, x)`.
+pistas:
+- es: Expande de fuera adentro.
+  en: Expand from the outside in.
+explicacion:
+  es: '`∀x` da una conjunción con `x` = 1 y `x` = 2, y cada `∃y` una disyunción.'
+  en: '`∀x` gives a conjunction with `x` = 1 and `x` = 2, and each `∃y` a disjunction.'

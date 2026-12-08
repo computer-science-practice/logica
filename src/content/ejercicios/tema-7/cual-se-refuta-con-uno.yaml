@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- contraejemplo
+- dominio
+enunciado:
+  es: ¿Cuál de estos razonamientos tiene un contraejemplo con un solo objeto?
+  en: Which of these arguments has a counterexample with a single object?
+opciones:
+- texto:
+    es: '`∀x (P(x) → Q(x)), ∃x Q(x) ∴ ∃x P(x)`'
+    en: '`∀x (P(x) → Q(x)), ∃x Q(x) ∴ ∃x P(x)`'
+  correcta: true
+  porque:
+    es: Un objeto con `Q` y sin `P`.
+    en: An object with `Q` and without `P`.
+- texto:
+    es: '`∃x P(x) ∴ ∀x P(x)`'
+    en: '`∃x P(x) ∴ ∀x P(x)`'
+  porque:
+    es: Con un objeto, premisa y conclusión dicen lo mismo.
+    en: With one object, premise and conclusion say the same.
+- texto:
+    es: '`P(a) ∴ ∀x P(x)`'
+    en: '`P(a) ∴ ∀x P(x)`'
+  porque:
+    es: Con un objeto, `a` lo nombra y dicen lo mismo.
+    en: With one object, `a` names it and they say the same.
+- texto:
+    es: '`∃x P(x), ∃x Q(x) ∴ ∃x (P(x) ∧ Q(x))`'
+    en: '`∃x P(x), ∃x Q(x) ∴ ∃x (P(x) ∧ Q(x))`'
+  porque:
+    es: Hacen falta dos objetos.
+    en: Two objects are needed.
+pistas:
+- es: Con un objeto, `∀` y `∃` dicen lo mismo.
+  en: With one object, `∀` and `∃` say the same.
+explicacion:
+  es: Los otros tres necesitan al menos dos objetos.
+  en: The other three need at least two objects.

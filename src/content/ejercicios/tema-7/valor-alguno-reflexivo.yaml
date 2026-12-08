@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Qué valor tiene `∃x A(x, x)` en esta interpretación? `D = {1, 2}`; `A(1, 2)` y `A(2, 1)` son V y las demás
+    parejas de `A`, F. Responde V o F.
+  en: What is the value of `∃x A(x, x)` in this interpretation? `D = {1, 2}`; `A(1, 2)` and `A(2, 1)` are T and
+    the other pairs of `A` are F. Answer T or F.
+respuestas:
+  es:
+  - F
+  - falsa
+  - falso
+  en:
+  - F
+  - 'false'
+pistas:
+- es: Es `A(1, 1) ∨ A(2, 2)`.
+  en: It is `A(1, 1) ∨ A(2, 2)`.
+explicacion:
+  es: '`F ∨ F` = F.'
+  en: '`F ∨ F` = F.'

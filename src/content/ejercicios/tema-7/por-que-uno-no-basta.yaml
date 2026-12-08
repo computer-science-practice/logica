@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- dominio
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Por qué `∃x P(x) ∴ ∀x P(x)` no tiene contraejemplo con un solo objeto?
+  en: Why does `∃x P(x) ∴ ∀x P(x)` have no counterexample with a single object?
+opciones:
+- texto:
+    es: Porque con un objeto las dos fórmulas son `P(1)`.
+    en: Because with one object both formulas are `P(1)`.
+  correcta: true
+  porque:
+    es: Conjunción y disyunción de un solo término.
+    en: Conjunction and disjunction of a single term.
+- texto:
+    es: Porque el razonamiento es válido.
+    en: Because the argument is valid.
+  porque:
+    es: Con dos objetos sí tiene contraejemplo.
+    en: With two objects it does have a counterexample.
+- texto:
+    es: Porque `P` no puede ser F.
+    en: Because `P` cannot be F.
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: Porque hace falta una constante.
+    en: Because a constant is needed.
+  porque:
+    es: No hay constantes en el razonamiento.
+    en: There are no constants in the argument.
+pistas:
+- es: Expande las dos fórmulas con `D = {1}`.
+  en: Expand both formulas with `D = {1}`.
+explicacion:
+  es: Con `D = {1}`, `∀x P(x)` y `∃x P(x)` son las dos `P(1)`.
+  en: With `D = {1}`, `∀x P(x)` and `∃x P(x)` are both `P(1)`.

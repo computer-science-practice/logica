@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- razonamiento-valido
+enunciado:
+  es: ¿Cuál de estos razonamientos es válido?
+  en: Which of these arguments is valid?
+opciones:
+- texto:
+    es: '`∀x P(x) ∴ ∃x P(x)`'
+    en: '`∀x P(x) ∴ ∃x P(x)`'
+  correcta: true
+  porque:
+    es: 'El dominio no está vacío: si todos cumplen `P`, alguno la cumple.'
+    en: 'The domain is not empty: if all satisfy `P`, some do.'
+- texto:
+    es: '`∃x P(x) ∴ ∀x P(x)`'
+    en: '`∃x P(x) ∴ ∀x P(x)`'
+  porque:
+    es: Tiene contraejemplo con dos objetos.
+    en: It has a counterexample with two objects.
+- texto:
+    es: '`∃x P(x) ∴ P(a)`'
+    en: '`∃x P(x) ∴ P(a)`'
+  porque:
+    es: '`a` puede nombrar a otro objeto.'
+    en: '`a` can name another object.'
+- texto:
+    es: '`P(a) ∴ ∀x P(x)`'
+    en: '`P(a) ∴ ∀x P(x)`'
+  porque:
+    es: Otro objeto puede no cumplir `P`.
+    en: Another object may not satisfy `P`.
+pistas:
+- es: Busca un contraejemplo de cada uno.
+  en: Look for a counterexample of each.
+explicacion:
+  es: Los tres incorrectos tienen contraejemplo con dos objetos.
+  en: The three wrong ones have a two-object counterexample.

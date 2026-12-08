@@ -1,0 +1,42 @@
+tipo: modelo
+dificultad: media
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: '«Todos los estudiantes admiran a algún profesor. Por tanto, hay un profesor al que admiran todos los estudiantes.»
+    Con `E(x)`: «x es estudiante», `P(x)`: «x es profesor» y `A(x, y)`: «x admira a y», construye un contraejemplo.'
+  en: '«Every student admires some teacher. Therefore, there is a teacher whom every student admires.» With `E(x)`:
+    «x is a student», `P(x)`: «x is a teacher» and `A(x, y)`: «x admires y», build a counterexample.'
+premisas:
+- ∀x (E(x) → ∃y (P(y) ∧ A(x, y)))
+conclusion: ∃y (P(y) ∧ ∀x (E(x) → A(x, y)))
+solucion:
+  dominio: 2
+  predicados:
+    A:
+    - 1,1
+    - 2,2
+    E:
+    - '1'
+    - '2'
+    P:
+    - '1'
+    - '2'
+  constantes: {}
+pistas:
+- es: Piensa en dos estudiantes que admiran a profesores distintos.
+  en: Think of two students who admire different teachers.
+explicacion:
+  es: 'Un contraejemplo: `D = {1, 2}`; `A(1, 1)` y `A(2, 2)` son V y las demás parejas de `A`, F; `E(1)` = V, `E(2)`
+    = V; `P(1)` = V, `P(2)` = V. Los dos son estudiantes y profesores, y cada uno se admira solo a sí mismo: cada
+    estudiante admira a algún profesor, pero ningún profesor es admirado por los dos. Hay otro más sencillo: un
+    solo objeto que no es estudiante ni profesor, porque entonces la premisa no exige nada y la conclusión pide
+    un profesor que no hay. Vale cualquier otro contraejemplo.'
+  en: 'A counterexample: `D = {1, 2}`; `A(1, 1)` and `A(2, 2)` are T and the other pairs of `A` are F; `E(1)` =
+    T, `E(2)` = T; `P(1)` = T, `P(2)` = T. Both are students and teachers, and each admires only themselves: every
+    student admires some teacher, but no teacher is admired by both. There is a simpler one: a single object that
+    is neither a student nor a teacher, since then the premise demands nothing and the conclusion asks for a teacher
+    that does not exist. Any other counterexample is also accepted.'

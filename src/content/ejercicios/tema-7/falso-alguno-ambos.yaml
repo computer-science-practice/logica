@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificador-existencial
+enunciado:
+  es: ¿Qué hace falta para que `∃x (P(x) ∧ Q(x))` sea falsa?
+  en: What is needed for `∃x (P(x) ∧ Q(x))` to be false?
+opciones:
+- texto:
+    es: Que ningún objeto cumpla `P` y `Q` a la vez.
+    en: That no object satisfies `P` and `Q` at once.
+  correcta: true
+  porque:
+    es: Todos los términos de la disyunción F.
+    en: All terms of the disjunction F.
+- texto:
+    es: Que algún objeto no cumpla `P`.
+    en: That some object does not satisfy `P`.
+  porque:
+    es: Otro podría cumplir las dos.
+    en: Another could satisfy both.
+- texto:
+    es: Que ningún objeto cumpla `P` ni `Q`.
+    en: That no object satisfies `P` or `Q`.
+  porque:
+    es: Basta con menos.
+    en: Less is enough.
+- texto:
+    es: Que todos cumplan `P`.
+    en: That all satisfy `P`.
+  porque:
+    es: No basta.
+    en: It is not enough.
+pistas:
+- es: Es una disyunción de `P(i) ∧ Q(i)`.
+  en: It is a disjunction of `P(i) ∧ Q(i)`.
+explicacion:
+  es: Cada objeto tiene que fallar en `P` o en `Q`.
+  en: Each object must fail on `P` or on `Q`.

@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: Con `D = {1, 2}`, ¿cuántos términos `A(…, …)` aparecen al expandir `∀x ∃y A(x, y)`? Responde con un número.
+  en: With `D = {1, 2}`, how many `A(…, …)` terms appear when expanding `∀x ∃y A(x, y)`? Answer with a number.
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: Dos conjuntos de dos.
+  en: Two sets of two.
+explicacion:
+  es: '2 × 2 = 4: `(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))`.'
+  en: '2 × 2 = 4: `(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))`.'

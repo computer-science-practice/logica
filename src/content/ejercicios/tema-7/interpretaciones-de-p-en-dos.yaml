@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- interpretacion-en-predicados
+enunciado:
+  es: Con `D = {1, 2}`, ¿de cuántas formas distintas se puede interpretar un predicado `P(x)`? Responde con un número.
+  en: With `D = {1, 2}`, in how many different ways can a predicate `P(x)` be interpreted? Answer with a number.
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: Dos valores, cada uno V o F.
+  en: Two values, each T or F.
+explicacion:
+  es: '2 × 2 = 4: `P(1)` y `P(2)` pueden ser V o F cada uno.'
+  en: '2 × 2 = 4: `P(1)` and `P(2)` can each be T or F.'

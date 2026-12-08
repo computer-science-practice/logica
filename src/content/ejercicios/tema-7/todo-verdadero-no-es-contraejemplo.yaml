@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- contraejemplo
+enunciado:
+  es: Una interpretación hace verdaderas las premisas y también la conclusión de un razonamiento. ¿Qué sabes de
+    él?
+  en: An interpretation makes the premises and also the conclusion of an argument true. What do you know about it?
+opciones:
+- texto:
+    es: 'Nada: esa interpretación no es un contraejemplo, pero puede haber otra que sí.'
+    en: 'Nothing: that interpretation is not a counterexample, but another may be.'
+  correcta: true
+  porque:
+    es: Una interpretación no decide la validez.
+    en: One interpretation does not settle validity.
+- texto:
+    es: Que es válido.
+    en: That it is valid.
+  porque:
+    es: Habría que mirar todas.
+    en: All of them would need checking.
+- texto:
+    es: Que no es válido.
+    en: That it is not valid.
+  porque:
+    es: No es un contraejemplo.
+    en: It is not a counterexample.
+- texto:
+    es: Que la conclusión es una tautología.
+    en: That the conclusion is a tautology.
+  porque:
+    es: No se sigue.
+    en: It does not follow.
+pistas:
+- es: Un contraejemplo necesita la conclusión F.
+  en: A counterexample needs the conclusion F.
+explicacion:
+  es: 'Solo un contraejemplo da información segura: que no es válido.'
+  en: 'Only a counterexample gives sure information: that it is not valid.'

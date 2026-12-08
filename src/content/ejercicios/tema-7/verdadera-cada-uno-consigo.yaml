@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Cuál de estas fórmulas es verdadera en esta interpretación? `D = {1, 2}`; `A(1, 1)` y `A(2, 2)` son V y las
+    demás parejas de `A`, F.
+  en: Which of these formulas is true in this interpretation? `D = {1, 2}`; `A(1, 1)` and `A(2, 2)` are T and the
+    other pairs of `A` are F.
+opciones:
+- texto:
+    es: '`∀x ∃y A(x, y)`'
+    en: '`∀x ∃y A(x, y)`'
+  correcta: true
+  porque:
+    es: Cada uno está relacionado consigo mismo.
+    en: Each one is related to itself.
+- texto:
+    es: '`∃y ∀x A(x, y)`'
+    en: '`∃y ∀x A(x, y)`'
+  porque:
+    es: Nadie está relacionado con los dos.
+    en: Nobody is related to both.
+- texto:
+    es: '`∀x ∀y A(x, y)`'
+    en: '`∀x ∀y A(x, y)`'
+  porque:
+    es: '`A(1, 2)` = F.'
+    en: '`A(1, 2)` = F.'
+- texto:
+    es: '`∃x ¬A(x, x)`'
+    en: '`∃x ¬A(x, x)`'
+  porque:
+    es: '`A(1, 1)` y `A(2, 2)` son V.'
+    en: '`A(1, 1)` and `A(2, 2)` are T.'
+pistas:
+- es: Expande primero el cuantificador de fuera.
+  en: Expand the outer quantifier first.
+explicacion:
+  es: Es la interpretación del Ejemplo 2 del tema.
+  en: It is the interpretation from Example 2 of the topic.
