@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- bicondicional
+- forma-normal-disyuntiva
+enunciado:
+  es: ¿Cuál de estas es una FND de `¬(P ↔ Q)`?
+  en: Which of these is a DNF of `¬(P ↔ Q)`?
+opciones:
+- texto:
+    es: '`(P ∧ ¬Q) ∨ (¬P ∧ Q)`'
+    en: '`(P ∧ ¬Q) ∨ (¬P ∧ Q)`'
+  correcta: true
+  porque:
+    es: Describe los dos casos en que `P` y `Q` son distintos.
+    en: It describes the two cases where `P` and `Q` differ.
+- texto:
+    es: '`(P ∧ Q) ∨ (¬P ∧ ¬Q)`'
+    en: '`(P ∧ Q) ∨ (¬P ∧ ¬Q)`'
+  porque:
+    es: Esa es la FND de `P ↔ Q`.
+    en: That is the DNF of `P ↔ Q`.
+- texto:
+    es: '`¬P ↔ ¬Q`'
+    en: '`¬P ↔ ¬Q`'
+  porque:
+    es: No es una forma normal, y además equivale a `P ↔ Q`.
+    en: It is not a normal form, and it is equivalent to `P ↔ Q`.
+- texto:
+    es: '`(P ∨ Q) ∧ (¬P ∨ ¬Q)`'
+    en: '`(P ∨ Q) ∧ (¬P ∨ ¬Q)`'
+  porque:
+    es: Es equivalente, pero es una FNC, no una FND.
+    en: It is equivalent, but it is a CNF, not a DNF.
+pistas:
+- es: ¿En qué filas es falso un bicondicional?
+  en: In which rows is a biconditional false?
+explicacion:
+  es: '`¬(P ↔ Q)` es verdadero cuando `P` y `Q` tienen valores distintos: `(P ∧ ¬Q) ∨ (¬P ∧ Q)`.'
+  en: '`¬(P ↔ Q)` is true when `P` and `Q` have different values: `(P ∧ ¬Q) ∨ (¬P ∧ Q)`.'

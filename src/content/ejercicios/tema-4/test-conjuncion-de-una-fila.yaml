@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-disyuntiva
+- tabla-de-verdad
+enunciado:
+  es: Al sacar la FND de una tabla, ¿qué conjunción describe la fila `P` = F, `Q` = V, `R` = F?
+  en: When reading a DNF off a table, which conjunction describes the row `P` = F, `Q` = T, `R` = F?
+opciones:
+- texto:
+    es: '`¬P ∧ Q ∧ ¬R`'
+    en: '`¬P ∧ Q ∧ ¬R`'
+  correcta: true
+  porque:
+    es: El átomo si vale V y su negación si vale F.
+    en: The atom if it is T and its negation if it is F.
+- texto:
+    es: '`P ∧ ¬Q ∧ R`'
+    en: '`P ∧ ¬Q ∧ R`'
+  porque:
+    es: Está al revés.
+    en: It is the other way round.
+- texto:
+    es: '`¬P ∨ Q ∨ ¬R`'
+    en: '`¬P ∨ Q ∨ ¬R`'
+  porque:
+    es: Una fila se describe con una conjunción, no con una disyunción.
+    en: A row is described with a conjunction, not a disjunction.
+- texto:
+    es: '`Q`'
+    en: '`Q`'
+  porque:
+    es: También sería verdadera en otras filas.
+    en: It would also be true in other rows.
+pistas:
+- es: La conjunción tiene que ser verdadera exactamente en esa fila.
+  en: The conjunction must be true exactly in that row.
+explicacion:
+  es: '`¬P ∧ Q ∧ ¬R` solo es verdadera cuando `P` es F, `Q` es V y `R` es F.'
+  en: '`¬P ∧ Q ∧ ¬R` is only true when `P` is F, `Q` is T and `R` is F.'

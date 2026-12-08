@@ -1,0 +1,25 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-disyuntiva
+- bicondicional
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: P ↔ Q
+forma: fnd
+solucion: (P ∧ Q) ∨ (¬P ∧ ¬Q)
+pistas:
+- es: Escribe el bicondicional como dos implicaciones.
+  en: Write the biconditional as two implications.
+- es: Para la FND, reparte `∧` sobre `∨`.
+  en: For the DNF, distribute `∧` over `∨`.
+- es: Las conjunciones con un literal y su negación valen `⊥` y se pueden quitar.
+  en: Conjunctions with a literal and its negation are `⊥` and can be dropped.
+explicacion:
+  es: 'Desde `(¬P ∨ Q) ∧ (¬Q ∨ P)`, al distribuir salen `(¬P ∧ ¬Q) ∨ (¬P ∧ P) ∨ (Q ∧ ¬Q) ∨ (Q ∧ P)`. Las dos del
+    medio son `⊥`, y queda `(P ∧ Q) ∨ (¬P ∧ ¬Q)`: «los dos verdaderos o los dos falsos».'
+  en: 'From `(¬P ∨ Q) ∧ (¬Q ∨ P)`, distributing gives `(¬P ∧ ¬Q) ∨ (¬P ∧ P) ∨ (Q ∧ ¬Q) ∨ (Q ∧ P)`. The middle two
+    are `⊥`, leaving `(P ∧ Q) ∨ (¬P ∧ ¬Q)`: «both true or both false».'

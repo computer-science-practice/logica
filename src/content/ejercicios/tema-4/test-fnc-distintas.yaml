@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-conjuntiva
+- enunciados-equivalentes
+enunciado:
+  es: Pasas dos enunciados a FNC y obtienes dos FNC distintas. ¿Qué puedes concluir?
+  en: You turn two statements into CNF and get two different CNFs. What can you conclude?
+opciones:
+- texto:
+    es: 'Nada: pueden ser equivalentes o no.'
+    en: 'Nothing: they may or may not be equivalent.'
+  correcta: true
+  porque:
+    es: Una FNC se puede simplificar más o menos, así que dos FNC distintas pueden ser equivalentes.
+    en: A CNF can be simplified more or less, so two different CNFs can be equivalent.
+- texto:
+    es: Que no son equivalentes.
+    en: That they are not equivalent.
+  porque:
+    es: '`(P ∨ Q) ∧ (P ∨ ¬Q)` y `P` son FNC distintas y equivalentes.'
+    en: '`(P ∨ Q) ∧ (P ∨ ¬Q)` and `P` are different but equivalent CNFs.'
+- texto:
+    es: Que son equivalentes.
+    en: That they are equivalent.
+  porque:
+    es: Eso solo se puede concluir si las FNC coinciden.
+    en: That can only be concluded if the CNFs match.
+- texto:
+    es: Que uno de los dos es una tautología.
+    en: That one of them is a tautology.
+  porque:
+    es: No hay ninguna relación.
+    en: There is no such relation.
+pistas:
+- es: Piensa en `(P ∨ Q) ∧ (P ∨ ¬Q)` y en `P`.
+  en: Think of `(P ∨ Q) ∧ (P ∨ ¬Q)` and `P`.
+explicacion:
+  es: Si las FNC coinciden, los enunciados son equivalentes; si no coinciden, no se puede concluir nada sin simplificar
+    más o comparar las tablas.
+  en: If the CNFs match, the statements are equivalent; if they do not, nothing can be concluded without simplifying
+    further or comparing the tables.

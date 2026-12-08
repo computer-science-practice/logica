@@ -1,0 +1,26 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-conjuntiva
+- implicacion
+- leyes-de-morgan
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: (P ∨ Q) → (P ∧ Q)
+forma: fnc
+solucion: (¬P ∨ Q) ∧ (¬Q ∨ P)
+pistas:
+- es: 'Empieza por quitar las implicaciones: `A → B ≡ ¬A ∨ B`.'
+  en: 'Start by removing the implications: `A → B ≡ ¬A ∨ B`.'
+- es: Para la FNC, reparte `∨` sobre `∧`.
+  en: For the CNF, distribute `∨` over `∧`.
+- es: Quita las disyunciones que contienen un literal y su negación.
+  en: Drop the disjunctions containing a literal and its negation.
+explicacion:
+  es: '`(¬P ∧ ¬Q) ∨ (P ∧ Q)` da al distribuir `(¬P ∨ P) ∧ (¬P ∨ Q) ∧ (¬Q ∨ P) ∧ (¬Q ∨ Q)`. La primera y la última
+    son `⊤`, y queda `(¬P ∨ Q) ∧ (¬Q ∨ P)`, que es `P ↔ Q`.'
+  en: Distributing `(¬P ∧ ¬Q) ∨ (P ∧ Q)` gives `(¬P ∨ P) ∧ (¬P ∨ Q) ∧ (¬Q ∨ P) ∧ (¬Q ∨ Q)`. The first and last are
+    `⊤`, leaving `(¬P ∨ Q) ∧ (¬Q ∨ P)`, which is `P ↔ Q`.

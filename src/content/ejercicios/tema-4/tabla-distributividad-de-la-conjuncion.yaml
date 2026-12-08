@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- distributividad
+enunciado:
+  es: Completa la última columna de la tabla de `(P ∧ (Q ∨ R)) ↔ ((P ∧ Q) ∨ (P ∧ R))`. Las columnas intermedias
+    ya están calculadas.
+  en: Complete the last column of the table of `(P ∧ (Q ∨ R)) ↔ ((P ∧ Q) ∨ (P ∧ R))`. The intermediate columns are
+    already worked out.
+formula: (P ∧ (Q ∨ R)) ↔ ((P ∧ Q) ∨ (P ∧ R))
+columnas: pasos
+pistas:
+- es: Un bicondicional vale V cuando sus dos lados coinciden.
+  en: A biconditional is T when its two sides match.
+explicacion:
+  es: 'Las ocho filas valen V: es la distributividad de `∧` sobre `∨`, la que se usa para llegar a la FND.'
+  en: 'All eight rows are T: this is the distributivity of `∧` over `∨`, the one used to reach DNF.'

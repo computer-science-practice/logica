@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- algebra-de-boole
+enunciado:
+  es: ¿Cuál es la otra versión de la ley `A ∧ ⊥ ≡ ⊥`?
+  en: What is the other version of the law `A ∧ ⊥ ≡ ⊥`?
+opciones:
+- texto:
+    es: '`A ∨ ⊤ ≡ ⊤`'
+    en: '`A ∨ ⊤ ≡ ⊤`'
+  correcta: true
+  porque:
+    es: Se cambia `∧` por `∨` y `⊥` por `⊤`.
+    en: '`∧` becomes `∨` and `⊥` becomes `⊤`.'
+- texto:
+    es: '`A ∨ ⊥ ≡ ⊥`'
+    en: '`A ∨ ⊥ ≡ ⊥`'
+  porque:
+    es: 'No es cierta: `A ∨ ⊥ ≡ A`.'
+    en: 'It is not true: `A ∨ ⊥ ≡ A`.'
+- texto:
+    es: '`A ∧ ⊤ ≡ ⊤`'
+    en: '`A ∧ ⊤ ≡ ⊤`'
+  porque:
+    es: 'No es cierta: `A ∧ ⊤ ≡ A`.'
+    en: 'It is not true: `A ∧ ⊤ ≡ A`.'
+- texto:
+    es: '`A ∨ ⊥ ≡ A`'
+    en: '`A ∨ ⊥ ≡ A`'
+  porque:
+    es: Es cierta, pero es la otra versión de `A ∧ ⊤ ≡ A`.
+    en: It is true, but it is the other version of `A ∧ ⊤ ≡ A`.
+pistas:
+- es: Las dos versiones de cada ley se obtienen cambiando `∧` por `∨` y `⊤` por `⊥`.
+  en: The two versions of each law are obtained by swapping `∧` with `∨` and `⊤` with `⊥`.
+explicacion:
+  es: Cambiando `∧` por `∨` y `⊥` por `⊤` en `A ∧ ⊥ ≡ ⊥` sale `A ∨ ⊤ ≡ ⊤`.
+  en: Swapping `∧` with `∨` and `⊥` with `⊤` in `A ∧ ⊥ ≡ ⊥` gives `A ∨ ⊤ ≡ ⊤`.

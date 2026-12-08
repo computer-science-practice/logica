@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- tautologia
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuál de estas FNC es una tautología?
+  en: Which of these CNFs is a tautology?
+opciones:
+- texto:
+    es: '`(P ∨ ¬P ∨ Q) ∧ (¬Q ∨ R ∨ Q)`'
+    en: '`(P ∨ ¬P ∨ Q) ∧ (¬Q ∨ R ∨ Q)`'
+  correcta: true
+  porque:
+    es: Cada disyunción contiene un literal y su negación.
+    en: Each disjunction contains a literal and its negation.
+- texto:
+    es: '`(P ∨ Q) ∧ (¬P ∨ ¬Q)`'
+    en: '`(P ∨ Q) ∧ (¬P ∨ ¬Q)`'
+  porque:
+    es: Con `P` y `Q` verdaderos, la segunda disyunción es falsa.
+    en: With `P` and `Q` true, the second disjunction is false.
+- texto:
+    es: '`(P ∨ ¬Q) ∧ (Q ∨ R)`'
+    en: '`(P ∨ ¬Q) ∧ (Q ∨ R)`'
+  porque:
+    es: Con `P`, `Q` y `R` falsos, la segunda es falsa.
+    en: With `P`, `Q` and `R` false, the second is false.
+- texto:
+    es: '`(P ∨ ¬P) ∧ Q`'
+    en: '`(P ∨ ¬P) ∧ Q`'
+  porque:
+    es: '`Q` puede ser falso.'
+    en: '`Q` can be false.'
+pistas:
+- es: Una FNC es tautología si **cada** disyunción contiene un literal y su negación.
+  en: A CNF is a tautology if **every** disjunction contains a literal and its negation.
+explicacion:
+  es: Para que la conjunción sea siempre verdadera, cada disyunción tiene que serlo, y eso solo pasa si contiene
+    un literal y su negación.
+  en: For the conjunction to be always true, every disjunction has to be, and that only happens if it contains a
+    literal and its negation.

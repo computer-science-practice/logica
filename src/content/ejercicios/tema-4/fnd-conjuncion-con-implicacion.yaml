@@ -1,0 +1,20 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-disyuntiva
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: P ∧ (¬P ∨ Q)
+forma: fnd
+solucion: P ∧ Q
+pistas:
+- es: Para la FND, reparte `∧` sobre `∨`.
+  en: For the DNF, distribute `∧` over `∨`.
+explicacion:
+  es: '`P ∧ (¬P ∨ Q) ≡ (P ∧ ¬P) ∨ (P ∧ Q) ≡ ⊥ ∨ (P ∧ Q) ≡ P ∧ Q`. Es el modus ponens: `P` y `P → Q` juntos equivalen
+    a `P ∧ Q`.'
+  en: '`P ∧ (¬P ∨ Q) ≡ (P ∧ ¬P) ∨ (P ∧ Q) ≡ ⊥ ∨ (P ∧ Q) ≡ P ∧ Q`. It is modus ponens: `P` and `P → Q` together are
+    equivalent to `P ∧ Q`.'

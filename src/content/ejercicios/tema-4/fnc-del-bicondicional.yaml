@@ -1,0 +1,17 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-conjuntiva
+- bicondicional
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: P ↔ Q
+forma: fnc
+solucion: (¬P ∨ Q) ∧ (¬Q ∨ P)
+pistas:
+- es: Escribe el bicondicional como dos implicaciones.
+  en: Write the biconditional as two implications.
+explicacion:
+  es: '`P ↔ Q ≡ (P → Q) ∧ (Q → P) ≡ (¬P ∨ Q) ∧ (¬Q ∨ P)`. Ya es una conjunción de disyunciones de literales.'
+  en: '`P ↔ Q ≡ (P → Q) ∧ (Q → P) ≡ (¬P ∨ Q) ∧ (¬Q ∨ P)`. It is already a conjunction of disjunctions of literals.'

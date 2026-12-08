@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- enunciados-equivalentes
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Qué pareja de enunciados tiene la misma FNC?
+  en: Which pair of statements has the same CNF?
+opciones:
+- texto:
+    es: '`(P → Q) ∧ (P → R)` y `P → (Q ∧ R)`'
+    en: '`(P → Q) ∧ (P → R)` and `P → (Q ∧ R)`'
+  correcta: true
+  porque:
+    es: Las dos dan `(¬P ∨ Q) ∧ (¬P ∨ R)`.
+    en: Both give `(¬P ∨ Q) ∧ (¬P ∨ R)`.
+- texto:
+    es: '`P → Q` y `Q → P`'
+    en: '`P → Q` and `Q → P`'
+  porque:
+    es: Dan `¬P ∨ Q` y `¬Q ∨ P`, que no son equivalentes.
+    en: They give `¬P ∨ Q` and `¬Q ∨ P`, which are not equivalent.
+- texto:
+    es: '`(P ∨ Q) → R` y `P ∨ (Q → R)`'
+    en: '`(P ∨ Q) → R` and `P ∨ (Q → R)`'
+  porque:
+    es: Dan `(¬P ∨ R) ∧ (¬Q ∨ R)` y `P ∨ ¬Q ∨ R`.
+    en: They give `(¬P ∨ R) ∧ (¬Q ∨ R)` and `P ∨ ¬Q ∨ R`.
+- texto:
+    es: '`¬(P ∧ Q)` y `¬P ∧ ¬Q`'
+    en: '`¬(P ∧ Q)` and `¬P ∧ ¬Q`'
+  porque:
+    es: 'La primera es `¬P ∨ ¬Q`: De Morgan cambia la `∧` por `∨`.'
+    en: 'The first is `¬P ∨ ¬Q`: De Morgan changes `∧` into `∨`.'
+pistas:
+- es: Pasa cada enunciado a FNC y compara.
+  en: Turn each statement into CNF and compare.
+explicacion:
+  es: Si dos enunciados tienen la misma FNC, son equivalentes. Es el ejemplo del temario.
+  en: If two statements have the same CNF, they are equivalent. It is the example from the syllabus.

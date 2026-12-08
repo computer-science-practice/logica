@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-conjuntiva
+- leyes-de-morgan
+enunciado:
+  es: ¿Por qué conviene quitar `→` antes de aplicar De Morgan?
+  en: Why is it better to remove `→` before applying De Morgan?
+opciones:
+- texto:
+    es: Porque De Morgan solo habla de `∧` y `∨`.
+    en: Because De Morgan only deals with `∧` and `∨`.
+  correcta: true
+  porque:
+    es: Con una `→` dentro, la negación no se puede repartir con De Morgan.
+    en: With a `→` inside, the negation cannot be pushed in with De Morgan.
+- texto:
+    es: Porque si no, el resultado no es equivalente.
+    en: Because otherwise the result is not equivalent.
+  porque:
+    es: Las leyes siempre dan enunciados equivalentes; el problema es que no se pueden aplicar.
+    en: The laws always give equivalent statements; the problem is that they cannot be applied.
+- texto:
+    es: Porque De Morgan cambia `→` por `↔`.
+    en: Because De Morgan changes `→` into `↔`.
+  porque:
+    es: De Morgan no trata las flechas.
+    en: De Morgan does not deal with arrows.
+- texto:
+    es: No importa el orden.
+    en: The order does not matter.
+  porque:
+    es: 'Sí importa: aplicar De Morgan antes obliga a negar implicaciones.'
+    en: 'It does matter: applying De Morgan first forces you to negate implications.'
+pistas:
+- es: ¿Qué dice De Morgan de `¬(P → Q)`?
+  en: What does De Morgan say about `¬(P → Q)`?
+explicacion:
+  es: Las [[leyes-de-morgan|leyes de De Morgan]] reparten la negación sobre `∧` y `∨`. Si aún queda una `→`, primero
+    hay que quitarla.
+  en: '[[leyes-de-morgan|De Morgan''s laws]] push a negation over `∧` and `∨`. If there is still a `→`, it has to
+    be removed first.'

@@ -1,0 +1,20 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-conjuntiva
+- distributividad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: (P ∧ Q) ∨ (R ∧ S)
+forma: fnc
+solucion: (P ∨ R) ∧ (P ∨ S) ∧ (Q ∨ R) ∧ (Q ∨ S)
+pistas:
+- es: Para la FNC, reparte `∨` sobre `∧`.
+  en: For the CNF, distribute `∨` over `∧`.
+- es: Cada literal de la izquierda se combina con cada literal de la derecha.
+  en: Each literal on the left is combined with each literal on the right.
+explicacion:
+  es: 'Primero `(P ∧ Q) ∨ X ≡ (P ∨ X) ∧ (Q ∨ X)` con `X = R ∧ S`, y después se reparte cada parte: salen 2 × 2 =
+    4 disyunciones.'
+  en: 'First `(P ∧ Q) ∨ X ≡ (P ∨ X) ∧ (Q ∨ X)` with `X = R ∧ S`, and then each part is distributed: 2 × 2 = 4 disjunctions.'

@@ -1,0 +1,19 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- enunciados-equivalentes
+- implicacion
+enunciado:
+  es: Completa la última columna de la tabla de `((P → Q) ∧ (P → R)) ↔ (P → (Q ∧ R))`. Las columnas intermedias
+    ya están calculadas.
+  en: Complete the last column of the table of `((P → Q) ∧ (P → R)) ↔ (P → (Q ∧ R))`. The intermediate columns are
+    already worked out.
+formula: ((P → Q) ∧ (P → R)) ↔ (P → (Q ∧ R))
+columnas: pasos
+pistas:
+- es: Un bicondicional vale V cuando sus dos lados coinciden.
+  en: A biconditional is T when its two sides match.
+explicacion:
+  es: 'Todas las filas valen V: los dos enunciados tienen la misma FNC, `(¬P ∨ Q) ∧ (¬P ∨ R)`, y son equivalentes.'
+  en: 'Every row is T: both statements have the same CNF, `(¬P ∨ Q) ∧ (¬P ∨ R)`, and are equivalent.'

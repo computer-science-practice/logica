@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- tautologia
+- complementariedad
+enunciado:
+  es: Completa la tabla de verdad de `¬P ∨ Q ∨ ¬Q`.
+  en: Complete the truth table of `¬P ∨ Q ∨ ¬Q`.
+formula: ¬P ∨ Q ∨ ¬Q
+columnas: final
+pistas:
+- es: '`Q ∨ ¬Q` ya es verdadero en todas las filas.'
+  en: '`Q ∨ ¬Q` is already true in every row.'
+explicacion:
+  es: 'Todas las filas valen V: una disyunción que contiene un literal y su negación es una tautología.'
+  en: 'Every row is T: a disjunction containing a literal and its negation is a tautology.'

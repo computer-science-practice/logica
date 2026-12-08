@@ -1,0 +1,21 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-disyuntiva
+- bicondicional
+- leyes-de-morgan
+- distributividad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: ¬(P ↔ Q)
+forma: fnd
+solucion: (P ∧ ¬Q) ∨ (¬P ∧ Q)
+pistas:
+- es: Un bicondicional es falso cuando sus dos lados tienen valores distintos.
+  en: A biconditional is false when its two sides have different values.
+explicacion:
+  es: '`¬(P ↔ Q)` es verdadero cuando `P` y `Q` son distintos: `P` verdadero y `Q` falso, o al revés. Eso es `(P
+    ∧ ¬Q) ∨ (¬P ∧ Q)`. Con las leyes: `¬((¬P ∨ Q) ∧ (¬Q ∨ P)) ≡ (P ∧ ¬Q) ∨ (Q ∧ ¬P)` por De Morgan.'
+  en: '`¬(P ↔ Q)` is true when `P` and `Q` differ: `P` true and `Q` false, or the other way round. That is `(P ∧
+    ¬Q) ∨ (¬P ∧ Q)`. With the laws: `¬((¬P ∨ Q) ∧ (¬Q ∨ P)) ≡ (P ∧ ¬Q) ∨ (Q ∧ ¬P)` by De Morgan.'

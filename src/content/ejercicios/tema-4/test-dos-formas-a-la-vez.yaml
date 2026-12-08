@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-conjuntiva
+- forma-normal-disyuntiva
+enunciado:
+  es: ¿Cuál de estos enunciados está en FNC y en FND a la vez?
+  en: Which of these statements is in both CNF and DNF?
+opciones:
+- texto:
+    es: '`P ∨ ¬Q ∨ R`'
+    en: '`P ∨ ¬Q ∨ R`'
+  correcta: true
+  porque:
+    es: Es una FNC de una sola disyunción y una FND de tres conjunciones de un literal.
+    en: It is a CNF with a single disjunction and a DNF of three one-literal conjunctions.
+- texto:
+    es: '`(P ∨ Q) ∧ R`'
+    en: '`(P ∨ Q) ∧ R`'
+  porque:
+    es: 'Solo es FNC: la `∨` está dentro de un paréntesis unido con `∧`.'
+    en: 'It is only a CNF: the `∨` is inside a bracket joined with `∧`.'
+- texto:
+    es: '`(P ∧ Q) ∨ R`'
+    en: '`(P ∧ Q) ∨ R`'
+  porque:
+    es: Solo es FND.
+    en: It is only a DNF.
+- texto:
+    es: '`¬(P ∧ Q)`'
+    en: '`¬(P ∧ Q)`'
+  porque:
+    es: 'No es ninguna de las dos: la negación no está sobre un átomo.'
+    en: 'It is neither: the negation is not on an atom.'
+pistas:
+- es: Un literal solo cuenta como conjunción o disyunción de un elemento.
+  en: A single literal counts as a one-element conjunction or disjunction.
+explicacion:
+  es: Los enunciados que solo tienen literales unidos por una única conectiva (`∧` o `∨`) están en las dos formas.
+  en: Statements with only literals joined by a single kind of connective (`∧` or `∨`) are in both forms.

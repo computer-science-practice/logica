@@ -1,0 +1,22 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-disyuntiva
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: (P ∨ Q) ∧ ¬P
+forma: fnd
+solucion: Q ∧ ¬P
+pistas:
+- es: Para la FND, reparte `∧` sobre `∨`.
+  en: For the DNF, distribute `∧` over `∨`.
+- es: '`P ∧ ¬P` siempre es falso.'
+  en: '`P ∧ ¬P` is always false.'
+explicacion:
+  es: '`(P ∨ Q) ∧ ¬P ≡ (P ∧ ¬P) ∨ (Q ∧ ¬P) ≡ ⊥ ∨ (Q ∧ ¬P) ≡ Q ∧ ¬P`. Es el silogismo disyuntivo escrito como forma
+    normal.'
+  en: '`(P ∨ Q) ∧ ¬P ≡ (P ∧ ¬P) ∨ (Q ∧ ¬P) ≡ ⊥ ∨ (Q ∧ ¬P) ≡ Q ∧ ¬P`. It is disjunctive syllogism written as a normal
+    form.'

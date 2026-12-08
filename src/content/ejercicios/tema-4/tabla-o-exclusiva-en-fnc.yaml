@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- forma-normal-conjuntiva
+- disyuncion-exclusiva
+enunciado:
+  es: Completa la tabla de verdad de `(P ∨ Q) ∧ (¬P ∨ ¬Q)`.
+  en: Complete the truth table of `(P ∨ Q) ∧ (¬P ∨ ¬Q)`.
+formula: (P ∨ Q) ∧ (¬P ∨ ¬Q)
+columnas: todas
+pistas:
+- es: La segunda disyunción solo es falsa si `P` y `Q` son los dos verdaderos.
+  en: The second disjunction is only false if `P` and `Q` are both true.
+explicacion:
+  es: 'Vale V solo cuando `P` y `Q` son distintos: es la disyunción exclusiva, escrita en FNC.'
+  en: 'It is T only when `P` and `Q` differ: it is exclusive disjunction, written in CNF.'

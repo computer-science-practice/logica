@@ -1,0 +1,19 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-disyuntiva
+- leyes-de-morgan
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: ¬(¬P ∧ ¬Q) ∧ ¬P
+forma: fnd
+solucion: ¬P ∧ Q
+pistas:
+- es: Primero De Morgan y la doble negación; después distribuye.
+  en: First De Morgan and double negation; then distribute.
+explicacion:
+  es: '`¬(¬P ∧ ¬Q) ≡ P ∨ Q`, así que el enunciado es `(P ∨ Q) ∧ ¬P ≡ (P ∧ ¬P) ∨ (Q ∧ ¬P) ≡ Q ∧ ¬P`.'
+  en: '`¬(¬P ∧ ¬Q) ≡ P ∨ Q`, so the statement is `(P ∨ Q) ∧ ¬P ≡ (P ∧ ¬P) ∨ (Q ∧ ¬P) ≡ Q ∧ ¬P`.'

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- absorcion
+enunciado:
+  es: '`P ∧ (P ∨ Q ∨ R)` es equivalente a un solo átomo. ¿A cuál? Escribe solo el átomo.'
+  en: '`P ∧ (P ∨ Q ∨ R)` is equivalent to a single atom. Which one? Write only the atom.'
+respuestas:
+  es:
+  - P
+  en:
+  - P
+pistas:
+- es: '`P` aparece sola y dentro de la disyunción.'
+  en: '`P` appears on its own and inside the disjunction.'
+explicacion:
+  es: Por absorción, `P ∧ (P ∨ Q ∨ R) ≡ P`.
+  en: By absorption, `P ∧ (P ∨ Q ∨ R) ≡ P`.

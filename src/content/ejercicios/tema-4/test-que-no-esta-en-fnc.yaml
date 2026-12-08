@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-conjuntiva
+- literal
+enunciado:
+  es: ¿Cuál de estos enunciados **no** está en FNC?
+  en: Which of these statements is **not** in CNF?
+opciones:
+- texto:
+    es: '`¬(P ∨ Q) ∧ R`'
+    en: '`¬(P ∨ Q) ∧ R`'
+  correcta: true
+  porque:
+    es: La negación está sobre una disyunción, no sobre un átomo.
+    en: The negation is on a disjunction, not on an atom.
+- texto:
+    es: '`P`'
+    en: '`P`'
+  porque:
+    es: Un literal solo es una FNC.
+    en: A single literal is a CNF.
+- texto:
+    es: '`P ∨ Q ∨ ¬R`'
+    en: '`P ∨ Q ∨ ¬R`'
+  porque:
+    es: Es una FNC con una sola disyunción.
+    en: It is a CNF with a single disjunction.
+- texto:
+    es: '`(P ∨ Q) ∧ ¬R`'
+    en: '`(P ∨ Q) ∧ ¬R`'
+  porque:
+    es: Es una conjunción de disyunciones de literales.
+    en: It is a conjunction of disjunctions of literals.
+pistas:
+- es: En una forma normal, las negaciones solo pueden ir delante de los átomos.
+  en: In a normal form, negations can only appear in front of atoms.
+explicacion:
+  es: '`¬(P ∨ Q) ∧ R` no está en FNC; aplicando De Morgan queda `¬P ∧ ¬Q ∧ R`, que sí lo está.'
+  en: '`¬(P ∨ Q) ∧ R` is not in CNF; applying De Morgan gives `¬P ∧ ¬Q ∧ R`, which is.'

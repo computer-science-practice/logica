@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- absorcion
+enunciado:
+  es: ¿Qué ley convierte `(¬P ∨ R) ∧ ¬P` en `¬P`?
+  en: Which law turns `(¬P ∨ R) ∧ ¬P` into `¬P`?
+opciones:
+- texto:
+    es: Absorción
+    en: Absorption
+  correcta: true
+  porque:
+    es: '`¬P` aparece sola y dentro de la disyunción.'
+    en: '`¬P` appears on its own and inside the disjunction.'
+- texto:
+    es: Idempotencia
+    en: Idempotence
+  porque:
+    es: No hay nada repetido del tipo `A ∧ A`.
+    en: There is no repetition of the form `A ∧ A`.
+- texto:
+    es: Complementariedad
+    en: Complementarity
+  porque:
+    es: No aparecen `A` y `¬A` juntos.
+    en: '`A` and `¬A` do not appear together.'
+- texto:
+    es: De Morgan
+    en: De Morgan
+  porque:
+    es: No hay ninguna negación de una conjunción o disyunción.
+    en: There is no negation of a conjunction or disjunction.
+pistas:
+- es: '`A ∧ (A ∨ B) ≡ A`, con `A = ¬P`.'
+  en: '`A ∧ (A ∨ B) ≡ A`, with `A = ¬P`.'
+explicacion:
+  es: Es la [[absorcion|absorción]] con `A = ¬P` y `B = R`. Es el último paso del ejemplo del temario.
+  en: It is [[absorcion|absorption]] with `A = ¬P` and `B = R`. It is the last step of the example in the syllabus.

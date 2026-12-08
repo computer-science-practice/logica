@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- forma-normal-disyuntiva
+- tabla-de-verdad
+enunciado:
+  es: ¿Cuántas conjunciones tiene la FND de `P ↔ Q` sacada de su tabla de verdad? Responde con un número.
+  en: How many conjunctions does the DNF of `P ↔ Q` read off its truth table have? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Una conjunción por cada fila verdadera.
+  en: One conjunction per true row.
+explicacion:
+  es: '`P ↔ Q` es verdadero en dos filas, así que la FND tiene dos conjunciones: `(P ∧ Q) ∨ (¬P ∧ ¬Q)`.'
+  en: '`P ↔ Q` is true in two rows, so the DNF has two conjunctions: `(P ∧ Q) ∨ (¬P ∧ ¬Q)`.'

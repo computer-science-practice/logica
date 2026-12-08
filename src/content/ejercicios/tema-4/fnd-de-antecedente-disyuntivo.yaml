@@ -1,0 +1,20 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-disyuntiva
+- implicacion
+- leyes-de-morgan
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: (P ∨ Q) → R
+forma: fnd
+solucion: (¬P ∧ ¬Q) ∨ R
+pistas:
+- es: 'Empieza por quitar las implicaciones: `A → B ≡ ¬A ∨ B`.'
+  en: 'Start by removing the implications: `A → B ≡ ¬A ∨ B`.'
+- es: Aplica De Morgan a `¬(P ∨ Q)`.
+  en: Apply De Morgan to `¬(P ∨ Q)`.
+explicacion:
+  es: '`(P ∨ Q) → R ≡ ¬(P ∨ Q) ∨ R ≡ (¬P ∧ ¬Q) ∨ R`, que ya es una FND.'
+  en: '`(P ∨ Q) → R ≡ ¬(P ∨ Q) ∨ R ≡ (¬P ∧ ¬Q) ∨ R`, which is already a DNF.'

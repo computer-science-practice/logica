@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- distributividad
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuál es la FNC de `(P ∧ Q) ∨ R`?
+  en: What is the CNF of `(P ∧ Q) ∨ R`?
+opciones:
+- texto:
+    es: '`(P ∨ R) ∧ (Q ∨ R)`'
+    en: '`(P ∨ R) ∧ (Q ∨ R)`'
+  correcta: true
+  porque:
+    es: '`R` se reparte sobre cada lado de la conjunción.'
+    en: '`R` is distributed over each side of the conjunction.'
+- texto:
+    es: '`(P ∧ R) ∨ (Q ∧ R)`'
+    en: '`(P ∧ R) ∨ (Q ∧ R)`'
+  porque:
+    es: Eso es `(P ∨ Q) ∧ R`.
+    en: That is `(P ∨ Q) ∧ R`.
+- texto:
+    es: '`P ∧ (Q ∨ R)`'
+    en: '`P ∧ (Q ∨ R)`'
+  porque:
+    es: Con `P` falso y `R` verdadero, el original es verdadero y este falso.
+    en: With `P` false and `R` true, the original is true and this one false.
+- texto:
+    es: '`P ∨ Q ∨ R`'
+    en: '`P ∨ Q ∨ R`'
+  porque:
+    es: Con `P` verdadero y `Q`, `R` falsos, este es verdadero y el original falso.
+    en: With `P` true and `Q`, `R` false, this is true and the original false.
+pistas:
+- es: La distributividad también funciona con la conjunción a la izquierda.
+  en: Distributivity also works with the conjunction on the left.
+explicacion:
+  es: '`(P ∧ Q) ∨ R ≡ (P ∨ R) ∧ (Q ∨ R)`.'
+  en: '`(P ∧ Q) ∨ R ≡ (P ∨ R) ∧ (Q ∨ R)`.'

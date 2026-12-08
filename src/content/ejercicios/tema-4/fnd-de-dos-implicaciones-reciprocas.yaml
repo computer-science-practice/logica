@@ -1,0 +1,23 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-disyuntiva
+- implicacion
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: (P → Q) ∧ (Q → P)
+forma: fnd
+solucion: (P ∧ Q) ∨ (¬P ∧ ¬Q)
+pistas:
+- es: 'Empieza por quitar las implicaciones: `A → B ≡ ¬A ∨ B`.'
+  en: 'Start by removing the implications: `A → B ≡ ¬A ∨ B`.'
+- es: Para la FND, reparte `∧` sobre `∨`.
+  en: For the DNF, distribute `∧` over `∨`.
+explicacion:
+  es: Es `P ↔ Q`. `(¬P ∨ Q) ∧ (¬Q ∨ P)` da al distribuir `(¬P ∧ ¬Q) ∨ (¬P ∧ P) ∨ (Q ∧ ¬Q) ∨ (Q ∧ P)`, y quitando
+    las conjunciones `⊥` queda `(P ∧ Q) ∨ (¬P ∧ ¬Q)`.
+  en: It is `P ↔ Q`. Distributing `(¬P ∨ Q) ∧ (¬Q ∨ P)` gives `(¬P ∧ ¬Q) ∨ (¬P ∧ P) ∨ (Q ∧ ¬Q) ∨ (Q ∧ P)`, and dropping
+    the `⊥` conjunctions leaves `(P ∧ Q) ∨ (¬P ∧ ¬Q)`.

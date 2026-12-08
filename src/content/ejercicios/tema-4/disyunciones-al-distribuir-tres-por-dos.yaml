@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- distributividad
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuántas disyunciones salen al pasar `(P ∧ Q ∧ R) ∨ (S ∧ T)` a FNC, sin simplificar? Responde con un número.
+  en: How many disjunctions come out when turning `(P ∧ Q ∧ R) ∨ (S ∧ T)` into CNF, without simplifying? Answer
+    with a number.
+respuestas:
+  es:
+  - '6'
+  - seis
+  en:
+  - '6'
+  - six
+pistas:
+- es: Cada literal de la izquierda se combina con cada literal de la derecha.
+  en: Each literal on the left is combined with each one on the right.
+explicacion:
+  es: 'Salen 3 × 2 = 6 disyunciones de dos literales: `P ∨ S`, `P ∨ T`, `Q ∨ S`, `Q ∨ T`, `R ∨ S` y `R ∨ T`.'
+  en: 'There are 3 × 2 = 6 two-literal disjunctions: `P ∨ S`, `P ∨ T`, `Q ∨ S`, `Q ∨ T`, `R ∨ S` and `R ∨ T`.'

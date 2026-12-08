@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- leyes-de-morgan
+- forma-normal-conjuntiva
+enunciado:
+  es: Al pasar `(P → Q) → R` a FNC llegas a `¬(¬P ∨ Q) ∨ R`. ¿Qué escribes después?
+  en: Turning `(P → Q) → R` into CNF you reach `¬(¬P ∨ Q) ∨ R`. What do you write next?
+opciones:
+- texto:
+    es: '`(P ∧ ¬Q) ∨ R`'
+    en: '`(P ∧ ¬Q) ∨ R`'
+  correcta: true
+  porque:
+    es: 'De Morgan y doble negación: `¬(¬P ∨ Q) ≡ P ∧ ¬Q`.'
+    en: 'De Morgan and double negation: `¬(¬P ∨ Q) ≡ P ∧ ¬Q`.'
+- texto:
+    es: '`(P ∨ ¬Q) ∨ R`'
+    en: '`(P ∨ ¬Q) ∨ R`'
+  porque:
+    es: De Morgan cambia `∨` por `∧`.
+    en: De Morgan changes `∨` into `∧`.
+- texto:
+    es: '`(¬P ∧ Q) ∨ R`'
+    en: '`(¬P ∧ Q) ∨ R`'
+  porque:
+    es: Falta negar cada literal.
+    en: Each literal has not been negated.
+- texto:
+    es: '`¬(¬P ∨ Q ∨ R)`'
+    en: '`¬(¬P ∨ Q ∨ R)`'
+  porque:
+    es: La negación solo afecta al paréntesis, no a `R`.
+    en: The negation only affects the bracket, not `R`.
+pistas:
+- es: El paso 2 lleva las negaciones hasta los átomos.
+  en: Step 2 pushes negations down to the atoms.
+explicacion:
+  es: '`¬(¬P ∨ Q) ≡ ¬¬P ∧ ¬Q ≡ P ∧ ¬Q`. Después se distribuye: `(P ∨ R) ∧ (¬Q ∨ R)`.'
+  en: '`¬(¬P ∨ Q) ≡ ¬¬P ∧ ¬Q ≡ P ∧ ¬Q`. Then distribute: `(P ∨ R) ∧ (¬Q ∨ R)`.'

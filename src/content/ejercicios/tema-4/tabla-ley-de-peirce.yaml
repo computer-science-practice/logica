@@ -1,0 +1,16 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- implicacion
+enunciado:
+  es: Completa la tabla de verdad de `(P → Q) → P`.
+  en: Complete the truth table of `(P → Q) → P`.
+formula: (P → Q) → P
+columnas: todas
+pistas:
+- es: Calcula primero `P → Q` y después la implicación de fuera.
+  en: First work out `P → Q` and then the outer implication.
+explicacion:
+  es: 'La columna final coincide con la de `P`: `(P → Q) → P ≡ P`.'
+  en: 'The final column matches that of `P`: `(P → Q) → P ≡ P`.'

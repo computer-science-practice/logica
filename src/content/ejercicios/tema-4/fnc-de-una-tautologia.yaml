@@ -1,0 +1,22 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-conjuntiva
+- implicacion
+- tautologia
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: (P → Q) ∨ (Q → P)
+forma: fnc
+solucion: ¬P ∨ Q ∨ ¬Q ∨ P
+pistas:
+- es: 'Empieza por quitar las implicaciones: `A → B ≡ ¬A ∨ B`.'
+  en: 'Start by removing the implications: `A → B ≡ ¬A ∨ B`.'
+- es: Fíjate en qué literales aparecen en la disyunción que queda.
+  en: Look at which literals appear in the resulting disjunction.
+explicacion:
+  es: '`(P → Q) ∨ (Q → P) ≡ ¬P ∨ Q ∨ ¬Q ∨ P`. Es una sola disyunción que contiene `Q` y `¬Q`, así que es una tautología.
+    También valía `P ∨ ¬P` o cualquier otra tautología en FNC.'
+  en: '`(P → Q) ∨ (Q → P) ≡ ¬P ∨ Q ∨ ¬Q ∨ P`. It is a single disjunction containing `Q` and `¬Q`, so it is a tautology.
+    `P ∨ ¬P` or any other tautology in CNF was also accepted.'

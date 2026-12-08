@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- forma-normal-disyuntiva
+enunciado:
+  es: Completa la tabla de verdad de `(P ∧ Q) ∨ (P ∧ ¬Q) ∨ (¬P ∧ Q)`.
+  en: Complete the truth table of `(P ∧ Q) ∨ (P ∧ ¬Q) ∨ (¬P ∧ Q)`.
+formula: (P ∧ Q) ∨ (P ∧ ¬Q) ∨ (¬P ∧ Q)
+columnas: final
+pistas:
+- es: Cada conjunción describe una fila de la tabla.
+  en: Each conjunction describes one row of the table.
+explicacion:
+  es: 'Vale V en las tres filas que describe y F en la de `P` y `Q` falsos: es la FND de `P ∨ Q` sacada de la tabla.'
+  en: 'It is T in the three rows it describes and F in the row with `P` and `Q` false: it is the DNF of `P ∨ Q`
+    read off the table.'

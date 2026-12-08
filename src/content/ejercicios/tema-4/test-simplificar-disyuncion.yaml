@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- distributividad
+- complementariedad
+enunciado:
+  es: ¿A qué se simplifica `P ∨ (¬P ∧ Q)`?
+  en: What does `P ∨ (¬P ∧ Q)` simplify to?
+opciones:
+- texto:
+    es: '`P ∨ Q`'
+    en: '`P ∨ Q`'
+  correcta: true
+  porque:
+    es: Distribuyendo sale `(P ∨ ¬P) ∧ (P ∨ Q)`, y la primera parte es `⊤`.
+    en: Distributing gives `(P ∨ ¬P) ∧ (P ∨ Q)`, and the first part is `⊤`.
+- texto:
+    es: '`P`'
+    en: '`P`'
+  porque:
+    es: 'No es absorción: dentro aparece `¬P`, no `P`.'
+    en: 'It is not absorption: `¬P` appears inside, not `P`.'
+- texto:
+    es: '`Q`'
+    en: '`Q`'
+  porque:
+    es: Con `P` verdadero y `Q` falso, el original es verdadero.
+    en: With `P` true and `Q` false, the original is true.
+- texto:
+    es: '`P ∧ Q`'
+    en: '`P ∧ Q`'
+  porque:
+    es: Con `P` verdadero y `Q` falso, el original es verdadero.
+    en: With `P` true and `Q` false, the original is true.
+pistas:
+- es: Distribuye `P ∨` sobre la conjunción.
+  en: Distribute `P ∨` over the conjunction.
+explicacion:
+  es: '`P ∨ (¬P ∧ Q) ≡ (P ∨ ¬P) ∧ (P ∨ Q) ≡ ⊤ ∧ (P ∨ Q) ≡ P ∨ Q`.'
+  en: '`P ∨ (¬P ∧ Q) ≡ (P ∨ ¬P) ∧ (P ∨ Q) ≡ ⊤ ∧ (P ∨ Q) ≡ P ∨ Q`.'

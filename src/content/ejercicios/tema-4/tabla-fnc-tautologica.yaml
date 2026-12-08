@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- tautologia
+- forma-normal-conjuntiva
+enunciado:
+  es: Completa la tabla de verdad de `(P ∨ ¬P ∨ Q) ∧ (¬Q ∨ R ∨ Q)`.
+  en: Complete the truth table of `(P ∨ ¬P ∨ Q) ∧ (¬Q ∨ R ∨ Q)`.
+formula: (P ∨ ¬P ∨ Q) ∧ (¬Q ∨ R ∨ Q)
+columnas: final
+pistas:
+- es: Mira si cada disyunción tiene un literal y su negación.
+  en: Check whether each disjunction has a literal and its negation.
+explicacion:
+  es: 'Todas las filas valen V: las dos disyunciones contienen un literal y su negación, así que la FNC es una tautología.'
+  en: 'Every row is T: both disjunctions contain a literal and its negation, so the CNF is a tautology.'

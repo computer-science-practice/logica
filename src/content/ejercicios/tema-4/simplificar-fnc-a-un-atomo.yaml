@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- distributividad
+- complementariedad
+enunciado:
+  es: '`(P ∨ Q) ∧ (P ∨ ¬Q)` es equivalente a un solo átomo. ¿A cuál? Escribe solo el átomo.'
+  en: '`(P ∨ Q) ∧ (P ∨ ¬Q)` is equivalent to a single atom. Which one? Write only the atom.'
+respuestas:
+  es:
+  - P
+  en:
+  - P
+pistas:
+- es: Saca factor común.
+  en: Factor out the common part.
+explicacion:
+  es: '`(P ∨ Q) ∧ (P ∨ ¬Q) ≡ P ∨ (Q ∧ ¬Q) ≡ P ∨ ⊥ ≡ P`.'
+  en: '`(P ∨ Q) ∧ (P ∨ ¬Q) ≡ P ∨ (Q ∧ ¬Q) ≡ P ∨ ⊥ ≡ P`.'

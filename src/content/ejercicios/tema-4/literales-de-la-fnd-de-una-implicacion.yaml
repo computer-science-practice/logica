@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- forma-normal-disyuntiva
+- tabla-de-verdad
+- literal
+enunciado:
+  es: ¿Cuántos literales tiene en total la FND de `P → Q` sacada de su tabla de verdad? Responde con un número.
+  en: How many literals in total does the DNF of `P → Q` read off its truth table have? Answer with a number.
+respuestas:
+  es:
+  - '6'
+  - seis
+  en:
+  - '6'
+  - six
+pistas:
+- es: 'Cuenta las filas verdaderas: cada una da una conjunción de dos literales.'
+  en: 'Count the true rows: each gives a conjunction of two literals.'
+explicacion:
+  es: '`P → Q` es verdadero en 3 filas, y cada conjunción tiene 2 literales: `(P ∧ Q) ∨ (¬P ∧ Q) ∨ (¬P ∧ ¬Q)`, 6
+    literales.'
+  en: '`P → Q` is true in 3 rows, and each conjunction has 2 literals: `(P ∧ Q) ∨ (¬P ∧ Q) ∨ (¬P ∧ ¬Q)`, 6 literals.'

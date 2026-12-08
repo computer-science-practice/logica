@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- antinomia
+- forma-normal-disyuntiva
+enunciado:
+  es: ¿Cuál de estas FND es una antinomia?
+  en: Which of these DNFs is an antinomy?
+opciones:
+- texto:
+    es: '`(P ∧ ¬P) ∨ (Q ∧ R ∧ ¬Q)`'
+    en: '`(P ∧ ¬P) ∨ (Q ∧ R ∧ ¬Q)`'
+  correcta: true
+  porque:
+    es: Cada conjunción contiene un literal y su negación.
+    en: Each conjunction contains a literal and its negation.
+- texto:
+    es: '`(P ∧ ¬Q) ∨ (Q ∧ ¬P)`'
+    en: '`(P ∧ ¬Q) ∨ (Q ∧ ¬P)`'
+  porque:
+    es: Con `P` verdadero y `Q` falso es verdadera.
+    en: With `P` true and `Q` false it is true.
+- texto:
+    es: '`(P ∧ ¬P) ∨ Q`'
+    en: '`(P ∧ ¬P) ∨ Q`'
+  porque:
+    es: Con `Q` verdadero es verdadera.
+    en: With `Q` true it is true.
+- texto:
+    es: '`P ∧ ¬Q`'
+    en: '`P ∧ ¬Q`'
+  porque:
+    es: Con `P` verdadero y `Q` falso es verdadera.
+    en: With `P` true and `Q` false it is true.
+pistas:
+- es: Una FND es antinomia si **cada** conjunción contiene un literal y su negación.
+  en: A DNF is an antinomy if **every** conjunction contains a literal and its negation.
+explicacion:
+  es: Para que la disyunción sea siempre falsa, cada conjunción tiene que serlo.
+  en: For the disjunction to be always false, every conjunction has to be.

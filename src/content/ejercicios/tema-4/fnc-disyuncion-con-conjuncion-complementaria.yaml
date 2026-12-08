@@ -1,0 +1,18 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-conjuntiva
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: P ∨ (¬P ∧ Q)
+forma: fnc
+solucion: P ∨ Q
+pistas:
+- es: Para la FNC, reparte `∨` sobre `∧`.
+  en: For the CNF, distribute `∨` over `∧`.
+explicacion:
+  es: '`P ∨ (¬P ∧ Q) ≡ (P ∨ ¬P) ∧ (P ∨ Q) ≡ ⊤ ∧ (P ∨ Q) ≡ P ∨ Q`.'
+  en: '`P ∨ (¬P ∧ Q) ≡ (P ∨ ¬P) ∧ (P ∨ Q) ≡ ⊤ ∧ (P ∨ Q) ≡ P ∨ Q`.'

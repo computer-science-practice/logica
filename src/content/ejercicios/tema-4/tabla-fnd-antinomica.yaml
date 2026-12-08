@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- antinomia
+- forma-normal-disyuntiva
+enunciado:
+  es: Completa la tabla de verdad de `(P ∧ ¬P) ∨ (Q ∧ R ∧ ¬Q)`.
+  en: Complete the truth table of `(P ∧ ¬P) ∨ (Q ∧ R ∧ ¬Q)`.
+formula: (P ∧ ¬P) ∨ (Q ∧ R ∧ ¬Q)
+columnas: final
+pistas:
+- es: Mira si cada conjunción tiene un literal y su negación.
+  en: Check whether each conjunction has a literal and its negation.
+explicacion:
+  es: 'Todas las filas valen F: cada conjunción contiene un literal y su negación, así que la FND es una antinomia.'
+  en: 'Every row is F: each conjunction contains a literal and its negation, so the DNF is an antinomy.'

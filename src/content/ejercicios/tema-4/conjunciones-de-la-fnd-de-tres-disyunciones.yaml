@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- forma-normal-disyuntiva
+- tabla-de-verdad
+enunciado:
+  es: ¿Cuántas conjunciones tiene la FND de `P ∨ Q ∨ R` sacada de su tabla de verdad? Responde con un número.
+  en: How many conjunctions does the DNF of `P ∨ Q ∨ R` read off its truth table have? Answer with a number.
+respuestas:
+  es:
+  - '7'
+  - siete
+  en:
+  - '7'
+  - seven
+pistas:
+- es: Una conjunción por cada fila verdadera.
+  en: One conjunction per true row.
+- es: Solo hay una fila falsa.
+  en: There is only one false row.
+explicacion:
+  es: 'La tabla tiene 8 filas y solo una es falsa (los tres átomos falsos): salen 7 conjunciones. Por eso conviene
+    simplificar la FND que sale de la tabla.'
+  en: 'The table has 8 rows and only one is false (all three atoms false): 7 conjunctions. That is why it pays to
+    simplify the DNF read off the table.'

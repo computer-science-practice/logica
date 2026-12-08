@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- bicondicional
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuál de estas es una FNC de `P ↔ Q`?
+  en: Which of these is a CNF of `P ↔ Q`?
+opciones:
+- texto:
+    es: '`(¬P ∨ Q) ∧ (P ∨ ¬Q)`'
+    en: '`(¬P ∨ Q) ∧ (P ∨ ¬Q)`'
+  correcta: true
+  porque:
+    es: Es `(P → Q) ∧ (Q → P)` sin las flechas.
+    en: It is `(P → Q) ∧ (Q → P)` without the arrows.
+- texto:
+    es: '`(P ∨ Q) ∧ (¬P ∨ ¬Q)`'
+    en: '`(P ∨ Q) ∧ (¬P ∨ ¬Q)`'
+  porque:
+    es: Esa es la FNC de `¬(P ↔ Q)`.
+    en: That is the CNF of `¬(P ↔ Q)`.
+- texto:
+    es: '`(P ∧ Q) ∨ (¬P ∧ ¬Q)`'
+    en: '`(P ∧ Q) ∨ (¬P ∧ ¬Q)`'
+  porque:
+    es: Es equivalente, pero es una FND, no una FNC.
+    en: It is equivalent, but it is a DNF, not a CNF.
+- texto:
+    es: '`¬P ∨ Q`'
+    en: '`¬P ∨ Q`'
+  porque:
+    es: Esa es solo `P → Q`.
+    en: That is only `P → Q`.
+pistas:
+- es: El bicondicional son dos implicaciones.
+  en: The biconditional is two implications.
+explicacion:
+  es: '`P ↔ Q ≡ (P → Q) ∧ (Q → P) ≡ (¬P ∨ Q) ∧ (¬Q ∨ P)`.'
+  en: '`P ↔ Q ≡ (P → Q) ∧ (Q → P) ≡ (¬P ∨ Q) ∧ (¬Q ∨ P)`.'

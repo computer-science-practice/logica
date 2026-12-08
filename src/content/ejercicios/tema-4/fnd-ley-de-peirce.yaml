@@ -1,0 +1,21 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-disyuntiva
+- implicacion
+- leyes-de-morgan
+- absorcion
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: (P → Q) → P
+forma: fnd
+solucion: P
+pistas:
+- es: 'Empieza por quitar las implicaciones: `A → B ≡ ¬A ∨ B`.'
+  en: 'Start by removing the implications: `A → B ≡ ¬A ∨ B`.'
+- es: Al final, una de las conjunciones absorbe a la otra.
+  en: In the end, one of the conjunctions absorbs the other.
+explicacion:
+  es: '`(P → Q) → P ≡ ¬(¬P ∨ Q) ∨ P ≡ (P ∧ ¬Q) ∨ P ≡ P`, por absorción. También se aceptaba `(P ∧ ¬Q) ∨ P`.'
+  en: '`(P → Q) → P ≡ ¬(¬P ∨ Q) ∨ P ≡ (P ∧ ¬Q) ∨ P ≡ P`, by absorption. `(P ∧ ¬Q) ∨ P` was also accepted.'

@@ -1,0 +1,19 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-disyuntiva
+- distributividad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: (P ∨ Q) ∧ (R ∨ S)
+forma: fnd
+solucion: (P ∧ R) ∨ (P ∧ S) ∨ (Q ∧ R) ∨ (Q ∧ S)
+pistas:
+- es: Para la FND, reparte `∧` sobre `∨`.
+  en: For the DNF, distribute `∧` over `∨`.
+- es: Es como desarrollar `(a + b)(c + d)`.
+  en: It is like expanding `(a + b)(c + d)`.
+explicacion:
+  es: 'Se reparte igual que `(a + b)(c + d) = ac + ad + bc + bd`: salen 4 conjunciones.'
+  en: 'It expands like `(a + b)(c + d) = ac + ad + bc + bd`: 4 conjunctions.'
