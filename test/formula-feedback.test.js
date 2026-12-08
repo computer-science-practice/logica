@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import es from '../src/content/i18n/es.json' with { type: 'json' };
-import { formulaFeedback, insertAt } from '../src/scripts/formula-feedback.js';
+import { deleteBefore, formulaFeedback, insertAt } from '../src/scripts/formula-feedback.js';
 
 describe('respuesta del editor', () => {
 	test('si se puede leer, muestra cómo se lee', () => {
@@ -57,4 +57,21 @@ describe('botones de símbolos', () => {
 	test('sustituyen la selección', () => {
 		assert.deepEqual(insertAt('A & B', 2, 3, '∧'), { text: 'A ∧ B', cursor: 3 });
 	});
+});
+
+describe('borrar hacia atrás', () => {
+	test('quita la última pieza con sus espacios', () => {
+		assert.deepEqual(deleteBefore('P ∧ Q', 5, 5), { text: 'P ∧', cursor: 3 });
+		assert.deepEqual(deleteBefore('P ∧', 3, 3), { text: 'P', cursor: 1 });
+		assert.deepEqual(deleteBefore('P', 1, 1), { text: '', cursor: 0 });
+	});
+	test('átomos con número y símbolos de teclado enteros', () => {
+		assert.deepEqual(deleteBefore('P1 -> Q12', 9, 9), { text: 'P1 ->', cursor: 5 });
+		assert.deepEqual(deleteBefore('P1 ->', 5, 5), { text: 'P1', cursor: 2 });
+	});
+	test('en mitad del texto y con selección', () => {
+		assert.deepEqual(deleteBefore('¬P ∧ Q', 2, 2), { text: '¬ ∧ Q', cursor: 1 });
+		assert.deepEqual(deleteBefore('P ∧ Q', 1, 5), { text: 'P', cursor: 1 });
+	});
+	test('vacío', () => assert.deepEqual(deleteBefore('', 0, 0), { text: '', cursor: 0 }));
 });

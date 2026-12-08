@@ -73,6 +73,12 @@ const messages = Object.fromEntries(messageKeys.map((key) => [key, t(key as any)
 				</span>
 			)
 		}
+		<span class="logica-formula-edit" role="group" aria-label={t('logica.formula.edit' as any)}>
+			<button type="button" data-edit="back" title={t('logica.formula.back' as any)}>
+				<span aria-hidden="true">⌫</span> {t('logica.formula.backShort' as any)}
+			</button>
+			<button type="button" data-edit="clear">{t('logica.formula.clear' as any)}</button>
+		</span>
 	</div>
 
 	{keyboardHint && <p class="logica-formula-keyboard" id={`${id}-keyboard`}>{t('logica.formula.keyboard' as any)}</p>}
@@ -121,6 +127,13 @@ const messages = Object.fromEntries(messageKeys.map((key) => [key, t(key as any)
 		.logica-formula-atoms {
 			padding-inline-start: 0.5rem;
 			border-inline-start: 1px solid var(--sl-color-gray-5);
+		}
+
+		/* Borrar, a la derecha: si no cabe, baja de línea sin separador. */
+		.logica-formula-edit {
+			display: flex;
+			gap: 0.375rem;
+			margin-inline-start: auto;
 		}
 
 		.logica-formula-toolbar button {
@@ -187,7 +200,7 @@ const messages = Object.fromEntries(messageKeys.map((key) => [key, t(key as any)
 
 <script>
 	import { onConventionChange, loadConvention } from '../scripts/convention.js';
-	import { formulaFeedback, insertAt } from '../scripts/formula-feedback.js';
+	import { deleteBefore, formulaFeedback, insertAt } from '../scripts/formula-feedback.js';
 	import type { Formula } from '../logic/formula.js';
 
 	class FormulaEditor extends HTMLElement {
@@ -212,6 +225,21 @@ const messages = Object.fromEntries(messageKeys.map((key) => [key, t(key as any)
 					const start = input.selectionStart ?? input.value.length;
 					const end = input.selectionEnd ?? start;
 					const result = insertAt(input.value, start, end, button.dataset.insert ?? '');
+					input.value = result.text;
+					input.focus();
+					input.setSelectionRange(result.cursor, result.cursor);
+					update();
+				});
+			});
+
+			// Borrar la última pieza o todo, sin teclado (útil en el móvil).
+			this.querySelectorAll<HTMLButtonElement>('button[data-edit]').forEach((button) => {
+				button.addEventListener('mousedown', (event) => event.preventDefault());
+				button.addEventListener('click', () => {
+					const start = input.selectionStart ?? input.value.length;
+					const end = input.selectionEnd ?? start;
+					const result =
+						button.dataset.edit === 'clear' ? { text: '', cursor: 0 } : deleteBefore(input.value, start, end);
 					input.value = result.text;
 					input.focus();
 					input.setSelectionRange(result.cursor, result.cursor);

@@ -94,3 +94,26 @@ export function insertAt(text, start, end, insert) {
 	const piece = `${left}${insert}${right}`;
 	return { text: before + piece + after, cursor: before.length + piece.length };
 }
+
+/**
+ * Borra hacia atrás: la selección, si la hay, o la última pieza antes del cursor (un átomo
+ * como `P1`, un símbolo como `∧` o `->`, o un carácter), junto con los espacios que la rodean.
+ * Así el botón «Borrar» nunca deja medio símbolo.
+ * @param {string} text
+ * @param {number} start
+ * @param {number} end
+ */
+export function deleteBefore(text, start, end) {
+	if (start !== end) return { text: text.slice(0, start) + text.slice(end), cursor: start };
+	const after = text.slice(end);
+	let before = text.slice(0, start).replace(/\s+$/, '');
+	if (!before) return { text: after, cursor: 0 };
+	const symbol = Object.values(SYMBOLS)
+		.flat()
+		.sort((a, b) => b.length - a.length)
+		.find((s) => before.endsWith(s));
+	const atom = /[A-Za-z][0-9]*$/.exec(before);
+	const length = symbol ? symbol.length : atom ? atom[0].length : 1;
+	before = before.slice(0, before.length - length).replace(/\s+$/, '');
+	return { text: before + after, cursor: before.length };
+}

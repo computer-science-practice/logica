@@ -49,5 +49,9 @@
   "logica.counterexample.premiseFalse": "With that interpretation, premise {n} is false: a counterexample needs every premise true.",
   "logica.counterexample.conclusionTrue": "With that interpretation, the conclusion is true: a counterexample needs the conclusion false.",
   "logica.counterexample.notValid": "It is not valid: it has at least one counterexample.",
-  "logica.counterexample.valid": "This argument is valid: it has no counterexample."
+  "logica.counterexample.valid": "This argument is valid: it has no counterexample.",
+  "logica.formula.edit": "Delete",
+  "logica.formula.back": "Delete the last thing you typed",
+  "logica.formula.backShort": "Delete",
+  "logica.formula.clear": "Clear all"
 }

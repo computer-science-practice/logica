@@ -49,5 +49,9 @@
   "logica.counterexample.premiseFalse": "Con esa interpretación, la premisa {n} es falsa: un contraejemplo necesita todas las premisas verdaderas.",
   "logica.counterexample.conclusionTrue": "Con esa interpretación, la conclusión es verdadera: un contraejemplo necesita la conclusión falsa.",
   "logica.counterexample.notValid": "No es válido: tiene al menos un contraejemplo.",
-  "logica.counterexample.valid": "Este razonamiento es válido: no tiene ningún contraejemplo."
+  "logica.counterexample.valid": "Este razonamiento es válido: no tiene ningún contraejemplo.",
+  "logica.formula.edit": "Borrar",
+  "logica.formula.back": "Borrar lo último que has escrito",
+  "logica.formula.backShort": "Borrar",
+  "logica.formula.clear": "Borrar todo"
 }
