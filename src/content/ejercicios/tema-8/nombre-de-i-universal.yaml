@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: ¿Qué regla se usa para pasar de `P(u) → Q(u)` a `∀x (P(x) → Q(x))`? Escribe su abreviatura.
+  en: Which rule is used to go from `P(u) → Q(u)` to `∀x (P(x) → Q(x))`? Write its abbreviation.
+respuestas:
+  es:
+  - I∀
+  - IA
+  - introducción del universal
+  - introducción del cuantificador universal
+  en:
+  - I∀
+  - IA
+  - universal introduction
+pistas:
+- es: Se introduce un cuantificador.
+  en: A quantifier is introduced.
+explicacion:
+  es: I∀, la introducción del cuantificador universal.
+  en: I∀, universal introduction.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: ¿Qué regla permite pasar de `P(u)` a `∀x P(x)`, si `u` es arbitraria?
+  en: Which rule allows going from `P(u)` to `∀x P(x)`, if `u` is arbitrary?
+opciones:
+- texto:
+    es: E∀
+    en: E∀
+  porque:
+    es: Elimina un universal.
+    en: Eliminates a universal.
+- texto:
+    es: I∀
+    en: I∀
+  correcta: true
+  porque:
+    es: Introduce un universal.
+    en: Introduces a universal.
+- texto:
+    es: E∃
+    en: E∃
+  porque:
+    es: Elimina un existencial.
+    en: Eliminates an existential.
+- texto:
+    es: I∃
+    en: I∃
+  porque:
+    es: Introduce un existencial.
+    en: Introduces an existential.
+pistas:
+- es: Se pone un universal.
+  en: A universal is added.
+explicacion:
+  es: 'I∀: lo que vale para un objeto cualquiera vale para todos.'
+  en: 'I∀: what holds for an arbitrary object holds for all.'

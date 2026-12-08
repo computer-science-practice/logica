@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eliminacion-del-cuantificador-existencial
+enunciado:
+  es: ¿Qué condición tiene E∃?
+  en: What condition does E∃ have?
+opciones:
+- texto:
+    es: La constante que se pone tiene que ser nueva.
+    en: The constant introduced must be new.
+  correcta: true
+  porque:
+    es: No puede haber aparecido antes.
+    en: It cannot have appeared before.
+- texto:
+    es: Hay que poner una variable.
+    en: A variable must be used.
+  porque:
+    es: Se pone una constante.
+    en: A constant is used.
+- texto:
+    es: Solo se puede usar dentro de una subdeducción.
+    en: It can only be used inside a subproof.
+  porque:
+    es: Se puede usar en cualquier nivel.
+    en: It can be used at any level.
+- texto:
+    es: Ninguna.
+    en: None.
+  porque:
+    es: Sin condición, se podría suponer que el objeto es uno ya conocido.
+    en: Without a condition, the object could be assumed to be an already known one.
+pistas:
+- es: ¿Qué pasaría si la constante ya nombrara a alguien?
+  en: What would happen if the constant already named someone?
+explicacion:
+  es: 'La constante tiene que ser nueva: no sabemos qué objeto cumple la fórmula.'
+  en: 'The constant must be new: we do not know which object satisfies the formula.'

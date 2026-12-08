@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eliminacion-del-cuantificador-existencial
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: Para demostrar `∀x (E(x) → A(x)), ∃x E(x) ⊢ ∃x A(x)`, ¿qué cuantificador conviene eliminar primero?
+  en: To prove `∀x (E(x) → A(x)), ∃x E(x) ⊢ ∃x A(x)`, which quantifier should be eliminated first?
+opciones:
+- texto:
+    es: El existencial, con una constante nueva.
+    en: The existential, with a new constant.
+  correcta: true
+  porque:
+    es: Después se elimina el universal con esa constante.
+    en: Then the universal is eliminated with that constant.
+- texto:
+    es: El universal, con la constante `a`.
+    en: The universal, with the constant `a`.
+  porque:
+    es: Entonces `a` ya no sería nueva para E∃.
+    en: Then `a` would no longer be new for E∃.
+- texto:
+    es: Da igual el orden.
+    en: The order does not matter.
+  porque:
+    es: Importa.
+    en: It matters.
+- texto:
+    es: No hace falta eliminar ninguno.
+    en: Neither needs eliminating.
+  porque:
+    es: Hay que trabajar sin cuantificadores.
+    en: You must work without quantifiers.
+pistas:
+- es: E∃ pide una constante nueva.
+  en: E∃ requires a new constant.
+explicacion:
+  es: Primero E∃, que exige una constante nueva; después E∀, que admite cualquiera.
+  en: First E∃, which requires a new constant; then E∀, which accepts any.

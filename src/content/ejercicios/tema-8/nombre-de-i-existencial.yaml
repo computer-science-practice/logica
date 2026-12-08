@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- introduccion-del-cuantificador-existencial
+enunciado:
+  es: ¿Qué regla se usa para pasar de `Q(a, b)` a `∃y Q(a, y)`? Escribe su abreviatura.
+  en: Which rule is used to go from `Q(a, b)` to `∃y Q(a, y)`? Write its abbreviation.
+respuestas:
+  es:
+  - I∃
+  - IE
+  - introducción del existencial
+  - introducción del cuantificador existencial
+  en:
+  - I∃
+  - IE
+  - existential introduction
+pistas:
+- es: Se introduce un cuantificador.
+  en: A quantifier is introduced.
+explicacion:
+  es: I∃, la introducción del cuantificador existencial.
+  en: I∃, existential introduction.

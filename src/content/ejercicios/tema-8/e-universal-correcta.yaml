@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: ¿Cuál de estas líneas sale de `∀x (P(x) → Q(x))` con E∀?
+  en: Which of these lines follows from `∀x (P(x) → Q(x))` by E∀?
+opciones:
+- texto:
+    es: '`P(b) → Q(b)`'
+    en: '`P(b) → Q(b)`'
+  correcta: true
+  porque:
+    es: Todas las `x` cambiadas por `b`.
+    en: Every `x` replaced with `b`.
+- texto:
+    es: '`P(a) → Q(b)`'
+    en: '`P(a) → Q(b)`'
+  porque:
+    es: Todas las `x` se cambian por el mismo término.
+    en: Every `x` is replaced with the same term.
+- texto:
+    es: '`P(a) → Q(x)`'
+    en: '`P(a) → Q(x)`'
+  porque:
+    es: Falta cambiar una `x`.
+    en: One `x` was not replaced.
+- texto:
+    es: '`∀x P(x) → ∀x Q(x)`'
+    en: '`∀x P(x) → ∀x Q(x)`'
+  porque:
+    es: Eso no es eliminar el cuantificador.
+    en: That is not eliminating the quantifier.
+pistas:
+- es: Se cambian todas las `x` por el mismo término.
+  en: All `x` are replaced with the same term.
+explicacion:
+  es: '`P(b) → Q(b)`.'
+  en: '`P(b) → Q(b)`.'

@@ -1,0 +1,32 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x (P(x) → Q(x))
+- ¬Q(a)
+conclusion: ¬P(a)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∀x (P(x) → Q(x))   P
+  (2) ¬Q(a)              P
+  (3) P(a) → Q(a)        E∀ 1
+  (4) │ P(a)             H
+  (5) │ Q(a)             E→ 3, 4
+  (6) │ ¬Q(a)            It 2
+  (7) ¬P(a)              I¬ 4-6
+pistas:
+- es: Elimina el universal con `a`.
+  en: Eliminate the universal with `a`.
+- es: Para demostrar `¬P(a)`, supón `P(a)`.
+  en: To prove `¬P(a)`, assume `P(a)`.
+explicacion:
+  es: 'Después de E∀ es un modus tollens con reglas básicas: se supone `P(a)` y se llega a una contradicción.'
+  en: 'After E∀ it is a modus tollens with basic rules: assume `P(a)` and reach a contradiction.'

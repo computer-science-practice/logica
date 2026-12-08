@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: ¿Qué regla se usa para pasar de `∀x P(x)` a `P(u)`? Escribe su abreviatura.
+  en: Which rule is used to go from `∀x P(x)` to `P(u)`? Write its abbreviation.
+respuestas:
+  es:
+  - E∀
+  - EA
+  - eliminación del universal
+  - eliminación del cuantificador universal
+  en:
+  - E∀
+  - EA
+  - universal elimination
+pistas:
+- es: Se elimina un cuantificador.
+  en: A quantifier is eliminated.
+explicacion:
+  es: E∀, la eliminación del cuantificador universal.
+  en: E∀, universal elimination.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: ¿Qué se obtiene con I∀ a partir de `P(u) ∧ Q(u)`, si `u` es arbitraria?
+  en: What is obtained with I∀ from `P(u) ∧ Q(u)`, if `u` is arbitrary?
+opciones:
+- texto:
+    es: '`∀x (P(x) ∧ Q(x))`'
+    en: '`∀x (P(x) ∧ Q(x))`'
+  correcta: true
+  porque:
+    es: Todas las `u` pasan a ser `x`.
+    en: Every `u` becomes `x`.
+- texto:
+    es: '`∀x (P(x) ∧ Q(u))`'
+    en: '`∀x (P(x) ∧ Q(u))`'
+  porque:
+    es: Hay que cambiar todas las `u`.
+    en: All `u` must be changed.
+- texto:
+    es: '`∃x (P(x) ∧ Q(x))`'
+    en: '`∃x (P(x) ∧ Q(x))`'
+  porque:
+    es: Eso sería I∃.
+    en: That would be I∃.
+- texto:
+    es: '`∀x P(x) ∧ Q(u)`'
+    en: '`∀x P(x) ∧ Q(u)`'
+  porque:
+    es: El cuantificador va delante de toda la fórmula.
+    en: The quantifier goes in front of the whole formula.
+pistas:
+- es: Recuerda la condición 2 de I∀.
+  en: Recall condition 2 of I∀.
+explicacion:
+  es: I∀ cambia todas las apariciones de `u`.
+  en: I∀ changes every occurrence of `u`.

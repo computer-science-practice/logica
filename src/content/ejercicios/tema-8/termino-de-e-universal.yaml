@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: ¿Qué se puede poner en lugar de `x` al aplicar E∀ a `∀x P(x)`?
+  en: What can replace `x` when applying E∀ to `∀x P(x)`?
+opciones:
+- texto:
+    es: 'Cualquier término: una constante o una variable.'
+    en: 'Any term: a constant or a variable.'
+  correcta: true
+  porque:
+    es: Si vale para todos, vale para cualquiera.
+    en: If it holds for all, it holds for any.
+- texto:
+    es: Solo una constante nueva.
+    en: Only a new constant.
+  porque:
+    es: Eso es E∃.
+    en: That is E∃.
+- texto:
+    es: Solo una variable.
+    en: Only a variable.
+  porque:
+    es: También vale una constante.
+    en: A constant is also allowed.
+- texto:
+    es: Solo la propia `x`.
+    en: Only `x` itself.
+  porque:
+    es: Se puede elegir otro término.
+    en: Another term can be chosen.
+pistas:
+- es: E∀ no tiene restricciones.
+  en: E∀ has no restrictions.
+explicacion:
+  es: E∀ admite cualquier término; se elige el que convenga para lo que viene después.
+  en: E∀ accepts any term; choose the one that suits what comes next.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: ¿Qué regla permite pasar de `∀x P(x)` a `P(a)`?
+  en: Which rule allows going from `∀x P(x)` to `P(a)`?
+opciones:
+- texto:
+    es: E∀
+    en: E∀
+  correcta: true
+  porque:
+    es: Elimina un universal.
+    en: Eliminates a universal.
+- texto:
+    es: I∀
+    en: I∀
+  porque:
+    es: Introduce un universal.
+    en: Introduces a universal.
+- texto:
+    es: E∃
+    en: E∃
+  porque:
+    es: Elimina un existencial.
+    en: Eliminates an existential.
+- texto:
+    es: I∃
+    en: I∃
+  porque:
+    es: Introduce un existencial.
+    en: Introduces an existential.
+pistas:
+- es: Se quita un universal.
+  en: A universal is removed.
+explicacion:
+  es: 'E∀: si vale para todos, vale para `a`.'
+  en: 'E∀: if it holds for all, it holds for `a`.'

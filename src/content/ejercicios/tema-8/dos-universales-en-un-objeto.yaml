@@ -1,0 +1,28 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x P(x)
+- ∀x Q(x)
+conclusion: P(a) ∧ Q(a)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∀x P(x)       P
+  (2) ∀x Q(x)       P
+  (3) P(a)          E∀ 1
+  (4) Q(a)          E∀ 2
+  (5) P(a) ∧ Q(a)   I∧ 3, 4
+pistas:
+- es: Elimina los dos universales con la misma constante.
+  en: Eliminate both universals with the same constant.
+explicacion:
+  es: E∀ dos veces con `a` e I∧.
+  en: E∀ twice with `a` and I∧.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: ¿Cuál es una condición de I∀ al generalizar `u`?
+  en: Which is a condition of I∀ when generalising `u`?
+opciones:
+- texto:
+    es: '`u` no puede aparecer en la hipótesis de una subdeducción abierta.'
+    en: '`u` cannot appear in the hypothesis of an open subproof.'
+  correcta: true
+  porque:
+    es: Si hemos supuesto algo de `u`, no es arbitraria.
+    en: If we assumed something about `u`, it is not arbitrary.
+- texto:
+    es: '`u` tiene que ser una constante.'
+    en: '`u` must be a constant.'
+  porque:
+    es: Se generaliza una variable.
+    en: A variable is generalised.
+- texto:
+    es: '`u` tiene que ser nueva.'
+    en: '`u` must be new.'
+  porque:
+    es: Esa es la condición de E∃, y con constantes.
+    en: That is the condition of E∃, and with constants.
+- texto:
+    es: Solo hay que cambiar una de las `u`.
+    en: Only one of the `u` must be changed.
+  porque:
+    es: Se cambian todas.
+    en: All are changed.
+pistas:
+- es: ¿Cuándo deja `u` de ser un objeto cualquiera?
+  en: When does `u` stop being an arbitrary object?
+explicacion:
+  es: '`u` tiene que ser arbitraria: nada de hipótesis abiertas sobre ella.'
+  en: '`u` must be arbitrary: no open hypotheses about it.'

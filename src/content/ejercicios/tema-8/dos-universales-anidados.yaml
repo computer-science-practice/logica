@@ -1,0 +1,25 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x ∀y A(x, y)
+conclusion: A(a, b)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∀x ∀y A(x, y)   P
+  (2) ∀y A(a, y)      E∀ 1
+  (3) A(a, b)         E∀ 2
+pistas:
+- es: Se elimina un cuantificador cada vez, de fuera adentro.
+  en: One quantifier is eliminated at a time, from the outside in.
+explicacion:
+  es: E∀ con `a` y después con `b`.
+  en: E∀ with `a` and then with `b`.

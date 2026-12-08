@@ -1,0 +1,27 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x (H(x) → M(x))
+- H(a)
+conclusion: M(a)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∀x (H(x) → M(x))   P
+  (2) H(a)               P
+  (3) H(a) → M(a)        E∀ 1
+  (4) M(a)               E→ 3, 2
+pistas:
+- es: Elimina el universal con la constante que te interesa.
+  en: Eliminate the universal with the constant you need.
+explicacion:
+  es: Con E∀ se elige `a`, la constante de la segunda premisa, y después se aplica E→.
+  en: With E∀ we choose `a`, the constant of the second premise, and then apply E→.

@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- eliminacion-del-cuantificador-existencial
+enunciado:
+  es: ¿Qué regla se usa para pasar de `∃x (P(x) ∧ Q(x))` a `P(c) ∧ Q(c)`, con `c` nueva? Escribe su abreviatura.
+  en: Which rule is used to go from `∃x (P(x) ∧ Q(x))` to `P(c) ∧ Q(c)`, with a new `c`? Write its abbreviation.
+respuestas:
+  es:
+  - E∃
+  - EE
+  - eliminación del existencial
+  - eliminación del cuantificador existencial
+  en:
+  - E∃
+  - EE
+  - existential elimination
+pistas:
+- es: Se elimina un cuantificador.
+  en: A quantifier is eliminated.
+explicacion:
+  es: E∃, la eliminación del cuantificador existencial.
+  en: E∃, existential elimination.

@@ -1,0 +1,24 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x P(x)
+conclusion: P(a)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∀x P(x)   P
+  (2) P(a)      E∀ 1
+pistas:
+- es: Si vale para todos, vale para `a`.
+  en: If it holds for all, it holds for `a`.
+explicacion:
+  es: Un solo paso de E∀ con la constante `a`.
+  en: A single E∀ step with the constant `a`.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eliminacion-del-cuantificador-existencial
+enunciado:
+  es: ¿Cuál de estas líneas sale de `∃x A(x, x)` con E∃, si `a` es nueva?
+  en: Which of these lines follows from `∃x A(x, x)` by E∃, if `a` is new?
+opciones:
+- texto:
+    es: '`A(a, a)`'
+    en: '`A(a, a)`'
+  correcta: true
+  porque:
+    es: Las dos `x` cambiadas por `a`.
+    en: Both `x` replaced with `a`.
+- texto:
+    es: '`A(a, b)`'
+    en: '`A(a, b)`'
+  porque:
+    es: Las dos `x` se cambian por la misma constante.
+    en: Both `x` are replaced with the same constant.
+- texto:
+    es: '`A(u, u)`'
+    en: '`A(u, u)`'
+  porque:
+    es: E∃ pone una constante, no una variable.
+    en: E∃ uses a constant, not a variable.
+- texto:
+    es: '`A(a, x)`'
+    en: '`A(a, x)`'
+  porque:
+    es: Falta cambiar una `x`.
+    en: One `x` was not replaced.
+pistas:
+- es: Se cambian todas las `x` por la misma constante nueva.
+  en: All `x` are replaced with the same new constant.
+explicacion:
+  es: '`A(a, a)`.'
+  en: '`A(a, a)`.'

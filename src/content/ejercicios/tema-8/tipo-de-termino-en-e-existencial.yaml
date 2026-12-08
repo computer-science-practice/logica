@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- eliminacion-del-cuantificador-existencial
+enunciado:
+  es: Al aplicar E∃, ¿qué clase de término se pone en lugar de la variable? Responde con una palabra.
+  en: When applying E∃, what kind of term replaces the variable? Answer with one word.
+respuestas:
+  es:
+  - constante
+  - una constante
+  - constante nueva
+  - una constante nueva
+  en:
+  - constant
+  - a constant
+  - new constant
+  - a new constant
+pistas:
+- es: Tiene que ser nueva.
+  en: It must be new.
+explicacion:
+  es: Una constante nueva, que nombra al objeto que cumple la fórmula.
+  en: A new constant, which names the object satisfying the formula.

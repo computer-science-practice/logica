@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- demostracion
+enunciado:
+  es: ¿Cuántas reglas nuevas añade este tema a la deducción natural? Responde con un número.
+  en: How many new rules does this topic add to natural deduction? Answer with a number.
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: Una introducción y una eliminación por cuantificador.
+  en: One introduction and one elimination per quantifier.
+explicacion:
+  es: 'Cuatro: E∀, I∀, E∃ e I∃.'
+  en: 'Four: E∀, I∀, E∃ and I∃.'

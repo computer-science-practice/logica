@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- introduccion-del-cuantificador-existencial
+enunciado:
+  es: ¿Qué regla permite pasar de `P(a)` a `∃x P(x)`?
+  en: Which rule allows going from `P(a)` to `∃x P(x)`?
+opciones:
+- texto:
+    es: E∀
+    en: E∀
+  porque:
+    es: Elimina un universal.
+    en: Eliminates a universal.
+- texto:
+    es: I∀
+    en: I∀
+  porque:
+    es: Introduce un universal.
+    en: Introduces a universal.
+- texto:
+    es: E∃
+    en: E∃
+  porque:
+    es: Elimina un existencial.
+    en: Eliminates an existential.
+- texto:
+    es: I∃
+    en: I∃
+  correcta: true
+  porque:
+    es: Introduce un existencial.
+    en: Introduces an existential.
+pistas:
+- es: Se pone un existencial.
+  en: An existential is added.
+explicacion:
+  es: 'I∃: si `a` cumple `P`, alguno la cumple.'
+  en: 'I∃: if `a` satisfies `P`, some object does.'

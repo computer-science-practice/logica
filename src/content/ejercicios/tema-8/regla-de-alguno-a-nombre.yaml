@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eliminacion-del-cuantificador-existencial
+enunciado:
+  es: ¿Qué regla permite pasar de `∃x P(x)` a `P(a)`, con `a` nueva?
+  en: Which rule allows going from `∃x P(x)` to `P(a)`, with a new `a`?
+opciones:
+- texto:
+    es: E∀
+    en: E∀
+  porque:
+    es: Elimina un universal.
+    en: Eliminates a universal.
+- texto:
+    es: I∀
+    en: I∀
+  porque:
+    es: Introduce un universal.
+    en: Introduces a universal.
+- texto:
+    es: E∃
+    en: E∃
+  correcta: true
+  porque:
+    es: Elimina un existencial.
+    en: Eliminates an existential.
+- texto:
+    es: I∃
+    en: I∃
+  porque:
+    es: Introduce un existencial.
+    en: Introduces an existential.
+pistas:
+- es: Se quita un existencial.
+  en: An existential is removed.
+explicacion:
+  es: 'E∃: se le pone nombre al objeto que cumple `P`.'
+  en: 'E∃: the object satisfying `P` is given a name.'

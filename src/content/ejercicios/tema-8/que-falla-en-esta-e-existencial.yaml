@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eliminacion-del-cuantificador-existencial
+enunciado:
+  es: Con las premisas `∃x P(x)` y `Q(a)`, ¿se puede escribir `P(a)` con E∃ en la línea 3?
+  en: With premises `∃x P(x)` and `Q(a)`, can `P(a)` be written with E∃ on line 3?
+opciones:
+- texto:
+    es: 'No: `a` ya aparece en la premisa `Q(a)`.'
+    en: 'No: `a` already appears in premise `Q(a)`.'
+  correcta: true
+  porque:
+    es: No es nueva.
+    en: It is not new.
+- texto:
+    es: 'Sí: E∃ admite cualquier constante.'
+    en: 'Yes: E∃ accepts any constant.'
+  porque:
+    es: Tiene que ser nueva.
+    en: It must be new.
+- texto:
+    es: 'No: E∃ necesita una variable.'
+    en: 'No: E∃ needs a variable.'
+  porque:
+    es: E∃ pone una constante.
+    en: E∃ uses a constant.
+- texto:
+    es: Sí, porque `P` y `Q` son predicados distintos.
+    en: Yes, because `P` and `Q` are different predicates.
+  porque:
+    es: La constante no es nueva igualmente.
+    en: The constant is still not new.
+pistas:
+- es: ¿Es nueva la constante?
+  en: Is the constant new?
+explicacion:
+  es: Hay que usar otra constante, por ejemplo `b`.
+  en: Another constant must be used, for example `b`.

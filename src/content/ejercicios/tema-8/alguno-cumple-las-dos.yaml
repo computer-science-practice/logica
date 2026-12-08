@@ -1,0 +1,27 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- introduccion-del-cuantificador-existencial
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- P(a)
+- Q(a)
+conclusion: ∃x (P(x) ∧ Q(x))
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) P(a)               P
+  (2) Q(a)               P
+  (3) P(a) ∧ Q(a)        I∧ 1, 2
+  (4) ∃x (P(x) ∧ Q(x))   I∃ 3
+pistas:
+- es: Junta primero las dos con I∧.
+  en: First join both with I∧.
+explicacion:
+  es: I∧ y después I∃ sobre `a`.
+  en: I∧ and then I∃ on `a`.

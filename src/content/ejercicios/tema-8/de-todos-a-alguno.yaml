@@ -1,0 +1,26 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-existencial
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x P(x)
+conclusion: ∃x P(x)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∀x P(x)   P
+  (2) P(a)      E∀ 1
+  (3) ∃x P(x)   I∃ 2
+pistas:
+- es: Pasa por un objeto concreto.
+  en: Go through a specific object.
+explicacion:
+  es: E∀ con cualquier constante y después I∃. Funciona porque el dominio no está vacío.
+  en: E∀ with any constant and then I∃. It works because the domain is not empty.

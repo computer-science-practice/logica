@@ -1,0 +1,33 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+- eliminacion-del-cuantificador-existencial
+- introduccion-del-cuantificador-existencial
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x (E(x) → A(x))
+- ∃x E(x)
+conclusion: ∃x A(x)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∀x (E(x) → A(x))   P
+  (2) ∃x E(x)            P
+  (3) E(a)               E∃ 2
+  (4) E(a) → A(a)        E∀ 1
+  (5) A(a)               E→ 4, 3
+  (6) ∃x A(x)            I∃ 5
+pistas:
+- es: Elimina primero el existencial, con una constante nueva.
+  en: Eliminate the existential first, with a new constant.
+- es: Después elimina el universal con esa misma constante.
+  en: Then eliminate the universal with that same constant.
+explicacion:
+  es: 'El orden importa: primero E∃ con `a` nueva, luego E∀ con `a`.'
+  en: 'The order matters: first E∃ with a new `a`, then E∀ with `a`.'
