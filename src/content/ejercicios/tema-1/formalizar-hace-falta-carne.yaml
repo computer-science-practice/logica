@@ -1,0 +1,32 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: C
+  significado:
+    es: Conduzco
+    en: I drive
+- atomo: K
+  significado:
+    es: Tengo carné
+    en: I have a licence
+frases:
+- texto:
+    es: «Para conducir hace falta tener carné».
+    en: «Driving requires having a licence».
+  solucion: C → K
+pistas:
+- es: '«Para B hace falta A»: A es necesaria para B.'
+  en: '«B requires A»: A is necessary for B.'
+- es: Una condición necesaria A para B se escribe `B → A`.
+  en: A necessary condition A for B is written `B → A`.
+explicacion:
+  es: 'Tener carné es [[condicion-necesaria|necesario]] para conducir: si conduzco, tengo carné, `C → K`. Escribir
+    `K → C` diría que tener carné obliga a conducir.'
+  en: 'Having a licence is [[condicion-necesaria|necessary]] to drive: if I drive, I have a licence, `C → K`. Writing
+    `K → C` would say that having a licence makes me drive.'

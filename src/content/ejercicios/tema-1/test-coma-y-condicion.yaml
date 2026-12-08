@@ -1,0 +1,36 @@
+tipo: test
+dificultad: media
+conceptos:
+- formalizacion
+- condicion-suficiente
+enunciado:
+  es: 'Con E: «Estudio», R: «Repaso» y T: «Tengo tiempo», ¿cómo se formaliza «Estudio, y repaso si tengo tiempo»?'
+  en: 'With S: «I study», R: «I revise» and T: «I have time», how is «I study, and I revise if I have time» formalised?'
+opciones:
+- texto:
+    es: '`T → (E ∧ R)`'
+    en: '`T → (S ∧ R)`'
+  porque:
+    es: 'Eso sería «Estudio y repaso, si tengo tiempo»: la condición afectaría a las dos.'
+    en: 'That would be «I study and revise, if I have time»: the condition would cover both.'
+- texto:
+    es: '`E ∧ (T → R)`'
+    en: '`S ∧ (T → R)`'
+  correcta: true
+  porque:
+    es: Estudio siempre; la condición solo afecta a repasar.
+    en: I always study; the condition only covers revising.
+- texto:
+    es: '`(E ∧ R) → T`'
+    en: '`(S ∧ R) → T`'
+  porque:
+    es: Le da la vuelta a la condición.
+    en: It turns the condition around.
+pistas:
+- es: 'Fíjate en dónde está la coma: ¿qué abarca el «si»?'
+  en: 'Look at where the comma is: what does the «if» cover?'
+explicacion:
+  es: 'La coma separa «estudio» del resto: la condición solo afecta a «repaso», `E ∧ (T → R)`. La puntuación decide
+    los paréntesis ([[formalizacion|formalización]]).'
+  en: 'The comma separates «I study» from the rest: the condition only covers «I revise», `S ∧ (T → R)`. Punctuation
+    decides the parentheses ([[formalizacion|formalisation]]).'

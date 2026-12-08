@@ -1,0 +1,30 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- negacion
+- conjuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: L
+  significado:
+    es: Llueve
+    en: It is raining
+- atomo: S
+  significado:
+    es: Hace sol
+    en: It is sunny
+frases:
+- texto:
+    es: «No es cierto que llueva y haga sol a la vez».
+    en: «It is not true that it is raining and sunny at the same time».
+  solucion: ¬(L ∧ S)
+pistas:
+- es: '¿Qué es lo que se niega: cada frase o las dos juntas?'
+  en: 'What is denied: each sentence, or both together?'
+explicacion:
+  es: 'Se niega que pasen las dos a la vez: `¬(L ∧ S)`. No es lo mismo que `¬L ∧ ¬S`, que diría que no pasa ninguna.'
+  en: 'What is denied is that both hold at once: `¬(L ∧ S)`. It is not the same as `¬L ∧ ¬S`, which would say neither
+    holds.'

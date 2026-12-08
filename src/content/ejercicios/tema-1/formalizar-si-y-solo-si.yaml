@@ -1,0 +1,29 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- bicondicional
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: A
+  significado:
+    es: Apruebo
+    en: I pass
+- atomo: E
+  significado:
+    es: Entrego el trabajo
+    en: I hand in the assignment
+frases:
+- texto:
+    es: «Apruebo si y solo si entrego el trabajo».
+    en: «I pass if and only if I hand in the assignment».
+  solucion: A ↔ E
+pistas:
+- es: «Si y solo si» junta una condición suficiente y una necesaria.
+  en: «If and only if» combines a sufficient and a necessary condition.
+explicacion:
+  es: 'Las dos van siempre juntas: es un [[bicondicional]], `A ↔ E`, o lo que es lo mismo, `(A → E) ∧ (E → A)`.'
+  en: 'The two always go together: it is a [[bicondicional|biconditional]], `A ↔ E`, or equivalently `(A → E) ∧
+    (E → A)`.'

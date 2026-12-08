@@ -1,0 +1,49 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- razonamiento
+- disyuncion
+enunciado:
+  es: 'Formaliza el razonamiento: cada premisa y la conclusión.'
+  en: 'Formalise the argument: each premise and the conclusion.'
+diccionario:
+- atomo: P
+  significado:
+    es: El ladrón entró por la puerta
+    en: The thief came in through the door
+- atomo: V
+  significado:
+    es: El ladrón entró por la ventana
+    en: The thief came in through the window
+- atomo: F
+  significado:
+    es: La cerradura está forzada
+    en: The lock has been forced
+frases:
+- texto:
+    es: «El ladrón entró por la puerta o por la ventana».
+    en: «The thief came in through the door or through the window».
+  rol: premisa
+  solucion: P ∨ V
+- texto:
+    es: «Si entró por la puerta, la cerradura está forzada».
+    en: «If he came in through the door, the lock has been forced».
+  rol: premisa
+  solucion: P → F
+- texto:
+    es: «La cerradura no está forzada».
+    en: «The lock has not been forced».
+  rol: premisa
+  solucion: ¬F
+- texto:
+    es: «Así que entró por la ventana».
+    en: «So he came in through the window».
+  rol: conclusion
+  solucion: V
+pistas:
+- es: «Así que» anuncia la conclusión y no forma parte de ella.
+  en: «So» announces the conclusion and is not part of it.
+explicacion:
+  es: El [[razonamiento]] queda `P ∨ V, P → F, ¬F ∴ V`.
+  en: The [[razonamiento|argument]] becomes `P ∨ V, P → F, ¬F ∴ V`.

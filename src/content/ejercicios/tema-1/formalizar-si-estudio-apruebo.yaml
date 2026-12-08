@@ -1,0 +1,29 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- implicacion
+- condicion-suficiente
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: E
+  significado:
+    es: Estudio
+    en: I study
+- atomo: A
+  significado:
+    es: Apruebo
+    en: I pass
+frases:
+- texto:
+    es: «Si estudio, apruebo».
+    en: «If I study, I pass».
+  solucion: E → A
+pistas:
+- es: '«Si A, B»: A basta para B.'
+  en: '«If A, B»: A is enough for B.'
+explicacion:
+  es: 'Estudiar es [[condicion-suficiente|suficiente]] para aprobar: `E → A`.'
+  en: 'Studying is [[condicion-suficiente|sufficient]] to pass: `E → A`.'

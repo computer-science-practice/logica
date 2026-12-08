@@ -1,0 +1,36 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion
+- disyuncion-exclusiva
+- condicion-suficiente
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: T
+  significado:
+    es: Me toca la lotería
+    en: I win the lottery
+- atomo: J
+  significado:
+    es: Viajo a Japón
+    en: I travel to Japan
+- atomo: P
+  significado:
+    es: Viajo a Perú
+    en: I travel to Peru
+frases:
+- texto:
+    es: «Si me toca la lotería, viajaré a Japón o a Perú, pero no a los dos».
+    en: «If I win the lottery, I will travel to Japan or to Peru, but not to both».
+  solucion: T → ((J ∨ P) ∧ ¬(J ∧ P))
+pistas:
+- es: Es una condición suficiente cuyo consecuente es una «o» exclusiva.
+  en: It is a sufficient condition whose consequent is an exclusive «or».
+- es: «O A o B, pero no los dos» es `(A ∨ B) ∧ ¬(A ∧ B)`.
+  en: «A or B, but not both» is `(A ∨ B) ∧ ¬(A ∧ B)`.
+explicacion:
+  es: 'Ganar la lotería basta para una [[disyuncion-exclusiva|disyunción exclusiva]]: `T → ((J ∨ P) ∧ ¬(J ∧ P))`.'
+  en: 'Winning the lottery is enough for an [[disyuncion-exclusiva|exclusive disjunction]]: `T → ((J ∨ P) ∧ ¬(J
+    ∧ P))`.'

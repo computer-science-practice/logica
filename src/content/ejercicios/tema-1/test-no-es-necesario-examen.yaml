@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- condicion-necesaria
+- negacion
+- implicacion
+enunciado:
+  es: 'Con A: «Apruebo» y E: «Hago el examen final», ¿qué fórmulas formalizan «No es necesario hacer el examen final
+    para aprobar»?'
+  en: 'With P: «I pass» and E: «I sit the final exam», which formulas formalise «Sitting the final exam is not necessary
+    to pass»?'
+opciones:
+- texto:
+    es: '`¬(A → E)`'
+    en: '`¬(P → E)`'
+  correcta: true
+  porque:
+    es: Es la negación de la condición necesaria «para aprobar hace falta el examen», `A → E`.
+    en: It is the negation of the necessary condition «passing requires the exam», `P → E`.
+- texto:
+    es: '`A → ¬E`'
+    en: '`P → ¬E`'
+  porque:
+    es: Eso diría que si apruebo no hago el examen.
+    en: That would say that if I pass, I do not sit the exam.
+- texto:
+    es: '`A ∧ ¬E`'
+    en: '`P ∧ ¬E`'
+  correcta: true
+  porque:
+    es: 'Es equivalente a `¬(A → E)`: una implicación solo es falsa si pasa A y no pasa E.'
+    en: 'It is equivalent to `¬(P → E)`: an implication is only false when P holds and E does not.'
+- texto:
+    es: '`¬A → E`'
+    en: '`¬P → E`'
+  porque:
+    es: 'No tiene que ver con la frase: habla de no aprobar.'
+    en: 'It has nothing to do with the sentence: it is about not passing.'
+pistas:
+- es: 'Primero formaliza la frase sin el «no»: «Es necesario hacer el examen para aprobar».'
+  en: 'First formalise the sentence without the «not»: «Sitting the exam is necessary to pass».'
+- es: ¿Cuándo es falsa una implicación?
+  en: When is an implication false?
+explicacion:
+  es: «Para aprobar hace falta el examen» es `A → E` ([[condicion-necesaria|condición necesaria]]); negarla da `¬(A
+    → E)`, que es equivalente a `A ∧ ¬E`. En lógica, decir que algo no es necesario equivale a decir que se da sin
+    ello.
+  en: «Passing requires the exam» is `P → E` ([[condicion-necesaria|necessary condition]]); negating it gives `¬(P
+    → E)`, which is equivalent to `P ∧ ¬E`. In logic, saying something is not necessary amounts to saying it happens
+    without it.

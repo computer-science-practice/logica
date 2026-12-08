@@ -1,0 +1,25 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- negacion
+- atomo
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: C
+  significado:
+    es: Hoy hay clase
+    en: There is class today
+frases:
+- texto:
+    es: «Hoy no hay clase».
+    en: «There is no class today».
+  solucion: ¬C
+pistas:
+- es: El átomo está en positivo; el «no» lo pone la fórmula.
+  en: The atom is positive; the formula adds the «not».
+explicacion:
+  es: 'El [[atomo|átomo]] dice lo positivo y la [[negacion|negación]] lo niega: `¬C`.'
+  en: 'The [[atomo|atom]] states the positive and [[negacion|negation]] denies it: `¬C`.'

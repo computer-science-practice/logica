@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicion-necesaria
+enunciado:
+  es: 'Con M: «Hay luna llena» y L: «Sale el lobo», ¿qué fórmulas formalizan «Solo cuando hay luna llena sale el
+    lobo»?'
+  en: 'With M: «There is a full moon» and L: «The wolf comes out», which formulas formalise «Only when there is
+    a full moon does the wolf come out»?'
+opciones:
+- texto:
+    es: '`M → L`'
+    en: '`M → L`'
+  porque:
+    es: Eso diría que con luna llena el lobo sale seguro.
+    en: That would say the wolf certainly comes out at full moon.
+- texto:
+    es: '`L → M`'
+    en: '`L → M`'
+  correcta: true
+  porque:
+    es: Si el lobo sale, es que hay luna llena.
+    en: If the wolf comes out, there is a full moon.
+- texto:
+    es: '`¬M → ¬L`'
+    en: '`¬M → ¬L`'
+  correcta: true
+  porque:
+    es: 'Sin luna llena no sale: dice lo mismo que `L → M`.'
+    en: 'Without a full moon it does not come out: the same as `L → M`.'
+- texto:
+    es: '`¬L → ¬M`'
+    en: '`¬L → ¬M`'
+  porque:
+    es: Equivale a `M → L`.
+    en: It is equivalent to `M → L`.
+pistas:
+- es: «Solo cuando» marca una condición necesaria.
+  en: «Only when» marks a necessary condition.
+explicacion:
+  es: 'La luna llena es [[condicion-necesaria|necesaria]] para que salga el lobo: `L → M`, o `¬M → ¬L`.'
+  en: 'A full moon is [[condicion-necesaria|necessary]] for the wolf to come out: `L → M`, or `¬M → ¬L`.'

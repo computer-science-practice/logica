@@ -1,0 +1,35 @@
+tipo: test
+dificultad: baja
+conceptos:
+- frase-declarativa
+enunciado:
+  es: ¿Cuál de estas frases **no** se puede formalizar?
+  en: Which of these sentences **cannot** be formalised?
+opciones:
+- texto:
+    es: «Madrid es la capital de Portugal».
+    en: «Madrid is the capital of Portugal».
+  porque:
+    es: 'Es falsa, pero declarativa: se puede formalizar.'
+    en: 'It is false, but declarative: it can be formalised.'
+- texto:
+    es: «¡Ojalá apruebe!»
+    en: «I hope I pass!»
+  correcta: true
+  porque:
+    es: 'Es un deseo: no es verdadero ni falso.'
+    en: 'It is a wish: it is neither true nor false.'
+- texto:
+    es: «Mañana lloverá».
+    en: «It will rain tomorrow».
+  porque:
+    es: 'Aún no sabemos si es verdad, pero puede serlo o no: es declarativa.'
+    en: 'We do not know yet whether it is true, but it can be: it is declarative.'
+pistas:
+- es: Busca la frase de la que no tiene sentido preguntar si es verdad.
+  en: Look for the sentence about which it makes no sense to ask whether it is true.
+explicacion:
+  es: Solo se formalizan las [[frase-declarativa|frases declarativas]]. Un deseo no es verdadero ni falso; una frase
+    falsa o sobre el futuro sí es declarativa.
+  en: Only [[frase-declarativa|declarative sentences]] are formalised. A wish is neither true nor false; a false
+    sentence or one about the future is declarative.
