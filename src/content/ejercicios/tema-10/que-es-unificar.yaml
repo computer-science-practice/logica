@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- unificacion
+enunciado:
+  es: ¿Qué significa que dos fórmulas atómicas sean unificables?
+  en: What does it mean for two atomic formulas to be unifiable?
+opciones:
+- texto:
+    es: Que alguna sustitución las hace idénticas.
+    en: That some substitution makes them identical.
+  correcta: true
+  porque:
+    es: Es la definición.
+    en: It is the definition.
+- texto:
+    es: Que son equivalentes.
+    en: That they are equivalent.
+  porque:
+    es: '`P(x)` y `P(a)` son unificables y no son equivalentes.'
+    en: '`P(x)` and `P(a)` are unifiable and not equivalent.'
+- texto:
+    es: Que tienen las mismas variables.
+    en: That they have the same variables.
+  porque:
+    es: '`P(x)` y `P(a)` no tienen las mismas variables y son unificables.'
+    en: '`P(x)` and `P(a)` do not have the same variables and are unifiable.'
+- texto:
+    es: Que una es la negación de la otra.
+    en: That one is the negation of the other.
+  porque:
+    es: Se unifica un literal con el contrario del otro, pero la unificación compara fórmulas del mismo signo.
+    en: A literal is unified with the complement of the other, but unification compares formulas of the same sign.
+pistas:
+- es: Piensa en la sustitución.
+  en: Think about the substitution.
+explicacion:
+  es: Son unificables si hay una sustitución, el unificador, que las deja iguales.
+  en: They are unifiable if there is a substitution, the unifier, that leaves them equal.

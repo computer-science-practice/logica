@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- unificacion
+enunciado:
+  es: ¿Qué pareja de fórmulas es unificable?
+  en: Which pair of formulas is unifiable?
+opciones:
+- texto:
+    es: '`P(x, a) y P(b, y)`'
+    en: '`P(x, a) y P(b, y)`'
+  correcta: true
+  porque:
+    es: Con `{x/b, y/a}` quedan `P(b, a)`.
+    en: With `{x/b, y/a}` both become `P(b, a)`.
+- texto:
+    es: '`P(a, x) y P(b, y)`'
+    en: '`P(a, x) y P(b, y)`'
+  porque:
+    es: '`a` y `b` son constantes distintas.'
+    en: '`a` and `b` are different constants.'
+- texto:
+    es: '`P(x) y Q(x)`'
+    en: '`P(x) y Q(x)`'
+  porque:
+    es: Los predicados son distintos.
+    en: The predicates are different.
+- texto:
+    es: '`P(x) y P(f(x))`'
+    en: '`P(x) y P(f(x))`'
+  porque:
+    es: Habría que cambiar `x` por una función de sí misma.
+    en: You would have to replace `x` with a function of itself.
+pistas:
+- es: 'Compara los argumentos posición por posición: cada pareja distinta es una discrepancia.'
+  en: 'Compare the arguments position by position: each differing pair is a disagreement.'
+explicacion:
+  es: Solo `P(x, a)` y `P(b, y)`, con `{x/b, y/a}`.
+  en: Only `P(x, a)` and `P(b, y)`, with `{x/b, y/a}`.

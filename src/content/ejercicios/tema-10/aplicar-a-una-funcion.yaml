@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- sustitucion
+enunciado:
+  es: Aplica la sustitución `{x/b}` a `P(x, f(x))`. Escribe la fórmula que queda.
+  en: Apply the substitution `{x/b}` to `P(x, f(x))`. Write the resulting formula.
+respuestas:
+  es:
+  - P(b, f(b))
+  - P(b,f(b))
+  en:
+  - P(b, f(b))
+  - P(b,f(b))
+pistas:
+- es: Cambia todas las `x`, también la de dentro de la función.
+  en: Change every `x`, including the one inside the function.
+explicacion:
+  es: '`P(b, f(b))`: la `x` de dentro de `f` también se cambia.'
+  en: '`P(b, f(b))`: the `x` inside `f` is also changed.'

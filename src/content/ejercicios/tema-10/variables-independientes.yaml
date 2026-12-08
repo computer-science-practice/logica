@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- resolucion-en-predicados
+- sustitucion
+enunciado:
+  es: En el conjunto `{ ¬P(x) ∨ Q(x),  R(x) }`, ¿qué relación hay entre la `x` de la primera cláusula y la de la
+    segunda?
+  en: In the set `{ ¬P(x) ∨ Q(x),  R(x) }`, how is the `x` of the first clause related to that of the second?
+opciones:
+- texto:
+    es: 'Ninguna: son independientes.'
+    en: 'None: they are independent.'
+  correcta: true
+  porque:
+    es: Cada cláusula tiene su propio `∀x`.
+    en: Each clause has its own `∀x`.
+- texto:
+    es: Son el mismo objeto.
+    en: They are the same object.
+  porque:
+    es: Eso pasaría si estuvieran en la misma cláusula.
+    en: That would be so if they were in the same clause.
+- texto:
+    es: Al cambiar una, hay que cambiar la otra.
+    en: Changing one means changing the other.
+  porque:
+    es: Las sustituciones se aplican a cada cláusula por separado.
+    en: Substitutions are applied to each clause separately.
+- texto:
+    es: Hay que renombrar una siempre.
+    en: One must always be renamed.
+  porque:
+    es: Solo se renombra si estorba.
+    en: You only rename if it gets in the way.
+pistas:
+- es: Piensa en `∀x (¬P(x) ∨ Q(x)) ∧ ∀x R(x)`.
+  en: Think of `∀x (¬P(x) ∨ Q(x)) ∧ ∀x R(x)`.
+explicacion:
+  es: 'Son independientes: cada cláusula lleva su propio universal. Si coinciden y molestan, se renombran.'
+  en: 'They are independent: each clause carries its own universal. If they clash and get in the way, rename them.'

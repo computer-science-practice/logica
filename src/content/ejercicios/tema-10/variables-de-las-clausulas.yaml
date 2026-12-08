@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- resolucion-en-predicados
+enunciado:
+  es: En las cláusulas de la resolución con predicados no se escriben cuantificadores. ¿Cómo hay que leer sus variables?
+  en: Clauses in predicate resolution are written without quantifiers. How should their variables be read?
+opciones:
+- texto:
+    es: Como universales.
+    en: As universal.
+  correcta: true
+  porque:
+    es: En la forma de Skolem solo quedan universales.
+    en: Only universals remain in the Skolem form.
+- texto:
+    es: Como existenciales.
+    en: As existential.
+  porque:
+    es: Los existenciales ya se han quitado con la eskolemización.
+    en: Existentials have already been removed by skolemisation.
+- texto:
+    es: Como variables libres sin significado.
+    en: As free variables without meaning.
+  porque:
+    es: Se escriben sin cuantificador, pero se entienden con `∀` delante.
+    en: They are written without a quantifier, but understood with `∀` in front.
+- texto:
+    es: Como constantes.
+    en: As constants.
+  porque:
+    es: Las constantes son las letras de la `a` a la `t`.
+    en: Constants are the letters `a` to `t`.
+pistas:
+- es: ¿Qué cuantificadores quedan en una forma normal de Skolem?
+  en: Which quantifiers remain in a Skolem normal form?
+explicacion:
+  es: Todas las variables de las cláusulas son universales.
+  en: Every variable in the clauses is universal.

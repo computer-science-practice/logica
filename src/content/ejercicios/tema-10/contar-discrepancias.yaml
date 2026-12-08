@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- algoritmo-de-unificacion
+enunciado:
+  es: ¿Cuántas discrepancias hay al empezar a unificar `P(x, a, f(y))` y `P(b, a, z)`? Responde con un número.
+  en: How many disagreements are there when you start unifying `P(x, a, f(y))` and `P(b, a, z)`? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: 'Compara los argumentos posición por posición: cada pareja distinta es una discrepancia.'
+  en: 'Compare the arguments position by position: each differing pair is a disagreement.'
+explicacion:
+  es: 'Dos: `⟨x, b⟩` y `⟨f(y), z⟩`. La segunda posición es igual en las dos.'
+  en: 'Two: `⟨x, b⟩` and `⟨f(y), z⟩`. The second position is the same in both.'

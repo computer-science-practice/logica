@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- resolucion-en-predicados
+enunciado:
+  es: Si la resolución de las premisas y la conclusión negada llega a ■, ¿qué se sabe?
+  en: If resolving the premises and the negated conclusion reaches ■, what do you know?
+opciones:
+- texto:
+    es: Que el razonamiento es válido.
+    en: That the argument is valid.
+  correcta: true
+  porque:
+    es: Las premisas con la conclusión negada son inconsistentes.
+    en: The premises with the negated conclusion are inconsistent.
+- texto:
+    es: Que el razonamiento no es válido.
+    en: That the argument is not valid.
+  porque:
+    es: 'Es al revés: ■ es la contradicción que se buscaba.'
+    en: 'It is the other way round: ■ is the contradiction being sought.'
+- texto:
+    es: Que las premisas son falsas.
+    en: That the premises are false.
+  porque:
+    es: La resolución no dice nada de la verdad de las premisas.
+    en: Resolution says nothing about the truth of the premises.
+- texto:
+    es: Nada, hay que seguir.
+    en: Nothing, you have to go on.
+  porque:
+    es: ■ es el final.
+    en: ■ is the end.
+pistas:
+- es: Es una reducción al absurdo.
+  en: It is a proof by contradiction.
+explicacion:
+  es: 'Que el razonamiento es válido: suponer la conclusión falsa lleva a una contradicción.'
+  en: 'That the argument is valid: assuming the conclusion false leads to a contradiction.'

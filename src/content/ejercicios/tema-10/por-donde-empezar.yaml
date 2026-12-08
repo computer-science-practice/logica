@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conjunto-de-apoyo
+- resolucion-en-predicados
+enunciado:
+  es: ¿Por qué cláusulas conviene empezar la resolución?
+  en: Which clauses is it best to start resolution with?
+opciones:
+- texto:
+    es: Por las de la conclusión negada.
+    en: Those from the negated conclusion.
+  correcta: true
+  porque:
+    es: Es el conjunto de apoyo.
+    en: They are the set of support.
+- texto:
+    es: Por las de la primera premisa.
+    en: Those from the first premise.
+  porque:
+    es: Las premisas solas suelen ser consistentes y no llevan a ■.
+    en: The premises alone are usually consistent and do not lead to ■.
+- texto:
+    es: Por las que no tienen variables.
+    en: Those with no variables.
+  porque:
+    es: Lo que importa es de dónde salen, no si tienen variables.
+    en: What matters is where they come from, not whether they have variables.
+- texto:
+    es: Por las más largas.
+    en: The longest ones.
+  porque:
+    es: No es un criterio del tema.
+    en: It is not a criterion of the topic.
+pistas:
+- es: Recuerda la estrategia del tema 5.
+  en: Remember the strategy from topic 5.
+explicacion:
+  es: Por el conjunto de apoyo, las cláusulas de la conclusión negada, igual que en el tema 5.
+  en: With the set of support, the clauses from the negated conclusion, as in topic 5.

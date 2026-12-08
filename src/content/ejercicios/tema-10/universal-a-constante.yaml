@@ -1,0 +1,29 @@
+tipo: resolucion
+dificultad: baja
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x P(x)
+conclusion: P(a)
+clausulas:
+- P(x)
+- ¬P(a)
+predicados: true
+solucion:
+- - ¬P(a)
+  - P(x)
+  - '{x/a}'
+  - ■
+pistas:
+- es: Elige la sustitución que hace iguales el literal de la troncal y el contrario de la lateral.
+  en: Choose the substitution that makes the trunk literal and the complement of the side literal equal.
+explicacion:
+  es: La cláusula `P(x)` vale para cualquier `x`, también para `a`. `¬P(a)` con `P(x)` y `{x/a}` da ■. Se llega
+    a ■, así que el razonamiento es válido.
+  en: The clause `P(x)` holds for every `x`, also for `a`. `¬P(a)` with `P(x)` and `{x/a}` gives ■. We reach ■,
+    so the argument is valid.

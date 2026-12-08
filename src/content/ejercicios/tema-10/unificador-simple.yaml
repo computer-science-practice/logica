@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- unificacion
+enunciado:
+  es: Escribe la sustitución que unifica `P(x)` y `P(b)`.
+  en: Write the substitution that unifies `P(x)` and `P(b)`.
+respuestas:
+  es:
+  - x/b
+  - '{x/b}'
+  - '{ x/b }'
+  en:
+  - x/b
+  - '{x/b}'
+  - '{ x/b }'
+pistas:
+- es: Solo se cambian variables (de la `u` a la `z`); las constantes y las funciones se quedan como están.
+  en: Only variables (`u` to `z`) are changed; constants and functions stay as they are.
+explicacion:
+  es: '`{x/b}`: las dos quedan `P(b)`.'
+  en: '`{x/b}`: both become `P(b)`.'

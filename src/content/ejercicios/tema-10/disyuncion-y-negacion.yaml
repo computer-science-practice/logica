@@ -1,0 +1,37 @@
+tipo: resolucion
+dificultad: baja
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x (P(x) ∨ Q(x))
+- ∀x ¬P(x)
+conclusion: Q(a)
+clausulas:
+- P(x) ∨ Q(x)
+- ¬P(x)
+- ¬Q(a)
+predicados: true
+solucion:
+- - ¬Q(a)
+  - P(x) ∨ Q(x)
+  - '{x/a}'
+  - P(a)
+- - P(a)
+  - ¬P(x)
+  - '{x/a}'
+  - ■
+pistas:
+- es: Empieza por la cláusula de la conclusión negada y busca una lateral con el literal contrario.
+  en: Start with the clause from the negated conclusion and look for a side clause with the complementary literal.
+- es: Elige la sustitución que hace iguales el literal de la troncal y el contrario de la lateral.
+  en: Choose the substitution that makes the trunk literal and the complement of the side literal equal.
+explicacion:
+  es: '`¬Q(a)` con `P(x) ∨ Q(x)` y `{x/a}` da `P(a)`; `P(a)` con `¬P(x)` y `{x/a}` da ■. Se llega a ■, así que el
+    razonamiento es válido.'
+  en: '`¬Q(a)` with `P(x) ∨ Q(x)` and `{x/a}` gives `P(a)`; `P(a)` with `¬P(x)` and `{x/a}` gives ■. We reach ■,
+    so the argument is valid.'

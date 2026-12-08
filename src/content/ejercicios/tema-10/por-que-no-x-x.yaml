@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- unificacion
+enunciado:
+  es: ¿Por qué no son unificables `P(x, x)` y `P(a, b)`?
+  en: Why are `P(x, x)` and `P(a, b)` not unifiable?
+opciones:
+- texto:
+    es: Porque `x` tendría que cambiarse por `a` y por `b` a la vez.
+    en: Because `x` would have to be replaced by `a` and by `b` at once.
+  correcta: true
+  porque:
+    es: Una variable solo se cambia por un término.
+    en: A variable is replaced by just one term.
+- texto:
+    es: Porque `x` aparece dos veces.
+    en: Because `x` appears twice.
+  porque:
+    es: '`P(x, x)` y `P(a, a)` sí son unificables.'
+    en: '`P(x, x)` and `P(a, a)` are unifiable.'
+- texto:
+    es: Porque las constantes no se pueden unificar con variables.
+    en: Because constants cannot be unified with variables.
+  porque:
+    es: 'Sí se puede: `x/a`.'
+    en: 'They can: `x/a`.'
+- texto:
+    es: Porque los predicados son distintos.
+    en: Because the predicates are different.
+  porque:
+    es: Los dos son `P`.
+    en: Both are `P`.
+pistas:
+- es: Aplica `x/a` y mira qué queda.
+  en: Apply `x/a` and see what is left.
+explicacion:
+  es: Tras `x/a` quedan `P(a, a)` y `P(a, b)`, y la discrepancia `⟨a, b⟩` no tiene arreglo.
+  en: After `x/a` you get `P(a, a)` and `P(a, b)`, and the disagreement `⟨a, b⟩` cannot be fixed.

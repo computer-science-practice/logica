@@ -1,0 +1,43 @@
+tipo: resolucion
+dificultad: baja
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x (G(x) → M(x))
+- ∀x (M(x) → V(x))
+- G(a)
+conclusion: V(a)
+clausulas:
+- ¬G(x) ∨ M(x)
+- ¬M(x) ∨ V(x)
+- G(a)
+- ¬V(a)
+predicados: true
+solucion:
+- - ¬V(a)
+  - ¬M(x) ∨ V(x)
+  - '{x/a}'
+  - ¬M(a)
+- - ¬M(a)
+  - ¬G(x) ∨ M(x)
+  - '{x/a}'
+  - ¬G(a)
+- - ¬G(a)
+  - G(a)
+  - ''
+  - ■
+pistas:
+- es: Empieza por la cláusula de la conclusión negada y busca una lateral con el literal contrario.
+  en: Start with the clause from the negated conclusion and look for a side clause with the complementary literal.
+- es: Elige la sustitución que hace iguales el literal de la troncal y el contrario de la lateral.
+  en: Choose the substitution that makes the trunk literal and the complement of the side literal equal.
+explicacion:
+  es: '`¬V(a)` con `¬M(x) ∨ V(x)` y `{x/a}` da `¬M(a)`; `¬M(a)` con `¬G(x) ∨ M(x)` y `{x/a}` da `¬G(a)`; `¬G(a)`
+    con `G(a)` da ■. Se llega a ■, así que el razonamiento es válido.'
+  en: '`¬V(a)` with `¬M(x) ∨ V(x)` and `{x/a}` gives `¬M(a)`; `¬M(a)` with `¬G(x) ∨ M(x)` and `{x/a}` gives `¬G(a)`;
+    `¬G(a)` with `G(a)` gives ■. We reach ■, so the argument is valid.'

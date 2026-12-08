@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- resolucion-en-predicados
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Cuántas cláusulas salen de `∀x (P(x) ∧ (Q(x) ∨ R(x)))`? Responde con un número.
+  en: How many clauses come from `∀x (P(x) ∧ (Q(x) ∨ R(x)))`? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Cada parte de la conjunción de la matriz es una cláusula.
+  en: Each conjunct of the matrix is a clause.
+explicacion:
+  es: 'Dos: `P(x)` y `Q(x) ∨ R(x)`.'
+  en: 'Two: `P(x)` and `Q(x) ∨ R(x)`.'

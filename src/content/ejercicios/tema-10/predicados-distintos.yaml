@@ -1,0 +1,19 @@
+tipo: unificacion
+dificultad: baja
+conceptos:
+- unificacion
+- algoritmo-de-unificacion
+enunciado:
+  es: 'Unifica estas dos fórmulas atómicas, si se puede: escribe el unificador más general o marca que no son unificables.'
+  en: 'Unify these two atomic formulas, if possible: write the most general unifier or tick that they cannot be
+    unified.'
+formulas:
+- P(x)
+- Q(a)
+unificable: false
+pistas:
+- es: Mira primero los predicados.
+  en: Look at the predicates first.
+explicacion:
+  es: 'No son unificables: los predicados son distintos, y una sustitución solo cambia variables.'
+  en: 'They cannot be unified: the predicates are different, and a substitution only changes variables.'

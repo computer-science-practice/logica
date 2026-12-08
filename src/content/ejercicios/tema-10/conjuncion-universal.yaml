@@ -1,0 +1,30 @@
+tipo: resolucion
+dificultad: baja
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x (P(x) ∧ Q(x))
+conclusion: Q(a)
+clausulas:
+- P(x)
+- Q(x)
+- ¬Q(a)
+predicados: true
+solucion:
+- - ¬Q(a)
+  - Q(x)
+  - '{x/a}'
+  - ■
+pistas:
+- es: Empieza por la cláusula de la conclusión negada y busca una lateral con el literal contrario.
+  en: Start with the clause from the negated conclusion and look for a side clause with the complementary literal.
+- es: La premisa da dos cláusulas.
+  en: The premise gives two clauses.
+explicacion:
+  es: '`¬Q(a)` con `Q(x)` y `{x/a}` da ■. Se llega a ■, así que el razonamiento es válido.'
+  en: '`¬Q(a)` with `Q(x)` and `{x/a}` gives ■. We reach ■, so the argument is valid.'

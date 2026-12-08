@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- resolucion-en-predicados
+- sustitucion
+enunciado:
+  es: Resuelves `¬P(a)` con `P(x) ∨ Q(x)` usando `{x/a}`. ¿Qué resolvente queda?
+  en: You resolve `¬P(a)` with `P(x) ∨ Q(x)` using `{x/a}`. What resolvent remains?
+respuestas:
+  es:
+  - Q(a)
+  en:
+  - Q(a)
+pistas:
+- es: Elige la sustitución que hace iguales el literal de la troncal y el contrario de la lateral.
+  en: Choose the substitution that makes the trunk literal and the complement of the side literal equal.
+explicacion:
+  es: Con `{x/a}`, la lateral es `P(a) ∨ Q(a)`; se eliminan `¬P(a)` y `P(a)` y queda `Q(a)`.
+  en: With `{x/a}`, the side clause is `P(a) ∨ Q(a)`; `¬P(a)` and `P(a)` are removed and `Q(a)` remains.

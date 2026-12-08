@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sustitucion
+- resolucion-en-predicados
+enunciado:
+  es: ¿Por qué se puede resolver `¬P(a)` con `¬I(x) ∨ P(x)` cambiando `x` por `a`?
+  en: Why can `¬P(a)` be resolved with `¬I(x) ∨ P(x)` by replacing `x` with `a`?
+opciones:
+- texto:
+    es: Porque la cláusula es universal, y por E∀ vale para cualquier término.
+    en: Because the clause is universal, and by ∀E it holds for any term.
+  correcta: true
+  porque:
+    es: Es la justificación del tema.
+    en: It is the topic's justification.
+- texto:
+    es: Porque `x` y `a` son el mismo objeto.
+    en: Because `x` and `a` are the same object.
+  porque:
+    es: '`x` no es un objeto concreto.'
+    en: '`x` is not a particular object.'
+- texto:
+    es: Porque toda constante es una variable.
+    en: Because every constant is a variable.
+  porque:
+    es: Las constantes no son variables.
+    en: Constants are not variables.
+- texto:
+    es: 'No se puede: hacen falta literales exactamente contrarios.'
+    en: 'It cannot: exactly complementary literals are needed.'
+  porque:
+    es: Se puede, aplicando antes la sustitución.
+    en: It can, by first applying the substitution.
+pistas:
+- es: ¿Qué cuantificador tiene la `x`?
+  en: Which quantifier does `x` have?
+explicacion:
+  es: '`¬I(x) ∨ P(x)` es `∀x (¬I(x) ∨ P(x))`, y la eliminación del universal permite poner `a` en lugar de `x`.'
+  en: '`¬I(x) ∨ P(x)` is `∀x (¬I(x) ∨ P(x))`, and universal elimination lets you put `a` in place of `x`.'

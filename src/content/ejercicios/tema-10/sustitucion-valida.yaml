@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sustitucion
+enunciado:
+  es: ¿Cuál de estas sustituciones cumple las reglas del tema?
+  en: Which of these substitutions follows the topic's rules?
+opciones:
+- texto:
+    es: '`{x/f(y)}`'
+    en: '`{x/f(y)}`'
+  correcta: true
+  porque:
+    es: Cambia una variable por una función de otra variable.
+    en: It replaces a variable with a function of another variable.
+- texto:
+    es: '`{a/x}`'
+    en: '`{a/x}`'
+  porque:
+    es: '`a` es una constante: no se puede cambiar.'
+    en: '`a` is a constant: it cannot be changed.'
+- texto:
+    es: '`{x/f(x)}`'
+    en: '`{x/f(x)}`'
+  porque:
+    es: Cambia `x` por una función de sí misma.
+    en: It replaces `x` with a function of itself.
+- texto:
+    es: '`{f(x)/a}`'
+    en: '`{f(x)/a}`'
+  porque:
+    es: Solo se cambian variables, no funciones.
+    en: Only variables are changed, not functions.
+pistas:
+- es: Solo se cambian variables (de la `u` a la `z`); las constantes y las funciones se quedan como están.
+  en: Only variables (`u` to `z`) are changed; constants and functions stay as they are.
+explicacion:
+  es: 'Solo `{x/f(y)}` cumple las reglas: a la izquierda va una variable, y el término no la contiene.'
+  en: 'Only `{x/f(y)}` follows the rules: there is a variable on the left, and the term does not contain it.'

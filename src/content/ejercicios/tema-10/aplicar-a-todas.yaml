@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sustitucion
+enunciado:
+  es: ¿Qué queda al aplicar `{x/a}` a la cláusula `P(x) ∨ ¬Q(x, y)`?
+  en: What do you get by applying `{x/a}` to the clause `P(x) ∨ ¬Q(x, y)`?
+opciones:
+- texto:
+    es: '`P(a) ∨ ¬Q(a, y)`'
+    en: '`P(a) ∨ ¬Q(a, y)`'
+  correcta: true
+  porque:
+    es: Se cambian todas las `x`, y solo las `x`.
+    en: Every `x` is changed, and only the `x`s.
+- texto:
+    es: '`P(a) ∨ ¬Q(x, y)`'
+    en: '`P(a) ∨ ¬Q(x, y)`'
+  porque:
+    es: Hay que cambiar todas las apariciones de `x`.
+    en: Every occurrence of `x` must be changed.
+- texto:
+    es: '`P(a) ∨ ¬Q(a, a)`'
+    en: '`P(a) ∨ ¬Q(a, a)`'
+  porque:
+    es: La sustitución no dice nada de `y`.
+    en: The substitution says nothing about `y`.
+- texto:
+    es: '`P(x) ∨ ¬Q(x, y)`'
+    en: '`P(x) ∨ ¬Q(x, y)`'
+  porque:
+    es: La sustitución sí cambia algo.
+    en: The substitution does change something.
+pistas:
+- es: 'Regla 3: se cambian todas las apariciones.'
+  en: 'Rule 3: every occurrence is changed.'
+explicacion:
+  es: '`P(a) ∨ ¬Q(a, y)`: todas las `x` pasan a ser `a` y la `y` se queda igual.'
+  en: '`P(a) ∨ ¬Q(a, y)`: every `x` becomes `a` and `y` stays the same.'

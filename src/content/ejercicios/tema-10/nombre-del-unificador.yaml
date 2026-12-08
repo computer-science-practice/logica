@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- unificacion
+enunciado:
+  es: ¿Cómo se llama la sustitución que hace idénticas dos fórmulas atómicas? Responde con una palabra.
+  en: What is the substitution that makes two atomic formulas identical called? Answer with one word.
+respuestas:
+  es:
+  - unificador
+  - un unificador
+  en:
+  - unifier
+  - a unifier
+pistas:
+- es: Viene de «unificar».
+  en: It comes from «unify».
+explicacion:
+  es: Unificador.
+  en: Unifier.

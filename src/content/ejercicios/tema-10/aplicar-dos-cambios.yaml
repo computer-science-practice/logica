@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- sustitucion
+enunciado:
+  es: Aplica `{x/a, y/b}` a la cláusula `A(x, y) ∨ ¬A(y, x)`. Escribe la cláusula que queda.
+  en: Apply `{x/a, y/b}` to the clause `A(x, y) ∨ ¬A(y, x)`. Write the resulting clause.
+respuestas:
+  es:
+  - A(a, b) ∨ ¬A(b, a)
+  - A(a, b)∨¬A(b, a)
+  - A(a,b) ∨ ¬A(b,a)
+  - A(a,b)∨¬A(b,a)
+  en:
+  - A(a, b) ∨ ¬A(b, a)
+  - A(a, b)∨¬A(b, a)
+  - A(a,b) ∨ ¬A(b,a)
+  - A(a,b)∨¬A(b,a)
+pistas:
+- es: Cambia cada variable en todas sus apariciones.
+  en: Change each variable in all its occurrences.
+explicacion:
+  es: '`A(a, b) ∨ ¬A(b, a)`.'
+  en: '`A(a, b) ∨ ¬A(b, a)`.'

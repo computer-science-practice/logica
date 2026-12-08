@@ -1,0 +1,21 @@
+tipo: unificacion
+dificultad: baja
+conceptos:
+- unificacion
+- algoritmo-de-unificacion
+enunciado:
+  es: 'Unifica estas dos fórmulas atómicas, si se puede: escribe el unificador más general o marca que no son unificables.'
+  en: 'Unify these two atomic formulas, if possible: write the most general unifier or tick that they cannot be
+    unified.'
+formulas:
+- P(x)
+- P(f(x))
+unificable: false
+pistas:
+- es: ¿Se puede cambiar una variable por una función de sí misma?
+  en: Can a variable be replaced by a function of itself?
+explicacion:
+  es: 'No son unificables: queda la discrepancia `⟨x, f(x)⟩`, y `x` no se puede cambiar por `f(x)`, que contiene
+    `x`.'
+  en: 'They cannot be unified: the disagreement `⟨x, f(x)⟩` remains, and `x` cannot be replaced by `f(x)`, which
+    contains `x`.'

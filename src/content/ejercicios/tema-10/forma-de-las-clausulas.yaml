@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- resolucion-en-predicados
+- forma-normal-de-skolem
+enunciado:
+  es: Con predicados, ¿qué forma se calcula de cada premisa y de la conclusión negada para sacar las cláusulas?
+  en: With predicates, which form is computed for each premise and the negated conclusion to get the clauses?
+opciones:
+- texto:
+    es: La forma normal de Skolem.
+    en: The Skolem normal form.
+  correcta: true
+  porque:
+    es: Sin existenciales y con la matriz en FNC.
+    en: With no existentials and the matrix in CNF.
+- texto:
+    es: La forma normal disyuntiva.
+    en: The disjunctive normal form.
+  porque:
+    es: 'Las cláusulas son disyunciones unidas por `∧`: hace falta una FNC.'
+    en: 'Clauses are disjunctions joined by `∧`: a CNF is needed.'
+- texto:
+    es: La forma normal prenexa, sin más.
+    en: Just the prenex normal form.
+  porque:
+    es: Todavía podría tener existenciales.
+    en: It could still have existentials.
+- texto:
+    es: 'Ninguna: se usan tal cual.'
+    en: 'None: they are used as they are.'
+  porque:
+    es: Hay que llegar a cláusulas.
+    en: You need to get to clauses.
+pistas:
+- es: Es el tema anterior.
+  en: It is the previous topic.
+explicacion:
+  es: 'La forma normal de Skolem: se quitan los cuantificadores, todos universales, y se separan las cláusulas.'
+  en: 'The Skolem normal form: drop the quantifiers, all universal, and split the clauses.'

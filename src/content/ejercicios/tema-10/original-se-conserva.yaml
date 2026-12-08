@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sustitucion
+- resolucion-lineal
+enunciado:
+  es: Usas la cláusula `¬P(x) ∨ Q(x)` en un paso con la sustitución `{x/a}`. ¿Puedes usarla más adelante con `{x/b}`?
+  en: You use the clause `¬P(x) ∨ Q(x)` in a step with the substitution `{x/a}`. Can you use it later with `{x/b}`?
+opciones:
+- texto:
+    es: 'Sí: la sustitución solo se aplica a la copia de ese paso.'
+    en: 'Yes: the substitution only applies to that step''s copy.'
+  correcta: true
+  porque:
+    es: Es la regla 4 de las sustituciones.
+    en: It is rule 4 of substitutions.
+- texto:
+    es: 'No: después del paso, la cláusula queda como `¬P(a) ∨ Q(a)`.'
+    en: 'No: after the step, the clause stays as `¬P(a) ∨ Q(a)`.'
+  porque:
+    es: La cláusula original no se toca.
+    en: The original clause is not touched.
+- texto:
+    es: Solo si `a` y `b` son el mismo objeto.
+    en: Only if `a` and `b` are the same object.
+  porque:
+    es: 'No hace falta: `x` vale para cualquier objeto.'
+    en: 'Not needed: `x` holds for any object.'
+- texto:
+    es: 'No: cada cláusula se usa una sola vez.'
+    en: 'No: each clause is used only once.'
+  porque:
+    es: Una cláusula del conjunto se puede usar tantas veces como haga falta.
+    en: A clause from the set can be used as many times as needed.
+pistas:
+- es: La cláusula original sigue en el conjunto.
+  en: The original clause stays in the set.
+explicacion:
+  es: Sí. La sustitución se aplica a la copia que se usa en ese paso; la original se puede volver a usar con otra.
+  en: Yes. The substitution applies to the copy used in that step; the original can be used again with another.
