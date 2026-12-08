@@ -1,0 +1,545 @@
+---
+// Respuesta de un ejercicio de deducción natural: el razonamiento y una demostración que se
+// escribe línea a línea, como en el temario. Cada línea tiene nivel (botones para entrar y salir
+// de una subdeducción), fórmula, regla y líneas citadas. Las premisas ya vienen puestas. Se
+// corrige al momento y se dice la primera línea que falla y por qué (ver src/logic/deduction.js).
+// La tarjeta común (toolkit) pone el resto.
+import { RULE_GROUPS } from '../../logic/deduction.js';
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	inline: (text: string) => string;
+	id: string;
+}
+
+const { exercise } = Astro.props;
+const t = (key: string) => Astro.locals.t(key as any) as string;
+
+const premises: string[] = exercise.premisas;
+const conclusion: string = exercise.conclusion;
+const predicates: boolean = exercise.predicados;
+const groups = (exercise.reglas as (keyof typeof RULE_GROUPS)[]).map((group) => ({
+	label: t(`logica.deduction.group.${group}`),
+	rules: RULE_GROUPS[group].filter((rule) => rule !== 'P'),
+}));
+
+const symbols = ['¬', '∧', '∨', '→', '↔', ...(predicates ? ['∀', '∃'] : []), '(', ')', ...(predicates ? [','] : [])];
+
+const codes = [
+	'empty', 'formula', 'missing-rule', 'unknown-rule', 'rule-not-allowed', 'depth', 'hypothesis-outside', 'depth-jump',
+	'open-without-hypothesis', 'refs-format', 'ref-order', 'ref-closed', 'ref-range', 'refs-count', 'premise-inside',
+	'not-premise', 'wrong', 'main-connective', 'cases', 'no-contradiction', 'not-theorem', 'witness-constant',
+	'new-constant', 'universal-variable', 'universal-hypothesis', 'universal-dependency', 'local-constant',
+	'open-subdeduction', 'not-conclusion',
+];
+const messages = {
+	...Object.fromEntries(codes.map((code) => [code, t(`logica.deduction.error.${code}`)])),
+	correct: t('logica.deduction.correct'),
+	line: t('logica.deduction.line'),
+	formula: t('logica.deduction.formula'),
+	rule: t('logica.deduction.rule'),
+	refs: t('logica.deduction.refs'),
+	indent: t('logica.deduction.indent'),
+	outdent: t('logica.deduction.outdent'),
+	remove: t('logica.deduction.remove'),
+	choose: t('logica.deduction.choose'),
+	...Object.fromEntries(['0-0', '1-0', '2-0', '0-1', '1-2'].map((key) => [`uses.${key}`, t(`logica.deduction.uses.${key}`)])),
+};
+---
+
+<logica-deduction-answer
+	class="logica-deduction not-content"
+	data-csp-answer
+	data-premises={JSON.stringify(premises)}
+	data-conclusion={conclusion}
+	data-predicates={predicates ? '' : undefined}
+	data-rules={JSON.stringify(groups.flatMap((group) => group.rules))}
+	data-solution={exercise.solucion}
+	data-messages={JSON.stringify(messages)}
+>
+	<p class="logica-deduction-argument">
+		{
+			premises.map((premise, index) => (
+				<>
+					<code>{premise}</code>
+					{index < premises.length - 1 ? ', ' : ' '}
+				</>
+			))
+		}
+		⊢ <code>{conclusion}</code>
+	</p>
+
+	<p class="logica-deduction-hint">{t('logica.deduction.hint')}</p>
+
+	<div class="logica-deduction-toolbar" role="group" aria-label={t('logica.formula.symbols')}>
+		{symbols.map((symbol) => <button type="button" data-insert={symbol}>{symbol}</button>)}
+	</div>
+
+	<template class="logica-deduction-rules">
+		<option value="">{messages.choose}</option>
+		{
+			groups.map((group) => (
+				<optgroup label={group.label}>
+					{group.rules.map((rule) => (
+						<option value={rule}>{rule}</option>
+					))}
+				</optgroup>
+			))
+		}
+	</template>
+
+	<ol class="logica-deduction-lines"></ol>
+
+	<button type="button" class="logica-deduction-add">{t('logica.deduction.add')}</button>
+	<p class="logica-deduction-result" aria-live="polite"></p>
+</logica-deduction-answer>
+
+<script>
+	import { checkDeduction, parseProof, type LineInput } from '../../logic/deduction.js';
+	import { parse, FormulaError } from '../../logic/formula.js';
+	import { loadConvention } from '../../scripts/convention.js';
+	import { insertAt } from '../../scripts/formula-feedback.js';
+
+	type Row = { depth: number; formula: string; rule: string; refs: string; fixed?: boolean };
+
+	class DeductionAnswer extends HTMLElement {
+		predicates = this.hasAttribute('data-predicates');
+		premiseTexts: string[] = JSON.parse(this.dataset.premises ?? '[]');
+		rules: string[] = JSON.parse(this.dataset.rules ?? '[]');
+		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
+		list = this.querySelector('.logica-deduction-lines') as HTMLOListElement;
+		result = this.querySelector('.logica-deduction-result') as HTMLElement;
+		focused: HTMLInputElement | null = null;
+
+		connectedCallback() {
+			this.render([...this.premiseRows(), { depth: 0, formula: '', rule: '', refs: '' }]);
+			this.querySelector('.logica-deduction-add')?.addEventListener('click', () => this.addAfter(this.list.children.length - 1));
+			this.querySelectorAll<HTMLButtonElement>('.logica-deduction-toolbar button').forEach((button) => {
+				button.addEventListener('mousedown', (event) => event.preventDefault());
+				button.addEventListener('click', () => this.insert(button.dataset.insert ?? ''));
+			});
+			this.addEventListener('input', () => this.show('', ''));
+		}
+
+		premiseRows(): Row[] {
+			return this.premiseTexts.map((formula) => ({ depth: 0, formula, rule: 'P', refs: '', fixed: true }));
+		}
+
+		/** Pinta todas las líneas. */
+		render(rows: Row[]) {
+			this.list.replaceChildren(...rows.map((row) => this.rowElement(row)));
+			this.renumber();
+		}
+
+		rowElement(row: Row) {
+			const item = document.createElement('li');
+			item.className = 'logica-deduction-line';
+			item.dataset.depth = String(row.depth);
+			if (row.fixed) item.dataset.fixed = '';
+
+			const number = document.createElement('span');
+			number.className = 'logica-deduction-number';
+
+			const bars = document.createElement('span');
+			bars.className = 'logica-deduction-bars';
+			bars.setAttribute('aria-hidden', 'true');
+
+			const formula = document.createElement('input');
+			formula.type = 'text';
+			formula.className = 'logica-deduction-formula';
+			formula.value = row.formula;
+			formula.autocomplete = 'off';
+			formula.spellcheck = false;
+			formula.setAttribute('autocapitalize', 'off');
+			formula.readOnly = Boolean(row.fixed);
+			formula.addEventListener('focus', () => (this.focused = formula));
+			formula.addEventListener('input', () => this.validate(formula));
+
+			const rule = document.createElement('select');
+			rule.className = 'logica-deduction-rule';
+			if (row.fixed) {
+				rule.append(new Option('P', 'P'));
+				rule.disabled = true;
+			} else {
+				const template = this.querySelector('.logica-deduction-rules') as HTMLTemplateElement;
+				rule.append(template.content.cloneNode(true));
+				rule.value = this.rules.includes(row.rule) ? row.rule : '';
+				rule.addEventListener('change', () => this.renumber());
+			}
+
+			const refs = document.createElement('input');
+			refs.type = 'text';
+			refs.className = 'logica-deduction-refs';
+			refs.value = row.refs;
+			refs.inputMode = 'numeric';
+			refs.autocomplete = 'off';
+			refs.placeholder = row.fixed ? '' : '1, 2';
+			refs.readOnly = Boolean(row.fixed);
+
+			const actions = document.createElement('span');
+			actions.className = 'logica-deduction-actions';
+			if (!row.fixed) {
+				actions.append(
+					this.button('⇤', this.messages.outdent, () => this.shift(item, -1)),
+					this.button('⇥', this.messages.indent, () => this.shift(item, 1)),
+					this.button('×', this.messages.remove, () => this.remove(item)),
+				);
+			}
+
+			// Intro en una línea añade otra debajo.
+			for (const input of [formula, refs]) {
+				input.addEventListener('keydown', (event) => {
+					if (event.key !== 'Enter') return;
+					event.preventDefault();
+					this.addAfter([...this.list.children].indexOf(item));
+				});
+			}
+
+			item.append(number, bars, formula, rule, refs, actions);
+			if (row.formula && !row.fixed) this.validate(formula);
+			return item;
+		}
+
+		button(text: string, label: string, action: () => void) {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.textContent = text;
+			button.title = label;
+			button.setAttribute('aria-label', label);
+			button.addEventListener('click', action);
+			return button;
+		}
+
+		/** Número, barras y etiquetas accesibles de cada línea. */
+		renumber() {
+			let previousDepth = 0;
+			[...this.list.children].forEach((child, index) => {
+				const item = child as HTMLElement;
+				const n = String(index + 1);
+				const depth = Number(item.dataset.depth);
+				// Una hipótesis que abre una subdeducción al lado de otra se separa un poco, como la
+				// línea en blanco del temario.
+				const opens = (item.querySelector('.logica-deduction-rule') as HTMLSelectElement | null)?.value === 'H';
+				item.toggleAttribute('data-sibling', opens && depth > 0 && previousDepth >= depth);
+				previousDepth = depth;
+				(item.querySelector('.logica-deduction-number') as HTMLElement).textContent = `(${n})`;
+				(item.querySelector('.logica-deduction-bars') as HTMLElement).textContent = '│'.repeat(depth);
+				const label = (key: string) => `${this.messages[key]} ${n}`;
+				item.querySelector('.logica-deduction-formula')?.setAttribute('aria-label', `${label('line')}: ${this.messages.formula}`);
+				item.querySelector('.logica-deduction-rule')?.setAttribute('aria-label', `${label('line')}: ${this.messages.rule}`);
+				item.querySelector('.logica-deduction-refs')?.setAttribute('aria-label', `${label('line')}: ${this.messages.refs}`);
+			});
+		}
+
+		addAfter(index: number) {
+			const previous = this.list.children[index] as HTMLElement | undefined;
+			const depth = previous ? Number(previous.dataset.depth) : 0;
+			const item = this.rowElement({ depth, formula: '', rule: '', refs: '' });
+			if (previous) previous.after(item);
+			else this.list.append(item);
+			this.renumber();
+			(item.querySelector('.logica-deduction-formula') as HTMLInputElement).focus();
+			this.show('', '');
+		}
+
+		remove(item: HTMLElement) {
+			const next = (item.nextElementSibling ?? item.previousElementSibling) as HTMLElement | null;
+			item.remove();
+			if (this.list.querySelectorAll('.logica-deduction-line:not([data-fixed])').length === 0) {
+				this.addAfter(this.list.children.length - 1);
+			}
+			this.renumber();
+			(next?.querySelector('.logica-deduction-formula') as HTMLInputElement | null)?.focus();
+			this.show('', '');
+		}
+
+		shift(item: HTMLElement, delta: number) {
+			const depth = Math.max(0, Number(item.dataset.depth) + delta);
+			item.dataset.depth = String(depth);
+			this.renumber();
+			this.show('', '');
+		}
+
+		insert(symbol: string) {
+			const input = this.focused;
+			if (!input || input.readOnly) return;
+			const start = input.selectionStart ?? input.value.length;
+			const end = input.selectionEnd ?? start;
+			const result = insertAt(input.value, start, end, symbol);
+			input.value = result.text;
+			input.focus();
+			input.setSelectionRange(result.cursor, result.cursor);
+			this.validate(input);
+			this.show('', '');
+		}
+
+		/** Marca la fórmula si no se puede leer. */
+		validate(input: HTMLInputElement) {
+			if (!input.value.trim()) return input.removeAttribute('aria-invalid');
+			try {
+				parse(input.value, loadConvention(), { predicates: this.predicates });
+				input.removeAttribute('aria-invalid');
+			} catch (error) {
+				if (error instanceof FormulaError) input.setAttribute('aria-invalid', 'true');
+				else throw error;
+			}
+		}
+
+		/** Las líneas escritas. */
+		lines(): LineInput[] {
+			return [...this.list.children].map((child) => {
+				const item = child as HTMLElement;
+				return {
+					depth: Number(item.dataset.depth),
+					formula: (item.querySelector('.logica-deduction-formula') as HTMLInputElement).value,
+					rule: (item.querySelector('.logica-deduction-rule') as HTMLSelectElement).value,
+					refs: (item.querySelector('.logica-deduction-refs') as HTMLInputElement).value,
+				};
+			});
+		}
+
+		check() {
+			const lines = this.lines();
+			const written = lines.filter((line, index) => index >= this.premiseTexts.length && (line.formula.trim() || line.rule));
+			if (written.length === 0) return null;
+			// Quita las líneas vacías del final.
+			while (lines.length > this.premiseTexts.length && !lines.at(-1)?.formula.trim() && !lines.at(-1)?.rule) lines.pop();
+			const read = (text: string) => parse(text, 'estricto', { predicates: this.predicates });
+			const premises = this.premiseTexts.map(read);
+			const conclusion = read(this.dataset.conclusion ?? '');
+			const result = checkDeduction(premises, conclusion, lines, {
+				predicates: this.predicates,
+				rules: ['P', ...this.rules],
+				convention: loadConvention(),
+			});
+			this.list.querySelectorAll('[data-error]').forEach((item) => item.removeAttribute('data-error'));
+			if (result.ok) {
+				this.show(this.messages.correct, 'correct');
+				return { correct: true, score: 1 };
+			}
+			(this.list.children[result.line] as HTMLElement | undefined)?.setAttribute('data-error', '');
+			const values: Record<string, string> = { n: String(result.line + 1), ...(result.details ?? {}) };
+			if (result.code === 'refs-count') values.uses = this.messages[`uses.${values.lines}-${values.ranges}`] ?? '';
+			const template = this.messages[result.code] ?? result.code;
+			this.show(template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? ''), 'incorrect');
+			return { correct: false, score: 0 };
+		}
+
+		reveal() {
+			const rows = parseProof(this.dataset.solution ?? '').map((line, index) => ({
+				...line,
+				refs: line.refs ?? '',
+				fixed: index < this.premiseTexts.length && line.rule === 'P',
+			}));
+			this.render(rows);
+			this.show('', 'correct');
+		}
+
+		show(message: string, result: string) {
+			this.result.textContent = message;
+			if (result) this.dataset.result = result;
+			else delete this.dataset.result;
+			if (!message) this.list.querySelectorAll('[data-error]').forEach((item) => item.removeAttribute('data-error'));
+		}
+	}
+
+	if (!customElements.get('logica-deduction-answer')) customElements.define('logica-deduction-answer', DeductionAnswer);
+</script>
+
+<style>
+	.logica-deduction {
+		display: block;
+		margin-top: 1rem;
+	}
+
+	.logica-deduction-argument {
+		margin: 0;
+		padding: 0.75rem 1rem;
+		font-size: var(--sl-text-lg);
+		background: var(--sl-color-gray-6);
+		border-radius: 0.5rem;
+	}
+
+	.logica-deduction-hint {
+		margin: 0.75rem 0 0.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+
+	.logica-deduction-toolbar {
+		position: sticky;
+		top: calc(var(--sl-nav-height, 3.5rem) + 0.25rem);
+		z-index: 1;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+		padding-block: 0.25rem;
+		background: var(--sl-color-bg);
+	}
+
+	.logica-deduction-toolbar button,
+	.logica-deduction-lines :global(.logica-deduction-actions button) {
+		min-width: 2.5rem;
+		min-height: 2.5rem;
+		padding: 0 0.5rem;
+		font-size: var(--sl-text-base);
+		color: var(--sl-color-white);
+		background: var(--sl-color-gray-6);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		cursor: pointer;
+	}
+
+	.logica-deduction-toolbar button:hover,
+	.logica-deduction-lines :global(.logica-deduction-actions button:hover) {
+		border-color: var(--sl-color-text-accent);
+	}
+
+	.logica-deduction-lines {
+		display: grid;
+		gap: 0.375rem;
+		margin: 0.5rem 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.logica-deduction-lines :global(.logica-deduction-line) {
+		display: grid;
+		grid-template-columns: 2.5rem auto minmax(8rem, 1fr) 6.5rem 5rem auto;
+		align-items: center;
+		gap: 0.375rem;
+		margin: 0;
+		padding: 0.125rem 0.25rem;
+		border-radius: 0.375rem;
+	}
+
+	.logica-deduction-lines :global(.logica-deduction-line[data-sibling]) {
+		margin-top: 0.75rem;
+	}
+
+	.logica-deduction-lines :global(.logica-deduction-line[data-error]) {
+		background: var(--sl-color-red-low);
+		outline: 1px solid var(--sl-color-red);
+	}
+
+	.logica-deduction-lines :global(.logica-deduction-number) {
+		font-variant-numeric: tabular-nums;
+		color: var(--sl-color-gray-3);
+	}
+
+	.logica-deduction-lines :global(.logica-deduction-bars) {
+		min-width: 0;
+		font-weight: 700;
+		letter-spacing: 0.15em;
+		color: var(--sl-color-text-accent);
+	}
+
+	.logica-deduction-lines :global(input),
+	.logica-deduction-lines :global(select) {
+		width: 100%;
+		min-height: 2.5rem;
+		padding: 0.25rem 0.5rem;
+		font-size: var(--sl-text-base);
+		color: var(--sl-color-white);
+		background: var(--sl-color-black);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.375rem;
+	}
+
+	.logica-deduction-lines :global(input[readonly]),
+	.logica-deduction-lines :global(select:disabled) {
+		color: var(--sl-color-gray-2);
+		background: var(--sl-color-gray-6);
+	}
+
+	.logica-deduction-lines :global(input[aria-invalid='true']) {
+		border-color: var(--sl-color-red);
+	}
+
+	.logica-deduction-lines :global(.logica-deduction-actions) {
+		display: flex;
+		gap: 0.25rem;
+	}
+
+	/* Las premisas no usan líneas: la casilla queda vacía y sin borde. */
+	.logica-deduction-lines :global(.logica-deduction-line[data-fixed] .logica-deduction-refs) {
+		visibility: hidden;
+	}
+
+	.logica-deduction-add {
+		font: inherit;
+		padding: 0.4rem 1rem;
+		color: var(--sl-color-white);
+		background: transparent;
+		border: 1px dashed var(--sl-color-gray-4);
+		border-radius: 0.5rem;
+		cursor: pointer;
+	}
+
+	.logica-deduction-add:hover {
+		border-color: var(--sl-color-text-accent);
+	}
+
+	.logica-deduction-result {
+		margin: 0.5rem 0 0;
+		font-size: var(--sl-text-sm);
+	}
+
+	.logica-deduction-result:empty {
+		display: none;
+	}
+
+	.logica-deduction[data-result='correct'] .logica-deduction-result {
+		color: var(--sl-color-green);
+	}
+
+	.logica-deduction[data-result='incorrect'] .logica-deduction-result {
+		color: var(--sl-color-red-high);
+	}
+
+	/* En pantallas estrechas, la fórmula ocupa su propia fila. */
+	@media (max-width: 40rem) {
+		.logica-deduction-lines :global(.logica-deduction-line) {
+			grid-template-columns: 2.25rem auto 1fr 1fr auto;
+			grid-template-areas:
+				'number bars formula formula formula'
+				'. . rule refs actions';
+		}
+
+		.logica-deduction-lines :global(.logica-deduction-number) {
+			grid-area: number;
+		}
+
+		.logica-deduction-lines :global(.logica-deduction-bars) {
+			grid-area: bars;
+		}
+
+		.logica-deduction-lines :global(.logica-deduction-formula) {
+			grid-area: formula;
+		}
+
+		.logica-deduction-lines :global(.logica-deduction-rule) {
+			grid-area: rule;
+		}
+
+		.logica-deduction-lines :global(.logica-deduction-refs) {
+			grid-area: refs;
+		}
+
+		.logica-deduction-lines :global(.logica-deduction-actions) {
+			grid-area: actions;
+		}
+
+		/* Las premisas, en una sola fila: fórmula y regla. */
+		.logica-deduction-lines :global(.logica-deduction-line[data-fixed]) {
+			grid-template-columns: 2.25rem auto 1fr 4rem;
+			grid-template-areas: 'number bars formula rule';
+		}
+
+		.logica-deduction-lines :global(.logica-deduction-line[data-fixed] .logica-deduction-refs),
+		.logica-deduction-lines :global(.logica-deduction-line[data-fixed] .logica-deduction-actions) {
+			display: none;
+		}
+	}
+</style>
