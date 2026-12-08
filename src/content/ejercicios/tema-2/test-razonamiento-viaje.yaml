@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- razonamiento-valido
+- contraejemplo
+- implicacion
+enunciado:
+  es: ¿Es válido «Si estudio, apruebo. Si apruebo, me voy de viaje. No me voy de viaje. Por tanto, no he estudiado»?
+  en: Is «If I study, I pass. If I pass, I go on a trip. I am not going on a trip. So I have not studied» valid?
+opciones:
+- texto:
+    es: 'Sí: si hubiera estudiado, habría aprobado y me iría de viaje.'
+    en: 'Yes: had I studied, I would have passed and I would go on a trip.'
+  correcta: true
+  porque:
+    es: No hay ninguna forma de hacer V las premisas y F la conclusión.
+    en: There is no way to make the premises T and the conclusion F.
+- texto:
+    es: 'No: puedo no viajar por otro motivo.'
+    en: 'No: I may not travel for some other reason.'
+  porque:
+    es: 'Eso no da un contraejemplo: con la conclusión F he estudiado, y las premisas obligan a viajar.'
+    en: 'That gives no counterexample: with the conclusion F I studied, and the premises force the trip.'
+- texto:
+    es: No se puede saber sin conocer si he estudiado.
+    en: You cannot tell without knowing whether I studied.
+  porque:
+    es: La validez no depende de lo que pase de verdad, sino de que no haya contraejemplo.
+    en: Validity does not depend on what actually happens, but on there being no counterexample.
+pistas:
+- es: 'Formalízalo: `E → A, A → J, ¬J ∴ ¬E`.'
+  en: 'Formalise it: `S → P, P → G, ¬G ∴ ¬S`.'
+explicacion:
+  es: '`E → A, A → J, ¬J ∴ ¬E` es [[razonamiento-valido|válido]]: para que la conclusión fuera F, `E` sería V; entonces
+    `A` y `J` serían V y la premisa `¬J` sería F.'
+  en: '`S → P, P → G, ¬G ∴ ¬S` is [[razonamiento-valido|valid]]: for the conclusion to be F, `S` would be T; then
+    `P` and `G` would be T and the premise `¬G` would be F.'

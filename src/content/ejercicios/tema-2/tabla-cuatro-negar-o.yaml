@@ -1,0 +1,22 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- negacion
+- disyuncion
+- implicacion
+- conjuncion
+enunciado:
+  es: Completa la última columna de la tabla de ¬((P → Q) ∨ (R ∧ ¬S)). Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of ¬((P → Q) ∨ (R ∧ ¬S)). The intermediate columns are already worked
+    out.
+formula: ¬((P → Q) ∨ (R ∧ ¬S))
+columnas: pasos
+pistas:
+- es: La negación es V justo donde la disyunción es F.
+  en: The negation is T exactly where the disjunction is F.
+explicacion:
+  es: Hace falta que `P → Q` sea F (filas 5 a 8) y que `R ∧ ¬S` también lo sea, lo que descarta la fila 6. Queda
+    V en las filas 5, 7 y 8.
+  en: It needs `P → Q` to be F (rows 5 to 8) and `R ∧ ¬S` to be F as well, which rules out row 6. It is T in rows
+    5, 7 and 8.

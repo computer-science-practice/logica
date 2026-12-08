@@ -1,0 +1,20 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- implicacion
+- disyuncion
+- conjuncion
+enunciado:
+  es: Completa la última columna de la tabla de (P ∨ Q) → (R ∧ S). Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of (P ∨ Q) → (R ∧ S). The intermediate columns are already worked out.
+formula: (P ∨ Q) → (R ∧ S)
+columnas: pasos
+pistas:
+- es: En las cuatro últimas filas `P ∨ Q` es F.
+  en: In the last four rows `P ∨ Q` is F.
+explicacion:
+  es: 'Con `P ∨ Q` F (filas 13 a 16) la implicación es V. En el resto solo es V cuando `R ∧ S` es V: filas 1, 5
+    y 9.'
+  en: 'With `P ∨ Q` F (rows 13 to 16) the implication is T. Elsewhere it is only T when `R ∧ S` is T: rows 1, 5
+    and 9.'

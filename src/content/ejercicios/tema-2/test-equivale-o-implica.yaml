@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- enunciados-equivalentes
+- implicacion
+- disyuncion
+enunciado:
+  es: ¿Qué enunciado es equivalente a `(P ∨ Q) → R`?
+  en: Which statement is equivalent to `(P ∨ Q) → R`?
+opciones:
+- texto:
+    es: '`(P → R) ∧ (Q → R)`'
+    en: '`(P → R) ∧ (Q → R)`'
+  correcta: true
+  porque:
+    es: Las dos dicen que cualquiera de los dos casos lleva a `R`.
+    en: Both say that either case leads to `R`.
+- texto:
+    es: '`(P → R) ∨ (Q → R)`'
+    en: '`(P → R) ∨ (Q → R)`'
+  porque:
+    es: Con `P` V y `Q` y `R` F, la original es F y esta es V.
+    en: With `P` T and `Q` and `R` F, the original is F and this one is T.
+- texto:
+    es: '`P ∨ (Q → R)`'
+    en: '`P ∨ (Q → R)`'
+  porque:
+    es: Con `P` V y `R` F, la original es F y esta es V.
+    en: With `P` T and `R` F, the original is F and this one is T.
+pistas:
+- es: ¿En qué filas falla `(P ∨ Q) → R`?
+  en: In which rows does `(P ∨ Q) → R` fail?
+explicacion:
+  es: '`(P ∨ Q) → R` falla cuando `R` es F y `P` o `Q` es V, que es justo cuando falla `P → R` o `Q → R`: es equivalente
+    a la «y» de las dos implicaciones.'
+  en: '`(P ∨ Q) → R` fails when `R` is F and `P` or `Q` is T, which is exactly when `P → R` or `Q → R` fails: it
+    is equivalent to the «and» of both implications.'

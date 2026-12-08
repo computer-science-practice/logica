@@ -1,0 +1,21 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- bicondicional
+- negacion
+- disyuncion
+- implicacion
+enunciado:
+  es: Completa la última columna de la tabla de ¬(P ∨ Q) ↔ (R → S). Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of ¬(P ∨ Q) ↔ (R → S). The intermediate columns are already worked out.
+formula: ¬(P ∨ Q) ↔ (R → S)
+columnas: pasos
+pistas:
+- es: El bicondicional es V cuando los dos lados coinciden, sean V o F.
+  en: The biconditional is T when both sides match, whether T or F.
+explicacion:
+  es: '`¬(P ∨ Q)` solo es V en las filas 13 a 16, y `R → S` es F en las filas 2, 6, 10 y 14. Coinciden en las filas
+    2, 6 y 10 (los dos F) y en las 13, 15 y 16 (los dos V).'
+  en: '`¬(P ∨ Q)` is only T in rows 13 to 16, and `R → S` is F in rows 2, 6, 10 and 14. They match in rows 2, 6
+    and 10 (both F) and in rows 13, 15 and 16 (both T).'

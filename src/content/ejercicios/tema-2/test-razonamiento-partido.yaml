@@ -1,0 +1,38 @@
+tipo: test
+dificultad: alta
+conceptos:
+- razonamiento-valido
+- contraejemplo
+- implicacion
+- disyuncion
+enunciado:
+  es: ¿Es válido «Si llueve o nieva, se suspende el partido. Se ha suspendido el partido. Así que ha llovido»?
+  en: Is «If it rains or snows, the match is called off. The match has been called off. So it has rained» valid?
+opciones:
+- texto:
+    es: 'No: el partido pudo suspenderse porque nevó, sin llover.'
+    en: 'No: the match may have been called off because it snowed, without rain.'
+  correcta: true
+  porque:
+    es: 'Eso es un contraejemplo: premisas V y conclusión F.'
+    en: 'That is a counterexample: premises T and conclusion F.'
+- texto:
+    es: 'Sí: la suspensión viene de la lluvia o de la nieve.'
+    en: 'Yes: the cancellation comes from rain or snow.'
+  porque:
+    es: Eso no lo dice ninguna premisa, y aun así podría haber nevado.
+    en: No premise says that, and even so it might have snowed.
+- texto:
+    es: Sí, porque las dos premisas son verdaderas.
+    en: Yes, because both premises are true.
+  porque:
+    es: 'Que las premisas sean V no basta: la conclusión puede seguir siendo F.'
+    en: 'The premises being T is not enough: the conclusion can still be F.'
+pistas:
+- es: 'Formalízalo: `(L ∨ N) → S, S ∴ L`.'
+  en: 'Formalise it: `(R ∨ S) → C, C ∴ R`.'
+explicacion:
+  es: '`(L ∨ N) → S, S ∴ L` no es válido: {L = F, N = V, S = V} hace V las premisas y F la conclusión. Es un [[contraejemplo]]
+    (también lo es {L = F, N = F, S = V}).'
+  en: '`(R ∨ S) → C, C ∴ R` is not valid: {R = F, S = T, C = T} makes the premises T and the conclusion F. It is
+    a [[contraejemplo|counterexample]] ({R = F, S = F, C = T} is another).'

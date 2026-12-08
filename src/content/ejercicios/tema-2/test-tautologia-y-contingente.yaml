@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tautologia
+- enunciado-contingente
+- conjuncion
+enunciado:
+  es: '`A` es una tautología y `B` es un enunciado contingente, con los mismos átomos. ¿Qué es `A ∧ B`?'
+  en: '`A` is a tautology and `B` is a contingent statement, with the same atoms. What is `A ∧ B`?'
+opciones:
+- texto:
+    es: Un enunciado contingente.
+    en: A contingent statement.
+  correcta: true
+  porque:
+    es: '`A ∧ B` vale lo mismo que `B` en cada fila.'
+    en: '`A ∧ B` has the same value as `B` in every row.'
+- texto:
+    es: Una tautología.
+    en: A tautology.
+  porque:
+    es: En las filas donde `B` es F, `A ∧ B` también es F.
+    en: In the rows where `B` is F, `A ∧ B` is F too.
+- texto:
+    es: Una antinomia.
+    en: A contradiction.
+  porque:
+    es: En las filas donde `B` es V, `A ∧ B` también es V.
+    en: In the rows where `B` is T, `A ∧ B` is T too.
+pistas:
+- es: '`A` es V en todas las filas.'
+  en: '`A` is T in every row.'
+explicacion:
+  es: 'Como `A` es V en todas las filas, `A ∧ B` toma el valor de `B`, que mezcla V y F: es un [[enunciado-contingente|enunciado
+    contingente]].'
+  en: 'Since `A` is T in every row, `A ∧ B` takes the value of `B`, which mixes T and F: it is a [[enunciado-contingente|contingent
+    statement]].'

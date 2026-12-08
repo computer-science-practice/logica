@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tautologia
+- antinomia
+- enunciado-contingente
+enunciado:
+  es: ¿Qué es (P → Q) ↔ (Q → P)?
+  en: What is (P → Q) ↔ (Q → P)?
+opciones:
+- texto:
+    es: Una tautología.
+    en: A tautology.
+  porque:
+    es: Tiene filas F.
+    en: It has F rows.
+- texto:
+    es: Una antinomia.
+    en: A contradiction.
+  porque:
+    es: Tiene filas V.
+    en: It has T rows.
+- texto:
+    es: Un enunciado contingente.
+    en: A contingent statement.
+  correcta: true
+  porque:
+    es: Con `P` y `Q` iguales los dos lados son V y el bicondicional es V; con `P` V y `Q` F, un lado es F y el
+      otro V, así que es F.
+    en: With `P` and `Q` equal both sides are T and the biconditional is T; with `P` T and `Q` F, one side is F
+      and the other T, so it is F.
+pistas:
+- es: Prueba con `P` y `Q` iguales y con `P` y `Q` distintos.
+  en: Try with `P` and `Q` equal and with `P` and `Q` different.
+explicacion:
+  es: Con `P` y `Q` iguales los dos lados son V y el bicondicional es V; con `P` V y `Q` F, un lado es F y el otro
+    V, así que es F.
+  en: With `P` and `Q` equal both sides are T and the biconditional is T; with `P` T and `Q` F, one side is F and
+    the other T, so it is F.

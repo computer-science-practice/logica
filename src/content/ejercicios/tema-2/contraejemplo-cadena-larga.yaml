@@ -1,0 +1,23 @@
+tipo: contraejemplo
+dificultad: alta
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- implicacion
+enunciado:
+  es: Da un contraejemplo del razonamiento o indica que es válido.
+  en: Give a counterexample to the argument or state that it is valid.
+premisas:
+- P → Q
+- Q → R
+- R → S
+- P
+conclusion: S
+pistas:
+- es: Sigue la cadena desde `P`.
+  en: Follow the chain from `P`.
+explicacion:
+  es: 'Es [[razonamiento-valido|válido]]: de `P` y `P → Q` sale `Q`; de ahí, `R`, y después `S`. Ninguna interpretación
+    hace V las premisas y F la conclusión.'
+  en: 'It is [[razonamiento-valido|valid]]: from `P` and `P → Q` we get `Q`; from there, `R`, and then `S`. No interpretation
+    makes the premises T and the conclusion F.'

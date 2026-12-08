@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- razonamiento-valido
+- tautologia
+- contraejemplo
+enunciado:
+  es: La conclusión de un razonamiento es una tautología. ¿Qué se puede asegurar?
+  en: The conclusion of an argument is a tautology. What can be guaranteed?
+opciones:
+- texto:
+    es: Que es válido, sean cuales sean las premisas.
+    en: That it is valid, whatever the premises.
+  correcta: true
+  porque:
+    es: La conclusión nunca es F, así que no puede haber contraejemplo.
+    en: The conclusion is never F, so there can be no counterexample.
+- texto:
+    es: Que solo es válido si las premisas también son tautologías.
+    en: That it is only valid if the premises are tautologies too.
+  porque:
+    es: 'Las premisas no importan: un contraejemplo necesita la conclusión F.'
+    en: 'The premises do not matter: a counterexample needs the conclusion F.'
+- texto:
+    es: 'Nada: hay que hacer la tabla.'
+    en: 'Nothing: you have to build the table.'
+  porque:
+    es: 'No hace falta: ninguna fila tiene la conclusión F.'
+    en: 'There is no need: no row has the conclusion F.'
+pistas:
+- es: ¿Qué necesita un contraejemplo?
+  en: What does a counterexample need?
+explicacion:
+  es: Un [[contraejemplo]] pide las premisas V y la conclusión F. Si la conclusión es una [[tautologia]], nunca
+    es F, así que el razonamiento es [[razonamiento-valido|válido]].
+  en: A [[contraejemplo|counterexample]] needs the premises T and the conclusion F. If the conclusion is a [[tautologia|tautology]],
+    it is never F, so the argument is [[razonamiento-valido|valid]].

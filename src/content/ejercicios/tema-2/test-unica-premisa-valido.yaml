@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- razonamiento-valido
+- tautologia
+- implicacion
+enunciado:
+  es: El razonamiento `A ∴ B` tiene una sola premisa. ¿Cuándo es válido?
+  en: The argument `A ∴ B` has a single premise. When is it valid?
+opciones:
+- texto:
+    es: Cuando `A → B` es una tautología.
+    en: When `A → B` is a tautology.
+  correcta: true
+  porque:
+    es: '`A → B` solo falla con `A` V y `B` F, que es justo un contraejemplo.'
+    en: '`A → B` only fails with `A` T and `B` F, which is exactly a counterexample.'
+- texto:
+    es: Cuando `A ∧ B` es una tautología.
+    en: When `A ∧ B` is a tautology.
+  porque:
+    es: Eso pide que `A` y `B` sean siempre V; es mucho más de lo necesario.
+    en: That requires `A` and `B` to be always T; it is far more than needed.
+- texto:
+    es: Cuando `A` y `B` son equivalentes.
+    en: When `A` and `B` are equivalent.
+  porque:
+    es: 'Basta con menos: `P ∧ Q ∴ P` es válido y no son equivalentes.'
+    en: 'Less is enough: `P ∧ Q ∴ P` is valid and they are not equivalent.'
+pistas:
+- es: ¿Qué es un contraejemplo de `A ∴ B`?
+  en: What is a counterexample to `A ∴ B`?
+explicacion:
+  es: 'Un [[contraejemplo]] es una fila con `A` V y `B` F, que es la única en que falla `A → B`. Sin contraejemplo,
+    `A → B` es V en todas las filas: una [[tautologia]].'
+  en: 'A [[contraejemplo|counterexample]] is a row with `A` T and `B` F, the only kind where `A → B` fails. With
+    no counterexample, `A → B` is T in every row: a [[tautologia|tautology]].'

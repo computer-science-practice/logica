@@ -1,0 +1,19 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- implicacion
+- conjuncion
+enunciado:
+  es: Completa la tabla de verdad de (P → Q) ∧ (R → S).
+  en: Complete the truth table of (P → Q) ∧ (R → S).
+formula: (P → Q) ∧ (R → S)
+columnas: final
+pistas:
+- es: Falla en cuanto falla cualquiera de las dos implicaciones.
+  en: It fails as soon as either implication fails.
+explicacion:
+  es: Es F cuando falla `P → Q` (filas 5 a 8, con `P` V y `Q` F) o cuando falla `R → S` (filas 2, 6, 10 y 14). Queda
+    V en las filas 1, 3, 4, 9, 11, 12, 13, 15 y 16.
+  en: It is F when `P → Q` fails (rows 5 to 8, with `P` T and `Q` F) or when `R → S` fails (rows 2, 6, 10 and 14).
+    It is T in rows 1, 3, 4, 9, 11, 12, 13, 15 and 16.

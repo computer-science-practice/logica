@@ -1,0 +1,23 @@
+tipo: contraejemplo
+dificultad: alta
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- bicondicional
+- premisas-inconsistentes
+enunciado:
+  es: Da un contraejemplo del razonamiento o indica que es válido.
+  en: Give a counterexample to the argument or state that it is valid.
+premisas:
+- P ↔ Q
+- Q ↔ R
+- P ∧ ¬R
+conclusion: S
+pistas:
+- es: Las dos primeras premisas igualan valores.
+  en: The first two premises equate values.
+explicacion:
+  es: 'Es [[razonamiento-valido|válido]]: las dos primeras premisas dan a `P`, `Q` y `R` el mismo valor, y la tercera
+    pide `P` V y `R` F. Son [[premisas-inconsistentes|inconsistentes]], así que no hay contraejemplo.'
+  en: 'It is [[razonamiento-valido|valid]]: the first two premises give `P`, `Q` and `R` the same value, and the
+    third asks for `P` T and `R` F. They are [[premisas-inconsistentes|inconsistent]], so there is no counterexample.'

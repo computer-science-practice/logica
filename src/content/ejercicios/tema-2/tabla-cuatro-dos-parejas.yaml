@@ -1,0 +1,19 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- disyuncion
+- conjuncion
+enunciado:
+  es: Completa la tabla de verdad de (P ∧ Q) ∨ (R ∧ S).
+  en: Complete the truth table of (P ∧ Q) ∨ (R ∧ S).
+formula: (P ∧ Q) ∨ (R ∧ S)
+columnas: final
+pistas:
+- es: Basta con que una de las dos parejas sea V entera.
+  en: It is enough for one of the two pairs to be entirely T.
+explicacion:
+  es: Es V si `P` y `Q` son V (filas 1 a 4) o si `R` y `S` son V (filas 1, 5, 9 y 13). En total, filas 1, 2, 3,
+    4, 5, 9 y 13.
+  en: It is T if `P` and `Q` are T (rows 1 to 4) or if `R` and `S` are T (rows 1, 5, 9 and 13). In all, rows 1,
+    2, 3, 4, 5, 9 and 13.

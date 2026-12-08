@@ -1,0 +1,23 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- implicacion
+- conjuncion
+- disyuncion
+- tautologia
+enunciado:
+  es: Completa la última columna de la tabla de ((P ∨ Q) ∧ (P → R) ∧ (Q → R)) → R. Las columnas intermedias ya están
+    calculadas.
+  en: Complete the last column of the table of ((P ∨ Q) ∧ (P → R) ∧ (Q → R)) → R. The intermediate columns are already
+    worked out.
+formula: ((P ∨ Q) ∧ (P → R) ∧ (Q → R)) → R
+columnas: pasos
+pistas:
+- es: 'Para que falle, `R` tiene que ser F: mira solo esas filas.'
+  en: 'For it to fail, `R` must be F: look only at those rows.'
+explicacion:
+  es: 'Con `R` F (filas 2, 4, 6 y 8) el antecedente siempre es F: en las filas 2 y 4 falla `P → R`, en la 6 falla
+    `Q → R` y en la 8 falla `P ∨ Q`. Nunca falla: es una [[tautologia]].'
+  en: 'With `R` F (rows 2, 4, 6 and 8) the antecedent is always F: in rows 2 and 4 `P → R` fails, in row 6 `Q →
+    R` fails and in row 8 `P ∨ Q` fails. It never fails: it is a [[tautologia|tautology]].'

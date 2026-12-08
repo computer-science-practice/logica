@@ -1,0 +1,23 @@
+tipo: contraejemplo
+dificultad: alta
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- disyuncion
+- implicacion
+enunciado:
+  es: Da un contraejemplo del razonamiento o indica que es válido.
+  en: Give a counterexample to the argument or state that it is valid.
+premisas:
+- P ∨ Q
+- P → R
+- Q → S
+conclusion: R ∨ S
+pistas:
+- es: 'Separa los casos: `P` V o `Q` V.'
+  en: 'Split the cases: `P` T or `Q` T.'
+explicacion:
+  es: 'Es [[razonamiento-valido|válido]]: si `P` es V, también lo es `R`; si lo es `Q`, también `S`. Como la primera
+    premisa obliga a uno de los dos casos, `R ∨ S` es V.'
+  en: 'It is [[razonamiento-valido|valid]]: if `P` is T, so is `R`; if `Q` is, so is `S`. Since the first premise
+    forces one of the two cases, `R ∨ S` is T.'

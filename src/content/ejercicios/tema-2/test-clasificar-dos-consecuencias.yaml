@@ -1,0 +1,35 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tautologia
+- antinomia
+- enunciado-contingente
+enunciado:
+  es: ¿Qué es (P → Q) ∧ (P → ¬Q) ∧ P?
+  en: What is (P → Q) ∧ (P → ¬Q) ∧ P?
+opciones:
+- texto:
+    es: Una tautología.
+    en: A tautology.
+  porque:
+    es: Tiene filas F.
+    en: It has F rows.
+- texto:
+    es: Una antinomia.
+    en: A contradiction.
+  correcta: true
+  porque:
+    es: Con `P` V harían falta `Q` y `¬Q` a la vez; con `P` F falla la última parte. Es F en todas las filas.
+    en: With `P` T it would need `Q` and `¬Q` at once; with `P` F the last part fails. It is F in every row.
+- texto:
+    es: Un enunciado contingente.
+    en: A contingent statement.
+  porque:
+    es: Su última columna no mezcla V y F.
+    en: Its last column does not mix T and F.
+pistas:
+- es: Prueba con `P` V y con `P` F.
+  en: Try with `P` T and with `P` F.
+explicacion:
+  es: Con `P` V harían falta `Q` y `¬Q` a la vez; con `P` F falla la última parte. Es F en todas las filas.
+  en: With `P` T it would need `Q` and `¬Q` at once; with `P` F the last part fails. It is F in every row.

@@ -1,0 +1,24 @@
+tipo: contraejemplo
+dificultad: alta
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- disyuncion
+- implicacion
+enunciado:
+  es: Da un contraejemplo del razonamiento o indica que es válido.
+  en: Give a counterexample to the argument or state that it is valid.
+premisas:
+- P ∨ Q
+- P → R
+- Q → S
+- R → T
+conclusion: T
+pistas:
+- es: 'La conclusión es F con `T` F: entonces `R` es F, y también `P`.'
+  en: 'The conclusion is F with `T` F: then `R` is F, and so is `P`.'
+explicacion:
+  es: 'No es válido: la interpretación {P = F, Q = V, R = F, S = V, T = F} hace verdaderas las premisas y falsa
+    la conclusión. Es un [[contraejemplo]] (puede haber otros).'
+  en: 'It is not valid: the interpretation {P = F, Q = T, R = F, S = T, T = F} makes the premises true and the conclusion
+    false. It is a [[contraejemplo|counterexample]] (there may be others).'

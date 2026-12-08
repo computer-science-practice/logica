@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- enunciados-equivalentes
+- negacion
+- implicacion
+- conjuncion
+enunciado:
+  es: ¿Qué enunciado es equivalente a `¬(P → (Q ∧ R))`?
+  en: Which statement is equivalent to `¬(P → (Q ∧ R))`?
+opciones:
+- texto:
+    es: '`P ∧ (¬Q ∨ ¬R)`'
+    en: '`P ∧ (¬Q ∨ ¬R)`'
+  correcta: true
+  porque:
+    es: Una implicación es F cuando el antecedente es V y el consecuente F.
+    en: An implication is F when the antecedent is T and the consequent F.
+- texto:
+    es: '`¬P ∨ (¬Q ∧ ¬R)`'
+    en: '`¬P ∨ (¬Q ∧ ¬R)`'
+  porque:
+    es: Con `P` F la original es F (la implicación es V) y esta es V.
+    en: With `P` F the original is F (the implication is T) and this one is T.
+- texto:
+    es: '`P ∧ ¬Q ∧ ¬R`'
+    en: '`P ∧ ¬Q ∧ ¬R`'
+  porque:
+    es: Con `P` y `Q` V y `R` F la original es V y esta es F.
+    en: With `P` and `Q` T and `R` F the original is T and this one is F.
+pistas:
+- es: Negar una implicación es pedir el antecedente V y el consecuente F.
+  en: Negating an implication means the antecedent T and the consequent F.
+explicacion:
+  es: '`¬(P → (Q ∧ R))` pide `P` V y `Q ∧ R` F, es decir, `P ∧ ¬(Q ∧ R)`; y `¬(Q ∧ R)` equivale a `¬Q ∨ ¬R`.'
+  en: '`¬(P → (Q ∧ R))` requires `P` T and `Q ∧ R` F, that is, `P ∧ ¬(Q ∧ R)`; and `¬(Q ∧ R)` is equivalent to `¬Q
+    ∨ ¬R`.'

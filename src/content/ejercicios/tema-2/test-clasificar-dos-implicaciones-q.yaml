@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tautologia
+- antinomia
+- enunciado-contingente
+enunciado:
+  es: ¿Qué es (P → Q) ∨ (Q → R)?
+  en: What is (P → Q) ∨ (Q → R)?
+opciones:
+- texto:
+    es: Una tautología.
+    en: A tautology.
+  correcta: true
+  porque:
+    es: Para que fuera F, `Q` tendría que ser F (para que falle `P → Q`) y V (para que falle `Q → R`) a la vez.
+      Nunca falla.
+    en: For it to be F, `Q` would have to be F (for `P → Q` to fail) and T (for `Q → R` to fail) at once. It never
+      fails.
+- texto:
+    es: Una antinomia.
+    en: A contradiction.
+  porque:
+    es: Tiene filas V.
+    en: It has T rows.
+- texto:
+    es: Un enunciado contingente.
+    en: A contingent statement.
+  porque:
+    es: Su última columna no mezcla V y F.
+    en: Its last column does not mix T and F.
+pistas:
+- es: ¿Qué valor debería tener `Q` para que fallen las dos?
+  en: What value would `Q` need for both to fail?
+explicacion:
+  es: Para que fuera F, `Q` tendría que ser F (para que falle `P → Q`) y V (para que falle `Q → R`) a la vez. Nunca
+    falla.
+  en: For it to be F, `Q` would have to be F (for `P → Q` to fail) and T (for `Q → R` to fail) at once. It never
+    fails.

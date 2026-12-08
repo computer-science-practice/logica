@@ -1,0 +1,36 @@
+tipo: test
+dificultad: alta
+conceptos:
+- premisas-inconsistentes
+- razonamiento-valido
+enunciado:
+  es: Las premisas `P → Q`, `P` y `¬Q` son inconsistentes. ¿Qué conclusiones se pueden sacar de ellas de forma válida?
+  en: The premises `P → Q`, `P` and `¬Q` are inconsistent. Which conclusions validly follow from them?
+opciones:
+- texto:
+    es: Cualquiera, incluso `¬P` o `R`.
+    en: Any at all, even `¬P` or `R`.
+  correcta: true
+  porque:
+    es: No hay filas con las premisas V, así que no hay contraejemplo posible.
+    en: There are no rows with the premises T, so no counterexample is possible.
+- texto:
+    es: Solo `Q`.
+    en: Only `Q`.
+  porque:
+    es: '`Q` se saca, pero no es la única: cualquier conclusión vale.'
+    en: '`Q` follows, but it is not the only one: any conclusion does.'
+- texto:
+    es: Ninguna, porque las premisas se contradicen.
+    en: None, because the premises contradict each other.
+  porque:
+    es: 'Es al revés: sin filas con las premisas V, ninguna conclusión tiene contraejemplo.'
+    en: 'It is the other way round: with no rows making the premises T, no conclusion has a counterexample.'
+pistas:
+- es: Piensa dónde se busca un contraejemplo.
+  en: Think about where a counterexample is looked for.
+explicacion:
+  es: 'Con [[premisas-inconsistentes]] no hay ninguna fila con todas las premisas V, así que ningún razonamiento
+    con esas premisas tiene [[contraejemplo]]: todos son [[razonamiento-valido|válidos]].'
+  en: 'With [[premisas-inconsistentes|inconsistent premises]] there is no row with all the premises T, so no argument
+    with those premises has a [[contraejemplo|counterexample]]: they are all [[razonamiento-valido|valid]].'

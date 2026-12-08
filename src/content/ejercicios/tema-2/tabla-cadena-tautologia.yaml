@@ -1,0 +1,20 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- implicacion
+- conjuncion
+- tautologia
+enunciado:
+  es: Completa todas las columnas de la tabla de ((P → Q) ∧ (Q → R)) → (P → R), de dentro afuera.
+  en: Complete every column of the table of ((P → Q) ∧ (Q → R)) → (P → R), from the inside out.
+formula: ((P → Q) ∧ (Q → R)) → (P → R)
+columnas: todas
+pistas:
+- es: 'Fíjate en las filas donde `P → R` es F: ¿qué pasa allí con el antecedente?'
+  en: 'Look at the rows where `P → R` is F: what happens to the antecedent there?'
+explicacion:
+  es: '`P → R` solo es F en las filas 2 y 4. En la fila 2 falla `Q → R` y en la 4 falla `P → Q`, así que el antecedente
+    es F y la implicación es V. Es V en las ocho filas: una [[tautologia]].'
+  en: '`P → R` is only F in rows 2 and 4. In row 2 `Q → R` fails and in row 4 `P → Q` fails, so the antecedent is
+    F and the implication is T. It is T in all eight rows: a [[tautologia|tautology]].'

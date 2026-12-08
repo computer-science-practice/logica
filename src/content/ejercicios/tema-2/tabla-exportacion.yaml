@@ -1,0 +1,22 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- bicondicional
+- implicacion
+- conjuncion
+- enunciados-equivalentes
+- tautologia
+enunciado:
+  es: Completa todas las columnas de la tabla de (P → (Q → R)) ↔ ((P ∧ Q) → R), de dentro afuera.
+  en: Complete every column of the table of (P → (Q → R)) ↔ ((P ∧ Q) → R), from the inside out.
+formula: (P → (Q → R)) ↔ ((P ∧ Q) → R)
+columnas: todas
+pistas:
+- es: Busca en qué filas es F cada lado.
+  en: Find the rows where each side is F.
+explicacion:
+  es: 'Los dos lados solo son F en la fila 2 (`P` y `Q` V, `R` F), así que coinciden siempre: el bicondicional es
+    una [[tautologia]] y los dos lados son [[enunciados-equivalentes|equivalentes]].'
+  en: 'Both sides are only F in row 2 (`P` and `Q` T, `R` F), so they always match: the biconditional is a [[tautologia|tautology]]
+    and the two sides are [[enunciados-equivalentes|equivalent]].'

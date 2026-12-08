@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- enunciados-equivalentes
+- implicacion
+- conjuncion
+enunciado:
+  es: ¿Qué enunciado es equivalente a `P → (Q → R)`?
+  en: Which statement is equivalent to `P → (Q → R)`?
+opciones:
+- texto:
+    es: '`(P ∧ Q) → R`'
+    en: '`(P ∧ Q) → R`'
+  correcta: true
+  porque:
+    es: Los dos solo son F con `P` y `Q` V y `R` F.
+    en: Both are only F with `P` and `Q` T and `R` F.
+- texto:
+    es: '`(P → Q) → R`'
+    en: '`(P → Q) → R`'
+  porque:
+    es: Con todo F, `P → (Q → R)` es V y `(P → Q) → R` es F.
+    en: With everything F, `P → (Q → R)` is T and `(P → Q) → R` is F.
+- texto:
+    es: '`(P → Q) ∧ (P → R)`'
+    en: '`(P → Q) ∧ (P → R)`'
+  porque:
+    es: Con `P` V y `Q` y `R` F, la original es V y esta es F.
+    en: With `P` T and `Q` and `R` F, the original is T and this one is F.
+pistas:
+- es: Busca la única fila en que falla `P → (Q → R)`.
+  en: Find the only row where `P → (Q → R)` fails.
+explicacion:
+  es: '`P → (Q → R)` solo falla con `P` y `Q` V y `R` F, igual que `(P ∧ Q) → R`: tienen la misma columna, así que
+    son [[enunciados-equivalentes|equivalentes]].'
+  en: '`P → (Q → R)` only fails with `P` and `Q` T and `R` F, just like `(P ∧ Q) → R`: they have the same column,
+    so they are [[enunciados-equivalentes|equivalent]].'

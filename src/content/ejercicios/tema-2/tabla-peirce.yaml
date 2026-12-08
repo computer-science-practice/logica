@@ -1,0 +1,19 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- implicacion
+- tautologia
+enunciado:
+  es: Completa todas las columnas de la tabla de ((P → Q) → P) → P, de dentro afuera.
+  en: Complete every column of the table of ((P → Q) → P) → P, from the inside out.
+formula: ((P → Q) → P) → P
+columnas: todas
+pistas:
+- es: Solo podría fallar con `P` F.
+  en: It could only fail with `P` F.
+explicacion:
+  es: Con `P` F (filas 3 y 4), `P → Q` es V y `(P → Q) → P` es F, así que el antecedente es F y la fórmula es V.
+    Es una [[tautologia]], aunque no lo parezca.
+  en: With `P` F (rows 3 and 4), `P → Q` is T and `(P → Q) → P` is F, so the antecedent is F and the formula is
+    T. It is a [[tautologia|tautology]], even if it does not look like one.

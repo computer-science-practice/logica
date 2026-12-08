@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- enunciados-equivalentes
+- implicacion
+- negacion
+enunciado:
+  es: ¿Qué pareja de enunciados NO es equivalente?
+  en: Which pair of statements is NOT equivalent?
+opciones:
+- texto:
+    es: '`P → Q` y `¬P → ¬Q`'
+    en: '`P → Q` and `¬P → ¬Q`'
+  correcta: true
+  porque:
+    es: Con `P` F y `Q` V, la primera es V y la segunda F.
+    en: With `P` F and `Q` T, the first is T and the second F.
+- texto:
+    es: '`P → Q` y `¬Q → ¬P`'
+    en: '`P → Q` and `¬Q → ¬P`'
+  porque:
+    es: 'Son equivalentes: las dos solo fallan con `P` V y `Q` F.'
+    en: 'They are equivalent: both only fail with `P` T and `Q` F.'
+- texto:
+    es: '`¬(P ↔ Q)` y `P ↔ ¬Q`'
+    en: '`¬(P ↔ Q)` and `P ↔ ¬Q`'
+  porque:
+    es: 'Son equivalentes: las dos son V cuando `P` y `Q` tienen valores distintos.'
+    en: 'They are equivalent: both are T when `P` and `Q` have different values.'
+pistas:
+- es: Busca una fila en que una pareja dé valores distintos.
+  en: Look for a row where a pair gives different values.
+explicacion:
+  es: '`¬P → ¬Q` solo falla con `P` F y `Q` V, y `P → Q` solo con `P` V y `Q` F: no tienen la misma columna. En
+    cambio, `¬Q → ¬P` sí equivale a `P → Q`.'
+  en: '`¬P → ¬Q` only fails with `P` F and `Q` T, and `P → Q` only with `P` T and `Q` F: they do not have the same
+    column. By contrast, `¬Q → ¬P` is equivalent to `P → Q`.'

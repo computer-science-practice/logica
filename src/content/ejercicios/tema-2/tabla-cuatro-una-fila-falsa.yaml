@@ -1,0 +1,19 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- implicacion
+- conjuncion
+- disyuncion
+- negacion
+enunciado:
+  es: Completa la tabla de verdad de (P ∧ ¬Q) → (R ∨ S).
+  en: Complete the truth table of (P ∧ ¬Q) → (R ∨ S).
+formula: (P ∧ ¬Q) → (R ∨ S)
+columnas: final
+pistas:
+- es: 'Busca directamente dónde falla: antecedente V y consecuente F.'
+  en: 'Look straight for where it fails: antecedent T and consequent F.'
+explicacion:
+  es: 'Solo falla con `P` V, `Q` F, `R` F y `S` F: la fila 8. Las otras quince filas son V.'
+  en: 'It only fails with `P` T, `Q` F, `R` F and `S` F: row 8. The other fifteen rows are T.'

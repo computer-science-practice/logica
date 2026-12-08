@@ -1,0 +1,21 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- bicondicional
+- conjuncion
+- disyuncion
+- negacion
+enunciado:
+  es: Completa la última columna de la tabla de (P ↔ Q) ∧ (R ∨ ¬S). Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of (P ↔ Q) ∧ (R ∨ ¬S). The intermediate columns are already worked out.
+formula: (P ↔ Q) ∧ (R ∨ ¬S)
+columnas: pasos
+pistas:
+- es: 'Mira primero dónde es V `P ↔ Q`: solo ahí puede ser V la «y».'
+  en: 'Look first at where `P ↔ Q` is T: only there can the «and» be T.'
+explicacion:
+  es: '`P ↔ Q` solo es V en las filas 1 a 4 y 13 a 16. De esas, `R ∨ ¬S` es F cuando `R` es F y `S` es V (filas
+    3 y 15). Queda V en las filas 1, 2, 4, 13, 14 y 16.'
+  en: '`P ↔ Q` is only T in rows 1 to 4 and 13 to 16. Among those, `R ∨ ¬S` is F when `R` is F and `S` is T (rows
+    3 and 15). It is T in rows 1, 2, 4, 13, 14 and 16.'

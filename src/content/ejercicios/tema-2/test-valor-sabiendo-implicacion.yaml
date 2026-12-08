@@ -1,0 +1,36 @@
+tipo: test
+dificultad: alta
+conceptos:
+- valor-de-verdad
+- implicacion
+enunciado:
+  es: Solo sabemos que `P → Q` es F. ¿Qué valor tiene `(Q → R) ∧ (R ∨ P)`?
+  en: All we know is that `P → Q` is F. What value does `(Q → R) ∧ (R ∨ P)` have?
+opciones:
+- texto:
+    es: V
+    en: T
+  correcta: true
+  porque:
+    es: Sale V tanto con `R` V como con `R` F.
+    en: It comes out T both with `R` T and with `R` F.
+- texto:
+    es: F
+    en: F
+  porque:
+    es: Calcula cada parte con `P` V y `Q` F.
+    en: Work out each part with `P` T and `Q` F.
+- texto:
+    es: Depende del valor de `R`.
+    en: It depends on the value of `R`.
+  porque:
+    es: '`R` no influye: las dos partes son V sea cual sea.'
+    en: '`R` makes no difference: both parts are T whatever it is.'
+pistas:
+- es: ¿Qué valores de `P` y `Q` hacen F `P → Q`?
+  en: Which values of `P` and `Q` make `P → Q` F?
+explicacion:
+  es: '`P → Q` solo es F con `P` V y `Q` F. Entonces `Q → R` es V (antecedente F) y `R ∨ P` es V (porque `P` es
+    V), sea cual sea `R`.'
+  en: '`P → Q` is only F with `P` T and `Q` F. Then `Q → R` is T (F antecedent) and `R ∨ P` is T (because `P` is
+    T), whatever `R` is.'

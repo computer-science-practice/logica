@@ -1,0 +1,22 @@
+tipo: contraejemplo
+dificultad: alta
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- implicacion
+- disyuncion
+- negacion
+enunciado:
+  es: Da un contraejemplo del razonamiento o indica que es válido.
+  en: Give a counterexample to the argument or state that it is valid.
+premisas:
+- P → (Q ∨ R)
+- P
+- ¬Q
+conclusion: R
+pistas:
+- es: Saca primero lo que da `P`.
+  en: First work out what `P` gives.
+explicacion:
+  es: 'Es [[razonamiento-valido|válido]]: con `P` V, `Q ∨ R` es V; como `Q` es F, `R` tiene que ser V.'
+  en: 'It is [[razonamiento-valido|valid]]: with `P` T, `Q ∨ R` is T; since `Q` is F, `R` must be T.'

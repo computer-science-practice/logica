@@ -1,0 +1,24 @@
+tipo: contraejemplo
+dificultad: alta
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- disyuncion
+- negacion
+- premisas-inconsistentes
+enunciado:
+  es: Da un contraejemplo del razonamiento o indica que es válido.
+  en: Give a counterexample to the argument or state that it is valid.
+premisas:
+- P ∨ Q
+- ¬P
+- ¬Q
+conclusion: R ∧ S
+pistas:
+- es: Mira antes las premisas que la conclusión.
+  en: Look at the premises before the conclusion.
+explicacion:
+  es: 'Es [[razonamiento-valido|válido]]: las premisas son [[premisas-inconsistentes|inconsistentes]]: si `P` y
+    `Q` son F, `P ∨ Q` también. Sin filas con las premisas V no puede haber contraejemplo.'
+  en: 'It is [[razonamiento-valido|valid]]: the premises are [[premisas-inconsistentes|inconsistent]]: if `P` and
+    `Q` are F, so is `P ∨ Q`. With no row making the premises T there can be no counterexample.'
