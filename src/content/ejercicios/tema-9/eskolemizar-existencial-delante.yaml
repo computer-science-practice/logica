@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eskolemizacion
+enunciado:
+  es: Al eskolemizar `∃x ∀y A(x, y)`, ¿por qué se cambia `x`?
+  en: When skolemising `∃x ∀y A(x, y)`, what replaces `x`?
+opciones:
+- texto:
+    es: Por una constante nueva.
+    en: By a new constant.
+  correcta: true
+  porque:
+    es: El `∃x` no está dentro del `∀y`.
+    en: The `∃x` is not inside the `∀y`.
+- texto:
+    es: Por `f(y)`.
+    en: By `f(y)`.
+  porque:
+    es: El `∃x` está fuera del ámbito de `∀y`.
+    en: The `∃x` is outside the scope of `∀y`.
+- texto:
+    es: Por `y`.
+    en: By `y`.
+  porque:
+    es: No.
+    en: No.
+- texto:
+    es: No se puede eskolemizar.
+    en: It cannot be skolemised.
+  porque:
+    es: Sí se puede.
+    en: It can.
+pistas:
+- es: ¿Dentro del ámbito de qué cuantificadores está el `∃x`?
+  en: Inside the scope of which quantifiers is the `∃x`?
+explicacion:
+  es: Queda `∀y A(a, y)`.
+  en: It becomes `∀y A(a, y)`.

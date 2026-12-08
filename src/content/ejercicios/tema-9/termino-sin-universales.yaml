@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- eskolemizacion
+enunciado:
+  es: ¿Qué clase de término sustituye a la variable de un `∃` que no está en el ámbito de ningún `∀`? Responde con
+    una palabra.
+  en: What kind of term replaces the variable of an `∃` not in the scope of any `∀`? Answer with one word.
+respuestas:
+  es:
+  - constante
+  - una constante
+  - constante nueva
+  en:
+  - constant
+  - a constant
+  - new constant
+pistas:
+- es: 'El `∃` no está dentro de ningún `∀`: su variable se cambia por una constante nueva.'
+  en: 'The `∃` is not inside any `∀`: its variable is replaced with a new constant.'
+explicacion:
+  es: Una constante nueva, la constante de Skolem.
+  en: A new constant, the Skolem constant.

@@ -1,0 +1,18 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: Escribe una fórmula equivalente a esta en forma normal prenexa.
+  en: Write a formula equivalent to this one in prenex normal form.
+formula: ∀x P(x) ∨ ∀y Q(y)
+forma: prenexa
+solucion: ∀x ∀y (P(x) ∨ Q(y))
+pistas:
+- es: 'Saca el cuantificador hacia fuera: la otra parte no tiene su variable.'
+  en: 'Move the quantifier outwards: the other part does not contain its variable.'
+- es: 'No vale `∀x (P(x) ∨ Q(x))`: las variables tienen que seguir siendo distintas.'
+  en: '`∀x (P(x) ∨ Q(x))` is not valid: the variables must stay different.'
+explicacion:
+  es: '`∀x ∀y (P(x) ∨ Q(y))`. Es el ejemplo del tema: gracias a que las variables son distintas, se puede sacar.'
+  en: '`∀x ∀y (P(x) ∨ Q(y))`. It is the topic''s example: since the variables are different, they can be moved out.'

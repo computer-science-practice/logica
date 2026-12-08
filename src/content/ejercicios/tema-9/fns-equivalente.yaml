@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Es la FNS de una fórmula equivalente a ella?
+  en: Is the SNF of a formula equivalent to it?
+opciones:
+- texto:
+    es: 'No, pero conserva la inconsistencia: un conjunto es inconsistente si y solo si lo son sus FNS.'
+    en: 'No, but it preserves inconsistency: a set is inconsistent if and only if its SNFs are.'
+  correcta: true
+  porque:
+    es: Es lo que necesita la resolución.
+    en: That is what resolution needs.
+- texto:
+    es: Sí, siempre.
+    en: Yes, always.
+  porque:
+    es: '`∃x P(x)` y `P(a)` no dicen lo mismo.'
+    en: '`∃x P(x)` and `P(a)` do not say the same.'
+- texto:
+    es: Solo si no hay universales.
+    en: Only if there are no universals.
+  porque:
+    es: Precisamente los existenciales son el problema.
+    en: The existentials are precisely the problem.
+- texto:
+    es: No, y no conserva nada.
+    en: No, and it preserves nothing.
+  porque:
+    es: Conserva la inconsistencia.
+    en: It preserves inconsistency.
+pistas:
+- es: Compara `∃x P(x)` con `P(a)`.
+  en: Compare `∃x P(x)` with `P(a)`.
+explicacion:
+  es: No es equivalente, pero sirve para refutar por resolución.
+  en: It is not equivalent, but it serves to refute by resolution.

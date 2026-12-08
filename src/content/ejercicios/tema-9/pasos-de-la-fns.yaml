@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Cuántos pasos tiene el procedimiento del tema para obtener la FNS? Responde con un número.
+  en: How many steps does the topic's procedure for obtaining the SNF have? Answer with a number.
+respuestas:
+  es:
+  - '7'
+  - siete
+  en:
+  - '7'
+  - seven
+pistas:
+- es: Desde comprobar las variables libres hasta la FNC.
+  en: From checking free variables to the CNF.
+explicacion:
+  es: 'Siete: variables libres, renombrar, flechas, negaciones, eskolemizar, cuantificadores delante y FNC.'
+  en: 'Seven: free variables, renaming, arrows, negations, skolemising, quantifiers in front and CNF.'

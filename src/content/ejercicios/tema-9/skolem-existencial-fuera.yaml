@@ -1,0 +1,17 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ∃x ∀y A(x, y)
+forma: fns
+solucion: ∀y A(a, y)
+pistas:
+- es: 'El `∃` no está dentro de ningún `∀`: su variable se cambia por una constante nueva.'
+  en: 'The `∃` is not inside any `∀`: its variable is replaced with a new constant.'
+explicacion:
+  es: '`∀y A(a, y)`: el `∃x` va antes que el `∀y`, así que no depende de él.'
+  en: '`∀y A(a, y)`: `∃x` comes before `∀y`, so it does not depend on it.'

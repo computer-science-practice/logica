@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿En qué forma tiene que estar la matriz de una FNS?
+  en: What form must the matrix of an SNF be in?
+opciones:
+- texto:
+    es: En FNC.
+    en: In CNF.
+  correcta: true
+  porque:
+    es: Para poder partirla en cláusulas.
+    en: So it can be split into clauses.
+- texto:
+    es: En FND.
+    en: In DNF.
+  porque:
+    es: La resolución usa cláusulas.
+    en: Resolution uses clauses.
+- texto:
+    es: En cualquiera.
+    en: Any.
+  porque:
+    es: Hace falta la FNC.
+    en: CNF is needed.
+- texto:
+    es: Sin negaciones.
+    en: Without negations.
+  porque:
+    es: Puede tener negaciones delante de los predicados.
+    en: It can have negations in front of predicates.
+pistas:
+- es: Piensa en el tema 5.
+  en: Think of topic 5.
+explicacion:
+  es: La matriz en FNC se parte en cláusulas para la resolución.
+  en: The CNF matrix is split into clauses for resolution.

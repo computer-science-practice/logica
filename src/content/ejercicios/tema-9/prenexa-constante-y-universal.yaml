@@ -1,0 +1,16 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: Escribe una fórmula equivalente a esta en forma normal prenexa.
+  en: Write a formula equivalent to this one in prenex normal form.
+formula: P(a) ∧ ∀x Q(x)
+forma: prenexa
+solucion: ∀x (P(a) ∧ Q(x))
+pistas:
+- es: 'Saca el cuantificador hacia fuera: la otra parte no tiene su variable.'
+  en: 'Move the quantifier outwards: the other part does not contain its variable.'
+explicacion:
+  es: '`∀x (P(a) ∧ Q(x))`: `P(a)` no tiene `x`, así que el universal puede abarcar toda la fórmula.'
+  en: '`∀x (P(a) ∧ Q(x))`: `P(a)` has no `x`, so the universal can cover the whole formula.'

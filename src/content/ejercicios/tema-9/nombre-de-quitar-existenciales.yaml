@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- eskolemizacion
+enunciado:
+  es: ¿Cómo se llama el paso que quita los cuantificadores existenciales? Responde con una palabra.
+  en: What is the step that removes existential quantifiers called? Answer with one word.
+respuestas:
+  es:
+  - eskolemización
+  - eskolemizacion
+  - skolemización
+  - eskolemizar
+  en:
+  - skolemisation
+  - skolemization
+  - skolemise
+  - skolemize
+pistas:
+- es: Lleva el nombre de un lógico noruego.
+  en: It is named after a Norwegian logician.
+explicacion:
+  es: Eskolemización, por Thoralf Skolem.
+  en: Skolemisation, after Thoralf Skolem.

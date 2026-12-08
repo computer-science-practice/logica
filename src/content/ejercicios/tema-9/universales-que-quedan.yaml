@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Cuántos cuantificadores tiene la FNS de `∃x ∀y A(x, y)`? Responde con un número.
+  en: How many quantifiers does the SNF of `∃x ∀y A(x, y)` have? Answer with a number.
+respuestas:
+  es:
+  - '1'
+  - uno
+  en:
+  - '1'
+  - one
+pistas:
+- es: Los universales se quedan.
+  en: The universals stay.
+explicacion:
+  es: 'Uno: `∀y A(a, y)`.'
+  en: 'One: `∀y A(a, y)`.'

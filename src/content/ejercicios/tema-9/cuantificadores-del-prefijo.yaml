@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: ¿Cuántos cuantificadores tiene el prefijo de `∀x ∃y ∀z (P(x) ∨ Q(y, z))`? Responde con un número.
+  en: How many quantifiers does the prefix of `∀x ∃y ∀z (P(x) ∨ Q(y, z))` have? Answer with a number.
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: Cuenta los del principio.
+  en: Count those at the beginning.
+explicacion:
+  es: 'Tres: `∀x ∃y ∀z`.'
+  en: 'Three: `∀x ∃y ∀z`.'

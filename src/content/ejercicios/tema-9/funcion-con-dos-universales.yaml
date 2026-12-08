@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- funcion-de-skolem
+enunciado:
+  es: En `∀x ∀z ∃y (A(x, y) ∧ A(z, y))`, ¿por qué se cambia `y`?
+  en: In `∀x ∀z ∃y (A(x, y) ∧ A(z, y))`, what replaces `y`?
+opciones:
+- texto:
+    es: Por `g(x, z)`.
+    en: By `g(x, z)`.
+  correcta: true
+  porque:
+    es: Depende de los dos universales.
+    en: It depends on both universals.
+- texto:
+    es: Por `g(x)`.
+    en: By `g(x)`.
+  porque:
+    es: También depende de `z`.
+    en: It also depends on `z`.
+- texto:
+    es: Por una constante.
+    en: By a constant.
+  porque:
+    es: Está dentro de dos universales.
+    en: It is inside two universals.
+- texto:
+    es: Por `x`.
+    en: By `x`.
+  porque:
+    es: Hace falta un término nuevo.
+    en: A new term is needed.
+pistas:
+- es: ¿Dentro del ámbito de cuántos `∀` está el `∃y`?
+  en: Inside the scope of how many `∀` is the `∃y`?
+explicacion:
+  es: Una función de todas las variables de los `∀` en cuyo ámbito está.
+  en: A function of all the variables of the `∀` in whose scope it is.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eskolemizacion
+enunciado:
+  es: Al eskolemizar `∀x P(x) ∧ ∃y Q(y)`, ¿por qué se cambia `y`?
+  en: When skolemising `∀x P(x) ∧ ∃y Q(y)`, what replaces `y`?
+opciones:
+- texto:
+    es: Por una constante.
+    en: By a constant.
+  correcta: true
+  porque:
+    es: El `∃y` no está dentro del ámbito de `∀x`.
+    en: The `∃y` is not inside the scope of `∀x`.
+- texto:
+    es: Por `f(x)`.
+    en: By `f(x)`.
+  porque:
+    es: Solo cuentan los `∀` en cuyo ámbito está.
+    en: Only the `∀` in whose scope it is count.
+- texto:
+    es: Por `x`.
+    en: By `x`.
+  porque:
+    es: No.
+    en: No.
+- texto:
+    es: No hace falta cambiarla.
+    en: It need not be replaced.
+  porque:
+    es: Hay que quitar el existencial.
+    en: The existential must be removed.
+pistas:
+- es: ¿Hasta dónde llega el `∀x`?
+  en: How far does `∀x` reach?
+explicacion:
+  es: Queda `∀x P(x) ∧ Q(a)`, y después `∀x (P(x) ∧ Q(a))`.
+  en: It becomes `∀x P(x) ∧ Q(a)`, and then `∀x (P(x) ∧ Q(a))`.

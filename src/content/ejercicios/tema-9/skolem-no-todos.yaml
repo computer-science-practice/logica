@@ -1,0 +1,20 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+- de-morgan-cuantificadores
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ¬∀x P(x)
+forma: fns
+solucion: ¬P(a)
+pistas:
+- es: 'Lleva la negación hacia dentro: cambia el cuantificador.'
+  en: 'Move the negation inwards: it flips the quantifier.'
+- es: 'El `∃` no está dentro de ningún `∀`: su variable se cambia por una constante nueva.'
+  en: 'The `∃` is not inside any `∀`: its variable is replaced with a new constant.'
+explicacion:
+  es: '`¬∀x P(x)` → `∃x ¬P(x)` → `¬P(a)`. Primero la negación, después la eskolemización.'
+  en: '`¬∀x P(x)` → `∃x ¬P(x)` → `¬P(a)`. First the negation, then skolemisation.'

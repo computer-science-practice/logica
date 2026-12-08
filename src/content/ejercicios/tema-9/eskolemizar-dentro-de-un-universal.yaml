@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eskolemizacion
+- funcion-de-skolem
+enunciado:
+  es: Al eskolemizar `∀x ∃y M(x, y)`, ¿por qué se cambia `y`?
+  en: When skolemising `∀x ∃y M(x, y)`, what replaces `y`?
+opciones:
+- texto:
+    es: Por `f(x)`, una función nueva de `x`.
+    en: By `f(x)`, a new function of `x`.
+  correcta: true
+  porque:
+    es: El objeto depende de `x`.
+    en: The object depends on `x`.
+- texto:
+    es: Por una constante `a`.
+    en: By a constant `a`.
+  porque:
+    es: Sería el mismo objeto para todos los `x`.
+    en: It would be the same object for every `x`.
+- texto:
+    es: Por `x`.
+    en: By `x`.
+  porque:
+    es: Diría que cada uno está relacionado consigo mismo.
+    en: It would say each is related to itself.
+- texto:
+    es: 'No se cambia: se deja el `∃`.'
+    en: 'It is not replaced: the `∃` stays.'
+  porque:
+    es: La FNS no tiene existenciales.
+    en: The SNF has no existentials.
+pistas:
+- es: 'El `∃` está dentro de un `∀`: su variable se cambia por una función de la variable del `∀`.'
+  en: 'The `∃` is inside a `∀`: its variable is replaced with a function of the `∀` variable.'
+explicacion:
+  es: '`∀x M(x, f(x))`: «la madre de x».'
+  en: '`∀x M(x, f(x))`: «the mother of x».'

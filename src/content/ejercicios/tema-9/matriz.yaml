@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: ¿Cuál es la matriz de `∀x ∃y (¬P(x) ∨ Q(x, y))`?
+  en: What is the matrix of `∀x ∃y (¬P(x) ∨ Q(x, y))`?
+opciones:
+- texto:
+    es: '`¬P(x) ∨ Q(x, y)`'
+    en: '`¬P(x) ∨ Q(x, y)`'
+  correcta: true
+  porque:
+    es: La fórmula sin cuantificadores.
+    en: The quantifier-free formula.
+- texto:
+    es: '`∀x ∃y`'
+    en: '`∀x ∃y`'
+  porque:
+    es: Ese es el prefijo.
+    en: That is the prefix.
+- texto:
+    es: '`∃y (¬P(x) ∨ Q(x, y))`'
+    en: '`∃y (¬P(x) ∨ Q(x, y))`'
+  porque:
+    es: Todavía tiene un cuantificador.
+    en: It still has a quantifier.
+- texto:
+    es: '`Q(x, y)`'
+    en: '`Q(x, y)`'
+  porque:
+    es: Falta una parte.
+    en: A part is missing.
+pistas:
+- es: La matriz no tiene cuantificadores.
+  en: The matrix has no quantifiers.
+explicacion:
+  es: La matriz es lo que queda detrás del prefijo.
+  en: The matrix is what remains after the prefix.

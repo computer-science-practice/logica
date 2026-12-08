@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- funcion-de-skolem
+enunciado:
+  es: En `∃x P(x) ∧ ∃y Q(y)`, ¿se puede usar la misma constante de Skolem para los dos existenciales?
+  en: In `∃x P(x) ∧ ∃y Q(y)`, can the same Skolem constant be used for both existentials?
+opciones:
+- texto:
+    es: 'No: cada existencial necesita su propia constante nueva.'
+    en: 'No: each existential needs its own new constant.'
+  correcta: true
+  porque:
+    es: Queda `P(a) ∧ Q(b)`.
+    en: It becomes `P(a) ∧ Q(b)`.
+- texto:
+    es: Sí, porque las variables son distintas.
+    en: Yes, because the variables are different.
+  porque:
+    es: Diría que el mismo objeto cumple las dos.
+    en: It would say the same object satisfies both.
+- texto:
+    es: Sí, siempre.
+    en: Yes, always.
+  porque:
+    es: No.
+    en: No.
+- texto:
+    es: Solo si `P` y `Q` son el mismo predicado.
+    en: Only if `P` and `Q` are the same predicate.
+  porque:
+    es: Tampoco.
+    en: Not then either.
+pistas:
+- es: '`P(a) ∧ Q(a)` diría algo más que la fórmula.'
+  en: '`P(a) ∧ Q(a)` would say more than the formula.'
+explicacion:
+  es: Cada constante o función de Skolem es nueva.
+  en: Each Skolem constant or function is new.

@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- funcion-de-skolem
+enunciado:
+  es: ¿Cuántos argumentos tiene la función de Skolem de `∀x ∃y A(x, y)`? Responde con un número.
+  en: How many arguments does the Skolem function of `∀x ∃y A(x, y)` have? Answer with a number.
+respuestas:
+  es:
+  - '1'
+  - uno
+  en:
+  - '1'
+  - one
+pistas:
+- es: Depende de un solo universal.
+  en: It depends on a single universal.
+explicacion:
+  es: 'Uno: `f(x)`.'
+  en: 'One: `f(x)`.'

@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- funcion-de-skolem
+enunciado:
+  es: ¿Cuántos argumentos tiene la función de Skolem que sustituye a `z` en `∀x ∀y ∃z (A(x, z) ∧ A(y, z))`? Responde
+    con un número.
+  en: How many arguments does the Skolem function replacing `z` in `∀x ∀y ∃z (A(x, z) ∧ A(y, z))` have? Answer with
+    a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Uno por cada `∀` en cuyo ámbito está.
+  en: One per `∀` in whose scope it is.
+explicacion:
+  es: 'Dos: `f(x, y)`.'
+  en: 'Two: `f(x, y)`.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: ¿Cuál es el prefijo de `∀x ∃y (¬P(x) ∨ Q(x, y))`?
+  en: What is the prefix of `∀x ∃y (¬P(x) ∨ Q(x, y))`?
+opciones:
+- texto:
+    es: '`∀x ∃y`'
+    en: '`∀x ∃y`'
+  correcta: true
+  porque:
+    es: La lista de cuantificadores.
+    en: The list of quantifiers.
+- texto:
+    es: '`¬P(x) ∨ Q(x, y)`'
+    en: '`¬P(x) ∨ Q(x, y)`'
+  porque:
+    es: Esa es la matriz.
+    en: That is the matrix.
+- texto:
+    es: '`∀x`'
+    en: '`∀x`'
+  porque:
+    es: Falta el `∃y`.
+    en: The `∃y` is missing.
+- texto:
+    es: '`∃y`'
+    en: '`∃y`'
+  porque:
+    es: Falta el `∀x`.
+    en: The `∀x` is missing.
+pistas:
+- es: El prefijo son los cuantificadores del principio.
+  en: The prefix is the quantifiers at the beginning.
+explicacion:
+  es: 'Prefijo: `∀x ∃y`; matriz: `¬P(x) ∨ Q(x, y)`.'
+  en: 'Prefix: `∀x ∃y`; matrix: `¬P(x) ∨ Q(x, y)`.'

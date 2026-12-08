@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Para qué sirve la forma normal de Skolem?
+  en: What is the Skolem normal form for?
+opciones:
+- texto:
+    es: Para aplicar la resolución con predicados.
+    en: To apply resolution with predicates.
+  correcta: true
+  porque:
+    es: Da cláusulas, como la FNC en el tema 5.
+    en: It gives clauses, like CNF in topic 5.
+- texto:
+    es: Para escribir fórmulas equivalentes más cortas.
+    en: To write shorter equivalent formulas.
+  porque:
+    es: No es equivalente.
+    en: It is not equivalent.
+- texto:
+    es: Para hacer tablas de verdad.
+    en: To build truth tables.
+  porque:
+    es: Con predicados no hay tablas.
+    en: There are no tables with predicates.
+- texto:
+    es: Para formalizar frases.
+    en: To formalise sentences.
+  porque:
+    es: Eso es el tema 6.
+    en: That is topic 6.
+pistas:
+- es: Piensa en lo que necesitaba la resolución.
+  en: Think of what resolution needed.
+explicacion:
+  es: Es el primer paso de la resolución del tema 10.
+  en: It is the first step of topic 10's resolution.

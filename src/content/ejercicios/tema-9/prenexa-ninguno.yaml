@@ -1,0 +1,17 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-prenexa
+- de-morgan-cuantificadores
+enunciado:
+  es: Escribe una fórmula equivalente a esta en forma normal prenexa.
+  en: Write a formula equivalent to this one in prenex normal form.
+formula: ¬∃x P(x)
+forma: prenexa
+solucion: ∀x ¬P(x)
+pistas:
+- es: 'Lleva la negación hacia dentro: cambia el cuantificador.'
+  en: 'Move the negation inwards: it flips the quantifier.'
+explicacion:
+  es: '`∀x ¬P(x)`: con la negación delante, el cuantificador no está al principio.'
+  en: '`∀x ¬P(x)`: with the negation in front, the quantifier is not at the beginning.'

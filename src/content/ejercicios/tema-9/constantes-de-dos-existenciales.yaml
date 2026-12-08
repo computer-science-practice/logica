@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- eskolemizacion
+enunciado:
+  es: ¿Cuántas constantes de Skolem hacen falta para `∃x ∃y A(x, y)`? Responde con un número.
+  en: How many Skolem constants are needed for `∃x ∃y A(x, y)`? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Una por existencial.
+  en: One per existential.
+explicacion:
+  es: 'Dos: `A(a, b)`.'
+  en: 'Two: `A(a, b)`.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Qué cuantificadores puede tener el prefijo de una FNS?
+  en: Which quantifiers can the prefix of an SNF have?
+opciones:
+- texto:
+    es: Solo universales.
+    en: Only universals.
+  correcta: true
+  porque:
+    es: Los existenciales se han eliminado.
+    en: The existentials have been eliminated.
+- texto:
+    es: Solo existenciales.
+    en: Only existentials.
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: De los dos tipos.
+    en: Both kinds.
+  porque:
+    es: Eso es una forma prenexa cualquiera.
+    en: That is any prenex form.
+- texto:
+    es: Ninguno.
+    en: None.
+  porque:
+    es: Los universales se quedan.
+    en: The universals stay.
+pistas:
+- es: ¿Qué hace la eskolemización?
+  en: What does skolemisation do?
+explicacion:
+  es: Prefijo solo con `∀` y matriz en FNC.
+  en: Prefix with only `∀` and matrix in CNF.

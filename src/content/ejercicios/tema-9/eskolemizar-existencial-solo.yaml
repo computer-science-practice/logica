@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eskolemizacion
+enunciado:
+  es: ¿Qué queda al eskolemizar `∃x P(x)`?
+  en: What is left after skolemising `∃x P(x)`?
+opciones:
+- texto:
+    es: '`P(a)`, con `a` una constante nueva.'
+    en: '`P(a)`, with `a` a new constant.'
+  correcta: true
+  porque:
+    es: Se le pone nombre al objeto.
+    en: The object is given a name.
+- texto:
+    es: '`P(x)`'
+    en: '`P(x)`'
+  porque:
+    es: Quedaría una variable libre.
+    en: A free variable would be left.
+- texto:
+    es: '`∀x P(x)`'
+    en: '`∀x P(x)`'
+  porque:
+    es: Diría mucho más.
+    en: It would say much more.
+- texto:
+    es: '`P(f(x))`'
+    en: '`P(f(x))`'
+  porque:
+    es: No hay ningún `∀` del que dependa.
+    en: There is no `∀` it depends on.
+pistas:
+- es: 'El `∃` no está dentro de ningún `∀`: su variable se cambia por una constante nueva.'
+  en: 'The `∃` is not inside any `∀`: its variable is replaced with a new constant.'
+explicacion:
+  es: 'Como en E∃ del tema 8: una constante nueva.'
+  en: 'As in E∃ of topic 8: a new constant.'

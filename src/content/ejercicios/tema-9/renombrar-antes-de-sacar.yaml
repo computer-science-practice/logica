@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: ¿Por qué `∀x P(x) ∨ ∀x Q(x)` no se puede pasar a `∀x (P(x) ∨ Q(x))`?
+  en: Why can `∀x P(x) ∨ ∀x Q(x)` not be turned into `∀x (P(x) ∨ Q(x))`?
+opciones:
+- texto:
+    es: 'Porque no son equivalentes: hay que renombrar una variable antes de sacar los cuantificadores.'
+    en: 'Because they are not equivalent: one variable must be renamed before moving the quantifiers out.'
+  correcta: true
+  porque:
+    es: Con `y`, queda `∀x ∀y (P(x) ∨ Q(y))`.
+    en: With `y`, it becomes `∀x ∀y (P(x) ∨ Q(y))`.
+- texto:
+    es: Sí se puede.
+    en: It can.
+  porque:
+    es: '`∀` no se reparte sobre `∨`.'
+    en: '`∀` does not distribute over `∨`.'
+- texto:
+    es: Porque las disyunciones no pueden estar en forma prenexa.
+    en: Because disjunctions cannot be in prenex form.
+  porque:
+    es: Sí pueden.
+    en: They can.
+- texto:
+    es: Porque hay que eskolemizar primero.
+    en: Because skolemisation comes first.
+  porque:
+    es: No hay existenciales.
+    en: There are no existentials.
+pistas:
+- es: Recuerda el ejemplo de los números pares e impares.
+  en: Recall the even and odd numbers example.
+explicacion:
+  es: Que todo número sea par o impar no significa que todos sean pares o todos impares.
+  en: That every number is even or odd does not mean all are even or all odd.

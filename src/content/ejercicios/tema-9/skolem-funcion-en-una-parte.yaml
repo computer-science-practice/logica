@@ -1,0 +1,18 @@
+tipo: forma
+dificultad: baja
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+- funcion-de-skolem
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ∀x ∃y (P(x) ∧ Q(y))
+forma: fns
+solucion: ∀x (P(x) ∧ Q(f(x)))
+pistas:
+- es: 'El `∃` está dentro de un `∀`: su variable se cambia por una función de la variable del `∀`.'
+  en: 'The `∃` is inside a `∀`: its variable is replaced with a function of the `∀` variable.'
+explicacion:
+  es: '`∀x (P(x) ∧ Q(f(x)))`: el `∃y` está dentro del `∀x`, aunque `y` y `x` no aparezcan juntas.'
+  en: '`∀x (P(x) ∧ Q(f(x)))`: `∃y` is inside `∀x`, even though `y` and `x` do not appear together.'

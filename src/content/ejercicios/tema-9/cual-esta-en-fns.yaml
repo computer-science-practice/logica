@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Cuál de estas fórmulas está en FNS?
+  en: Which of these formulas is in SNF?
+opciones:
+- texto:
+    es: '`∀x (¬P(x) ∨ Q(x, f(x)))`'
+    en: '`∀x (¬P(x) ∨ Q(x, f(x)))`'
+  correcta: true
+  porque:
+    es: Solo universales y matriz en FNC.
+    en: Only universals and CNF matrix.
+- texto:
+    es: '`∀x ∃y (¬P(x) ∨ Q(x, y))`'
+    en: '`∀x ∃y (¬P(x) ∨ Q(x, y))`'
+  porque:
+    es: Tiene un existencial.
+    en: It has an existential.
+- texto:
+    es: '`∀x (P(x) → Q(x, f(x)))`'
+    en: '`∀x (P(x) → Q(x, f(x)))`'
+  porque:
+    es: La matriz tiene una flecha.
+    en: The matrix has an arrow.
+- texto:
+    es: '`∀x P(x) ∧ ∀y Q(y)`'
+    en: '`∀x P(x) ∧ ∀y Q(y)`'
+  porque:
+    es: No está en forma prenexa.
+    en: It is not in prenex form.
+pistas:
+- es: Revisa el prefijo y la matriz.
+  en: Check the prefix and the matrix.
+explicacion:
+  es: Prefijo con solo `∀` y matriz en FNC.
+  en: Prefix with only `∀` and CNF matrix.

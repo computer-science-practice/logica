@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: ¿Cuál de estas fórmulas está en forma normal prenexa?
+  en: Which of these formulas is in prenex normal form?
+opciones:
+- texto:
+    es: '`∀x ∃y (P(x) ∨ Q(y))`'
+    en: '`∀x ∃y (P(x) ∨ Q(y))`'
+  correcta: true
+  porque:
+    es: Todos los cuantificadores van delante.
+    en: All quantifiers are in front.
+- texto:
+    es: '`∀x P(x) ∨ ∃y Q(y)`'
+    en: '`∀x P(x) ∨ ∃y Q(y)`'
+  porque:
+    es: El `∃y` está dentro de la disyunción.
+    en: The `∃y` is inside the disjunction.
+- texto:
+    es: '`¬∀x P(x)`'
+    en: '`¬∀x P(x)`'
+  porque:
+    es: La negación va delante del cuantificador.
+    en: The negation is in front of the quantifier.
+- texto:
+    es: '`∀x (P(x) ∧ ∃y Q(y))`'
+    en: '`∀x (P(x) ∧ ∃y Q(y))`'
+  porque:
+    es: El `∃y` está dentro de la matriz.
+    en: The `∃y` is inside the matrix.
+pistas:
+- es: Después de los cuantificadores no puede quedar ninguno más.
+  en: After the quantifiers, no more may remain.
+explicacion:
+  es: Solo la primera tiene todos los cuantificadores al principio.
+  en: Only the first has all quantifiers at the beginning.

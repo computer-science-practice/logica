@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+enunciado:
+  es: ¿Qué hay que hacer antes de eskolemizar?
+  en: What must be done before skolemising?
+opciones:
+- texto:
+    es: Quitar las flechas y llevar las negaciones hasta los predicados.
+    en: Remove the arrows and push the negations down to the predicates.
+  correcta: true
+  porque:
+    es: Un `∃` negado es en realidad un `∀`.
+    en: A negated `∃` is really a `∀`.
+- texto:
+    es: Pasar la matriz a FNC.
+    en: Put the matrix in CNF.
+  porque:
+    es: Eso es el último paso.
+    en: That is the last step.
+- texto:
+    es: Sacar los cuantificadores al principio.
+    en: Move the quantifiers to the front.
+  porque:
+    es: Eso va después.
+    en: That comes after.
+- texto:
+    es: Nada.
+    en: Nothing.
+  porque:
+    es: El orden importa.
+    en: The order matters.
+pistas:
+- es: ¿Qué pasa si se eskolemiza `¬∃x P(x)` directamente?
+  en: What happens if `¬∃x P(x)` is skolemised directly?
+explicacion:
+  es: Si no, `¬∃x P(x)` acabaría en `¬P(a)` en lugar de `∀x ¬P(x)`.
+  en: Otherwise, `¬∃x P(x)` would end as `¬P(a)` instead of `∀x ¬P(x)`.
