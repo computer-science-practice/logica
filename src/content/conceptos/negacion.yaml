@@ -1,0 +1,8 @@
+nombre: { es: "Negación", en: "Negation" }
+tipo: definicion
+definicion:
+  es: "Conectiva ¬ que niega un enunciado: ¬A dice que no pasa A. En el lenguaje natural: «no», «nunca», «ni», «no es cierto que»."
+  en: "The connective ¬ that denies a statement: ¬A says that A does not hold. In natural language: «not», «never», «nor», «it is not true that»."
+formula: "¬A"
+alias: { es: ["no"], en: ["not"] }
+relacionados: [conectiva]

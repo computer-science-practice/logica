@@ -1,0 +1,13 @@
+nombre: { es: "Prioridad de las conectivas", en: "Connective precedence" }
+tipo: definicion
+definicion:
+  es: "Convenio que dice cómo se leen las fórmulas sin todos los paréntesis. Todos coinciden en ¬ antes que ∧ y ∨, que van antes que →, que va antes que ↔; difieren en ∧ frente a ∨ y en las cadenas de →."
+  en: "A convention that says how formulas are read without all their parentheses. All agree that ¬ comes before ∧ and ∨, which come before →, which comes before ↔; they differ on ∧ versus ∨ and on chains of →."
+ejemplo:
+  es: "¬P ∧ Q → R se lee igual en todos: ((¬P) ∧ Q) → R. P ∧ Q ∨ R no: hay que escribir (P ∧ Q) ∨ R o P ∧ (Q ∨ R)."
+  en: "¬P ∧ Q → R reads the same in all of them: ((¬P) ∧ Q) → R. P ∧ Q ∨ R does not: write (P ∧ Q) ∨ R or P ∧ (Q ∨ R)."
+alias: { es: ["precedencia", "convenio de prioridad"], en: ["precedence", "operator precedence"] }
+relacionados: [conectiva, enunciado]
+errores:
+  - es: "Quitar paréntesis entre ∧ y ∨ o en una cadena de → sin saber qué convenio sigue quien lo lee. Ante la duda, se dejan."
+    en: "Dropping parentheses between ∧ and ∨, or in a chain of →, without knowing which convention the reader follows. When in doubt, keep them."

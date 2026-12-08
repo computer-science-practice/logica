@@ -1,0 +1,7 @@
+nombre: { es: "Lenguaje formal", en: "Formal language" }
+tipo: definicion
+definicion:
+  es: "Lenguaje artificial, con símbolos y reglas de construcción fijados de antemano, en el que cada expresión tiene una sola lectura posible."
+  en: "An artificial language, with symbols and building rules fixed in advance, in which every expression can be read in only one way."
+alias: { es: ["lenguaje simbólico"], en: ["symbolic language"] }
+relacionados: [enunciado, formalizacion]

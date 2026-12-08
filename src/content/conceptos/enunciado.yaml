@@ -1,0 +1,10 @@
+nombre: { es: "Enunciado", en: "Statement" }
+tipo: definicion
+definicion:
+  es: "Expresión bien construida del lenguaje de enunciados: un átomo, o la negación de un enunciado, o dos enunciados unidos por ∧, ∨, → o ↔."
+  en: "A well-built expression of propositional language: an atom, or the negation of a statement, or two statements joined by ∧, ∨, → or ↔."
+ejemplo:
+  es: "(P ∧ ¬Q) → R es un enunciado; P ∧ → Q no lo es."
+  en: "(P ∧ ¬Q) → R is a statement; P ∧ → Q is not."
+alias: { es: ["fórmula", "fórmula bien formada", "fórmula proposicional"], en: ["formula", "well-formed formula", "propositional formula"] }
+relacionados: [atomo, conectiva, prioridad-de-las-conectivas]

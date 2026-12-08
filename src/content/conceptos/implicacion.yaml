@@ -1,0 +1,13 @@
+nombre: { es: "Implicación", en: "Implication" }
+tipo: definicion
+definicion:
+  es: "Conectiva → que expresa una condición: A → B dice que siempre que pase A, pasa B. A es el antecedente y B, el consecuente."
+  en: "The connective → that expresses a condition: A → B says that whenever A holds, B holds. A is the antecedent and B the consequent."
+formula: "A → B"
+alias: { es: ["condicional", "si… entonces…", "antecedente", "consecuente"], en: ["conditional", "if… then…", "antecedent", "consequent"] }
+relacionados: [condicion-suficiente, condicion-necesaria, bicondicional]
+errores:
+  - es: "Leer A → B como «A causa B» o «A pasa antes que B». La implicación no habla de causas ni de tiempo, solo de que no se da A sin B."
+    en: "Reading A → B as «A causes B» or «A happens before B». Implication says nothing about causes or time, only that A does not happen without B."
+  - es: "Pensar que A → B también dice que de B se sigue A. Son condiciones distintas: B puede darse sin A."
+    en: "Thinking that A → B also says that A follows from B. They are different conditions: B can happen without A."

@@ -1,0 +1,11 @@
+nombre: { es: "Disyunción", en: "Disjunction" }
+tipo: definicion
+definicion:
+  es: "Conectiva ∨ que afirma que pasa al menos uno de dos enunciados: A ∨ B admite que pasen los dos. Es la «o» no exclusiva."
+  en: "The connective ∨ that asserts that at least one of two statements holds: A ∨ B allows both to hold. It is the inclusive «or»."
+formula: "A ∨ B"
+alias: { es: ["o", "disyunción inclusiva"], en: ["or", "inclusive disjunction"] }
+relacionados: [conectiva, disyuncion-exclusiva, conjuncion]
+errores:
+  - es: "Leer toda «o» como exclusiva. Salvo que el texto diga que no pueden darse las dos cosas («pero no las dos», «o bien… o bien…»), la «o» se formaliza con ∨."
+    en: "Reading every «or» as exclusive. Unless the text says both cannot happen («but not both», «either… or…»), «or» is formalised with ∨."

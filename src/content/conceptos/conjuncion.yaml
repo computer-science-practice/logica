@@ -1,0 +1,11 @@
+nombre: { es: "Conjunción", en: "Conjunction" }
+tipo: definicion
+definicion:
+  es: "Conectiva ∧ que afirma dos enunciados a la vez: A ∧ B dice que pasan A y B. En el lenguaje natural: «y», «pero», «aunque», «además», a veces una coma."
+  en: "The connective ∧ that asserts two statements at once: A ∧ B says that both A and B hold. In natural language: «and», «but», «although», «moreover», sometimes a comma."
+formula: "A ∧ B"
+alias: { es: ["y"], en: ["and"] }
+relacionados: [conectiva, disyuncion]
+errores:
+  - es: "Pensar que «pero» o «aunque» necesitan otra conectiva: el contraste se pierde al formalizar y queda una conjunción."
+    en: "Thinking that «but» or «although» need another connective: the contrast is lost when formalising and a conjunction remains."

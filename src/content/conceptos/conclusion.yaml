@@ -1,0 +1,10 @@
+nombre: { es: "Conclusión", en: "Conclusion" }
+tipo: definicion
+definicion:
+  es: "Última frase de un razonamiento: la que se pretende que se desprende de las premisas. Al formalizar, se escribe después del símbolo ∴."
+  en: "The last sentence of an argument: the one that is claimed to follow from the premises. When formalising, it is written after the symbol ∴."
+alias: { es: ["conclusión putativa"], en: ["putative conclusion"] }
+relacionados: [razonamiento, premisa]
+errores:
+  - es: "Incluir en un átomo las palabras que anuncian la conclusión («por tanto», «así que», «de ahí que»): no forman parte de ninguna frase, solo marcan dónde empieza la conclusión."
+    en: "Including in an atom the words that announce the conclusion («therefore», «so», «hence»): they are not part of any sentence, they only mark where the conclusion begins."

@@ -1,0 +1,15 @@
+nombre: { es: "Átomo", en: "Atom" }
+tipo: definicion
+definicion:
+  es: "Símbolo que formaliza una frase declarativa que no se descompone en otras más simples. Se escribe con una letra mayúscula (P, Q, R… o una que recuerde la frase)."
+  en: "A symbol that formalises a declarative sentence that is not broken down into simpler ones. It is written with a capital letter (P, Q, R… or one that recalls the sentence)."
+ejemplo:
+  es: "L: «Llueve». La frase «No llueve» no es un átomo nuevo, sino ¬L."
+  en: "L: «It is raining». The sentence «It is not raining» is not a new atom, but ¬L."
+alias: { es: ["fórmula atómica", "enunciado simple", "variable proposicional"], en: ["atomic formula", "simple statement", "propositional variable"] }
+relacionados: [frase-declarativa, conectiva, enunciado]
+errores:
+  - es: "Meter conectivas dentro del átomo, como «P: si llueve» o «Q: no salgo». El átomo es la frase sin «si», «no», «y»…: P: «Llueve», Q: «Salgo»."
+    en: "Putting connectives inside the atom, such as «P: if it rains» or «Q: I do not go out». The atom is the sentence without «if», «not», «and»…: P: «It is raining», Q: «I go out»."
+  - es: "Usar dos átomos para frases que dicen lo mismo con otras palabras. Si significan lo mismo, llevan el mismo átomo."
+    en: "Using two atoms for sentences that say the same thing in different words. If they mean the same, they get the same atom."

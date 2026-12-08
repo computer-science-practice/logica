@@ -1,0 +1,10 @@
+nombre: { es: "Frase declarativa", en: "Declarative sentence" }
+tipo: definicion
+definicion:
+  es: "Frase de la que tiene sentido preguntarse si es verdadera o falsa. Solo las frases declarativas se pueden formalizar."
+  en: "A sentence about which it makes sense to ask whether it is true or false. Only declarative sentences can be formalised."
+ejemplo:
+  es: "«El museo cierra los lunes» es declarativa; «¿Cierra el museo los lunes?» y «¡Cierra el museo!» no lo son."
+  en: "«The museum closes on Mondays» is declarative; «Does the museum close on Mondays?» and «Close the museum!» are not."
+alias: { es: ["proposición"], en: ["proposition", "statement"] }
+relacionados: [atomo]

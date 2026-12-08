@@ -1,0 +1,10 @@
+nombre: { es: "Condición suficiente", en: "Sufficient condition" }
+tipo: definicion
+definicion:
+  es: "A es suficiente para B cuando basta con que pase A para que pase B. Se formaliza A → B. Suele aparecer como «si A, B», «B si A», «cuando A, B», «siempre que A, B»."
+  en: "A is sufficient for B when A happening is enough for B to happen. It is formalised A → B. It usually appears as «if A, B», «B if A», «when A, B», «whenever A, B»."
+formula: "A → B"
+ejemplo:
+  es: "«Si apruebo el examen, lo celebro»: con A: «Apruebo el examen» y C: «Lo celebro», aprobar es suficiente para celebrarlo, así que se formaliza A → C."
+  en: "«If I pass the exam, I celebrate»: with P: «I pass the exam» and C: «I celebrate», passing is enough to celebrate, so it is formalised P → C."
+relacionados: [implicacion, condicion-necesaria]

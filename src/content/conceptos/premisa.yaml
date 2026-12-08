@@ -1,0 +1,6 @@
+nombre: { es: "Premisa", en: "Premise" }
+tipo: definicion
+definicion:
+  es: "Cada una de las frases de un razonamiento que se dan por aceptadas y de las que se parte para llegar a la conclusión."
+  en: "Each of the sentences of an argument that are taken as accepted and from which the conclusion is reached."
+relacionados: [razonamiento, conclusion]

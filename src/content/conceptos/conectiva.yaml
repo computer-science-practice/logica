@@ -1,0 +1,7 @@
+nombre: { es: "Conectiva", en: "Connective" }
+tipo: definicion
+definicion:
+  es: "Símbolo que construye un enunciado a partir de otros más simples: negación (¬), conjunción (∧), disyunción (∨), implicación (→) y bicondicional (↔)."
+  en: "A symbol that builds a statement from simpler ones: negation (¬), conjunction (∧), disjunction (∨), implication (→) and biconditional (↔)."
+alias: { es: ["conector", "operador lógico"], en: ["logical connective", "logical operator"] }
+relacionados: [negacion, conjuncion, disyuncion, implicacion, bicondicional, prioridad-de-las-conectivas]
