@@ -1,6 +1,8 @@
 ---
 title: Resumen
 description: Resúmenes de Lógica para repasar.
+sidebar:
+  order: 0
 ---
 
 Versión condensada de cada tema, pensada para repasar.

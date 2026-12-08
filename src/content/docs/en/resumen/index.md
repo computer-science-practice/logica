@@ -1,6 +1,8 @@
 ---
 title: Summary
 description: Logic summaries for review.
+sidebar:
+  order: 0
 ---
 
 A condensed version of each topic, meant for review.

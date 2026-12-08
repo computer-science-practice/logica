@@ -1,6 +1,8 @@
 ---
 title: Lessons
 description: Logic lessons, topic by topic.
+sidebar:
+  order: 0
 ---
 
 A full explanation of each topic of the course.
