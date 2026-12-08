@@ -1,0 +1,10 @@
+/* Estilos propios de Lógica. */
+
+/* En el contenido, el código en línea son fórmulas: se leen con la letra del texto y a su
+   tamaño, para que ¬, →, ↔ se distingan bien, y no se parten entre dos líneas. */
+.sl-markdown-content :not(pre) > code {
+	font-family: inherit;
+	font-size: 1em;
+	padding: 0.05em 0.4em;
+	white-space: nowrap;
+}

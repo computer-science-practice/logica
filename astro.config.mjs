@@ -4,6 +4,7 @@ import { defineSubject } from '@computer-science-practice/toolkit';
 export default defineSubject({
 	slug: 'logica',
 	headerControls: './src/components/HeaderControls.astro',
+	starlight: { customCss: ['./src/styles/logica.css'] },
 	name: { es: 'Lógica', en: 'Logic' },
 	description: {
 		es: 'Lógica proposicional y de primer orden: formalización, tablas de verdad, deducción y demostración.',
