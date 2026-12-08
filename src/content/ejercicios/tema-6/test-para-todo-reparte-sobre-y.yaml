@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificador-universal
+enunciado:
+  es: ¿Qué pareja de fórmulas es equivalente?
+  en: Which pair of formulas is equivalent?
+opciones:
+- texto:
+    es: '`∀x (P(x) ∧ Q(x))` y `∀x P(x) ∧ ∀x Q(x)`'
+    en: '`∀x (P(x) ∧ Q(x))` and `∀x P(x) ∧ ∀x Q(x)`'
+  correcta: true
+  porque:
+    es: '`∀` se reparte sobre `∧`.'
+    en: '`∀` distributes over `∧`.'
+- texto:
+    es: '`∀x (P(x) ∨ Q(x))` y `∀x P(x) ∨ ∀x Q(x)`'
+    en: '`∀x (P(x) ∨ Q(x))` and `∀x P(x) ∨ ∀x Q(x)`'
+  porque:
+    es: '`∀` no se reparte sobre `∨`.'
+    en: '`∀` does not distribute over `∨`.'
+- texto:
+    es: '`∃x (P(x) ∧ Q(x))` y `∃x P(x) ∧ ∃x Q(x)`'
+    en: '`∃x (P(x) ∧ Q(x))` and `∃x P(x) ∧ ∃x Q(x)`'
+  porque:
+    es: '`∃` no se reparte sobre `∧`.'
+    en: '`∃` does not distribute over `∧`.'
+- texto:
+    es: '`∀x ∃y A(x, y)` y `∃y ∀x A(x, y)`'
+    en: '`∀x ∃y A(x, y)` and `∃y ∀x A(x, y)`'
+  porque:
+    es: El orden importa.
+    en: The order matters.
+pistas:
+- es: Piensa en el universal como una gran «y».
+  en: Think of the universal as a big «and».
+explicacion:
+  es: 'Una «y» de «y»s se puede reordenar: `∀` se reparte sobre `∧`, igual que `∃` sobre `∨`.'
+  en: 'An «and» of «and»s can be rearranged: `∀` distributes over `∧`, just as `∃` over `∨`.'

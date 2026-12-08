@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: ¿Cuál formaliza «Todo el que conoce a alguien es conocido por alguien»?
+  en: Which one formalises «Everyone who knows somebody is known by somebody»?
+opciones:
+- texto:
+    es: '`∀x (∃y C(x, y) → ∃z C(z, x))`'
+    en: '`∀x (∃y C(x, y) → ∃z C(z, x))`'
+  correcta: true
+  porque:
+    es: La selección y la propiedad tienen cada una su existencial.
+    en: The selection and the property each have their own existential.
+- texto:
+    es: '`∀x ∃y (C(x, y) → C(y, x))`'
+    en: '`∀x ∃y (C(x, y) → C(y, x))`'
+  porque:
+    es: Basta con elegir un `y` que `x` no conozca.
+    en: It is enough to choose a `y` that `x` does not know.
+- texto:
+    es: '`∀x ∀y (C(x, y) → C(y, x))`'
+    en: '`∀x ∀y (C(x, y) → C(y, x))`'
+  porque:
+    es: Dice que conocerse es siempre mutuo.
+    en: It says knowing is always mutual.
+- texto:
+    es: '`∃x ∃y (C(x, y) ∧ C(y, x))`'
+    en: '`∃x ∃y (C(x, y) ∧ C(y, x))`'
+  porque:
+    es: Dice que dos personas se conocen mutuamente.
+    en: It says two people know each other.
+pistas:
+- es: 'Selección: «conoce a alguien»; propiedad: «alguien lo conoce».'
+  en: 'Selection: «knows somebody»; property: «somebody knows them».'
+explicacion:
+  es: '`∀x (∃y C(x, y) → ∃z C(z, x))`.'
+  en: '`∀x (∃y C(x, y) → ∃z C(z, x))`.'

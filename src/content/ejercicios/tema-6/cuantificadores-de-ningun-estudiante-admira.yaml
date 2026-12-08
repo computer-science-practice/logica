@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- formalizacion-con-cuantificadores
+enunciado:
+  es: ¿Cuántos cuantificadores hacen falta para formalizar «Ningún estudiante admira a todos los profesores»? Responde
+    con un número.
+  en: How many quantifiers are needed to formalise «No student admires every teacher»? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Hay dos grupos de personas sin nombre.
+  en: There are two groups of unnamed people.
+explicacion:
+  es: 'Dos: `¬∃x (E(x) ∧ ∀y (P(y) → A(x, y)))`.'
+  en: 'Two: `¬∃x (E(x) ∧ ∀y (P(y) → A(x, y)))`.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- variable-ligada
+enunciado:
+  es: ¿Cambia el significado de `∀x P(x)` si se escribe `∀y P(y)`?
+  en: Does the meaning of `∀x P(x)` change if it is written `∀y P(y)`?
+opciones:
+- texto:
+    es: 'No: el nombre de una variable ligada no importa.'
+    en: 'No: the name of a bound variable does not matter.'
+  correcta: true
+  porque:
+    es: Las dos dicen «todo cumple P».
+    en: Both say «everything satisfies P».
+- texto:
+    es: 'Sí: son variables distintas.'
+    en: 'Yes: they are different variables.'
+  porque:
+    es: Al estar ligadas, solo marcan el hueco.
+    en: Being bound, they only mark the slot.
+- texto:
+    es: Solo si el dominio es finito.
+    en: Only if the domain is finite.
+  porque:
+    es: No depende del dominio.
+    en: It does not depend on the domain.
+- texto:
+    es: 'Sí: `y` es una constante.'
+    en: 'Yes: `y` is a constant.'
+  porque:
+    es: '`y` es una variable.'
+    en: '`y` is a variable.'
+pistas:
+- es: ¿Qué papel tiene la variable en `∀x P(x)`?
+  en: What role does the variable play in `∀x P(x)`?
+explicacion:
+  es: Una variable ligada se puede renombrar (sin chocar con otras) sin cambiar el significado.
+  en: A bound variable can be renamed (without clashing with others) without changing the meaning.

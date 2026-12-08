@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- variable
+enunciado:
+  es: ¿Cuántas variables distintas hay en `∀x ∃y (C(x, y) ∧ ¬C(y, a))`? Responde con un número.
+  en: How many different variables are there in `∀x ∃y (C(x, y) ∧ ¬C(y, a))`? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: '`a` es una constante.'
+  en: '`a` is a constant.'
+explicacion:
+  es: 'Dos: `x` e `y`.'
+  en: 'Two: `x` and `y`.'

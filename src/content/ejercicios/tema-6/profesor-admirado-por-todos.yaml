@@ -1,0 +1,48 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conoce a y
+    en: x knows y
+- atomo: A(x, y)
+  significado:
+    es: x admira a y
+    en: x admires y
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: P(x)
+  significado:
+    es: x es profesor
+    en: x is a teacher
+- atomo: a
+  significado:
+    es: Laura
+    en: Laura
+- atomo: b
+  significado:
+    es: Pablo
+    en: Pablo
+frases:
+- texto:
+    es: Hay un profesor al que admiran todos los estudiantes.
+    en: There is a teacher whom every student admires.
+  solucion: ∃y (P(y) ∧ ∀x (E(x) → A(x, y)))
+pistas:
+- es: Formaliza primero la parte de dentro como una propiedad de `x` y después ponle el cuantificador de fuera.
+  en: First formalise the inner part as a property of `x` and then add the outer quantifier.
+- es: 'Por fuera es existencial: «hay un profesor que…».'
+  en: 'On the outside it is existential: «there is a teacher who…».'
+explicacion:
+  es: Se formaliza como `∃y (P(y) ∧ ∀x (E(x) → A(x, y)))`.
+  en: It is formalised as `∃y (P(y) ∧ ∀x (E(x) → A(x, y)))`.

@@ -1,0 +1,47 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+- negacion
+- constante
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: P(x)
+  significado:
+    es: x es un programa
+    en: x is a program
+- atomo: F(x)
+  significado:
+    es: x es una función
+    en: x is a function
+- atomo: E(x)
+  significado:
+    es: x tiene errores
+    en: x has bugs
+- atomo: C(x)
+  significado:
+    es: x compila
+    en: x compiles
+- atomo: U(x, y)
+  significado:
+    es: x usa y
+    en: x uses y
+- atomo: a
+  significado:
+    es: el compilador
+    en: the compiler
+frases:
+- texto:
+    es: No todos los programas que usan el compilador compilan.
+    en: Not all programs that use the compiler compile.
+  solucion: ¬∀x ((P(x) ∧ U(x, a)) → C(x))
+pistas:
+- es: Niega la frase universal.
+  en: Negate the universal sentence.
+explicacion:
+  es: Se formaliza como `¬∀x ((P(x) ∧ U(x, a)) → C(x))`. También vale `∃x (P(x) ∧ U(x, a) ∧ ¬C(x))`.
+  en: It is formalised as `¬∀x ((P(x) ∧ U(x, a)) → C(x))`. `∃x (P(x) ∧ U(x, a) ∧ ¬C(x))` is also correct.

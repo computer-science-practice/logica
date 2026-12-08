@@ -1,0 +1,46 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion-con-cuantificadores
+- constante
+- conjuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conoce a y
+    en: x knows y
+- atomo: A(x, y)
+  significado:
+    es: x admira a y
+    en: x admires y
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: P(x)
+  significado:
+    es: x es profesor
+    en: x is a teacher
+- atomo: a
+  significado:
+    es: Laura
+    en: Laura
+- atomo: b
+  significado:
+    es: Pablo
+    en: Pablo
+frases:
+- texto:
+    es: Laura y Pablo se conocen.
+    en: Laura and Pablo know each other.
+  solucion: C(a, b) ∧ C(b, a)
+pistas:
+- es: «Se conocen» es en los dos sentidos.
+  en: «Know each other» goes both ways.
+explicacion:
+  es: Se formaliza como `C(a, b) ∧ C(b, a)`.
+  en: It is formalised as `C(a, b) ∧ C(b, a)`.

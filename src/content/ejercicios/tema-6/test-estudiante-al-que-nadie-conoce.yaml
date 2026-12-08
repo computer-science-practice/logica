@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificador-existencial
+- negacion
+enunciado:
+  es: ¿Cuál formaliza «Hay un estudiante al que no conoce nadie»?
+  en: Which one formalises «There is a student whom nobody knows»?
+opciones:
+- texto:
+    es: '`∃x (E(x) ∧ ¬∃y C(y, x))`'
+    en: '`∃x (E(x) ∧ ¬∃y C(y, x))`'
+  correcta: true
+  porque:
+    es: El estudiante cumple «nadie lo conoce».
+    en: The student satisfies «nobody knows them».
+- texto:
+    es: '`∃x (E(x) ∧ ¬∃y C(x, y))`'
+    en: '`∃x (E(x) ∧ ¬∃y C(x, y))`'
+  porque:
+    es: Dice que el estudiante no conoce a nadie.
+    en: It says the student knows nobody.
+- texto:
+    es: '`¬∃x (E(x) ∧ ∃y C(y, x))`'
+    en: '`¬∃x (E(x) ∧ ∃y C(y, x))`'
+  porque:
+    es: Dice que a ningún estudiante lo conoce nadie.
+    en: It says no student is known by anybody.
+- texto:
+    es: '`∃x ∃y (E(x) ∧ ¬C(y, x))`'
+    en: '`∃x ∃y (E(x) ∧ ¬C(y, x))`'
+  porque:
+    es: Dice que hay alguien que no lo conoce.
+    en: It says there is someone who does not know them.
+pistas:
+- es: Fíjate en el orden de los argumentos de `C`.
+  en: Watch the order of the arguments of `C`.
+explicacion:
+  es: '`∃x (E(x) ∧ ¬∃y C(y, x))`.'
+  en: '`∃x (E(x) ∧ ¬∃y C(y, x))`.'

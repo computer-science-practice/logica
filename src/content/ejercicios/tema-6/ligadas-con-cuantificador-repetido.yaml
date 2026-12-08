@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- variable-ligada
+enunciado:
+  es: Sin contar las de los cuantificadores, ¿cuántas apariciones ligadas de `x` hay en `∀x (P(x) → ∃x Q(x))`? Responde
+    con un número.
+  en: Not counting those in the quantifiers, how many bound occurrences of `x` are there in `∀x (P(x) → ∃x Q(x))`?
+    Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Una la liga `∀x` y la otra `∃x`.
+  en: One is bound by `∀x` and the other by `∃x`.
+explicacion:
+  es: 'Dos: la de `P(x)` (por `∀x`) y la de `Q(x)` (por `∃x`).'
+  en: 'Two: the one in `P(x)` (by `∀x`) and the one in `Q(x)` (by `∃x`).'

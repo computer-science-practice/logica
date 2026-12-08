@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: Con un dominio de 3 objetos, ¿cuántos términos `A(…, …)` aparecen al expandir `∃x ∀y A(x, y)`? Responde con
+    un número.
+  en: With a 3-object domain, how many `A(…, …)` terms appear when expanding `∃x ∀y A(x, y)`? Answer with a number.
+respuestas:
+  es:
+  - '9'
+  - nueve
+  en:
+  - '9'
+  - nine
+pistas:
+- es: Una disyunción de 3 conjunciones de 3.
+  en: A disjunction of 3 conjunctions of 3.
+explicacion:
+  es: 3 × 3 = 9.
+  en: 3 × 3 = 9.

@@ -1,0 +1,48 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conoce a y
+    en: x knows y
+- atomo: A(x, y)
+  significado:
+    es: x admira a y
+    en: x admires y
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: P(x)
+  significado:
+    es: x es profesor
+    en: x is a teacher
+- atomo: a
+  significado:
+    es: Laura
+    en: Laura
+- atomo: b
+  significado:
+    es: Pablo
+    en: Pablo
+frases:
+- texto:
+    es: Cada profesor conoce a algún estudiante que lo admira.
+    en: Every teacher knows some student who admires them.
+  solucion: ∀x (P(x) → ∃y (E(y) ∧ C(x, y) ∧ A(y, x)))
+pistas:
+- es: Formaliza primero la parte de dentro como una propiedad de `x` y después ponle el cuantificador de fuera.
+  en: First formalise the inner part as a property of `x` and then add the outer quantifier.
+- es: 'El estudiante cumple tres cosas: es estudiante, el profesor lo conoce y admira al profesor.'
+  en: 'The student meets three conditions: is a student, is known by the teacher and admires the teacher.'
+explicacion:
+  es: Se formaliza como `∀x (P(x) → ∃y (E(y) ∧ C(x, y) ∧ A(y, x)))`.
+  en: It is formalised as `∀x (P(x) → ∃y (E(y) ∧ C(x, y) ∧ A(y, x)))`.

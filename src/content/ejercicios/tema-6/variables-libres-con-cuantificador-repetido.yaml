@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- variable-libre
+enunciado:
+  es: ¿Cuántas variables distintas son libres en `∀x (P(x) → ∃x Q(x, y))`? Responde con un número.
+  en: How many different variables are free in `∀x (P(x) → ∃x Q(x, y))`? Answer with a number.
+respuestas:
+  es:
+  - '1'
+  - uno
+  en:
+  - '1'
+  - one
+pistas:
+- es: Las `x` están todas ligadas.
+  en: All the `x` are bound.
+explicacion:
+  es: 'Una: `y`.'
+  en: 'One: `y`.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- condicion-necesaria
+- constante
+enunciado:
+  es: ¿Cuál formaliza «Laura solo admira a profesores»?
+  en: Which one formalises «Laura only admires teachers»?
+opciones:
+- texto:
+    es: '`∀x (A(a, x) → P(x))`'
+    en: '`∀x (A(a, x) → P(x))`'
+  correcta: true
+  porque:
+    es: Todo aquel a quien Laura admira es profesor.
+    en: Everyone Laura admires is a teacher.
+- texto:
+    es: '`∀x (P(x) → A(a, x))`'
+    en: '`∀x (P(x) → A(a, x))`'
+  porque:
+    es: Dice que Laura admira a todos los profesores.
+    en: It says Laura admires every teacher.
+- texto:
+    es: '`∃x (P(x) ∧ A(a, x))`'
+    en: '`∃x (P(x) ∧ A(a, x))`'
+  porque:
+    es: Dice que Laura admira a algún profesor.
+    en: It says Laura admires some teacher.
+- texto:
+    es: '`∀x (A(x, a) → P(x))`'
+    en: '`∀x (A(x, a) → P(x))`'
+  porque:
+    es: Habla de quienes admiran a Laura.
+    en: It talks about those who admire Laura.
+pistas:
+- es: «Solo» marca una condición necesaria.
+  en: «Only» marks a necessary condition.
+explicacion:
+  es: Ser profesor es necesario para que Laura te admire.
+  en: Being a teacher is necessary for Laura to admire you.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificador-universal
+- cuantificador-existencial
+- negacion
+enunciado:
+  es: ¿Cuál formaliza «Ningún estudiante admira a todos los profesores»?
+  en: Which one formalises «No student admires every teacher»?
+opciones:
+- texto:
+    es: '`¬∃x (E(x) ∧ ∀y (P(y) → A(x, y)))`'
+    en: '`¬∃x (E(x) ∧ ∀y (P(y) → A(x, y)))`'
+  correcta: true
+  porque:
+    es: «No hay ningún estudiante que admire a todos los profesores».
+    en: «There is no student who admires every teacher».
+- texto:
+    es: '`∀x (E(x) → ∀y (P(y) → ¬A(x, y)))`'
+    en: '`∀x (E(x) → ∀y (P(y) → ¬A(x, y)))`'
+  porque:
+    es: Dice que ningún estudiante admira a ningún profesor.
+    en: It says no student admires any teacher.
+- texto:
+    es: '`¬∀x (E(x) → ∀y (P(y) → A(x, y)))`'
+    en: '`¬∀x (E(x) → ∀y (P(y) → A(x, y)))`'
+  porque:
+    es: Dice que no todos los estudiantes admiran a todos los profesores.
+    en: It says not every student admires every teacher.
+- texto:
+    es: '`∃x (E(x) ∧ ¬∀y (P(y) → A(x, y)))`'
+    en: '`∃x (E(x) ∧ ¬∀y (P(y) → A(x, y)))`'
+  porque:
+    es: Dice que algún estudiante no admira a todos.
+    en: It says some student does not admire them all.
+pistas:
+- es: «Ningún» niega que exista alguno con esa propiedad.
+  en: «No» denies that any has that property.
+explicacion:
+  es: 'Equivale a `∀x (E(x) → ∃y (P(y) ∧ ¬A(x, y)))`: cada estudiante tiene algún profesor al que no admira.'
+  en: 'It is equivalent to `∀x (E(x) → ∃y (P(y) ∧ ¬A(x, y)))`: each student has some teacher they do not admire.'

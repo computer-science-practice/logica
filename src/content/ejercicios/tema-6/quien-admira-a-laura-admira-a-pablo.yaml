@@ -1,0 +1,46 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+- constante
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conoce a y
+    en: x knows y
+- atomo: A(x, y)
+  significado:
+    es: x admira a y
+    en: x admires y
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: P(x)
+  significado:
+    es: x es profesor
+    en: x is a teacher
+- atomo: a
+  significado:
+    es: Laura
+    en: Laura
+- atomo: b
+  significado:
+    es: Pablo
+    en: Pablo
+frases:
+- texto:
+    es: Quien admira a Laura admira también a Pablo.
+    en: Whoever admires Laura also admires Pablo.
+  solucion: ∀x (A(x, a) → A(x, b))
+pistas:
+- es: 'Es universal: «para todo el que admire a Laura…».'
+  en: 'It is universal: «for anyone who admires Laura…».'
+explicacion:
+  es: Se formaliza como `∀x (A(x, a) → A(x, b))`.
+  en: It is formalised as `∀x (A(x, a) → A(x, b))`.

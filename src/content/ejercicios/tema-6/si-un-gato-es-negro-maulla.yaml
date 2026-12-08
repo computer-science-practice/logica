@@ -1,0 +1,49 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: G(x)
+  significado:
+    es: x es un gato
+    en: x is a cat
+- atomo: P(x)
+  significado:
+    es: x es un perro
+    en: x is a dog
+- atomo: N(x)
+  significado:
+    es: x es negro
+    en: x is black
+- atomo: M(x)
+  significado:
+    es: x maúlla
+    en: x meows
+- atomo: L(x)
+  significado:
+    es: x ladra
+    en: x barks
+- atomo: D(x)
+  significado:
+    es: x duerme mucho
+    en: x sleeps a lot
+frases:
+- texto:
+    es: Si un gato es negro, maúlla.
+    en: If a cat is black, it meows.
+  solucion: ∀x ((G(x) ∧ N(x)) → M(x))
+pistas:
+- es: 'Ese «un» no es «alguno»: habla de cualquier gato.'
+  en: 'That «a» does not mean «some»: it speaks of any cat.'
+- es: El «lo» de «maúlla» se refiere al mismo gato.
+  en: The «it» in «it meows» refers to the same cat.
+explicacion:
+  es: Se formaliza como `∀x ((G(x) ∧ N(x)) → M(x))`. Es lo mismo que «Los gatos negros maúllan». `∃x (G(x) ∧ N(x))
+    → M(x)` deja una `x` libre.
+  en: It is formalised as `∀x ((G(x) ∧ N(x)) → M(x))`. It is the same as «Black cats meow». `∃x (G(x) ∧ N(x)) →
+    M(x)` leaves an `x` free.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificador-universal
+- cuantificador-existencial
+- negacion
+enunciado:
+  es: ¿Cuál formaliza «Nadie conoce a todo el mundo»?
+  en: Which one formalises «Nobody knows everybody»?
+opciones:
+- texto:
+    es: '`∀x ∃y ¬C(x, y)`'
+    en: '`∀x ∃y ¬C(x, y)`'
+  correcta: true
+  porque:
+    es: Cada uno tiene a alguien a quien no conoce.
+    en: Each one has somebody they do not know.
+- texto:
+    es: '`∀x ∀y ¬C(x, y)`'
+    en: '`∀x ∀y ¬C(x, y)`'
+  porque:
+    es: Dice que nadie conoce a nadie.
+    en: It says nobody knows anybody.
+- texto:
+    es: '`¬∀x ∃y C(x, y)`'
+    en: '`¬∀x ∃y C(x, y)`'
+  porque:
+    es: Dice que no todo el mundo conoce a alguien.
+    en: It says not everybody knows somebody.
+- texto:
+    es: '`∃x ∀y ¬C(x, y)`'
+    en: '`∃x ∀y ¬C(x, y)`'
+  porque:
+    es: Dice que alguien no conoce a nadie.
+    en: It says somebody knows nobody.
+pistas:
+- es: Empieza por `¬∃x ∀y C(x, y)` y mete la negación.
+  en: Start from `¬∃x ∀y C(x, y)` and push the negation in.
+explicacion:
+  es: Equivale a `¬∃x ∀y C(x, y)`.
+  en: It is equivalent to `¬∃x ∀y C(x, y)`.

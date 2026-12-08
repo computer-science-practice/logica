@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- formula-cerrada
+- variable-libre
+enunciado:
+  es: ¿Cuál de estas fórmulas es cerrada?
+  en: Which of these formulas is closed?
+opciones:
+- texto:
+    es: '`∀x (P(x) → ∃y R(x, y))`'
+    en: '`∀x (P(x) → ∃y R(x, y))`'
+  correcta: true
+  porque:
+    es: '`x` e `y` están ligadas.'
+    en: '`x` and `y` are bound.'
+- texto:
+    es: '`∀x P(x) → ∃y R(x, y)`'
+    en: '`∀x P(x) → ∃y R(x, y)`'
+  porque:
+    es: La `x` de `R(x, y)` está fuera del ámbito de `∀x`.
+    en: The `x` in `R(x, y)` is outside the scope of `∀x`.
+- texto:
+    es: '`∃y (P(y) ∧ R(x, y))`'
+    en: '`∃y (P(y) ∧ R(x, y))`'
+  porque:
+    es: '`x` es libre.'
+    en: '`x` is free.'
+- texto:
+    es: '`∀x (P(x) → ∃y R(y, z))`'
+    en: '`∀x (P(x) → ∃y R(y, z))`'
+  porque:
+    es: '`z` es libre.'
+    en: '`z` is free.'
+pistas:
+- es: Mira hasta dónde llega cada cuantificador.
+  en: Check how far each quantifier reaches.
+explicacion:
+  es: Solo la primera tiene todas sus variables ligadas.
+  en: Only the first has all its variables bound.

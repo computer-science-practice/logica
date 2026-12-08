@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificador-existencial
+enunciado:
+  es: ¿Son equivalentes `∃x (P(x) ∨ Q(x))` y `∃x P(x) ∨ ∃x Q(x)`?
+  en: Are `∃x (P(x) ∨ Q(x))` and `∃x P(x) ∨ ∃x Q(x)` equivalent?
+opciones:
+- texto:
+    es: Sí.
+    en: Yes.
+  correcta: true
+  porque:
+    es: Una «o» de «o»s se puede reordenar.
+    en: An «or» of «or»s can be rearranged.
+- texto:
+    es: 'No: la primera dice más.'
+    en: 'No: the first says more.'
+  porque:
+    es: Dicen lo mismo.
+    en: They say the same.
+- texto:
+    es: 'No: la segunda dice más.'
+    en: 'No: the second says more.'
+  porque:
+    es: Dicen lo mismo.
+    en: They say the same.
+- texto:
+    es: Solo en dominios infinitos.
+    en: Only in infinite domains.
+  porque:
+    es: Siempre.
+    en: Always.
+pistas:
+- es: El existencial es una gran «o».
+  en: The existential is a big «or».
+explicacion:
+  es: '`∃` se reparte sobre `∨`.'
+  en: '`∃` distributes over `∨`.'

@@ -1,0 +1,50 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+- cuantificador-existencial
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conoce a y
+    en: x knows y
+- atomo: A(x, y)
+  significado:
+    es: x admira a y
+    en: x admires y
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: P(x)
+  significado:
+    es: x es profesor
+    en: x is a teacher
+- atomo: a
+  significado:
+    es: Laura
+    en: Laura
+- atomo: b
+  significado:
+    es: Pablo
+    en: Pablo
+frases:
+- texto:
+    es: Nadie conoce a todo el mundo.
+    en: Nobody knows everybody.
+  solucion: ¬∃x ∀y C(x, y)
+pistas:
+- es: «No hay nadie que conozca a todo el mundo».
+  en: «There is nobody who knows everybody».
+- es: Hacen falta dos cuantificadores, cada uno con su variable.
+  en: Two quantifiers are needed, each with its own variable.
+explicacion:
+  es: 'Se formaliza como `¬∃x ∀y C(x, y)`. También vale `∀x ∃y ¬C(x, y)`: cada uno tiene a alguien a quien no conoce.'
+  en: 'It is formalised as `¬∃x ∀y C(x, y)`. `∀x ∃y ¬C(x, y)` is also correct: everyone has somebody they do not
+    know.'

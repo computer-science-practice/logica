@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificador-existencial
+enunciado:
+  es: ¿Qué relación hay entre `∃x (P(x) ∧ Q(x))` y `∃x P(x) ∧ ∃x Q(x)`?
+  en: What is the relation between `∃x (P(x) ∧ Q(x))` and `∃x P(x) ∧ ∃x Q(x)`?
+opciones:
+- texto:
+    es: La primera implica la segunda, pero no al revés.
+    en: The first implies the second, but not the other way round.
+  correcta: true
+  porque:
+    es: En la segunda, `P` y `Q` pueden cumplirlas objetos distintos.
+    en: In the second, `P` and `Q` can be met by different objects.
+- texto:
+    es: Son equivalentes.
+    en: They are equivalent.
+  porque:
+    es: Con un objeto `P` y otro `Q`, la segunda es V y la primera F.
+    en: With one object `P` and another `Q`, the second is T and the first F.
+- texto:
+    es: La segunda implica la primera.
+    en: The second implies the first.
+  porque:
+    es: Es al revés.
+    en: The other way round.
+- texto:
+    es: No tienen ninguna relación.
+    en: They are unrelated.
+  porque:
+    es: Una implica la otra.
+    en: One implies the other.
+pistas:
+- es: Prueba con dos objetos distintos.
+  en: Try two different objects.
+explicacion:
+  es: '`∃` no se reparte sobre `∧`. Es el Ejemplo 4 del tema 7.'
+  en: '`∃` does not distribute over `∧`. It is Example 4 of topic 7.'

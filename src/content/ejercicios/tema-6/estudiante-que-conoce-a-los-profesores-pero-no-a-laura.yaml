@@ -1,0 +1,49 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+- cuantificador-existencial
+- constante
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conoce a y
+    en: x knows y
+- atomo: A(x, y)
+  significado:
+    es: x admira a y
+    en: x admires y
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: P(x)
+  significado:
+    es: x es profesor
+    en: x is a teacher
+- atomo: a
+  significado:
+    es: Laura
+    en: Laura
+- atomo: b
+  significado:
+    es: Pablo
+    en: Pablo
+frases:
+- texto:
+    es: Hay un estudiante que conoce a todos los profesores, pero no a Laura.
+    en: There is a student who knows every teacher, but not Laura.
+  solucion: ∃x (E(x) ∧ ∀y (P(y) → C(x, y)) ∧ ¬C(x, a))
+pistas:
+- es: Formaliza primero la parte de dentro como una propiedad de `x` y después ponle el cuantificador de fuera.
+  en: First formalise the inner part as a property of `x` and then add the outer quantifier.
+- es: «Pero» es una conjunción.
+  en: «But» is a conjunction.
+explicacion:
+  es: Se formaliza como `∃x (E(x) ∧ ∀y (P(y) → C(x, y)) ∧ ¬C(x, a))`.
+  en: It is formalised as `∃x (E(x) ∧ ∀y (P(y) → C(x, y)) ∧ ¬C(x, a))`.

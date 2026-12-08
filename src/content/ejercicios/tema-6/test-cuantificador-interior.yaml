@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- variable-ligada
+- ambito
+enunciado:
+  es: En `∀x (P(x) → ∃x Q(x))`, ¿qué cuantificador liga la `x` de `Q(x)`?
+  en: In `∀x (P(x) → ∃x Q(x))`, which quantifier binds the `x` in `Q(x)`?
+opciones:
+- texto:
+    es: '`∃x`'
+    en: '`∃x`'
+  correcta: true
+  porque:
+    es: Se liga con el cuantificador más cercano.
+    en: It is bound by the nearest quantifier.
+- texto:
+    es: '`∀x`'
+    en: '`∀x`'
+  porque:
+    es: El `∃x` la vuelve a ligar.
+    en: The `∃x` binds it again.
+- texto:
+    es: Los dos.
+    en: Both.
+  porque:
+    es: Cada aparición tiene un solo cuantificador.
+    en: Each occurrence has a single quantifier.
+- texto:
+    es: 'Ninguno: es libre.'
+    en: 'None: it is free.'
+  porque:
+    es: Está en el ámbito de los dos.
+    en: It is in the scope of both.
+pistas:
+- es: El más cercano manda.
+  en: The nearest one wins.
+explicacion:
+  es: 'Es mejor evitar estas repeticiones renombrando: `∀x (P(x) → ∃y Q(y))`.'
+  en: 'It is better to avoid such repetitions by renaming: `∀x (P(x) → ∃y Q(y))`.'

@@ -1,0 +1,59 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- formalizacion-con-cuantificadores
+- razonamiento
+enunciado:
+  es: Formaliza el razonamiento con el diccionario.
+  en: Formalise the argument with the dictionary.
+predicados: true
+diccionario:
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: T(x)
+  significado:
+    es: x trabaja
+    en: x works
+- atomo: P(x)
+  significado:
+    es: x programa
+    en: x programs
+- atomo: S(x)
+  significado:
+    es: x suspende
+    en: x fails
+- atomo: A(x)
+  significado:
+    es: x aprueba
+    en: x passes
+- atomo: I(x)
+  significado:
+    es: x estudia informática
+    en: x studies computer science
+frases:
+- texto:
+    es: Todos los estudiantes de informática programan.
+    en: All computer science students program.
+  rol: premisa
+  solucion: ∀x ((E(x) ∧ I(x)) → P(x))
+- texto:
+    es: Ningún estudiante que programa suspende.
+    en: No student who programs fails.
+  rol: premisa
+  solucion: ∀x ((E(x) ∧ P(x)) → ¬S(x))
+- texto:
+    es: Por tanto, ningún estudiante de informática suspende.
+    en: Therefore, no computer science student fails.
+  rol: conclusion
+  solucion: ∀x ((E(x) ∧ I(x)) → ¬S(x))
+pistas:
+- es: Cada frase es una fórmula cerrada por separado.
+  en: Each sentence is a separate closed formula.
+explicacion:
+  es: '«Todos los estudiantes de informática programan.»: `∀x ((E(x) ∧ I(x)) → P(x))`. «Ningún estudiante que programa
+    suspende.»: `∀x ((E(x) ∧ P(x)) → ¬S(x))`. «Por tanto, ningún estudiante de informática suspende.»: `∀x ((E(x)
+    ∧ I(x)) → ¬S(x))`.'
+  en: '«All computer science students program.»: `∀x ((E(x) ∧ I(x)) → P(x))`. «No student who programs fails.»:
+    `∀x ((E(x) ∧ P(x)) → ¬S(x))`. «Therefore, no computer science student fails.»: `∀x ((E(x) ∧ I(x)) → ¬S(x))`.'
