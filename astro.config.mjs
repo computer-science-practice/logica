@@ -11,6 +11,7 @@ export default defineSubject({
 		deduccion: './src/components/exercises/Deduction.astro',
 		forma: './src/components/exercises/NormalForm.astro',
 		resolucion: './src/components/exercises/Resolution.astro',
+		unificacion: './src/components/exercises/Unification.astro',
 		modelo: './src/components/exercises/Model.astro',
 	},
 	parts: [

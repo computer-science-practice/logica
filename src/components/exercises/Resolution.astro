@@ -1,7 +1,8 @@
 ---
 // Respuesta de un ejercicio de resolución: el conjunto de cláusulas (y el razonamiento, si lo hay)
 // y una resolución lineal que se escribe como la tabla del temario, una fila por paso: troncal,
-// lateral y resolvente. La troncal de cada fila es la resolvente de la anterior y se rellena sola.
+// lateral y resolvente (con predicados, también la sustitución, entre la lateral y la resolvente).
+// La troncal de cada fila es la resolvente de la anterior y se rellena sola.
 // Se corrige al momento y se dice la primera fila que falla y por qué (ver
 // src/logic/resolution.js). La tarjeta común (toolkit) pone el resto.
 
@@ -18,8 +19,12 @@ const t = (key: string) => Astro.locals.t(key as any) as string;
 const premises: string[] = exercise.premisas;
 const conclusion: string | undefined = exercise.conclusion;
 const clauses: string[] = exercise.clausulas;
+const predicates: boolean = exercise.predicados;
 
-const codes = ['empty', 'missing', 'formula', 'not-clause', 'start', 'lateral', 'no-pair', 'resolvent', 'tautology', 'repeated', 'after-empty', 'not-finished'];
+const codes = [
+	'empty', 'missing', 'formula', 'not-clause', 'start', 'lateral', 'no-pair', 'no-unifier', 'resolvent', 'tautology', 'repeated', 'after-empty', 'not-finished',
+	'substitution-syntax', 'substitution-variable', 'substitution-occurs', 'substitution-repeated',
+];
 const messages = {
 	...Object.fromEntries(codes.map((code) => [`error.${code}`, t(`logica.resolution.error.${code}`)])),
 	correct: t('logica.resolution.correct'),
@@ -27,6 +32,7 @@ const messages = {
 	trunk: t('logica.resolution.trunk'),
 	side: t('logica.resolution.side'),
 	resolvent: t('logica.resolution.resolvent'),
+	substitution: t('logica.resolution.substitution'),
 	remove: t('logica.resolution.remove'),
 };
 ---
@@ -35,6 +41,7 @@ const messages = {
 	class="logica-resolution not-content"
 	data-csp-answer
 	data-clauses={JSON.stringify(clauses)}
+	data-predicates={predicates ? '' : undefined}
 	data-solution={JSON.stringify(exercise.solucion)}
 	data-messages={JSON.stringify(messages)}
 >
@@ -67,7 +74,7 @@ const messages = {
 		</ul>
 	</div>
 
-	<p class="logica-resolution-hint">{t('logica.resolution.hint')}</p>
+	<p class="logica-resolution-hint">{t(predicates ? 'logica.resolution.hintPredicates' : 'logica.resolution.hint')}</p>
 
 	<div class="logica-resolution-toolbar" role="group" aria-label={t('logica.formula.symbols')}>
 		{['¬', '∨', '■'].map((symbol) => <button type="button" data-insert={symbol}>{symbol}</button>)}
@@ -77,6 +84,7 @@ const messages = {
 		<span></span>
 		<span>{messages.trunk}</span>
 		<span>{messages.side}</span>
+		{predicates && <span>{messages.substitution}</span>}
 		<span>{messages.resolvent}</span>
 		<span></span>
 	</div>
@@ -88,11 +96,14 @@ const messages = {
 
 <script>
 	import { checkResolution, parseClause, EMPTY } from '../../logic/resolution.js';
+	import { parseSubstitution } from '../../logic/unification.js';
 	import { loadConvention } from '../../scripts/convention.js';
 	import { insertAt } from '../../scripts/formula-feedback.js';
 
-	type Row = { troncal: string; lateral: string; resolvente: string };
-	const FIELDS = ['troncal', 'lateral', 'resolvente'] as const;
+	type Field = 'troncal' | 'lateral' | 'sustitucion' | 'resolvente';
+	type Row = Record<Field, string>;
+	const EMPTY_ROW: Row = { troncal: '', lateral: '', sustitucion: '', resolvente: '' };
+	const LABELS: Record<Field, string> = { troncal: 'trunk', lateral: 'side', sustitucion: 'substitution', resolvente: 'resolvent' };
 
 	class ResolutionAnswer extends HTMLElement {
 		clauseTexts: string[] = JSON.parse(this.dataset.clauses ?? '[]');
@@ -100,9 +111,11 @@ const messages = {
 		list = this.querySelector('.logica-resolution-rows') as HTMLOListElement;
 		result = this.querySelector('.logica-resolution-result') as HTMLElement;
 		focused: HTMLInputElement | null = null;
+		predicates = this.hasAttribute('data-predicates');
+		fields: Field[] = this.predicates ? ['troncal', 'lateral', 'sustitucion', 'resolvente'] : ['troncal', 'lateral', 'resolvente'];
 
 		connectedCallback() {
-			this.render([{ troncal: '', lateral: '', resolvente: '' }]);
+			this.render([{ ...EMPTY_ROW }]);
 			this.querySelector('.logica-resolution-add')?.addEventListener('click', () => this.add());
 			this.querySelectorAll<HTMLButtonElement>('.logica-resolution-toolbar button').forEach((button) => {
 				button.addEventListener('mousedown', (event) => event.preventDefault());
@@ -127,7 +140,7 @@ const messages = {
 			const number = document.createElement('span');
 			number.className = 'logica-resolution-number';
 			item.append(number);
-			for (const field of FIELDS) {
+			for (const field of this.fields) {
 				const input = document.createElement('input');
 				input.type = 'text';
 				input.className = `logica-resolution-${field}`;
@@ -150,7 +163,7 @@ const messages = {
 			remove.textContent = '×';
 			remove.addEventListener('click', () => {
 				item.remove();
-				if (this.list.children.length === 0) this.list.append(this.rowElement({ troncal: '', lateral: '', resolvente: '' }));
+				if (this.list.children.length === 0) this.list.append(this.rowElement({ ...EMPTY_ROW }));
 				this.sync();
 				this.show('', '');
 			});
@@ -162,7 +175,7 @@ const messages = {
 			return [...this.list.children] as HTMLElement[];
 		}
 
-		field(item: Element, name: (typeof FIELDS)[number]) {
+		field(item: Element, name: Field) {
 			return item.querySelector(`.logica-resolution-${name}`) as HTMLInputElement;
 		}
 
@@ -180,8 +193,8 @@ const messages = {
 					trunk.readOnly = false;
 					trunk.removeAttribute('tabindex');
 				}
-				for (const name of FIELDS) {
-					const key = { troncal: 'trunk', lateral: 'side', resolvente: 'resolvent' }[name];
+				for (const name of this.fields) {
+					const key = LABELS[name];
 					this.field(item, name).setAttribute('aria-label', `${this.messages.step} ${n}: ${this.messages[key]}`);
 					this.field(item, name).placeholder = this.messages[key];
 					this.validate(this.field(item, name));
@@ -193,7 +206,7 @@ const messages = {
 		}
 
 		add() {
-			const item = this.rowElement({ troncal: '', lateral: '', resolvente: '' });
+			const item = this.rowElement({ ...EMPTY_ROW });
 			this.list.append(item);
 			this.sync();
 			this.field(item, 'lateral').focus();
@@ -226,7 +239,8 @@ const messages = {
 		validate(input: HTMLInputElement) {
 			if (!input.value.trim()) return input.removeAttribute('aria-invalid');
 			try {
-				parseClause(input.value, loadConvention());
+				if (input.classList.contains('logica-resolution-sustitucion')) parseSubstitution(input.value);
+				else parseClause(input.value, loadConvention(), { predicates: this.predicates });
 				input.removeAttribute('aria-invalid');
 			} catch {
 				input.setAttribute('aria-invalid', 'true');
@@ -235,14 +249,14 @@ const messages = {
 
 		check() {
 			const rows: Row[] = this.items().map((item) => ({
-				troncal: this.field(item, 'troncal').value,
-				lateral: this.field(item, 'lateral').value,
-				resolvente: this.field(item, 'resolvente').value,
+				...EMPTY_ROW,
+				...Object.fromEntries(this.fields.map((name) => [name, this.field(item, name).value])),
 			}));
-			while (rows.length > 0 && FIELDS.every((name) => !rows.at(-1)?.[name].trim())) rows.pop();
+			while (rows.length > 0 && this.fields.every((name) => !rows.at(-1)?.[name].trim())) rows.pop();
 			if (rows.length === 0) return null;
-			const set = this.clauseTexts.map((text) => parseClause(text));
-			const result = checkResolution(set, rows, { convention: loadConvention() });
+			const options = { predicates: this.predicates };
+			const set = this.clauseTexts.map((text) => parseClause(text, 'estricto', options));
+			const result = checkResolution(set, rows, { convention: loadConvention(), ...options });
 			this.list.querySelectorAll('[data-error]').forEach((element) => element.removeAttribute('data-error'));
 			if (result.ok) {
 				this.show(this.messages.correct, 'correct');
@@ -258,8 +272,8 @@ const messages = {
 		}
 
 		reveal() {
-			const solution: [string, string, string][] = JSON.parse(this.dataset.solution ?? '[]');
-			this.render(solution.map(([troncal, lateral, resolvente]) => ({ troncal, lateral, resolvente })));
+			const solution: string[][] = JSON.parse(this.dataset.solution ?? '[]');
+			this.render(solution.map((row) => ({ ...EMPTY_ROW, ...Object.fromEntries(this.fields.map((name, index) => [name, row[index]])) })));
 			this.show('', 'correct');
 		}
 
@@ -350,6 +364,11 @@ const messages = {
 		grid-template-columns: 2rem repeat(3, minmax(0, 1fr)) 2.5rem;
 		align-items: center;
 		gap: 0.375rem;
+	}
+
+	.logica-resolution[data-predicates] .logica-resolution-head,
+	.logica-resolution[data-predicates] .logica-resolution-rows :global(.logica-resolution-row) {
+		grid-template-columns: 2rem minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.2fr) 2.5rem;
 	}
 
 	.logica-resolution-head {
@@ -465,6 +484,18 @@ const messages = {
 
 		.logica-resolution-rows :global(.logica-resolution-remove) {
 			grid-area: remove;
+		}
+
+		.logica-resolution[data-predicates] .logica-resolution-rows :global(.logica-resolution-row) {
+			grid-template-columns: 1.75rem 1fr 1fr 2.5rem;
+			grid-template-areas:
+				'number troncal troncal remove'
+				'. lateral sustitucion .'
+				'. resolvente resolvente .';
+		}
+
+		.logica-resolution-rows :global(.logica-resolution-sustitucion) {
+			grid-area: sustitucion;
 		}
 	}
 </style>

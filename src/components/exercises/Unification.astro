@@ -1,0 +1,210 @@
+---
+// Respuesta de un ejercicio de unificación: las dos fórmulas, una casilla para el unificador y
+// otra para decir que no son unificables. Vale cualquier unificador; si no es el más general, se
+// da por bueno y se enseña el del algoritmo (ver src/logic/unification.js). La tarjeta común
+// (toolkit) pone el resto.
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	inline: (text: string) => string;
+	id: string;
+}
+
+const { exercise, id } = Astro.props;
+const t = (key: string) => Astro.locals.t(key as any) as string;
+
+const [first, second]: [string, string] = exercise.formulas;
+const keys = [
+	'correct', 'correctNotGeneral', 'correctNotUnifiable', 'notUnifier', 'unifiable',
+	'error.syntax', 'error.variable', 'error.occurs', 'error.repeated',
+];
+const messages = Object.fromEntries(keys.map((key) => [key, t(`logica.unification.${key}`)]));
+---
+
+<logica-unification-answer
+	class="logica-unification not-content"
+	data-csp-answer
+	data-first={first}
+	data-second={second}
+	data-unifiable={exercise.unificable ? 'true' : 'false'}
+	data-solution={exercise.solucion ?? ''}
+	data-messages={JSON.stringify(messages)}
+>
+	<p class="logica-unification-pair">
+		<code>{first}</code>
+		<span>{t('logica.unification.and')}</span>
+		<code>{second}</code>
+	</p>
+
+	<label class="logica-unification-field" for={`${id}-unifier`}>{t('logica.unification.label')}</label>
+	<input
+		id={`${id}-unifier`}
+		class="logica-unification-input"
+		type="text"
+		placeholder="{x/a, y/f(z)}"
+		autocomplete="off"
+		spellcheck="false"
+		autocapitalize="off"
+	/>
+	<label class="logica-unification-none">
+		<input type="checkbox" />
+		<span>{t('logica.unification.none')}</span>
+	</label>
+	<p class="logica-unification-result" aria-live="polite"></p>
+</logica-unification-answer>
+
+<script>
+	import { checkUnification, parseSubstitution } from '../../logic/unification.js';
+
+	class UnificationAnswer extends HTMLElement {
+		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
+		input = this.querySelector('.logica-unification-input') as HTMLInputElement;
+		none = this.querySelector('.logica-unification-none input') as HTMLInputElement;
+		result = this.querySelector('.logica-unification-result') as HTMLElement;
+
+		connectedCallback() {
+			this.none.addEventListener('change', () => {
+				this.input.disabled = this.none.checked;
+				if (this.none.checked) this.input.value = '';
+				this.validate();
+				this.show('', '');
+			});
+			this.input.addEventListener('input', () => {
+				this.validate();
+				this.show('', '');
+			});
+		}
+
+		/** Marca la casilla si la sustitución no se lee. */
+		validate() {
+			try {
+				if (this.input.value.trim()) parseSubstitution(this.input.value);
+				this.input.removeAttribute('aria-invalid');
+			} catch {
+				this.input.setAttribute('aria-invalid', 'true');
+			}
+		}
+
+		fill(template: string, values: Record<string, string>) {
+			return template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
+		}
+
+		check() {
+			if (!this.none.checked && !this.input.value.trim()) return null;
+			const check = checkUnification(this.dataset.first ?? '', this.dataset.second ?? '', this.none.checked ? null : this.input.value);
+			let message = '';
+			let correct = false;
+			switch (check.result) {
+				case 'correct':
+					correct = true;
+					message = this.fill(this.messages[check.general ? 'correct' : 'correctNotGeneral'], { formula: check.formula, mgu: check.mgu });
+					break;
+				case 'correct-not-unifiable':
+					correct = true;
+					message = this.messages.correctNotUnifiable;
+					break;
+				case 'not-unifier':
+					message = this.fill(this.messages.notUnifier, { a: check.a, b: check.b });
+					break;
+				case 'unifiable':
+					message = this.messages.unifiable;
+					break;
+				case 'substitution':
+					message = this.fill(this.messages[`error.${check.code}`], check.details);
+					break;
+			}
+			this.show(message, correct ? 'correct' : 'incorrect');
+			return { correct, score: correct ? 1 : 0 };
+		}
+
+		reveal() {
+			const unifiable = this.dataset.unifiable === 'true';
+			this.none.checked = !unifiable;
+			this.input.disabled = !unifiable;
+			this.input.value = unifiable ? (this.dataset.solution ?? '') : '';
+			this.validate();
+			this.show('', 'correct');
+		}
+
+		show(message: string, result: string) {
+			this.result.textContent = message;
+			if (result) this.dataset.result = result;
+			else delete this.dataset.result;
+		}
+	}
+
+	if (!customElements.get('logica-unification-answer')) customElements.define('logica-unification-answer', UnificationAnswer);
+</script>
+
+<style>
+	.logica-unification {
+		display: block;
+		margin-top: 1rem;
+	}
+
+	.logica-unification-pair {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0 0 0.75rem;
+		padding: 0.75rem 1rem;
+		font-size: var(--sl-text-lg);
+		background: var(--sl-color-gray-6);
+		border-radius: 0.5rem;
+	}
+
+	.logica-unification-field {
+		display: block;
+		margin-bottom: 0.25rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+	}
+
+	.logica-unification-input {
+		width: 100%;
+		max-width: 28rem;
+		min-height: 2.5rem;
+		padding: 0.25rem 0.5rem;
+		font-size: var(--sl-text-base);
+		color: var(--sl-color-white);
+		background: var(--sl-color-black);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.375rem;
+	}
+
+	.logica-unification-input:disabled {
+		opacity: 0.5;
+	}
+
+	.logica-unification-input[aria-invalid='true'] {
+		border-color: var(--sl-color-red);
+	}
+
+	.logica-unification-none {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 0.75rem;
+		cursor: pointer;
+	}
+
+	.logica-unification-result {
+		margin: 0.5rem 0 0;
+		font-size: var(--sl-text-sm);
+	}
+
+	.logica-unification-result:empty {
+		display: none;
+	}
+
+	.logica-unification[data-result='correct'] .logica-unification-result {
+		color: var(--sl-color-green);
+	}
+
+	.logica-unification[data-result='incorrect'] .logica-unification-result {
+		color: var(--sl-color-red-high);
+	}
+</style>
