@@ -55,15 +55,18 @@ sidebar:
 
 - [[equivalencia-deductiva|Equivalencia deductiva]] (`A ⊣⊢ B`): cada uno se demuestra a partir
   del otro. Se puede aplicar a una **parte** de un enunciado.
-- [[doble-negacion|Doble negación]]: `A ⊣⊢ ¬¬A`.
-- [[contrarreciproco|Contrarrecíproco]]: `A → B ⊣⊢ ¬B → ¬A` (la recíproca `B → A` no vale).
-- `A → B ⊣⊢ ¬A ∨ B` y `¬(A → B) ⊣⊢ A ∧ ¬B`.
-- [[leyes-de-morgan|De Morgan]]: `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B` y `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B`.
-- Exportación: `(A ∧ B) → C ⊣⊢ A → (B → C)`.
+- [[doble-negacion|Doble negación]] (DN): `A ⊣⊢ ¬¬A`.
+- [[contrarreciproco|Contrarrecíproco]] (CR): `A → B ⊣⊢ ¬B → ¬A` (la recíproca `B → A` no vale).
+- Implicación como disyunción (ID), `A → B ⊣⊢ ¬A ∨ B`, y negación de la implicación (NI),
+  `¬(A → B) ⊣⊢ A ∧ ¬B`.
+- [[leyes-de-morgan|De Morgan]] (DM): `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B` y `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B`.
+- Exportación (Exp): `(A ∧ B) → C ⊣⊢ A → (B → C)`.
+- Conmutatividad (Conm): `A ∧ B ⊣⊢ B ∧ A` y `A ∨ B ⊣⊢ B ∨ A`.
 
 ## Teoremas
 
 - [[teorema|Teorema]] (`⊢ A`): se demuestra sin premisas. En enunciados, teorema = tautología.
 - Identidad `⊢ A → A`, [[principio-de-no-contradiccion|no contradicción]] `⊢ ¬(A ∧ ¬A)` y
-  [[principio-del-tercero-excluido|tercero excluido]] `⊢ A ∨ ¬A`.
+  [[principio-del-tercero-excluido|tercero excluido]] `⊢ A ∨ ¬A`. En las demostraciones, los dos
+  últimos se escriben directamente con las abreviaturas PNC y TE.
 - Un teorema se puede escribir en cualquier línea. Si `A ⊢ B`, entonces `⊢ A → B`.

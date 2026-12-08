@@ -432,18 +432,18 @@ sobre todo, que se puede aplicar a **una parte** de un enunciado: igual que en �
 
 Las más usadas son estas:
 
-| Equivalencia | Nombre |
-|---|---|
-| `A ⊣⊢ ¬¬A` | Doble negación |
-| `A → B ⊣⊢ ¬B → ¬A` | Contrarrecíproco |
-| `A → B ⊣⊢ ¬A ∨ B` | Implicación como disyunción |
-| `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B` | De Morgan |
-| `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B` | De Morgan |
-| `¬(A → B) ⊣⊢ A ∧ ¬B` | Negación de la implicación |
-| `(A ∧ B) → C ⊣⊢ A → (B → C)` | Exportación |
+| Equivalencia | Nombre | En las demostraciones |
+|---|---|---|
+| `A ⊣⊢ ¬¬A` | Doble negación | DN |
+| `A → B ⊣⊢ ¬B → ¬A` | Contrarrecíproco | CR |
+| `A → B ⊣⊢ ¬A ∨ B` | Implicación como disyunción | ID |
+| `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B` | De Morgan | DM |
+| `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B` | De Morgan | DM |
+| `¬(A → B) ⊣⊢ A ∧ ¬B` | Negación de la implicación | NI |
+| `(A ∧ B) → C ⊣⊢ A → (B → C)` | Exportación | Exp |
 
 A estas se suman las que dicen que el orden no importa en `∧` y `∨`: `A ∧ B ⊣⊢ B ∧ A` y
-`A ∨ B ⊣⊢ B ∨ A`.
+`A ∨ B ⊣⊢ B ∨ A` (conmutatividad, **Conm**).
 
 </Explica>
 
@@ -482,7 +482,7 @@ por la doble negación):
 ```text
 (1) ¬(P ∧ Q)   P
 (2) P          P
-(3) ¬P ∨ ¬Q    De Morgan 1
+(3) ¬P ∨ ¬Q    DM 1
 (4) ¬¬P        DN 2
 (5) ¬Q         SD 3, 4
 ```
@@ -548,6 +548,10 @@ no se da ninguna de las dos y se llega a una contradicción:
 ```
 
 </Explica>
+
+En los ejercicios, estos dos teoremas se pueden escribir en cualquier línea sin citar ninguna
+otra, con cualquier enunciado en lugar de `A`: el tercero excluido con la abreviatura **TE** y la
+no contradicción con **PNC**.
 
 ## Para practicar
 

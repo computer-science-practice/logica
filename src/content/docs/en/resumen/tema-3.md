@@ -55,16 +55,19 @@ sidebar:
 
 - [[equivalencia-deductiva|Deductive equivalence]] (`A ⊣⊢ B`): each one is proved from the
   other. It can be applied to a **part** of a statement.
-- [[doble-negacion|Double negation]]: `A ⊣⊢ ¬¬A`.
-- [[contrarreciproco|Contrapositive]]: `A → B ⊣⊢ ¬B → ¬A` (the converse `B → A` does not hold).
-- `A → B ⊣⊢ ¬A ∨ B` and `¬(A → B) ⊣⊢ A ∧ ¬B`.
-- [[leyes-de-morgan|De Morgan]]: `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B` and `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B`.
-- Exportation: `(A ∧ B) → C ⊣⊢ A → (B → C)`.
+- [[doble-negacion|Double negation]] (DN): `A ⊣⊢ ¬¬A`.
+- [[contrarreciproco|Contrapositive]] (CR): `A → B ⊣⊢ ¬B → ¬A` (the converse `B → A` does not hold).
+- Implication as disjunction (ID), `A → B ⊣⊢ ¬A ∨ B`, and negation of an implication (NI),
+  `¬(A → B) ⊣⊢ A ∧ ¬B`.
+- [[leyes-de-morgan|De Morgan]] (DM): `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B` and `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B`.
+- Exportation (Exp): `(A ∧ B) → C ⊣⊢ A → (B → C)`.
+- Commutativity (Conm): `A ∧ B ⊣⊢ B ∧ A` and `A ∨ B ⊣⊢ B ∨ A`.
 
 ## Theorems
 
 - [[teorema|Theorem]] (`⊢ A`): proved without premises. In propositional logic, theorem =
   tautology.
 - Identity `⊢ A → A`, [[principio-de-no-contradiccion|non-contradiction]] `⊢ ¬(A ∧ ¬A)` and
-  [[principio-del-tercero-excluido|excluded middle]] `⊢ A ∨ ¬A`.
+  [[principio-del-tercero-excluido|excluded middle]] `⊢ A ∨ ¬A`. In proofs, the last two are written
+  directly with the abbreviations PNC and TE.
 - A theorem can be written on any line. If `A ⊢ B`, then `⊢ A → B`.

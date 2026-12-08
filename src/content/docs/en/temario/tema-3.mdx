@@ -428,18 +428,18 @@ can be applied to **a part** of a statement: just as in algebra you replace `(a 
 
 The most used ones are these:
 
-| Equivalence | Name |
-|---|---|
-| `A ⊣⊢ ¬¬A` | Double negation |
-| `A → B ⊣⊢ ¬B → ¬A` | Contrapositive |
-| `A → B ⊣⊢ ¬A ∨ B` | Implication as disjunction |
-| `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B` | De Morgan |
-| `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B` | De Morgan |
-| `¬(A → B) ⊣⊢ A ∧ ¬B` | Negation of an implication |
-| `(A ∧ B) → C ⊣⊢ A → (B → C)` | Exportation |
+| Equivalence | Name | In proofs |
+|---|---|---|
+| `A ⊣⊢ ¬¬A` | Double negation | DN |
+| `A → B ⊣⊢ ¬B → ¬A` | Contrapositive | CR |
+| `A → B ⊣⊢ ¬A ∨ B` | Implication as disjunction | ID |
+| `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B` | De Morgan | DM |
+| `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B` | De Morgan | DM |
+| `¬(A → B) ⊣⊢ A ∧ ¬B` | Negation of an implication | NI |
+| `(A ∧ B) → C ⊣⊢ A → (B → C)` | Exportation | Exp |
 
 To these we add the ones saying that order does not matter in `∧` and `∨`: `A ∧ B ⊣⊢ B ∧ A` and
-`A ∨ B ⊣⊢ B ∨ A`.
+`A ∨ B ⊣⊢ B ∨ A` (commutativity, **Conm**).
 
 </Explica>
 
@@ -478,7 +478,7 @@ double negation):
 ```text
 (1) ¬(P ∧ Q)   P
 (2) P          P
-(3) ¬P ∨ ¬Q    De Morgan 1
+(3) ¬P ∨ ¬Q    DM 1
 (4) ¬¬P        DN 2
 (5) ¬Q         SD 3, 4
 ```
@@ -543,6 +543,10 @@ contradiction:
 ```
 
 </Explica>
+
+In the exercises, these two theorems can be written on any line without citing any other, with
+any statement in place of `A`: excluded middle with the abbreviation **TE** and non-contradiction
+with **PNC**.
 
 ## Practice
 
