@@ -17,11 +17,12 @@ sidebar:
 | Conmutatividad | `A ∧ B ≡ B ∧ A` | `A ∨ B ≡ B ∨ A` |
 | Asociatividad | `A ∧ (B ∧ C) ≡ (A ∧ B) ∧ C` | `A ∨ (B ∨ C) ≡ (A ∨ B) ∨ C` |
 | [[absorcion\|Absorción]] | `A ∧ (A ∨ B) ≡ A` | `A ∨ (A ∧ B) ≡ A` |
-| [[distributividad\|Distributividad]] | `A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C)` | `A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C)` |
 | Ínfimo | `A ∧ ⊥ ≡ ⊥` | `A ∨ ⊥ ≡ A` |
 | Supremo | `A ∧ ⊤ ≡ A` | `A ∨ ⊤ ≡ ⊤` |
 | [[complementariedad\|Complementariedad]] | `A ∧ ¬A ≡ ⊥` | `A ∨ ¬A ≡ ⊤` |
 
+- [[distributividad|Distributividad]]: `A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C)` y
+  `A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C)`.
 - Además: [[leyes-de-morgan|De Morgan]] y [[doble-negacion|doble negación]].
 - `A → B ≡ ¬A ∨ B` y `A ↔ B ≡ (¬A ∨ B) ∧ (¬B ∨ A)`.
 
