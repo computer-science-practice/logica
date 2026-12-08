@@ -1,0 +1,7 @@
+nombre: { es: "Dominio", en: "Domain" }
+tipo: definicion
+definicion:
+  es: "Conjunto de objetos de los que se habla: los valores que pueden tomar las variables. Nunca está vacío."
+  en: "The set of objects being talked about: the values the variables can take. It is never empty."
+alias: { es: ["universo", "dominio de discurso"], en: ["universe", "domain of discourse"] }
+relacionados: [predicado, variable, constante, cuantificador-universal]

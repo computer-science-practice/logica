@@ -1,0 +1,6 @@
+nombre: { es: "Término", en: "Term" }
+tipo: definicion
+definicion:
+  es: "Lo que se puede poner dentro de un predicado para nombrar un objeto: una variable o una constante (y, más adelante, una función de Skolem)."
+  en: "What can go inside a predicate to name an object: a variable or a constant (and, later on, a Skolem function)."
+relacionados: [variable, constante, predicado]

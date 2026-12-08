@@ -1,0 +1,10 @@
+nombre: { es: "Fórmula", en: "Formula" }
+tipo: definicion
+definicion:
+  es: "Expresión bien construida de la lógica de predicados: un predicado aplicado a términos, o fórmulas unidas con conectivas o precedidas de un cuantificador."
+  en: "A well-formed expression of predicate logic: a predicate applied to terms, or formulas joined by connectives or preceded by a quantifier."
+ejemplo:
+  es: "E(a), ∀x (E(x) → P(x)) y ∃y A(x, y) son fórmulas."
+  en: "S(a), ∀x (S(x) → P(x)) and ∃y A(x, y) are formulas."
+alias: { es: ["fórmula atómica", "fórmula bien formada"], en: ["atomic formula", "well-formed formula"] }
+relacionados: [predicado, formula-cerrada, enunciado]

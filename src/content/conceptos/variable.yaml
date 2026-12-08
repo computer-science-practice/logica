@@ -1,0 +1,6 @@
+nombre: { es: "Variable", en: "Variable" }
+tipo: definicion
+definicion:
+  es: "Símbolo que representa un objeto cualquiera del dominio, sin decir cuál. Se escribe con una letra minúscula del final del alfabeto: x, y, z, u…"
+  en: "A symbol standing for any object of the domain, without saying which. It is written with a lowercase letter from the end of the alphabet: x, y, z, u…"
+relacionados: [termino, constante, variable-libre, variable-ligada]

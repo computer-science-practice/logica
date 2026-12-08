@@ -1,0 +1,10 @@
+nombre: { es: "Ámbito de un cuantificador", en: "Scope of a quantifier" }
+tipo: definicion
+definicion:
+  es: "Parte de la fórmula a la que afecta un cuantificador: la fórmula que va justo después. Si es más que un predicado, va entre paréntesis."
+  en: "The part of the formula a quantifier affects: the formula right after it. If it is more than one predicate, it goes in brackets."
+ejemplo:
+  es: "En ∀x (P(x) → Q(x)) ∧ R(x), el ámbito de ∀x es P(x) → Q(x); la última x queda fuera."
+  en: "In ∀x (P(x) → Q(x)) ∧ R(x), the scope of ∀x is P(x) → Q(x); the last x is outside it."
+alias: { es: ["alcance"], en: ["range"] }
+relacionados: [variable-ligada, variable-libre, cuantificador-universal, cuantificador-existencial]

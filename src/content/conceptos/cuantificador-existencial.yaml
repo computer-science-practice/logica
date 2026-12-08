@@ -1,0 +1,11 @@
+nombre: { es: "Cuantificador existencial", en: "Existential quantifier" }
+tipo: definicion
+definicion:
+  es: "Símbolo ∃ que indica que lo que sigue vale para al menos un objeto del dominio. ∃x A(x) se lee «existe un x tal que A(x)»."
+  en: "The symbol ∃, indicating that what follows holds for at least one object of the domain. ∃x A(x) reads «there is an x such that A(x)»."
+formula: "∃x A(x)"
+alias: { es: ["existe", "algún", "hay", "∃"], en: ["there exists", "some", "there is", "∃"] }
+relacionados: [cuantificador-universal, ambito, formalizacion-con-cuantificadores]
+errores:
+  - es: "Formalizar «algún A es B» como ∃x (A(x) → B(x)). Eso es verdadero en cuanto hay algo que no es A; lo correcto es ∃x (A(x) ∧ B(x))."
+    en: "Formalising «some A is B» as ∃x (A(x) → B(x)). That is true as soon as something is not A; the right one is ∃x (A(x) ∧ B(x))."

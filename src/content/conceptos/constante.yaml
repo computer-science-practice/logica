@@ -1,0 +1,9 @@
+nombre: { es: "Constante", en: "Constant" }
+tipo: definicion
+definicion:
+  es: "Nombre de un objeto concreto del dominio. Se escribe con una letra minúscula del principio del alfabeto: a, b, c…"
+  en: "The name of a specific object of the domain. It is written with a lowercase letter from the start of the alphabet: a, b, c…"
+ejemplo:
+  es: "Con a: «Ana», E(a) formaliza «Ana es estudiante»."
+  en: "With a: «Ana», S(a) formalises «Ana is a student»."
+relacionados: [termino, variable, dominio]

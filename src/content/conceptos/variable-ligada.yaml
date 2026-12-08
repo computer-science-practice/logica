@@ -1,0 +1,7 @@
+nombre: { es: "Variable ligada", en: "Bound variable" }
+tipo: definicion
+definicion:
+  es: "Aparición de una variable dentro del ámbito de un cuantificador sobre esa misma variable."
+  en: "An occurrence of a variable inside the scope of a quantifier over that same variable."
+alias: { es: ["variable cuantificada"], en: ["quantified variable"] }
+relacionados: [variable-libre, ambito, formula-cerrada]

@@ -15,3 +15,7 @@ A full explanation of each topic of the course.
 3. [Natural deduction](tema-3/)
 4. [Normal forms](tema-4/)
 5. [Resolution](tema-5/)
+
+## Predicate logic
+
+6. [Language and formalisation](tema-6/)

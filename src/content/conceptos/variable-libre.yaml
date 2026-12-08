@@ -1,0 +1,9 @@
+nombre: { es: "Variable libre", en: "Free variable" }
+tipo: definicion
+definicion:
+  es: "Aparición de una variable que no está en el ámbito de ningún cuantificador sobre ella. Mientras quede alguna, la fórmula no es verdadera ni falsa."
+  en: "An occurrence of a variable that is not in the scope of any quantifier over it. While there is one left, the formula is neither true nor false."
+relacionados: [variable-ligada, ambito, formula-cerrada]
+errores:
+  - es: "Pensar que una variable es libre o ligada en toda la fórmula. Lo es cada aparición: en ∀x P(x) ∧ Q(x), la primera x es ligada y la segunda, libre."
+    en: "Thinking a variable is free or bound throughout the formula. It is each occurrence that is: in ∀x P(x) ∧ Q(x), the first x is bound and the second free."

@@ -15,3 +15,7 @@ Versión condensada de cada tema, pensada para repasar.
 3. [Deducción natural](tema-3/)
 4. [Formas normales](tema-4/)
 5. [Resolución](tema-5/)
+
+## Lógica de predicados
+
+6. [Lenguaje y formalización](tema-6/)

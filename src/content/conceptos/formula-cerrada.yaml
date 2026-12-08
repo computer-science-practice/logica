@@ -1,0 +1,7 @@
+nombre: { es: "Fórmula cerrada", en: "Closed formula" }
+tipo: definicion
+definicion:
+  es: "Fórmula sin variables libres. Solo las cerradas son verdaderas o falsas, así que al formalizar una frase se busca siempre una fórmula cerrada. Las que tienen variables libres son abiertas."
+  en: "A formula with no free variables. Only closed formulas are true or false, so formalising a sentence always aims at a closed formula. Those with free variables are open."
+alias: { es: ["fórmula abierta", "sentencia"], en: ["open formula", "sentence"] }
+relacionados: [variable-libre, formula]
