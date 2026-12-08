@@ -1,0 +1,470 @@
+---
+// Respuesta de un ejercicio de resolución: el conjunto de cláusulas (y el razonamiento, si lo hay)
+// y una resolución lineal que se escribe como la tabla del temario, una fila por paso: troncal,
+// lateral y resolvente. La troncal de cada fila es la resolvente de la anterior y se rellena sola.
+// Se corrige al momento y se dice la primera fila que falla y por qué (ver
+// src/logic/resolution.js). La tarjeta común (toolkit) pone el resto.
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	inline: (text: string) => string;
+	id: string;
+}
+
+const { exercise } = Astro.props;
+const t = (key: string) => Astro.locals.t(key as any) as string;
+
+const premises: string[] = exercise.premisas;
+const conclusion: string | undefined = exercise.conclusion;
+const clauses: string[] = exercise.clausulas;
+
+const codes = ['empty', 'missing', 'formula', 'not-clause', 'start', 'lateral', 'no-pair', 'resolvent', 'tautology', 'repeated', 'after-empty', 'not-finished'];
+const messages = {
+	...Object.fromEntries(codes.map((code) => [`error.${code}`, t(`logica.resolution.error.${code}`)])),
+	correct: t('logica.resolution.correct'),
+	step: t('logica.resolution.step'),
+	trunk: t('logica.resolution.trunk'),
+	side: t('logica.resolution.side'),
+	resolvent: t('logica.resolution.resolvent'),
+	remove: t('logica.resolution.remove'),
+};
+---
+
+<logica-resolution-answer
+	class="logica-resolution not-content"
+	data-csp-answer
+	data-clauses={JSON.stringify(clauses)}
+	data-solution={JSON.stringify(exercise.solucion)}
+	data-messages={JSON.stringify(messages)}
+>
+	{
+		conclusion && (
+			<p class="logica-resolution-argument">
+				{premises.map((premise, index) => (
+					<>
+						<code>{premise}</code>
+						{index < premises.length - 1 ? ', ' : ' '}
+					</>
+				))}
+				∴ <code>{conclusion}</code>
+			</p>
+		)
+	}
+
+	<div class="logica-resolution-set">
+		<span>{t('logica.resolution.clauses')}</span>
+		<ul>
+			{
+				clauses.map((clause) => (
+					<li>
+						<button type="button" data-clause={clause} title={t('logica.resolution.use')}>
+							{clause}
+						</button>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
+	<p class="logica-resolution-hint">{t('logica.resolution.hint')}</p>
+
+	<div class="logica-resolution-toolbar" role="group" aria-label={t('logica.formula.symbols')}>
+		{['¬', '∨', '■'].map((symbol) => <button type="button" data-insert={symbol}>{symbol}</button>)}
+	</div>
+
+	<div class="logica-resolution-head" aria-hidden="true">
+		<span></span>
+		<span>{messages.trunk}</span>
+		<span>{messages.side}</span>
+		<span>{messages.resolvent}</span>
+		<span></span>
+	</div>
+	<ol class="logica-resolution-rows"></ol>
+
+	<button type="button" class="logica-resolution-add">{t('logica.resolution.add')}</button>
+	<p class="logica-resolution-result" aria-live="polite"></p>
+</logica-resolution-answer>
+
+<script>
+	import { checkResolution, parseClause, EMPTY } from '../../logic/resolution.js';
+	import { loadConvention } from '../../scripts/convention.js';
+	import { insertAt } from '../../scripts/formula-feedback.js';
+
+	type Row = { troncal: string; lateral: string; resolvente: string };
+	const FIELDS = ['troncal', 'lateral', 'resolvente'] as const;
+
+	class ResolutionAnswer extends HTMLElement {
+		clauseTexts: string[] = JSON.parse(this.dataset.clauses ?? '[]');
+		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
+		list = this.querySelector('.logica-resolution-rows') as HTMLOListElement;
+		result = this.querySelector('.logica-resolution-result') as HTMLElement;
+		focused: HTMLInputElement | null = null;
+
+		connectedCallback() {
+			this.render([{ troncal: '', lateral: '', resolvente: '' }]);
+			this.querySelector('.logica-resolution-add')?.addEventListener('click', () => this.add());
+			this.querySelectorAll<HTMLButtonElement>('.logica-resolution-toolbar button').forEach((button) => {
+				button.addEventListener('mousedown', (event) => event.preventDefault());
+				button.addEventListener('click', () => this.insert(button.dataset.insert ?? ''));
+			});
+			// Pulsar una cláusula del conjunto la escribe en la casilla activa.
+			this.querySelectorAll<HTMLButtonElement>('.logica-resolution-set button').forEach((button) => {
+				button.addEventListener('mousedown', (event) => event.preventDefault());
+				button.addEventListener('click', () => this.fill(button.dataset.clause ?? ''));
+			});
+			this.addEventListener('input', () => this.show('', ''));
+		}
+
+		render(rows: Row[]) {
+			this.list.replaceChildren(...rows.map((row) => this.rowElement(row)));
+			this.sync();
+		}
+
+		rowElement(row: Row) {
+			const item = document.createElement('li');
+			item.className = 'logica-resolution-row';
+			const number = document.createElement('span');
+			number.className = 'logica-resolution-number';
+			item.append(number);
+			for (const field of FIELDS) {
+				const input = document.createElement('input');
+				input.type = 'text';
+				input.className = `logica-resolution-${field}`;
+				input.value = row[field];
+				input.autocomplete = 'off';
+				input.spellcheck = false;
+				input.setAttribute('autocapitalize', 'off');
+				input.addEventListener('focus', () => (this.focused = input));
+				input.addEventListener('input', () => this.sync());
+				input.addEventListener('keydown', (event) => {
+					if (event.key !== 'Enter') return;
+					event.preventDefault();
+					this.add();
+				});
+				item.append(input);
+			}
+			const remove = document.createElement('button');
+			remove.type = 'button';
+			remove.className = 'logica-resolution-remove';
+			remove.textContent = '×';
+			remove.addEventListener('click', () => {
+				item.remove();
+				if (this.list.children.length === 0) this.list.append(this.rowElement({ troncal: '', lateral: '', resolvente: '' }));
+				this.sync();
+				this.show('', '');
+			});
+			item.append(remove);
+			return item;
+		}
+
+		items() {
+			return [...this.list.children] as HTMLElement[];
+		}
+
+		field(item: Element, name: (typeof FIELDS)[number]) {
+			return item.querySelector(`.logica-resolution-${name}`) as HTMLInputElement;
+		}
+
+		/** Copia cada resolvente en la troncal siguiente y pone números y etiquetas. */
+		sync() {
+			this.items().forEach((item, index) => {
+				const n = String(index + 1);
+				(item.querySelector('.logica-resolution-number') as HTMLElement).textContent = `${n}.`;
+				const trunk = this.field(item, 'troncal');
+				if (index > 0) {
+					trunk.value = this.field(this.items()[index - 1], 'resolvente').value;
+					trunk.readOnly = true;
+					trunk.tabIndex = -1;
+				} else {
+					trunk.readOnly = false;
+					trunk.removeAttribute('tabindex');
+				}
+				for (const name of FIELDS) {
+					const key = { troncal: 'trunk', lateral: 'side', resolvente: 'resolvent' }[name];
+					this.field(item, name).setAttribute('aria-label', `${this.messages.step} ${n}: ${this.messages[key]}`);
+					this.field(item, name).placeholder = this.messages[key];
+					this.validate(this.field(item, name));
+				}
+				const remove = item.querySelector('.logica-resolution-remove') as HTMLButtonElement;
+				remove.title = `${this.messages.remove} ${n}`;
+				remove.setAttribute('aria-label', remove.title);
+			});
+		}
+
+		add() {
+			const item = this.rowElement({ troncal: '', lateral: '', resolvente: '' });
+			this.list.append(item);
+			this.sync();
+			this.field(item, 'lateral').focus();
+			this.show('', '');
+		}
+
+		insert(symbol: string) {
+			const input = this.focused;
+			if (!input || input.readOnly) return;
+			const start = input.selectionStart ?? input.value.length;
+			const end = input.selectionEnd ?? start;
+			const result = symbol === EMPTY ? { text: EMPTY, cursor: 1 } : insertAt(input.value, start, end, symbol);
+			input.value = result.text;
+			input.focus();
+			input.setSelectionRange(result.cursor, result.cursor);
+			this.sync();
+			this.show('', '');
+		}
+
+		fill(clause: string) {
+			const input = this.focused;
+			if (!input || input.readOnly) return;
+			input.value = clause;
+			input.focus();
+			this.sync();
+			this.show('', '');
+		}
+
+		/** Marca lo que no es una cláusula. */
+		validate(input: HTMLInputElement) {
+			if (!input.value.trim()) return input.removeAttribute('aria-invalid');
+			try {
+				parseClause(input.value, loadConvention());
+				input.removeAttribute('aria-invalid');
+			} catch {
+				input.setAttribute('aria-invalid', 'true');
+			}
+		}
+
+		check() {
+			const rows: Row[] = this.items().map((item) => ({
+				troncal: this.field(item, 'troncal').value,
+				lateral: this.field(item, 'lateral').value,
+				resolvente: this.field(item, 'resolvente').value,
+			}));
+			while (rows.length > 0 && FIELDS.every((name) => !rows.at(-1)?.[name].trim())) rows.pop();
+			if (rows.length === 0) return null;
+			const set = this.clauseTexts.map((text) => parseClause(text));
+			const result = checkResolution(set, rows, { convention: loadConvention() });
+			this.list.querySelectorAll('[data-error]').forEach((element) => element.removeAttribute('data-error'));
+			if (result.ok) {
+				this.show(this.messages.correct, 'correct');
+				return { correct: true, score: 1 };
+			}
+			const item = this.items()[result.row];
+			item?.setAttribute('data-error', '');
+			if (item && result.field) this.field(item, result.field).setAttribute('data-error', '');
+			const values: Record<string, string> = { n: String(result.row + 1), ...(result.details ?? {}) };
+			const template = this.messages[`error.${result.code}`] ?? result.code;
+			this.show(template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? ''), 'incorrect');
+			return { correct: false, score: 0 };
+		}
+
+		reveal() {
+			const solution: [string, string, string][] = JSON.parse(this.dataset.solution ?? '[]');
+			this.render(solution.map(([troncal, lateral, resolvente]) => ({ troncal, lateral, resolvente })));
+			this.show('', 'correct');
+		}
+
+		show(message: string, result: string) {
+			this.result.textContent = message;
+			if (result) this.dataset.result = result;
+			else delete this.dataset.result;
+			if (!message) this.list.querySelectorAll('[data-error]').forEach((element) => element.removeAttribute('data-error'));
+		}
+	}
+
+	if (!customElements.get('logica-resolution-answer')) customElements.define('logica-resolution-answer', ResolutionAnswer);
+</script>
+
+<style>
+	.logica-resolution {
+		display: block;
+		margin-top: 1rem;
+	}
+
+	.logica-resolution-argument {
+		margin: 0 0 0.5rem;
+		padding: 0.75rem 1rem;
+		font-size: var(--sl-text-lg);
+		background: var(--sl-color-gray-6);
+		border-radius: 0.5rem;
+	}
+
+	.logica-resolution-set {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.logica-resolution-set ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.logica-resolution-set li {
+		margin: 0;
+	}
+
+	.logica-resolution-set button,
+	.logica-resolution-toolbar button,
+	.logica-resolution-rows :global(.logica-resolution-remove) {
+		min-width: 2.5rem;
+		min-height: 2.5rem;
+		padding: 0 0.625rem;
+		font-size: var(--sl-text-base);
+		color: var(--sl-color-white);
+		background: var(--sl-color-gray-6);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		cursor: pointer;
+	}
+
+	.logica-resolution-set button:hover,
+	.logica-resolution-toolbar button:hover,
+	.logica-resolution-rows :global(.logica-resolution-remove:hover) {
+		border-color: var(--sl-color-text-accent);
+	}
+
+	.logica-resolution-hint {
+		margin: 0.75rem 0 0.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+
+	.logica-resolution-toolbar {
+		position: sticky;
+		top: calc(var(--sl-nav-height, 3.5rem) + 0.25rem);
+		z-index: 1;
+		display: flex;
+		gap: 0.375rem;
+		padding-block: 0.25rem;
+		background: var(--sl-color-bg);
+	}
+
+	.logica-resolution-head,
+	.logica-resolution-rows :global(.logica-resolution-row) {
+		display: grid;
+		grid-template-columns: 2rem repeat(3, minmax(0, 1fr)) 2.5rem;
+		align-items: center;
+		gap: 0.375rem;
+	}
+
+	.logica-resolution-head {
+		margin-top: 0.5rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+	}
+
+	.logica-resolution-rows {
+		display: grid;
+		gap: 0.375rem;
+		margin: 0.25rem 0 0.5rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.logica-resolution-rows :global(.logica-resolution-row) {
+		margin: 0;
+		padding: 0.125rem 0.25rem;
+		border-radius: 0.375rem;
+	}
+
+	.logica-resolution-rows :global(.logica-resolution-row[data-error]) {
+		background: var(--sl-color-red-low);
+	}
+
+	.logica-resolution-rows :global(.logica-resolution-number) {
+		font-variant-numeric: tabular-nums;
+		color: var(--sl-color-gray-3);
+	}
+
+	.logica-resolution-rows :global(input) {
+		width: 100%;
+		min-height: 2.5rem;
+		padding: 0.25rem 0.5rem;
+		font-size: var(--sl-text-base);
+		color: var(--sl-color-white);
+		background: var(--sl-color-black);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.375rem;
+	}
+
+	.logica-resolution-rows :global(input[readonly]) {
+		color: var(--sl-color-gray-2);
+		background: var(--sl-color-gray-6);
+	}
+
+	.logica-resolution-rows :global(input[aria-invalid='true']),
+	.logica-resolution-rows :global(input[data-error]) {
+		border-color: var(--sl-color-red);
+	}
+
+	.logica-resolution-add {
+		font: inherit;
+		padding: 0.4rem 1rem;
+		color: var(--sl-color-white);
+		background: transparent;
+		border: 1px dashed var(--sl-color-gray-4);
+		border-radius: 0.5rem;
+		cursor: pointer;
+	}
+
+	.logica-resolution-add:hover {
+		border-color: var(--sl-color-text-accent);
+	}
+
+	.logica-resolution-result {
+		margin: 0.5rem 0 0;
+		font-size: var(--sl-text-sm);
+	}
+
+	.logica-resolution-result:empty {
+		display: none;
+	}
+
+	.logica-resolution[data-result='correct'] .logica-resolution-result {
+		color: var(--sl-color-green);
+	}
+
+	.logica-resolution[data-result='incorrect'] .logica-resolution-result {
+		color: var(--sl-color-red-high);
+	}
+
+	/* En pantallas estrechas, cada paso ocupa dos filas: troncal arriba, lateral y resolvente abajo. */
+	@media (max-width: 40rem) {
+		.logica-resolution-head {
+			display: none;
+		}
+
+		.logica-resolution-rows :global(.logica-resolution-row) {
+			grid-template-columns: 1.75rem 1fr 1fr 2.5rem;
+			grid-template-areas:
+				'number troncal troncal remove'
+				'. lateral resolvente .';
+		}
+
+		.logica-resolution-rows :global(.logica-resolution-number) {
+			grid-area: number;
+		}
+
+		.logica-resolution-rows :global(.logica-resolution-troncal) {
+			grid-area: troncal;
+		}
+
+		.logica-resolution-rows :global(.logica-resolution-lateral) {
+			grid-area: lateral;
+		}
+
+		.logica-resolution-rows :global(.logica-resolution-resolvente) {
+			grid-area: resolvente;
+		}
+
+		.logica-resolution-rows :global(.logica-resolution-remove) {
+			grid-area: remove;
+		}
+	}
+</style>

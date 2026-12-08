@@ -1,0 +1,61 @@
+// @ts-check
+// Ejercicio de resolución (tema 5): llegar a ■ con una resolución lineal a partir de un conjunto
+// de cláusulas, escrita como en el temario (troncal, lateral, resolvente). Si el ejercicio da
+// también el razonamiento, las cláusulas tienen que ser las de las premisas y la negación de la
+// conclusión. La solución de ejemplo se comprueba al compilar (ver src/logic/resolution.js).
+
+import { z } from 'astro/zod';
+import { exerciseFields } from '@computer-science-practice/toolkit/exercises';
+import { checkResolution, ClauseError, parseClause, sameClause } from '../logic/resolution.js';
+import { parse, FormulaError } from '../logic/formula.js';
+import { equivalent } from '../logic/semantics.js';
+
+export const resolutionExercise = z
+	.object({
+		tipo: z.literal('resolucion'),
+		...exerciseFields,
+		/** Razonamiento del que salen las cláusulas (opcional). */
+		premisas: z.array(z.string().min(1)).default([]),
+		conclusion: z.string().min(1).optional(),
+		/** El conjunto de cláusulas, en el orden en que se muestra. */
+		clausulas: z.array(z.string().min(1)).min(1),
+		/** Una resolución lineal correcta: filas [troncal, lateral, resolvente]. */
+		solucion: z.array(z.tuple([z.string(), z.string().min(1), z.string().min(1)])).min(1),
+	})
+	.strict()
+	.superRefine((exercise, context) => {
+		const problem = resolutionProblem(exercise);
+		if (problem) context.addIssue({ code: 'custom', path: ['solucion'], message: problem });
+	});
+
+/** @param {import('../logic/formula.js').Formula[]} parts @returns {import('../logic/formula.js').Formula} */
+const conjunction = (parts) => parts.reduce((left, right) => ({ type: 'and', left, right }));
+
+/**
+ * Problemas de un ejercicio de resolución, para detenerlos al compilar.
+ * @param {{ premisas: string[]; conclusion?: string; clausulas: string[]; solucion: [string, string, string][] }} exercise
+ * @returns {string | null}
+ */
+export function resolutionProblem(exercise) {
+	try {
+		const set = exercise.clausulas.map((text) => parseClause(text));
+		if (exercise.conclusion) {
+			const argument = conjunction([...exercise.premisas.map((text) => parse(text, 'estricto')), { type: 'not', arg: parse(exercise.conclusion, 'estricto') }]);
+			const clauses = conjunction(exercise.clausulas.map((text) => parse(text, 'estricto')));
+			if (!equivalent(argument, clauses)) return 'Las cláusulas no equivalen a las premisas con la conclusión negada.';
+		}
+		const rows = exercise.solucion.map(([troncal, lateral, resolvente]) => ({ troncal, lateral, resolvente }));
+		for (let index = 1; index < rows.length; index++) {
+			if (rows[index].troncal && !sameClause(parseClause(rows[index].troncal), parseClause(rows[index - 1].resolvente))) {
+				return `En la fila ${index + 1}, la troncal tiene que ser la resolvente anterior.`;
+			}
+		}
+		const result = checkResolution(set, rows);
+		if (!result.ok) return `La solución falla en la fila ${result.row + 1}: ${result.code} ${JSON.stringify(result.details ?? {})}`;
+		return null;
+	} catch (error) {
+		if (error instanceof FormulaError) return `Una fórmula no se lee igual en todos los convenios: ${error.message}`;
+		if (error instanceof ClauseError) return 'Alguna cláusula no es una disyunción de literales.';
+		throw error;
+	}
+}

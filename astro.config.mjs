@@ -10,6 +10,7 @@ export default defineSubject({
 		contraejemplo: './src/components/exercises/Counterexample.astro',
 		deduccion: './src/components/exercises/Deduction.astro',
 		forma: './src/components/exercises/NormalForm.astro',
+		resolucion: './src/components/exercises/Resolution.astro',
 	},
 	parts: [
 		{ label: { es: 'Lógica de enunciados', en: 'Propositional logic' }, topics: [1, 2, 3, 4, 5] },

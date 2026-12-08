@@ -13,6 +13,7 @@ import { truthTableExercise } from './exercises/truth-table.js';
 import { counterexampleExercise } from './exercises/counterexample.js';
 import { deductionExercise } from './exercises/deduction.js';
 import { normalFormExercise } from './exercises/normal-form.js';
+import { resolutionExercise } from './exercises/resolution.js';
 
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
@@ -22,7 +23,7 @@ export const collections = {
 	conceptos: defineCollection({ loader: conceptsLoader(), schema: conceptSchema }),
 	// Ejercicios: un YAML por ejercicio en src/content/ejercicios/<tema>/.
 	// Además de los tipos comunes (test, respuesta corta), los propios de Lógica.
-	ejercicios: defineCollection({ loader: exercisesLoader(), schema: exerciseSchema([formalizationExercise, truthTableExercise, counterexampleExercise, deductionExercise, normalFormExercise]) }),
+	ejercicios: defineCollection({ loader: exercisesLoader(), schema: exerciseSchema([formalizationExercise, truthTableExercise, counterexampleExercise, deductionExercise, normalFormExercise, resolutionExercise]) }),
 	// Configuración de cada tema (cuántos ejercicios de cada nivel se sortean): src/content/temas/.
 	temas: defineCollection({ loader: topicsLoader(), schema: topicSchema }),
 };
