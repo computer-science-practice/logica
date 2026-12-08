@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- conmutatividad-de-los-cuantificadores
+enunciado:
+  es: ¿Qué cambio de orden de los cuantificadores es siempre correcto?
+  en: Which change in the order of quantifiers is always correct?
+opciones:
+- texto:
+    es: De `∀x ∀y A(x, y)` a `∀y ∀x A(x, y)`.
+    en: From `∀x ∀y A(x, y)` to `∀y ∀x A(x, y)`.
+  correcta: true
+  porque:
+    es: 'Mismo tipo: se pueden cambiar.'
+    en: 'Same kind: they can be swapped.'
+- texto:
+    es: De `∀x ∃y A(x, y)` a `∃y ∀x A(x, y)`.
+    en: From `∀x ∃y A(x, y)` to `∃y ∀x A(x, y)`.
+  porque:
+    es: Tiene contraejemplo.
+    en: It has a counterexample.
+- texto:
+    es: De `∀x ∃y A(x, y)` a `∃x ∀y A(x, y)`.
+    en: From `∀x ∃y A(x, y)` to `∃x ∀y A(x, y)`.
+  porque:
+    es: Tiene contraejemplo.
+    en: It has a counterexample.
+- texto:
+    es: De `∃x ∀y A(x, y)` a `∀y ∀x A(x, y)`.
+    en: From `∃x ∀y A(x, y)` to `∀y ∀x A(x, y)`.
+  porque:
+    es: Cambia un `∃` por un `∀`.
+    en: It changes an `∃` into a `∀`.
+pistas:
+- es: Solo se intercambian cuantificadores del mismo tipo.
+  en: Only quantifiers of the same kind are swapped.
+explicacion:
+  es: 'Conmutatividad: `∀x ∀y ⊣⊢ ∀y ∀x` y `∃x ∃y ⊣⊢ ∃y ∃x`.'
+  en: 'Commutativity: `∀x ∀y ⊣⊢ ∀y ∀x` and `∃x ∃y ⊣⊢ ∃y ∃x`.'

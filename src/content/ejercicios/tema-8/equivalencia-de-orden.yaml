@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- conmutatividad-de-los-cuantificadores
+enunciado:
+  es: ¿Qué equivalencia convierte `∀x ∀y A(x, y)` en `∀y ∀x A(x, y)`? Escribe su abreviatura.
+  en: Which equivalence turns `∀x ∀y A(x, y)` into `∀y ∀x A(x, y)`? Write its abbreviation.
+respuestas:
+  es:
+  - Conm
+  - conmutatividad
+  en:
+  - Conm
+  - commutativity
+pistas:
+- es: Se cambia el orden.
+  en: The order changes.
+explicacion:
+  es: Conm, la conmutatividad de los cuantificadores.
+  en: Conm, commutativity of quantifiers.

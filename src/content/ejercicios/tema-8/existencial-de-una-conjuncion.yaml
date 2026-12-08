@@ -1,0 +1,34 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-existencial
+- introduccion-del-cuantificador-existencial
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∃x (P(x) ∧ Q(x))
+conclusion: ∃x P(x) ∧ ∃x Q(x)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∃x (P(x) ∧ Q(x))    P
+  (2) P(a) ∧ Q(a)         E∃ 1
+  (3) P(a)                E∧ 2
+  (4) Q(a)                E∧ 2
+  (5) ∃x P(x)             I∃ 3
+  (6) ∃x Q(x)             I∃ 4
+  (7) ∃x P(x) ∧ ∃x Q(x)   I∧ 5, 6
+pistas:
+- es: Elimina primero el existencial, con una constante nueva.
+  en: Eliminate the existential first, with a new constant.
+- es: Introduce un existencial para cada parte.
+  en: Introduce one existential for each part.
+explicacion:
+  es: 'Es uno de los ejercicios del final del tema. Al revés no se puede: haría falta la misma constante para dos
+    E∃.'
+  en: 'It is one of the exercises at the end of the topic. The converse cannot be proved: it would need the same
+    constant for two E∃.'

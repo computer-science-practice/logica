@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: |-
+    ¿Qué falla en esta deducción?
+
+    (1) `│ P(u)` — H
+
+    (2) `│ ∀x P(x)` — I∀ 1
+  en: |-
+    What is wrong with this proof?
+
+    (1) `│ P(u)` — H
+
+    (2) `│ ∀x P(x)` — I∀ 1
+opciones:
+- texto:
+    es: '`u` aparece en la hipótesis abierta de la línea 1.'
+    en: '`u` appears in the open hypothesis of line 1.'
+  correcta: true
+  porque:
+    es: Ya no es arbitraria.
+    en: It is no longer arbitrary.
+- texto:
+    es: I∀ no se puede usar dentro de una subdeducción.
+    en: I∀ cannot be used inside a subproof.
+  porque:
+    es: Sí se puede, si la variable no está en una hipótesis abierta.
+    en: It can, if the variable is not in an open hypothesis.
+- texto:
+    es: Hay que escribir `∀u P(u)`.
+    en: '`∀u P(u)` must be written.'
+  porque:
+    es: El nombre de la variable no es el problema.
+    en: The variable name is not the problem.
+- texto:
+    es: Nada.
+    en: Nothing.
+  porque:
+    es: Demostraría que, si un objeto cumple `P`, todos la cumplen.
+    en: It would prove that, if one object satisfies `P`, all do.
+pistas:
+- es: Repasa las condiciones de I∀.
+  en: Review the conditions of I∀.
+explicacion:
+  es: 'Es el ejemplo incorrecto del tema: `u` no es arbitraria mientras la hipótesis `P(u)` siga abierta.'
+  en: 'It is the topic''s wrong example: `u` is not arbitrary while the hypothesis `P(u)` is open.'

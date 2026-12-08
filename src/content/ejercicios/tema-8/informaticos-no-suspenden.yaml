@@ -1,0 +1,32 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas, las derivadas y las de los cuantificadores.
+  en: Prove the argument. You may use the basic rules, the derived ones and the quantifier rules.
+premisas:
+- ∀x (I(x) → P(x))
+- ∀x (P(x) → ¬S(x))
+conclusion: ∀x (I(x) → ¬S(x))
+predicados: true
+reglas:
+- basicas
+- derivadas
+- cuantificadores
+solucion: |
+  (1) ∀x (I(x) → P(x))    P
+  (2) ∀x (P(x) → ¬S(x))   P
+  (3) I(u) → P(u)         E∀ 1
+  (4) P(u) → ¬S(u)        E∀ 2
+  (5) I(u) → ¬S(u)        SH 3, 4
+  (6) ∀x (I(x) → ¬S(x))   I∀ 5
+pistas:
+- es: Elimina los universales con una variable, como `u`, para poder generalizar al final.
+  en: Eliminate the universals with a variable, such as `u`, so you can generalise at the end.
+explicacion:
+  es: '«Los informáticos programan; quien programa no suspende; luego los informáticos no suspenden»: E∀, SH e I∀.'
+  en: '«Computer scientists program; whoever programs does not fail; so computer scientists do not fail»: E∀, SH
+    and I∀.'

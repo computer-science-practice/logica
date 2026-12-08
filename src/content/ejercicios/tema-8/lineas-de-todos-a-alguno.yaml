@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-existencial
+enunciado:
+  es: ¿Cuántas líneas, contando la premisa, tiene la deducción más corta de `∀x P(x) ⊢ ∃x P(x)`? Responde con un
+    número.
+  en: How many lines, counting the premise, does the shortest proof of `∀x P(x) ⊢ ∃x P(x)` have? Answer with a number.
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: Pasa por un objeto concreto.
+  en: Go through a specific object.
+explicacion:
+  es: 'Tres: la premisa, `P(a)` con E∀ y `∃x P(x)` con I∃.'
+  en: 'Three: the premise, `P(a)` by E∀ and `∃x P(x)` by I∃.'

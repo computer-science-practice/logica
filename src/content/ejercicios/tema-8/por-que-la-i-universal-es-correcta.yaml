@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- introduccion-del-cuantificador-universal
+- de-morgan-cuantificadores
+enunciado:
+  es: En la demostración de `¬∃x P(x) ⊢ ∀x ¬P(x)` se supone `P(u)` y se aplica I∀ sobre `u` al final. ¿Por qué es
+    correcto?
+  en: In the proof of `¬∃x P(x) ⊢ ∀x ¬P(x)`, `P(u)` is assumed and I∀ is applied to `u` at the end. Why is that
+    correct?
+opciones:
+- texto:
+    es: Porque la hipótesis `P(u)` ya está cerrada.
+    en: Because the hypothesis `P(u)` is already closed.
+  correcta: true
+  porque:
+    es: La condición habla de hipótesis abiertas.
+    en: The condition is about open hypotheses.
+- texto:
+    es: Porque `u` es una constante.
+    en: Because `u` is a constant.
+  porque:
+    es: Es una variable.
+    en: It is a variable.
+- texto:
+    es: Porque I∀ no tiene condiciones.
+    en: Because I∀ has no conditions.
+  porque:
+    es: Tiene varias.
+    en: It has several.
+- texto:
+    es: No es correcto.
+    en: It is not correct.
+  porque:
+    es: Lo es.
+    en: It is.
+pistas:
+- es: ¿Sigue abierta la subdeducción?
+  en: Is the subproof still open?
+explicacion:
+  es: Al cerrar la subdeducción, `¬P(u)` ya no depende de lo supuesto sobre `u`.
+  en: Once the subproof is closed, `¬P(u)` no longer depends on what was assumed about `u`.

@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: |-
+    ¿Qué falla en esta deducción?
+
+    (1) `∀x (P(x) → Q(x))` — P
+
+    (2) `P(a) → Q(b)` — E∀ 1
+  en: |-
+    What is wrong with this proof?
+
+    (1) `∀x (P(x) → Q(x))` — P
+
+    (2) `P(a) → Q(b)` — E∀ 1
+opciones:
+- texto:
+    es: Las dos `x` se han cambiado por términos distintos.
+    en: The two `x` were replaced with different terms.
+  correcta: true
+  porque:
+    es: Todas se cambian por el mismo.
+    en: All are replaced with the same one.
+- texto:
+    es: E∀ necesita una variable.
+    en: E∀ needs a variable.
+  porque:
+    es: Admite cualquier término.
+    en: It accepts any term.
+- texto:
+    es: '`a` y `b` no son nuevas.'
+    en: '`a` and `b` are not new.'
+  porque:
+    es: E∀ no lo exige.
+    en: E∀ does not require it.
+- texto:
+    es: Nada.
+    en: Nothing.
+  porque:
+    es: La línea 2 no sale de la 1.
+    en: Line 2 does not follow from line 1.
+pistas:
+- es: ¿Por qué término se cambia cada `x`?
+  en: Which term replaces each `x`?
+explicacion:
+  es: Sería correcto `P(a) → Q(a)` o `P(b) → Q(b)`.
+  en: '`P(a) → Q(a)` or `P(b) → Q(b)` would be correct.'

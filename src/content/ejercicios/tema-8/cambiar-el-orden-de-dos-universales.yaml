@@ -1,0 +1,31 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-universal
+- conmutatividad-de-los-cuantificadores
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x ∀y A(x, y)
+conclusion: ∀y ∀x A(x, y)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∀x ∀y A(x, y)   P
+  (2) ∀y A(u, y)      E∀ 1
+  (3) A(u, v)         E∀ 2
+  (4) ∀x A(x, v)      I∀ 3
+  (5) ∀y ∀x A(x, y)   I∀ 4
+pistas:
+- es: Usa dos variables distintas, `u` y `v`.
+  en: Use two different variables, `u` and `v`.
+- es: Generaliza primero `u`.
+  en: Generalise `u` first.
+explicacion:
+  es: Se eliminan los dos universales con `u` y `v` y se vuelven a introducir en el otro orden.
+  en: Both universals are eliminated with `u` and `v` and reintroduced in the other order.

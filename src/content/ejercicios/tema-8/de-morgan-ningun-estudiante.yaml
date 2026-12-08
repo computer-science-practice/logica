@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-morgan-cuantificadores
+enunciado:
+  es: ¿Cuál de estas fórmulas equivale a `¬∃x (E(x) ∧ S(x))`?
+  en: Which of these formulas is equivalent to `¬∃x (E(x) ∧ S(x))`?
+opciones:
+- texto:
+    es: '`∀x (E(x) → ¬S(x))`'
+    en: '`∀x (E(x) → ¬S(x))`'
+  correcta: true
+  porque:
+    es: De Morgan, De Morgan otra vez e ID.
+    en: De Morgan, De Morgan again and ID.
+- texto:
+    es: '`∀x (E(x) ∧ ¬S(x))`'
+    en: '`∀x (E(x) ∧ ¬S(x))`'
+  porque:
+    es: Diría que todos son estudiantes.
+    en: It would say everyone is a student.
+- texto:
+    es: '`∃x (E(x) ∧ ¬S(x))`'
+    en: '`∃x (E(x) ∧ ¬S(x))`'
+  porque:
+    es: Dice que algún estudiante no suspende.
+    en: It says some student does not fail.
+- texto:
+    es: '`∀x ¬E(x) ∧ ∀x ¬S(x)`'
+    en: '`∀x ¬E(x) ∧ ∀x ¬S(x)`'
+  porque:
+    es: Dice que nadie es estudiante y nadie suspende.
+    en: It says nobody is a student and nobody fails.
+pistas:
+- es: '`¬∃` se convierte en `∀¬`.'
+  en: '`¬∃` becomes `∀¬`.'
+explicacion:
+  es: '`∀x ¬(E(x) ∧ S(x))` ⊣⊢ `∀x (¬E(x) ∨ ¬S(x))` ⊣⊢ `∀x (E(x) → ¬S(x))`.'
+  en: '`∀x ¬(E(x) ∧ S(x))` ⊣⊢ `∀x (¬E(x) ∨ ¬S(x))` ⊣⊢ `∀x (E(x) → ¬S(x))`.'

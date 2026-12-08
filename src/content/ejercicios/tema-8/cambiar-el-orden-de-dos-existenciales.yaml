@@ -1,0 +1,29 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-existencial
+- introduccion-del-cuantificador-existencial
+- conmutatividad-de-los-cuantificadores
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∃x ∃y A(x, y)
+conclusion: ∃y ∃x A(x, y)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∃x ∃y A(x, y)   P
+  (2) ∃y A(a, y)      E∃ 1
+  (3) A(a, b)         E∃ 2
+  (4) ∃x A(x, b)      I∃ 3
+  (5) ∃y ∃x A(x, y)   I∃ 4
+pistas:
+- es: Dos E∃, cada una con su constante nueva.
+  en: Two E∃, each with its own new constant.
+explicacion:
+  es: E∃ dos veces y I∃ dos veces, en el otro orden.
+  en: E∃ twice and I∃ twice, in the other order.

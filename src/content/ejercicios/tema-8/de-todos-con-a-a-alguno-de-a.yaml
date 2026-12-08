@@ -1,0 +1,28 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-existencial
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x A(x, a)
+conclusion: ∃x A(a, x)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∀x A(x, a)   P
+  (2) A(a, a)      E∀ 1
+  (3) ∃x A(a, x)   I∃ 2
+pistas:
+- es: Elimina el universal con la propia `a`.
+  en: Eliminate the universal with `a` itself.
+- es: I∃ puede cambiar solo una de las `a`.
+  en: I∃ can replace only one of the `a`.
+explicacion:
+  es: E∀ con `a` da `A(a, a)`, e I∃ cambia la segunda `a` por `x`.
+  en: E∀ with `a` gives `A(a, a)`, and I∃ replaces the second `a` with `x`.

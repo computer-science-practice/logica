@@ -1,0 +1,38 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x (G(x) → M(x))
+- ∀x (P(x) → ¬M(x))
+conclusion: ∀x (G(x) → ¬P(x))
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1)  ∀x (G(x) → M(x))    P
+  (2)  ∀x (P(x) → ¬M(x))   P
+  (3)  G(u) → M(u)         E∀ 1
+  (4)  P(u) → ¬M(u)        E∀ 2
+  (5)  │ G(u)              H
+  (6)  │ M(u)              E→ 3, 5
+  (7)  │ │ P(u)            H
+  (8)  │ │ ¬M(u)           E→ 4, 7
+  (9)  │ │ M(u)            It 6
+  (10) │ ¬P(u)             I¬ 7-9
+  (11) G(u) → ¬P(u)        I→ 5-10
+  (12) ∀x (G(x) → ¬P(x))   I∀ 11
+pistas:
+- es: Elimina los universales con una variable, como `u`, para poder generalizar al final.
+  en: Eliminate the universals with a variable, such as `u`, so you can generalise at the end.
+- es: Para `G(u) → ¬P(u)`, supón `G(u)`; para `¬P(u)`, supón `P(u)`.
+  en: For `G(u) → ¬P(u)`, assume `G(u)`; for `¬P(u)`, assume `P(u)`.
+explicacion:
+  es: El razonamiento de los gatos del tema 6. La I∀ va al final, cuando la hipótesis `G(u)` ya está cerrada.
+  en: The cats argument from topic 6. The I∀ goes at the end, when the hypothesis `G(u)` is already closed.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: ¿Se puede aplicar I∀ dentro de una subdeducción?
+  en: Can I∀ be applied inside a subproof?
+opciones:
+- texto:
+    es: Sí, si la variable no aparece en ninguna hipótesis abierta.
+    en: Yes, if the variable does not appear in any open hypothesis.
+  correcta: true
+  porque:
+    es: Por ejemplo, con la hipótesis `∀x P(x)`.
+    en: For example, with the hypothesis `∀x P(x)`.
+- texto:
+    es: No, nunca.
+    en: No, never.
+  porque:
+    es: Se puede si se cumplen las condiciones.
+    en: It can if the conditions are met.
+- texto:
+    es: Sí, siempre.
+    en: Yes, always.
+  porque:
+    es: No si la variable está en una hipótesis abierta.
+    en: Not if the variable is in an open hypothesis.
+- texto:
+    es: Solo si la subdeducción no tiene hipótesis.
+    en: Only if the subproof has no hypothesis.
+  porque:
+    es: Toda subdeducción empieza con una hipótesis.
+    en: Every subproof starts with a hypothesis.
+pistas:
+- es: Fíjate en la condición 1 de I∀.
+  en: Look at condition 1 of I∀.
+explicacion:
+  es: Lo que importa es que la variable sea arbitraria.
+  en: What matters is that the variable is arbitrary.

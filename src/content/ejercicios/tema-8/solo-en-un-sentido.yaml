@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- conmutatividad-de-los-cuantificadores
+enunciado:
+  es: ¿Cuál de estas reglas solo vale en un sentido?
+  en: Which of these rules only holds in one direction?
+opciones:
+- texto:
+    es: '`∃z (A(z) ∧ B(z)) ⊢ ∃x A(x) ∧ ∃y B(y)`'
+    en: '`∃z (A(z) ∧ B(z)) ⊢ ∃x A(x) ∧ ∃y B(y)`'
+  correcta: true
+  porque:
+    es: Al revés, pueden ser objetos distintos.
+    en: The other way, they can be different objects.
+- texto:
+    es: '`∀x A(x) ∧ ∀y B(y) ⊣⊢ ∀z (A(z) ∧ B(z))`'
+    en: '`∀x A(x) ∧ ∀y B(y) ⊣⊢ ∀z (A(z) ∧ B(z))`'
+  porque:
+    es: Es una equivalencia.
+    en: It is an equivalence.
+- texto:
+    es: '`∃x A(x) ∨ ∃y B(y) ⊣⊢ ∃z (A(z) ∨ B(z))`'
+    en: '`∃x A(x) ∨ ∃y B(y) ⊣⊢ ∃z (A(z) ∨ B(z))`'
+  porque:
+    es: Es una equivalencia.
+    en: It is an equivalence.
+- texto:
+    es: '`∀x A(x) ⊣⊢ ∀y A(y)`'
+    en: '`∀x A(x) ⊣⊢ ∀y A(y)`'
+  porque:
+    es: Es una equivalencia.
+    en: It is an equivalence.
+pistas:
+- es: ¿Cuál tiene un contraejemplo al revés?
+  en: Which has a counterexample the other way?
+explicacion:
+  es: Que haya quien cumple `A` y quien cumple `B` no significa que alguien cumpla las dos.
+  en: That someone satisfies `A` and someone satisfies `B` does not mean someone satisfies both.

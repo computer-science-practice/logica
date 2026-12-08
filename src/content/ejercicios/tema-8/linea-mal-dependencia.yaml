@@ -1,0 +1,42 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: |-
+    ¿Qué línea de esta deducción es incorrecta?
+
+    (1) `∀x ∃y A(x, y)` — P
+
+    (2) `∃y A(u, y)` — E∀ 1
+
+    (3) `A(u, b)` — E∃ 2
+
+    (4) `∀x A(x, b)` — I∀ 3
+
+    (5) `∃y ∀x A(x, y)` — I∃ 4 Responde con un número.
+  en: |-
+    Which line of this proof is wrong?
+
+    (1) `∀x ∃y A(x, y)` — P
+
+    (2) `∃y A(u, y)` — E∀ 1
+
+    (3) `A(u, b)` — E∃ 2
+
+    (4) `∀x A(x, b)` — I∀ 3
+
+    (5) `∃y ∀x A(x, y)` — I∃ 4 Answer with a number.
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: Revisa las condiciones de I∀.
+  en: Check the conditions of I∀.
+explicacion:
+  es: 'La 4: `b` sale de un `∃` que dependía de `u`, así que no se puede generalizar `u`.'
+  en: 'Line 4: `b` comes from an `∃` that depended on `u`, so `u` cannot be generalised.'

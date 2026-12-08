@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: ¿Cuántas veces hay que aplicar E∀ para pasar de `∀x ∀y A(x, y)` a `A(a, b)`? Responde con un número.
+  en: How many times must E∀ be applied to go from `∀x ∀y A(x, y)` to `A(a, b)`? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Un cuantificador cada vez.
+  en: One quantifier at a time.
+explicacion:
+  es: 'Dos: una con `a` y otra con `b`.'
+  en: 'Two: one with `a` and another with `b`.'

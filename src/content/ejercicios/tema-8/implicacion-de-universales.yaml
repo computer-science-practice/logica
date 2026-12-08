@@ -1,0 +1,32 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x (P(x) → Q(x))
+conclusion: ∀x P(x) → ∀x Q(x)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∀x (P(x) → Q(x))    P
+  (2) │ ∀x P(x)           H
+  (3) │ P(u)              E∀ 2
+  (4) │ P(u) → Q(u)       E∀ 1
+  (5) │ Q(u)              E→ 4, 3
+  (6) │ ∀x Q(x)           I∀ 5
+  (7) ∀x P(x) → ∀x Q(x)   I→ 2-6
+pistas:
+- es: Supón `∀x P(x)`.
+  en: Assume `∀x P(x)`.
+- es: Elimina los universales con una variable, como `u`, para poder generalizar al final.
+  en: Eliminate the universals with a variable, such as `u`, so you can generalise at the end.
+explicacion:
+  es: 'La I∀ dentro de la subdeducción es correcta: la hipótesis `∀x P(x)` no tiene `u` libre.'
+  en: 'The I∀ inside the subproof is correct: the hypothesis `∀x P(x)` has no free `u`.'

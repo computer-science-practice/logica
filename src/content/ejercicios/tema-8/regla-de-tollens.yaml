@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- demostracion
+enunciado:
+  es: ¿Qué regla derivada da `¬P(a)` a partir de `P(a) → Q(a)` y `¬Q(a)`? Escribe su abreviatura.
+  en: Which derived rule gives `¬P(a)` from `P(a) → Q(a)` and `¬Q(a)`? Write its abbreviation.
+respuestas:
+  es:
+  - MT
+  - modus tollens
+  en:
+  - MT
+  - modus tollens
+pistas:
+- es: Es una de las reglas derivadas del tema 3.
+  en: It is one of the derived rules of topic 3.
+explicacion:
+  es: MT, el modus tollens.
+  en: MT, modus tollens.

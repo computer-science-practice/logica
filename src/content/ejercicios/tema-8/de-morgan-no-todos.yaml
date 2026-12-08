@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-morgan-cuantificadores
+enunciado:
+  es: ¿A qué equivale `¬∀x P(x)`?
+  en: What is `¬∀x P(x)` equivalent to?
+opciones:
+- texto:
+    es: '`∃x ¬P(x)`'
+    en: '`∃x ¬P(x)`'
+  correcta: true
+  porque:
+    es: «No todos» es «alguno no».
+    en: «Not all» is «some not».
+- texto:
+    es: '`∀x ¬P(x)`'
+    en: '`∀x ¬P(x)`'
+  porque:
+    es: Eso es «ninguno».
+    en: That is «none».
+- texto:
+    es: '`¬∃x P(x)`'
+    en: '`¬∃x P(x)`'
+  porque:
+    es: Eso es «ninguno».
+    en: That is «none».
+- texto:
+    es: '`∃x P(x)`'
+    en: '`∃x P(x)`'
+  porque:
+    es: Falta la negación.
+    en: The negation is missing.
+pistas:
+- es: Se cambia el cuantificador y se niega lo de detrás.
+  en: Flip the quantifier and negate what follows.
+explicacion:
+  es: 'De Morgan: `¬∀x P(x) ⊣⊢ ∃x ¬P(x)`.'
+  en: 'De Morgan: `¬∀x P(x) ⊣⊢ ∃x ¬P(x)`.'

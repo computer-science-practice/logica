@@ -1,0 +1,46 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- eliminacion-del-cuantificador-existencial
+enunciado:
+  es: |-
+    ¿Qué línea de esta deducción es incorrecta?
+
+    (1) `∃x P(x)` — P
+
+    (2) `∃x Q(x)` — P
+
+    (3) `P(a)` — E∃ 1
+
+    (4) `Q(a)` — E∃ 2
+
+    (5) `P(a) ∧ Q(a)` — I∧ 3, 4
+
+    (6) `∃x (P(x) ∧ Q(x))` — I∃ 5 Responde con un número.
+  en: |-
+    Which line of this proof is wrong?
+
+    (1) `∃x P(x)` — P
+
+    (2) `∃x Q(x)` — P
+
+    (3) `P(a)` — E∃ 1
+
+    (4) `Q(a)` — E∃ 2
+
+    (5) `P(a) ∧ Q(a)` — I∧ 3, 4
+
+    (6) `∃x (P(x) ∧ Q(x))` — I∃ 5 Answer with a number.
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: Revisa las constantes de E∃.
+  en: Check the E∃ constants.
+explicacion:
+  es: 'La 4: `a` ya apareció en la línea 3, así que no es nueva.'
+  en: 'Line 4: `a` already appeared on line 3, so it is not new.'

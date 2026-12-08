@@ -1,0 +1,31 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas, las derivadas y las de los cuantificadores.
+  en: Prove the argument. You may use the basic rules, the derived ones and the quantifier rules.
+premisas:
+- ∀x (P(x) ∨ Q(x))
+- ∀x ¬P(x)
+conclusion: ∀x Q(x)
+predicados: true
+reglas:
+- basicas
+- derivadas
+- cuantificadores
+solucion: |
+  (1) ∀x (P(x) ∨ Q(x))   P
+  (2) ∀x ¬P(x)           P
+  (3) P(u) ∨ Q(u)        E∀ 1
+  (4) ¬P(u)              E∀ 2
+  (5) Q(u)               SD 3, 4
+  (6) ∀x Q(x)            I∀ 5
+pistas:
+- es: Elimina los universales con una variable, como `u`, para poder generalizar al final.
+  en: Eliminate the universals with a variable, such as `u`, so you can generalise at the end.
+explicacion:
+  es: E∀ con `u`, SD e I∀.
+  en: E∀ with `u`, SD and I∀.

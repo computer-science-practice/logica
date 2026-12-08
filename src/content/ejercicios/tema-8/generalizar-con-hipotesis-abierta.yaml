@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: '`u` aparece en la hipótesis de una subdeducción que sigue abierta. ¿Se puede aplicar I∀ sobre `u`? Responde
+    sí o no.'
+  en: '`u` appears in the hypothesis of a subproof that is still open. Can I∀ be applied to `u`? Answer yes or no.'
+respuestas:
+  es:
+  - 'no'
+  en:
+  - 'no'
+pistas:
+- es: ¿Es `u` arbitraria?
+  en: Is `u` arbitrary?
+explicacion:
+  es: 'No: hasta que se cierre la hipótesis, `u` no es un objeto cualquiera.'
+  en: 'No: until the hypothesis is closed, `u` is not an arbitrary object.'

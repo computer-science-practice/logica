@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- eliminacion-del-cuantificador-existencial
+- conmutatividad-de-los-cuantificadores
+enunciado:
+  es: ¿Por qué no se puede demostrar `∃x P(x) ∧ ∃x Q(x) ⊢ ∃x (P(x) ∧ Q(x))`?
+  en: Why can `∃x P(x) ∧ ∃x Q(x) ⊢ ∃x (P(x) ∧ Q(x))` not be proved?
+opciones:
+- texto:
+    es: 'Porque no es válido: tiene un contraejemplo con dos objetos.'
+    en: 'Because it is not valid: it has a two-object counterexample.'
+  correcta: true
+  porque:
+    es: Y en la deducción, la segunda E∃ no podría repetir la constante.
+    en: And in the proof, the second E∃ could not repeat the constant.
+- texto:
+    es: Porque faltan reglas en la deducción natural.
+    en: Because natural deduction lacks rules.
+  porque:
+    es: Lo que es válido se puede demostrar.
+    en: What is valid can be proved.
+- texto:
+    es: Porque E∃ no se puede usar dos veces.
+    en: Because E∃ cannot be used twice.
+  porque:
+    es: Sí se puede, con constantes distintas.
+    en: It can, with different constants.
+- texto:
+    es: Sí se puede demostrar.
+    en: It can be proved.
+  porque:
+    es: No es válido.
+    en: It is not valid.
+pistas:
+- es: Recuerda el Ejemplo 4 del tema 7.
+  en: Recall Example 4 of topic 7.
+explicacion:
+  es: Las dos E∃ dan constantes distintas, `P(a)` y `Q(b)`, y no se pueden juntar en el mismo objeto.
+  en: The two E∃ give different constants, `P(a)` and `Q(b)`, which cannot be joined on the same object.

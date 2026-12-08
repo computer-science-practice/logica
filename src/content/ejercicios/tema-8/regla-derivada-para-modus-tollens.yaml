@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- demostracion
+enunciado:
+  es: Tienes `P(a) → Q(a)` y `¬Q(a)`. ¿Qué regla derivada da `¬P(a)` en un paso?
+  en: You have `P(a) → Q(a)` and `¬Q(a)`. Which derived rule gives `¬P(a)` in one step?
+opciones:
+- texto:
+    es: MT
+    en: MT
+  correcta: true
+  porque:
+    es: Modus tollens.
+    en: Modus tollens.
+- texto:
+    es: SH
+    en: SH
+  porque:
+    es: Encadena implicaciones.
+    en: It chains implications.
+- texto:
+    es: SD
+    en: SD
+  porque:
+    es: Necesita una disyunción.
+    en: It needs a disjunction.
+- texto:
+    es: E→
+    en: E→
+  porque:
+    es: Necesita el antecedente.
+    en: It needs the antecedent.
+pistas:
+- es: Una vez eliminados los cuantificadores, se usan las reglas de siempre.
+  en: Once the quantifiers are eliminated, the usual rules apply.
+explicacion:
+  es: 'MT: de `A → B` y `¬B`, `¬A`.'
+  en: 'MT: from `A → B` and `¬B`, `¬A`.'

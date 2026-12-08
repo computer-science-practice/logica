@@ -1,0 +1,30 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- P(a)
+- ∀x (P(x) → ∀y A(x, y))
+conclusion: A(a, b)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) P(a)                     P
+  (2) ∀x (P(x) → ∀y A(x, y))   P
+  (3) P(a) → ∀y A(a, y)        E∀ 2
+  (4) ∀y A(a, y)               E→ 3, 1
+  (5) A(a, b)                  E∀ 4
+pistas:
+- es: Elimina el universal de fuera con `a`.
+  en: Eliminate the outer universal with `a`.
+- es: El de dentro solo se puede eliminar cuando quede solo.
+  en: The inner one can only be eliminated once it stands alone.
+explicacion:
+  es: E∀ con `a`, E→ y otra E∀ con `b`.
+  en: E∀ with `a`, E→ and another E∀ with `b`.

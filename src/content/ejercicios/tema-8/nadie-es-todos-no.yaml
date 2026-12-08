@@ -1,0 +1,32 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-del-cuantificador-existencial
+- introduccion-del-cuantificador-universal
+- de-morgan-cuantificadores
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ¬∃x P(x)
+conclusion: ∀x ¬P(x)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ¬∃x P(x)     P
+  (2) │ P(u)       H
+  (3) │ ∃x P(x)    I∃ 2
+  (4) │ ¬∃x P(x)   It 1
+  (5) ¬P(u)        I¬ 2-4
+  (6) ∀x ¬P(x)     I∀ 5
+pistas:
+- es: Supón `P(u)` y busca una contradicción.
+  en: Assume `P(u)` and look for a contradiction.
+- es: Aplica I∀ cuando la hipótesis ya esté cerrada.
+  en: Apply I∀ once the hypothesis is closed.
+explicacion:
+  es: Es la demostración de De Morgan del tema. La I∀ va fuera de la subdeducción.
+  en: It is the topic's De Morgan proof. The I∀ goes outside the subproof.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- eliminacion-del-cuantificador-existencial
+enunciado:
+  es: ¿Qué regla convierte `∃y ∀x A(x, y)` en `∀x A(x, a)`, con `a` nueva?
+  en: Which rule turns `∃y ∀x A(x, y)` into `∀x A(x, a)`, with a new `a`?
+opciones:
+- texto:
+    es: E∃
+    en: E∃
+  correcta: true
+  porque:
+    es: Elimina el cuantificador de fuera, que es un `∃`.
+    en: It eliminates the outer quantifier, which is an `∃`.
+- texto:
+    es: E∀
+    en: E∀
+  porque:
+    es: El de fuera es un `∃`.
+    en: The outer one is an `∃`.
+- texto:
+    es: I∀
+    en: I∀
+  porque:
+    es: No se introduce nada.
+    en: Nothing is introduced.
+- texto:
+    es: Conm
+    en: Conm
+  porque:
+    es: No se cambia el orden.
+    en: The order does not change.
+pistas:
+- es: Fíjate en el cuantificador de fuera.
+  en: Look at the outer quantifier.
+explicacion:
+  es: Las reglas actúan sobre el cuantificador de fuera.
+  en: The rules act on the outer quantifier.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- demostracion
+- conmutatividad-de-los-cuantificadores
+enunciado:
+  es: ¿Cuál de estos razonamientos se puede demostrar?
+  en: Which of these arguments can be proved?
+opciones:
+- texto:
+    es: '`∃y ∀x A(x, y) ⊢ ∀x ∃y A(x, y)`'
+    en: '`∃y ∀x A(x, y) ⊢ ∀x ∃y A(x, y)`'
+  correcta: true
+  porque:
+    es: Es válido.
+    en: It is valid.
+- texto:
+    es: '`∀x ∃y A(x, y) ⊢ ∃y ∀x A(x, y)`'
+    en: '`∀x ∃y A(x, y) ⊢ ∃y ∀x A(x, y)`'
+  porque:
+    es: Tiene contraejemplo.
+    en: It has a counterexample.
+- texto:
+    es: '`∃x P(x) ⊢ ∀x P(x)`'
+    en: '`∃x P(x) ⊢ ∀x P(x)`'
+  porque:
+    es: Tiene contraejemplo.
+    en: It has a counterexample.
+- texto:
+    es: '`∃x P(x) ⊢ P(a)`'
+    en: '`∃x P(x) ⊢ P(a)`'
+  porque:
+    es: Tiene contraejemplo.
+    en: It has a counterexample.
+pistas:
+- es: Solo se puede demostrar lo que es válido.
+  en: Only what is valid can be proved.
+explicacion:
+  es: La deducción natural solo demuestra razonamientos válidos, y los otros tres tienen contraejemplo.
+  en: Natural deduction only proves valid arguments, and the other three have counterexamples.

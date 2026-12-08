@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-morgan-cuantificadores
+enunciado:
+  es: ¿A qué equivale `¬∀x (P(x) → Q(x))`?
+  en: What is `¬∀x (P(x) → Q(x))` equivalent to?
+opciones:
+- texto:
+    es: '`∃x (P(x) ∧ ¬Q(x))`'
+    en: '`∃x (P(x) ∧ ¬Q(x))`'
+  correcta: true
+  porque:
+    es: De Morgan y NI.
+    en: De Morgan and NI.
+- texto:
+    es: '`∀x (P(x) → ¬Q(x))`'
+    en: '`∀x (P(x) → ¬Q(x))`'
+  porque:
+    es: La negación no entra así.
+    en: The negation does not go in like that.
+- texto:
+    es: '`∃x (P(x) → ¬Q(x))`'
+    en: '`∃x (P(x) → ¬Q(x))`'
+  porque:
+    es: La negación de una implicación no es otra implicación.
+    en: The negation of an implication is not another implication.
+- texto:
+    es: '`∃x (¬P(x) ∧ Q(x))`'
+    en: '`∃x (¬P(x) ∧ Q(x))`'
+  porque:
+    es: Se niega el consecuente, no el antecedente.
+    en: The consequent is negated, not the antecedent.
+pistas:
+- es: '`¬∀` es `∃¬`, y `¬(A → B)` es `A ∧ ¬B`.'
+  en: '`¬∀` is `∃¬`, and `¬(A → B)` is `A ∧ ¬B`.'
+explicacion:
+  es: «No todos los `P` son `Q`» es «algún `P` no es `Q`».
+  en: «Not all `P` are `Q`» is «some `P` is not `Q`».

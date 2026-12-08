@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- eliminacion-del-cuantificador-existencial
+enunciado:
+  es: |-
+    ¿Qué falla en esta deducción?
+
+    (1) `│ ∃x P(x)` — H
+
+    (2) `│ P(a)` — E∃ 1
+
+    (3) `∃x P(x) → P(a)` — I→ 1-2
+  en: |-
+    What is wrong with this proof?
+
+    (1) `│ ∃x P(x)` — H
+
+    (2) `│ P(a)` — E∃ 1
+
+    (3) `∃x P(x) → P(a)` — I→ 1-2
+opciones:
+- texto:
+    es: La constante `a` sale fuera de la subdeducción donde se introdujo.
+    en: The constant `a` leaves the subproof where it was introduced.
+  correcta: true
+  porque:
+    es: Las constantes de E∃ son locales.
+    en: E∃ constants are local.
+- texto:
+    es: '`a` no es nueva en la línea 2.'
+    en: '`a` is not new on line 2.'
+  porque:
+    es: Sí lo es.
+    en: It is.
+- texto:
+    es: E∃ no se puede usar sobre una hipótesis.
+    en: E∃ cannot be used on a hypothesis.
+  porque:
+    es: Sí se puede.
+    en: It can.
+- texto:
+    es: I→ necesita dos líneas.
+    en: I→ needs two lines.
+  porque:
+    es: Cita la subdeducción, como debe.
+    en: It cites the subproof, as it should.
+pistas:
+- es: ¿Dónde se puede usar una constante introducida con E∃ en una subdeducción?
+  en: Where can a constant introduced with E∃ in a subproof be used?
+explicacion:
+  es: La línea 3 diría que, si alguien cumple `P`, `a` en concreto la cumple.
+  en: Line 3 would say that, if someone satisfies `P`, `a` in particular does.

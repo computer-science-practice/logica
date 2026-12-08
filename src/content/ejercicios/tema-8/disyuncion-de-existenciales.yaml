@@ -1,0 +1,37 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-existencial
+- introduccion-del-cuantificador-existencial
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∃x P(x) ∨ ∃x Q(x)
+conclusion: ∃x (P(x) ∨ Q(x))
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1)  ∃x P(x) ∨ ∃x Q(x)    P
+  (2)  │ ∃x P(x)            H
+  (3)  │ P(a)               E∃ 2
+  (4)  │ P(a) ∨ Q(a)        I∨ 3
+  (5)  │ ∃x (P(x) ∨ Q(x))   I∃ 4
+  (6)  │ ∃x Q(x)            H
+  (7)  │ Q(b)               E∃ 6
+  (8)  │ P(b) ∨ Q(b)        I∨ 7
+  (9)  │ ∃x (P(x) ∨ Q(x))   I∃ 8
+  (10) ∃x (P(x) ∨ Q(x))     E∨ 1, 2-5, 6-9
+pistas:
+- es: 'Es una disyunción: haz una subdeducción para cada caso.'
+  en: 'It is a disjunction: make a subproof for each case.'
+- es: 'En el segundo caso, `a` ya ha aparecido: usa otra constante.'
+  en: 'In the second case, `a` has already appeared: use another constant.'
+explicacion:
+  es: E∨ con un caso para cada existencial. En el segundo, la constante tiene que ser otra porque `a` ya aparece
+    antes.
+  en: E∨ with one case for each existential. In the second, the constant must be another one because `a` already
+    appears earlier.

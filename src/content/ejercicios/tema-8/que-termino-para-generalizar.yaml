@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: Quieres demostrar `∀x Q(x)` a partir de premisas universales. ¿Con qué término conviene eliminar los universales?
+  en: You want to prove `∀x Q(x)` from universal premises. Which term should be used to eliminate the universals?
+opciones:
+- texto:
+    es: Con una variable, como `u`.
+    en: With a variable, such as `u`.
+  correcta: true
+  porque:
+    es: Así se puede aplicar I∀ al final.
+    en: That way I∀ can be applied at the end.
+- texto:
+    es: Con una constante, como `a`.
+    en: With a constant, such as `a`.
+  porque:
+    es: Después no se podría generalizar.
+    en: It could not be generalised afterwards.
+- texto:
+    es: Con una constante nueva.
+    en: With a new constant.
+  porque:
+    es: Eso es para E∃.
+    en: That is for E∃.
+- texto:
+    es: Da igual.
+    en: It does not matter.
+  porque:
+    es: I∀ solo generaliza variables.
+    en: I∀ only generalises variables.
+pistas:
+- es: ¿Qué necesita I∀?
+  en: What does I∀ need?
+explicacion:
+  es: Se elimina con una variable arbitraria para poder volver a poner el universal.
+  en: Eliminate with an arbitrary variable so the universal can be put back.

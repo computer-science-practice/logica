@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- de-morgan-cuantificadores
+enunciado:
+  es: ¿Qué equivalencia convierte `¬∃x P(x)` en `∀x ¬P(x)`? Escribe su abreviatura.
+  en: Which equivalence turns `¬∃x P(x)` into `∀x ¬P(x)`? Write its abbreviation.
+respuestas:
+  es:
+  - DM
+  - De Morgan
+  en:
+  - DM
+  - De Morgan
+pistas:
+- es: Es la versión con cuantificadores de una ley del tema 3.
+  en: It is the quantifier version of a topic 3 law.
+explicacion:
+  es: DM, De Morgan para cuantificadores.
+  en: DM, De Morgan for quantifiers.

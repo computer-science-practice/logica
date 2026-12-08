@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: Tienes `∀x (P(x) → Q(x))` y `P(a)`. ¿Con qué término conviene eliminar el universal?
+  en: You have `∀x (P(x) → Q(x))` and `P(a)`. Which term should be used to eliminate the universal?
+opciones:
+- texto:
+    es: Con `a`.
+    en: With `a`.
+  correcta: true
+  porque:
+    es: Así se puede usar `P(a)` con E→.
+    en: That way `P(a)` can be used with E→.
+- texto:
+    es: Con `u`.
+    en: With `u`.
+  porque:
+    es: '`P(u) → Q(u)` no se puede combinar con `P(a)`.'
+    en: '`P(u) → Q(u)` cannot be combined with `P(a)`.'
+- texto:
+    es: Con una constante nueva, `b`.
+    en: With a new constant, `b`.
+  porque:
+    es: E∀ no pide constantes nuevas, y `b` no sirve con `P(a)`.
+    en: E∀ does not require new constants, and `b` does not work with `P(a)`.
+- texto:
+    es: No se puede eliminar.
+    en: It cannot be eliminated.
+  porque:
+    es: E∀ no tiene restricciones.
+    en: E∀ has no restrictions.
+pistas:
+- es: ¿Qué línea quieres usar después?
+  en: Which line do you want to use afterwards?
+explicacion:
+  es: 'Se elige el término que encaja con las demás líneas: aquí, `a`.'
+  en: 'Choose the term that fits the other lines: here, `a`.'

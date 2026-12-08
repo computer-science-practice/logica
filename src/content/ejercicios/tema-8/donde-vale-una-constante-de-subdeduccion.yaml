@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- eliminacion-del-cuantificador-existencial
+- subdeduccion
+enunciado:
+  es: Una constante introducida con E∃ dentro de una subdeducción, ¿dónde se puede usar?
+  en: Where can a constant introduced with E∃ inside a subproof be used?
+opciones:
+- texto:
+    es: En ese nivel y en los más internos.
+    en: At that level and in inner ones.
+  correcta: true
+  porque:
+    es: Nunca fuera.
+    en: Never outside.
+- texto:
+    es: En cualquier parte de la deducción.
+    en: Anywhere in the proof.
+  porque:
+    es: No puede salir de su nivel.
+    en: It cannot leave its level.
+- texto:
+    es: Solo en la línea siguiente.
+    en: Only on the next line.
+  porque:
+    es: Se puede usar más veces.
+    en: It can be used more times.
+- texto:
+    es: Solo fuera de la subdeducción.
+    en: Only outside the subproof.
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+pistas:
+- es: Es la restricción de las constantes locales.
+  en: It is the local constants restriction.
+explicacion:
+  es: Las constantes de E∃ son locales a su nivel.
+  en: E∃ constants are local to their level.

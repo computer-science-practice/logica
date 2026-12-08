@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-existencial
+enunciado:
+  es: ¿Por qué se puede demostrar `∀x P(x) ⊢ ∃x P(x)`?
+  en: Why can `∀x P(x) ⊢ ∃x P(x)` be proved?
+opciones:
+- texto:
+    es: Porque el dominio nunca está vacío.
+    en: Because the domain is never empty.
+  correcta: true
+  porque:
+    es: E∀ con una constante e I∃.
+    en: E∀ with a constant and I∃.
+- texto:
+    es: Porque `∀` y `∃` son equivalentes.
+    en: Because `∀` and `∃` are equivalent.
+  porque:
+    es: No lo son.
+    en: They are not.
+- texto:
+    es: Porque es una equivalencia.
+    en: Because it is an equivalence.
+  porque:
+    es: Solo vale en un sentido.
+    en: It only holds in one direction.
+- texto:
+    es: No se puede demostrar.
+    en: It cannot be proved.
+  porque:
+    es: Sí se puede, en tres líneas.
+    en: It can, in three lines.
+pistas:
+- es: ¿Qué pasaría con un dominio vacío?
+  en: What would happen with an empty domain?
+explicacion:
+  es: Como siempre hay algún objeto, lo que vale para todos vale para alguno.
+  en: As there is always some object, what holds for all holds for some.

@@ -1,0 +1,32 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-existencial
+- eliminacion-del-cuantificador-universal
+- de-morgan-cuantificadores
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∃x ¬P(x)
+conclusion: ¬∀x P(x)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∃x ¬P(x)    P
+  (2) ¬P(a)       E∃ 1
+  (3) │ ∀x P(x)   H
+  (4) │ P(a)      E∀ 3
+  (5) │ ¬P(a)     It 2
+  (6) ¬∀x P(x)    I¬ 3-5
+pistas:
+- es: Elimina primero el existencial, con una constante nueva.
+  en: Eliminate the existential first, with a new constant.
+- es: Supón `∀x P(x)` y llega a una contradicción con `a`.
+  en: Assume `∀x P(x)` and reach a contradiction with `a`.
+explicacion:
+  es: E∃ fuera, y en la subdeducción E∀ con la misma `a`.
+  en: E∃ outside, and in the subproof E∀ with the same `a`.

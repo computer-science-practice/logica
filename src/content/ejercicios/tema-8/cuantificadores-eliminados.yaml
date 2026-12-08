@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- eliminacion-del-cuantificador-universal
+- eliminacion-del-cuantificador-existencial
+enunciado:
+  es: En la deducción de `∀x (E(x) → A(x)), ∃x E(x) ⊢ ∃x A(x)`, ¿cuántos cuantificadores se eliminan? Responde con
+    un número.
+  en: In the proof of `∀x (E(x) → A(x)), ∃x E(x) ⊢ ∃x A(x)`, how many quantifiers are eliminated? Answer with a
+    number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Uno de cada premisa.
+  en: One from each premise.
+explicacion:
+  es: 'Dos: E∃ en la segunda premisa y E∀ en la primera.'
+  en: 'Two: E∃ on the second premise and E∀ on the first.'

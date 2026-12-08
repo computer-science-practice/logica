@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: |-
+    ¿Qué falla en esta deducción?
+
+    (1) `P(a)` — P
+
+    (2) `∀x P(x)` — I∀ 1
+  en: |-
+    What is wrong with this proof?
+
+    (1) `P(a)` — P
+
+    (2) `∀x P(x)` — I∀ 1
+opciones:
+- texto:
+    es: I∀ solo generaliza variables, no constantes.
+    en: I∀ only generalises variables, not constants.
+  correcta: true
+  porque:
+    es: '`a` es un objeto concreto.'
+    en: '`a` is a specific object.'
+- texto:
+    es: Falta una subdeducción.
+    en: A subproof is missing.
+  porque:
+    es: No es el problema.
+    en: That is not the problem.
+- texto:
+    es: Debería ser I∃.
+    en: It should be I∃.
+  porque:
+    es: I∃ daría `∃x P(x)`, otra fórmula.
+    en: I∃ would give `∃x P(x)`, a different formula.
+- texto:
+    es: Nada.
+    en: Nothing.
+  porque:
+    es: Que `a` cumpla `P` no dice nada de los demás.
+    en: That `a` satisfies `P` says nothing about the others.
+pistas:
+- es: ¿Qué se generaliza con I∀?
+  en: What does I∀ generalise?
+explicacion:
+  es: I∀ parte de una variable arbitraria, como `u`.
+  en: I∀ starts from an arbitrary variable, such as `u`.

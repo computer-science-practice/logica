@@ -1,0 +1,30 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-existencial
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x A(x, x)
+conclusion: ∀x ∃y A(x, y)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∀x A(x, x)      P
+  (2) A(u, u)         E∀ 1
+  (3) ∃y A(u, y)      I∃ 2
+  (4) ∀x ∃y A(x, y)   I∀ 3
+pistas:
+- es: Elimina los universales con una variable, como `u`, para poder generalizar al final.
+  en: Eliminate the universals with a variable, such as `u`, so you can generalise at the end.
+- es: I∃ puede cambiar solo la segunda `u`.
+  en: I∃ can replace only the second `u`.
+explicacion:
+  es: E∀ con `u`, I∃ sobre la segunda `u` e I∀ sobre la primera.
+  en: E∀ with `u`, I∃ on the second `u` and I∀ on the first.

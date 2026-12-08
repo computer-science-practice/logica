@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- eliminacion-del-cuantificador-existencial
+- subdeduccion
+enunciado:
+  es: Una constante se introdujo con E∃ dentro de una subdeducción. ¿Se puede usar después de cerrarla? Responde
+    sí o no.
+  en: A constant was introduced with E∃ inside a subproof. Can it be used after closing it? Answer yes or no.
+respuestas:
+  es:
+  - 'no'
+  en:
+  - 'no'
+pistas:
+- es: Es una constante local.
+  en: It is a local constant.
+explicacion:
+  es: 'No: las constantes de E∃ no salen de su nivel.'
+  en: 'No: E∃ constants do not leave their level.'

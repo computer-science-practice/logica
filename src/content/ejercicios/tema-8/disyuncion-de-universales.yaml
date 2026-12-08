@@ -1,0 +1,35 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x P(x) ∨ ∀x Q(x)
+conclusion: ∀x (P(x) ∨ Q(x))
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1)  ∀x P(x) ∨ ∀x Q(x)    P
+  (2)  │ ∀x P(x)            H
+  (3)  │ P(u)               E∀ 2
+  (4)  │ P(u) ∨ Q(u)        I∨ 3
+  (5)  │ ∀x (P(x) ∨ Q(x))   I∀ 4
+  (6)  │ ∀x Q(x)            H
+  (7)  │ Q(u)               E∀ 6
+  (8)  │ P(u) ∨ Q(u)        I∨ 7
+  (9)  │ ∀x (P(x) ∨ Q(x))   I∀ 8
+  (10) ∀x (P(x) ∨ Q(x))     E∨ 1, 2-5, 6-9
+pistas:
+- es: Haz una subdeducción para cada caso de la disyunción.
+  en: Make a subproof for each case of the disjunction.
+- es: 'La I∀ dentro de la subdeducción es correcta: `u` no aparece en la hipótesis.'
+  en: 'The I∀ inside the subproof is correct: `u` does not appear in the hypothesis.'
+explicacion:
+  es: E∨ con un caso para cada universal. Al revés no se puede demostrar.
+  en: E∨ with one case for each universal. The converse cannot be proved.

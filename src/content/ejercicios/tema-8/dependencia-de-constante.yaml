@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- introduccion-del-cuantificador-universal
+- eliminacion-del-cuantificador-existencial
+enunciado:
+  es: |-
+    Después de estas líneas, ¿se puede escribir `∀x C(x, a)` con I∀?
+
+    (1) `∀x ∃y C(x, y)` — P
+
+    (2) `∃y C(u, y)` — E∀ 1
+
+    (3) `C(u, a)` — E∃ 2
+  en: |-
+    After these lines, can `∀x C(x, a)` be written with I∀?
+
+    (1) `∀x ∃y C(x, y)` — P
+
+    (2) `∃y C(u, y)` — E∀ 1
+
+    (3) `C(u, a)` — E∃ 2
+opciones:
+- texto:
+    es: 'No: `a` sale de un `∃` que dependía de `u`.'
+    en: 'No: `a` comes from an `∃` that depended on `u`.'
+  correcta: true
+  porque:
+    es: La persona que conoce `u` depende de quién sea `u`.
+    en: The person `u` knows depends on who `u` is.
+- texto:
+    es: 'Sí: `u` no está en ninguna hipótesis.'
+    en: 'Yes: `u` is in no hypothesis.'
+  porque:
+    es: Falla otra condición.
+    en: Another condition fails.
+- texto:
+    es: 'Sí: `a` es nueva.'
+    en: 'Yes: `a` is new.'
+  porque:
+    es: Eso solo importa para E∃.
+    en: That only matters for E∃.
+- texto:
+    es: 'No: I∀ solo se aplica a premisas.'
+    en: 'No: I∀ only applies to premises.'
+  porque:
+    es: Se aplica a cualquier línea.
+    en: It applies to any line.
+pistas:
+- es: Repasa la restricción de dependencias.
+  en: Review the dependency restriction.
+explicacion:
+  es: 'Es el error del tema: llevaría de «todos conocen a alguien» a «alguien es conocido por todos».'
+  en: 'It is the topic''s error: it would lead from «everyone knows someone» to «someone is known by everyone».'
