@@ -3,6 +3,7 @@ title: Temario
 description: Temario de Lógica, tema a tema.
 sidebar:
   order: 0
+tableOfContents: false
 ---
 
 Explicación completa de cada tema de la asignatura.

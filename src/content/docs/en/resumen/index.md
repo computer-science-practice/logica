@@ -3,6 +3,7 @@ title: Summary
 description: Logic summaries for review.
 sidebar:
   order: 0
+tableOfContents: false
 ---
 
 A condensed version of each topic, meant for review.

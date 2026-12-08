@@ -1,6 +1,7 @@
 ---
 title: Logic
 description: Study material for the Logic course of the Computer Engineering degree.
+tableOfContents: false
 ---
 
 Here you will find the lessons, concepts, summaries, exercises and resources of the course.
