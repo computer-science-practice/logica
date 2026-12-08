@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- eliminacion-de-la-disyuncion
+enunciado:
+  es: Una premisa es `P ∨ Q` y no sabes cuál de las dos se da. ¿Qué haces para usarla con reglas básicas?
+  en: A premise is `P ∨ Q` and you do not know which one holds. What do you do to use it with basic rules?
+opciones:
+- texto:
+    es: 'Una prueba por casos: una subdeducción con `P` y otra con `Q`'
+    en: 'A proof by cases: one subproof with `P` and one with `Q`'
+  correcta: true
+  porque:
+    es: Si las dos llegan a lo mismo, E∨ lo saca fuera.
+    en: If both reach the same thing, E∨ takes it outside.
+- texto:
+    es: Sacar `P` con E∨
+    en: Take out `P` with E∨
+  porque:
+    es: No se sabe si se da `P`.
+    en: It is not known whether `P` holds.
+- texto:
+    es: Suponer `P ∧ Q`
+    en: Assume `P ∧ Q`
+  porque:
+    es: Eso es más de lo que dice la premisa.
+    en: That is more than the premise says.
+- texto:
+    es: 'Nada: una disyunción no se puede usar'
+    en: 'Nothing: a disjunction cannot be used'
+  porque:
+    es: Se usa con la prueba por casos.
+    en: It is used with proof by cases.
+pistas:
+- es: Si no sabes cuál, estudia los dos.
+  en: If you do not know which, study both.
+explicacion:
+  es: 'Se hace una prueba por casos (E∨): una subdeducción por cada lado de la disyunción.'
+  en: 'Do a proof by cases (E∨): one subproof for each side of the disjunction.'

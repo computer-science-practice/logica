@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- iteracion
+- subdeduccion
+enunciado:
+  es: En esta demostración, ¿qué línea es incorrecta? (1) `P → Q` P; (2) │ `P` H; (3) │ `Q` E→ 1, 2; (4) `P → Q`
+    I→ 2-3; (5) `Q` It 3.
+  en: In this proof, which line is wrong? (1) `P → Q` P; (2) │ `P` H; (3) │ `Q` E→ 1, 2; (4) `P → Q` I→ 2-3; (5)
+    `Q` It 3.
+opciones:
+- texto:
+    es: La 5
+    en: Line 5
+  correcta: true
+  porque:
+    es: Itera hacia fuera una línea de una subdeducción cerrada.
+    en: It iterates outwards a line from a closed subproof.
+- texto:
+    es: La 3
+    en: Line 3
+  porque:
+    es: Dentro de la subdeducción se puede usar la línea 1.
+    en: Inside the subproof line 1 can be used.
+- texto:
+    es: La 4
+    en: Line 4
+  porque:
+    es: I→ cierra bien la subdeducción 2-3.
+    en: I→ closes subproof 2-3 correctly.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Hay una que usa algo que dependía de una hipótesis.
+    en: One of them uses something that depended on a hypothesis.
+pistas:
+- es: ¿Se puede usar `Q` fuera de la subdeducción?
+  en: Can `Q` be used outside the subproof?
+explicacion:
+  es: 'La línea 5 es incorrecta: `Q` dependía de la hipótesis `P`, y la subdeducción ya está cerrada.'
+  en: 'Line 5 is wrong: `Q` depended on the hypothesis `P`, and the subproof is already closed.'

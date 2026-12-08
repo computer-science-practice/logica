@@ -1,0 +1,32 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- quodlibet-sequitur
+- introduccion-de-la-negacion
+- eliminacion-de-la-negacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P
+- ¬P
+conclusion: Q
+reglas:
+- basicas
+solucion: |
+  (1) P      P
+  (2) ¬P     P
+  (3) │ ¬Q   H
+  (4) │ P    It 1
+  (5) │ ¬P   It 2
+  (6) ¬¬Q    I¬ 3-5
+  (7) Q      E¬ 6
+pistas:
+- es: '`Q` no aparece en las premisas: supón su negación.'
+  en: '`Q` does not appear in the premises: assume its negation.'
+- es: La contradicción ya la tienes en las premisas; métela en la subdeducción.
+  en: You already have the contradiction in the premises; bring it into the subproof.
+explicacion:
+  es: 'Es la demostración del quodlibet sequitur: con `P` y `¬P` dentro de la subdeducción, I¬ y E¬ dan `Q`.'
+  en: 'It is the proof of quodlibet sequitur: with `P` and `¬P` inside the subproof, I¬ and E¬ give `Q`.'

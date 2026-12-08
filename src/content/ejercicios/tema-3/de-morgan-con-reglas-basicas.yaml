@@ -1,0 +1,33 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- leyes-de-morgan
+- introduccion-de-la-negacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- ¬(P ∨ Q)
+conclusion: ¬P ∧ ¬Q
+reglas:
+- basicas
+solucion: |
+  (1)  ¬(P ∨ Q)     P
+  (2)  │ P          H
+  (3)  │ P ∨ Q      I∨ 2
+  (4)  │ ¬(P ∨ Q)   It 1
+  (5)  ¬P           I¬ 2-4
+  (6)  │ Q          H
+  (7)  │ P ∨ Q      I∨ 6
+  (8)  │ ¬(P ∨ Q)   It 1
+  (9)  ¬Q           I¬ 6-8
+  (10) ¬P ∧ ¬Q      I∧ 5, 9
+pistas:
+- es: Demuestra `¬P` y `¬Q` por separado y júntalos.
+  en: Prove `¬P` and `¬Q` separately and join them.
+- es: Cada una sale de una reducción al absurdo.
+  en: Each comes from a reductio.
+explicacion:
+  es: Dos reducciones al absurdo, una para `¬P` y otra para `¬Q`, y I∧ al final. Es una de las leyes de De Morgan.
+  en: Two reductios, one for `¬P` and one for `¬Q`, and I∧ at the end. It is one of De Morgan's laws.

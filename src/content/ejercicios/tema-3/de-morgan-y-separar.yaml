@@ -1,0 +1,25 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- leyes-de-morgan
+- eliminacion-de-la-conjuncion
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las equivalencias.
+  en: Prove the argument. You may use the basic rules and the equivalences.
+premisas:
+- ¬(P ∨ Q)
+conclusion: ¬Q
+reglas:
+- basicas
+- equivalencias
+solucion: |
+  (1) ¬(P ∨ Q)   P
+  (2) ¬P ∧ ¬Q    DM 1
+  (3) ¬Q         E∧ 2
+pistas:
+- es: Una ley de De Morgan convierte la premisa en una conjunción.
+  en: A De Morgan law turns the premise into a conjunction.
+explicacion:
+  es: DM da `¬P ∧ ¬Q` y E∧ saca `¬Q`.
+  en: DM gives `¬P ∧ ¬Q` and E∧ takes out `¬Q`.

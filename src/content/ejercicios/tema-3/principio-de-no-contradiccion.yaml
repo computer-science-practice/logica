@@ -1,0 +1,25 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- teorema
+- principio-de-no-contradiccion
+- introduccion-de-la-negacion
+enunciado:
+  es: Demuestra el teorema con las reglas básicas.
+  en: Prove the theorem with the basic rules.
+premisas: []
+conclusion: ¬(P ∧ ¬P)
+reglas:
+- basicas
+solucion: |
+  (1) │ P ∧ ¬P    H
+  (2) │ P         E∧ 1
+  (3) │ ¬P        E∧ 1
+  (4) ¬(P ∧ ¬P)   I¬ 1-3
+pistas:
+- es: Supón lo contrario de lo que quieres demostrar.
+  en: Assume the opposite of what you want to prove.
+explicacion:
+  es: Se supone `P ∧ ¬P` y la contradicción sale separando la conjunción.
+  en: We assume `P ∧ ¬P` and the contradiction comes from splitting the conjunction.

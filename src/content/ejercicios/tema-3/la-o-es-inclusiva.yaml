@@ -1,0 +1,21 @@
+tipo: contraejemplo
+dificultad: media
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- disyuncion
+enunciado:
+  es: 'Antes de buscar una demostración, comprueba si el razonamiento es válido: da un contraejemplo o indica que
+    es válido.'
+  en: 'Before looking for a proof, check whether the argument is valid: give a counterexample or state that it is
+    valid.'
+premisas:
+- P ∨ Q
+- P
+conclusion: ¬Q
+pistas:
+- es: ¿Pueden ser verdaderas las dos partes de una «o»?
+  en: Can both parts of an «or» be true?
+explicacion:
+  es: 'No es válido: con `P` y `Q` verdaderas, las premisas se cumplen y `¬Q` es falsa. La «o» de la lógica es inclusiva.'
+  en: 'It is not valid: with `P` and `Q` true, the premises hold and `¬Q` is false. The «or» of logic is inclusive.'

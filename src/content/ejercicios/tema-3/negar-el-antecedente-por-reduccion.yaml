@@ -1,0 +1,30 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-de-la-negacion
+- iteracion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → ¬Q
+- Q
+conclusion: ¬P
+reglas:
+- basicas
+solucion: |
+  (1) P → ¬Q   P
+  (2) Q        P
+  (3) │ P      H
+  (4) │ ¬Q     E→ 1, 3
+  (5) │ Q      It 2
+  (6) ¬P       I¬ 3-5
+pistas:
+- es: Para demostrar `¬P`, supón `P` y busca una contradicción.
+  en: To prove `¬P`, assume `P` and look for a contradiction.
+- es: Mete `Q` en la subdeducción con la iteración.
+  en: Bring `Q` into the subproof with iteration.
+explicacion:
+  es: Suponiendo `P` sale `¬Q`, que choca con `Q`. La hipótesis es insostenible y I¬ da `¬P`.
+  en: Assuming `P` gives `¬Q`, which clashes with `Q`. The hypothesis is untenable and I¬ gives `¬P`.

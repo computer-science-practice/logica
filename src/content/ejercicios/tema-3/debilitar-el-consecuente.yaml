@@ -1,0 +1,26 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-de-la-implicacion
+- introduccion-de-la-disyuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → Q
+conclusion: P → (Q ∨ R)
+reglas:
+- basicas
+solucion: |
+  (1) P → Q         P
+  (2) │ P           H
+  (3) │ Q           E→ 1, 2
+  (4) │ Q ∨ R       I∨ 3
+  (5) P → (Q ∨ R)   I→ 2-4
+pistas:
+- es: Supón `P` y llega a `Q ∨ R`.
+  en: Assume `P` and reach `Q ∨ R`.
+explicacion:
+  es: Con la hipótesis `P` sale `Q`, I∨ añade `R` y I→ cierra.
+  en: From the hypothesis `P` we get `Q`, I∨ adds `R` and I→ closes.

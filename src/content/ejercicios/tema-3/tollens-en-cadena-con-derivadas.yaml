@@ -1,0 +1,32 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- silogismo-hipotetico
+- modus-tollens
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las derivadas.
+  en: Prove the argument. You may use the basic rules and the derived ones.
+premisas:
+- P → Q
+- Q → R
+- ¬R
+conclusion: ¬P
+reglas:
+- basicas
+- derivadas
+solucion: |
+  (1) P → Q   P
+  (2) Q → R   P
+  (3) ¬R      P
+  (4) P → R   SH 1, 2
+  (5) ¬P      MT 4, 3
+pistas:
+- es: Encadena las implicaciones.
+  en: Chain the implications.
+- es: Después, modus tollens.
+  en: Then, modus tollens.
+explicacion:
+  es: 'SH da `P → R` y MT con `¬R` da `¬P`. Compáralo con la versión con reglas básicas: los atajos ahorran la subdeducción.'
+  en: 'SH gives `P → R` and MT with `¬R` gives `¬P`. Compare it with the basic-rule version: the shortcuts save
+    the subproof.'

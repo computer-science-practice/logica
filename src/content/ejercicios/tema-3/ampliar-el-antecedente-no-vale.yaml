@@ -1,0 +1,21 @@
+tipo: contraejemplo
+dificultad: media
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- implicacion
+- disyuncion
+enunciado:
+  es: 'Antes de buscar una demostración, comprueba si el razonamiento es válido: da un contraejemplo o indica que
+    es válido.'
+  en: 'Before looking for a proof, check whether the argument is valid: give a counterexample or state that it is
+    valid.'
+premisas:
+- P → Q
+conclusion: (P ∨ R) → Q
+pistas:
+- es: La conclusión dice algo también cuando se da `R`.
+  en: The conclusion also says something when `R` holds.
+explicacion:
+  es: 'No es válido: con `P` y `Q` falsas y `R` verdadera, `P → Q` es verdadera pero `(P ∨ R) → Q` es falsa.'
+  en: 'It is not valid: with `P` and `Q` false and `R` true, `P → Q` is true but `(P ∨ R) → Q` is false.'

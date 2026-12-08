@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- teorema
+- tautologia
+enunciado:
+  es: En la lógica de enunciados, ¿qué enunciados son teoremas?
+  en: In propositional logic, which statements are theorems?
+opciones:
+- texto:
+    es: Exactamente las tautologías
+    en: Exactly the tautologies
+  correcta: true
+  porque:
+    es: Lo que se demuestra sin premisas es lo verdadero en todas las interpretaciones.
+    en: What is proved without premises is what is true in every interpretation.
+- texto:
+    es: Los enunciados satisfacibles
+    en: Satisfiable statements
+  porque:
+    es: Uno satisfacible puede ser falso en alguna interpretación.
+    en: A satisfiable one can be false in some interpretation.
+- texto:
+    es: Las contingencias
+    en: Contingencies
+  porque:
+    es: 'Una contingencia es falsa en alguna fila: no se demuestra sin premisas.'
+    en: 'A contingency is false in some row: it is not proved without premises.'
+- texto:
+    es: Los que tienen una implicación
+    en: Those with an implication
+  porque:
+    es: La forma no decide si es teorema.
+    en: The form does not decide whether it is a theorem.
+pistas:
+- es: Compara `⊢ A` con «`A` es verdadero en todas las filas».
+  en: Compare `⊢ A` with «`A` is true in every row».
+explicacion:
+  es: Los teoremas son exactamente las [[tautologia|tautologías]].
+  en: Theorems are exactly the [[tautologia|tautologies]].

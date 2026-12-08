@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-derivada
+- modus-tollens
+enunciado:
+  es: Tienes `R ∧ (P → Q)` y `¬Q`. ¿Puedes escribir `¬P` aplicando MT directamente?
+  en: You have `R ∧ (P → Q)` and `¬Q`. Can you write `¬P` by applying MT directly?
+opciones:
+- texto:
+    es: 'No: primero hay que sacar `P → Q` con E∧'
+    en: 'No: first `P → Q` must be taken out with E∧'
+  correcta: true
+  porque:
+    es: Las reglas actúan sobre líneas enteras.
+    en: Rules act on whole lines.
+- texto:
+    es: 'Sí: MT se aplica a cualquier parte'
+    en: 'Yes: MT applies to any part'
+  porque:
+    es: Eso solo vale para las equivalencias.
+    en: That only holds for equivalences.
+- texto:
+    es: Sí, porque MT es una regla derivada
+    en: Yes, because MT is a derived rule
+  porque:
+    es: Ser derivada no cambia sobre qué actúa.
+    en: Being derived does not change what it acts on.
+- texto:
+    es: 'No: MT no existe'
+    en: 'No: MT does not exist'
+  porque:
+    es: Es una de las reglas derivadas del temario.
+    en: It is one of the derived rules of the course.
+pistas:
+- es: ¿Cuál es la conectiva principal de la primera línea?
+  en: What is the main connective of the first line?
+explicacion:
+  es: No. MT, como cualquier regla, actúa sobre la conectiva principal de una línea entera; aquí es `∧`. Primero
+    E∧.
+  en: No. MT, like any rule, acts on the main connective of a whole line; here it is `∧`. First E∧.

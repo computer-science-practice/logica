@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- equivalencia-deductiva
+- leyes-de-morgan
+enunciado:
+  es: ¿Se puede pasar de `R ∧ ¬(P ∨ Q)` a `R ∧ (¬P ∧ ¬Q)` en un solo paso?
+  en: Can you go from `R ∧ ¬(P ∨ Q)` to `R ∧ (¬P ∧ ¬Q)` in a single step?
+opciones:
+- texto:
+    es: Sí, con De Morgan aplicado a una parte
+    en: Yes, with De Morgan applied to a part
+  correcta: true
+  porque:
+    es: Las equivalencias se aplican a partes de un enunciado.
+    en: Equivalences apply to parts of a statement.
+- texto:
+    es: 'No: primero hay que separar la conjunción'
+    en: 'No: first the conjunction must be split'
+  porque:
+    es: Separar también valdría, pero no hace falta.
+    en: Splitting would also work, but it is not needed.
+- texto:
+    es: Sí, con E∧
+    en: Yes, with E∧
+  porque:
+    es: E∧ saca un lado; no cambia el otro.
+    en: E∧ takes out a side; it does not change the other.
+- texto:
+    es: 'No: De Morgan solo vale para `∧`'
+    en: 'No: De Morgan only works for `∧`'
+  porque:
+    es: 'Hay una ley para cada una: `∧` y `∨`.'
+    en: 'There is one law for each: `∧` and `∨`.'
+pistas:
+- es: ¿En qué se diferencian las equivalencias de las reglas?
+  en: How do equivalences differ from rules?
+explicacion:
+  es: 'Sí: una equivalencia se puede aplicar dentro de un enunciado, como en álgebra. Aquí se aplica DM a `¬(P ∨
+    Q)`.'
+  en: 'Yes: an equivalence can be applied inside a statement, as in algebra. Here DM is applied to `¬(P ∨ Q)`.'

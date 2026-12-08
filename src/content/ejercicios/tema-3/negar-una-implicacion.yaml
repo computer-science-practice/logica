@@ -1,0 +1,27 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-de-la-negacion
+- eliminacion-de-la-implicacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P ∧ ¬Q
+conclusion: ¬(P → Q)
+reglas:
+- basicas
+solucion: |
+  (1) P ∧ ¬Q     P
+  (2) │ P → Q    H
+  (3) │ P        E∧ 1
+  (4) │ Q        E→ 2, 3
+  (5) │ ¬Q       E∧ 1
+  (6) ¬(P → Q)   I¬ 2-5
+pistas:
+- es: 'La conclusión es una negación: supón `P → Q`.'
+  en: 'The conclusion is a negation: assume `P → Q`.'
+explicacion:
+  es: Suponiendo `P → Q`, con `P` sale `Q`, que choca con `¬Q`. I¬ da `¬(P → Q)`.
+  en: Assuming `P → Q`, `P` gives `Q`, which clashes with `¬Q`. I¬ gives `¬(P → Q)`.

@@ -1,0 +1,30 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-de-la-implicacion
+- eliminacion-de-la-conjuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → (Q → R)
+conclusion: (P ∧ Q) → R
+reglas:
+- basicas
+solucion: |
+  (1) P → (Q → R)   P
+  (2) │ P ∧ Q       H
+  (3) │ P           E∧ 2
+  (4) │ Q           E∧ 2
+  (5) │ Q → R       E→ 1, 3
+  (6) │ R           E→ 5, 4
+  (7) (P ∧ Q) → R   I→ 2-6
+pistas:
+- es: Supón el antecedente de la conclusión, `P ∧ Q`.
+  en: Assume the antecedent of the conclusion, `P ∧ Q`.
+- es: Con `P` aplicas la premisa; con `Q`, lo que sale.
+  en: With `P` you apply the premise; with `Q`, what comes out.
+explicacion:
+  es: Se supone `P ∧ Q`, se separa, se aplica E→ dos veces y se cierra con I→. Es un sentido de la exportación.
+  en: We assume `P ∧ Q`, split it, apply E→ twice and close with I→. It is one direction of exportation.

@@ -1,0 +1,26 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- leyes-de-morgan
+- eliminacion-de-la-negacion
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las equivalencias.
+  en: Prove the argument. You may use the basic rules and the equivalences.
+premisas:
+- ¬(¬P ∨ Q)
+conclusion: P
+reglas:
+- basicas
+- equivalencias
+solucion: |
+  (1) ¬(¬P ∨ Q)   P
+  (2) ¬¬P ∧ ¬Q    DM 1
+  (3) ¬¬P         E∧ 2
+  (4) P           E¬ 3
+pistas:
+- es: De Morgan con `¬P` como primer lado.
+  en: De Morgan with `¬P` as the first side.
+explicacion:
+  es: DM da `¬¬P ∧ ¬Q`, E∧ saca `¬¬P` y E¬ da `P`.
+  en: DM gives `¬¬P ∧ ¬Q`, E∧ takes out `¬¬P` and E¬ gives `P`.

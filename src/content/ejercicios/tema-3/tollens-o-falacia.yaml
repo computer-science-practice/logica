@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- modus-tollens
+enunciado:
+  es: ¿Cuál de estos pasos es el modus tollens?
+  en: Which of these steps is modus tollens?
+opciones:
+- texto:
+    es: De `A → B` y `¬B`, escribir `¬A`
+    en: From `A → B` and `¬B`, write `¬A`
+  correcta: true
+  porque:
+    es: Si no se da la consecuencia, tampoco la condición.
+    en: If the consequence does not hold, neither does the condition.
+- texto:
+    es: De `A → B` y `¬A`, escribir `¬B`
+    en: From `A → B` and `¬A`, write `¬B`
+  porque:
+    es: Es la falacia de negar el antecedente.
+    en: It is the fallacy of denying the antecedent.
+- texto:
+    es: De `A → B` y `B`, escribir `A`
+    en: From `A → B` and `B`, write `A`
+  porque:
+    es: Es la falacia de afirmar el consecuente.
+    en: It is the fallacy of affirming the consequent.
+- texto:
+    es: De `A → B` y `A`, escribir `B`
+    en: From `A → B` and `A`, write `B`
+  porque:
+    es: Es el modus ponens (E→).
+    en: It is modus ponens (E→).
+pistas:
+- es: '«Tollens» viene de quitar: se niega algo.'
+  en: '«Tollens» comes from taking away: something is denied.'
+explicacion:
+  es: El modus tollens va de `A → B` y `¬B` a `¬A`. Negar el antecedente o afirmar el consecuente son falacias.
+  en: Modus tollens goes from `A → B` and `¬B` to `¬A`. Denying the antecedent or affirming the consequent are fallacies.

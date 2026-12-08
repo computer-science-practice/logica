@@ -1,0 +1,30 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-de-la-implicacion
+- introduccion-de-la-conjuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → Q
+conclusion: (P ∧ R) → (Q ∧ R)
+reglas:
+- basicas
+solucion: |
+  (1) P → Q               P
+  (2) │ P ∧ R             H
+  (3) │ P                 E∧ 2
+  (4) │ R                 E∧ 2
+  (5) │ Q                 E→ 1, 3
+  (6) │ Q ∧ R             I∧ 5, 4
+  (7) (P ∧ R) → (Q ∧ R)   I→ 2-6
+pistas:
+- es: Supón `P ∧ R`.
+  en: Assume `P ∧ R`.
+- es: Necesitas `Q` y `R` por separado para construir `Q ∧ R`.
+  en: You need `Q` and `R` separately to build `Q ∧ R`.
+explicacion:
+  es: Dentro de la subdeducción se separa `P ∧ R`, se obtiene `Q` con E→ y se junta con `R`. I→ cierra.
+  en: Inside the subproof `P ∧ R` is split, `Q` is obtained with E→ and joined with `R`. I→ closes.

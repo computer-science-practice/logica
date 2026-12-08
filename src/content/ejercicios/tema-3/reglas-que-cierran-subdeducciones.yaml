@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- subdeduccion
+enunciado:
+  es: ¿Qué reglas cierran una subdeducción? Marca todas las correctas.
+  en: Which rules close a subproof? Mark all the correct ones.
+opciones:
+- texto:
+    es: I→
+    en: I→
+  correcta: true
+  porque:
+    es: Cierra la subdeducción que empieza con el antecedente.
+    en: It closes the subproof starting with the antecedent.
+- texto:
+    es: I¬
+    en: I¬
+  correcta: true
+  porque:
+    es: Cierra la reducción al absurdo.
+    en: It closes the reductio.
+- texto:
+    es: E∨
+    en: E∨
+  correcta: true
+  porque:
+    es: Cierra las dos subdeducciones de la prueba por casos.
+    en: It closes both subproofs of the proof by cases.
+- texto:
+    es: E→
+    en: E→
+  porque:
+    es: Solo usa dos líneas sueltas.
+    en: It only uses two single lines.
+- texto:
+    es: It
+    en: It
+  porque:
+    es: Repite una línea, sin cerrar nada.
+    en: It repeats a line without closing anything.
+pistas:
+- es: Son las que citan subdeducciones enteras, como `3-5`.
+  en: They are the ones that cite whole subproofs, like `3-5`.
+explicacion:
+  es: 'Solo I→, I¬ y E∨ cierran subdeducciones: son las reglas que citan subdeducciones enteras.'
+  en: 'Only I→, I¬ and E∨ close subproofs: they are the rules that cite whole subproofs.'

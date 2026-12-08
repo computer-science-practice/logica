@@ -1,0 +1,35 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-de-la-disyuncion
+- introduccion-de-la-disyuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → Q
+- R → S
+- P ∨ R
+conclusion: Q ∨ S
+reglas:
+- basicas
+solucion: |
+  (1)  P → Q     P
+  (2)  R → S     P
+  (3)  P ∨ R     P
+  (4)  │ P       H
+  (5)  │ Q       E→ 1, 4
+  (6)  │ Q ∨ S   I∨ 5
+  (7)  │ R       H
+  (8)  │ S       E→ 2, 7
+  (9)  │ Q ∨ S   I∨ 8
+  (10) Q ∨ S     E∨ 3, 4-6, 7-9
+pistas:
+- es: Haz una prueba por casos sobre `P ∨ R`.
+  en: Do a proof by cases on `P ∨ R`.
+- es: 'Los dos casos tienen que llegar a la misma fórmula: `Q ∨ S`.'
+  en: 'Both cases have to reach the same formula: `Q ∨ S`.'
+explicacion:
+  es: Si `P`, sale `Q`; si `R`, sale `S`. En los dos casos se escribe `Q ∨ S` con I∨, y E∨ lo saca fuera.
+  en: If `P`, we get `Q`; if `R`, we get `S`. In both cases `Q ∨ S` is written with I∨, and E∨ takes it outside.

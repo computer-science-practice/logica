@@ -1,0 +1,31 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-de-la-implicacion
+- subdeduccion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → Q
+- Q → R
+conclusion: P → R
+reglas:
+- basicas
+solucion: |
+  (1) P → Q   P
+  (2) Q → R   P
+  (3) │ P     H
+  (4) │ Q     E→ 1, 3
+  (5) │ R     E→ 2, 4
+  (6) P → R   I→ 3-5
+pistas:
+- es: 'La conclusión es una implicación: supón su antecedente.'
+  en: 'The conclusion is an implication: assume its antecedent.'
+- es: Dentro de la subdeducción, avanza por la cadena hasta `R`.
+  en: Inside the subproof, move along the chain to `R`.
+explicacion:
+  es: Se supone `P`, se llega a `R` con E→ dos veces y se cierra con I→. Es la demostración del silogismo hipotético
+    (SH).
+  en: We assume `P`, reach `R` with E→ twice and close with I→. It is the proof of hypothetical syllogism (SH).

@@ -1,0 +1,29 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- contrarreciproco
+- eliminacion-de-la-implicacion
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las equivalencias.
+  en: Prove the argument. You may use the basic rules and the equivalences.
+premisas:
+- ¬Q → ¬P
+- P
+conclusion: Q
+reglas:
+- basicas
+- equivalencias
+solucion: |
+  (1) ¬Q → ¬P   P
+  (2) P         P
+  (3) P → Q     CR 1
+  (4) Q         E→ 3, 2
+pistas:
+- es: Escribe la primera premisa de otra forma equivalente.
+  en: Write the first premise in another equivalent way.
+explicacion:
+  es: El contrarrecíproco convierte `¬Q → ¬P` en `P → Q`, y E→ da `Q`. Compáralo con la reducción al absurdo del
+    mismo razonamiento.
+  en: The contrapositive turns `¬Q → ¬P` into `P → Q`, and E→ gives `Q`. Compare it with the reductio for the same
+    argument.

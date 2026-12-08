@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- subdeduccion
+- introduccion-de-la-implicacion
+enunciado:
+  es: Una subdeducción va de la línea 3 a la 6 y la cierras con I→. ¿Qué escribes en la columna de líneas?
+  en: A subproof runs from line 3 to line 6 and you close it with I→. What do you write in the lines column?
+opciones:
+- texto:
+    es: 3-6
+    en: 3-6
+  correcta: true
+  porque:
+    es: 'Se cita la subdeducción entera: primera y última línea.'
+    en: 'The whole subproof is cited: first and last line.'
+- texto:
+    es: 3, 6
+    en: 3, 6
+  porque:
+    es: Eso serían dos líneas sueltas.
+    en: That would be two single lines.
+- texto:
+    es: '6'
+    en: '6'
+  porque:
+    es: Falta la hipótesis.
+    en: The hypothesis is missing.
+- texto:
+    es: '3'
+    en: '3'
+  porque:
+    es: Falta hasta dónde llega.
+    en: It is missing where it ends.
+pistas:
+- es: Una subdeducción se cita por su primera y su última línea.
+  en: A subproof is cited by its first and last line.
+explicacion:
+  es: 'Se escribe `3-6`: la hipótesis y la última línea de la subdeducción.'
+  en: 'You write `3-6`: the hypothesis and the last line of the subproof.'

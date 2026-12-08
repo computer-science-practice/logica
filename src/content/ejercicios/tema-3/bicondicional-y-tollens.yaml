@@ -1,0 +1,27 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- modus-tollens
+- bicondicional
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las derivadas.
+  en: Prove the argument. You may use the basic rules and the derived ones.
+premisas:
+- (P → Q) ∧ (Q → P)
+- ¬Q
+conclusion: ¬P
+reglas:
+- basicas
+- derivadas
+solucion: |
+  (1) (P → Q) ∧ (Q → P)   P
+  (2) ¬Q                  P
+  (3) P → Q               E∧ 1
+  (4) ¬P                  MT 3, 2
+pistas:
+- es: La primera premisa es `P ↔ Q` escrito como dos implicaciones.
+  en: The first premise is `P ↔ Q` written as two implications.
+explicacion:
+  es: E∧ saca `P → Q` y MT con `¬Q` da `¬P`.
+  en: E∧ takes out `P → Q` and MT with `¬Q` gives `¬P`.

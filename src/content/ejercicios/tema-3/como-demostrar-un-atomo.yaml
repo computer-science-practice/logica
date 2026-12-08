@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- introduccion-de-la-negacion
+- eliminacion-de-la-negacion
+enunciado:
+  es: La conclusión es el átomo `P` y ninguna premisa permite sacarlo directamente. ¿Qué estrategia funciona?
+  en: The conclusion is the atom `P` and no premise lets you get it directly. Which strategy works?
+opciones:
+- texto:
+    es: Suponer `¬P`, llegar a una contradicción, cerrar con I¬ y aplicar E¬
+    en: Assume `¬P`, reach a contradiction, close with I¬ and apply E¬
+  correcta: true
+  porque:
+    es: I¬ da `¬¬P` y E¬ da `P`.
+    en: I¬ gives `¬¬P` and E¬ gives `P`.
+- texto:
+    es: Suponer `P` y cerrar con I→
+    en: Assume `P` and close with I→
+  porque:
+    es: Eso da una implicación, no `P`.
+    en: That gives an implication, not `P`.
+- texto:
+    es: Escribir `P` con I∨
+    en: Write `P` with I∨
+  porque:
+    es: I∨ escribe disyunciones.
+    en: I∨ writes disjunctions.
+- texto:
+    es: Iterar `P` desde una hipótesis
+    en: Iterate `P` from a hypothesis
+  porque:
+    es: Lo de dentro no se puede sacar.
+    en: What is inside cannot be taken out.
+pistas:
+- es: Para demostrar algo sin conectiva, se razona por reducción al absurdo.
+  en: To prove something without a connective, argue by reductio.
+explicacion:
+  es: Se supone `¬P`, se busca una contradicción, I¬ da `¬¬P` y E¬ da `P`.
+  en: Assume `¬P`, look for a contradiction, I¬ gives `¬¬P` and E¬ gives `P`.

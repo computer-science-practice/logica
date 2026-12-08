@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- quodlibet-sequitur
+enunciado:
+  es: ¿Qué se puede demostrar a partir de `P` y `¬P`?
+  en: What can be proved from `P` and `¬P`?
+opciones:
+- texto:
+    es: Cualquier enunciado
+    en: Any statement
+  correcta: true
+  porque:
+    es: Es el quodlibet sequitur.
+    en: It is quodlibet sequitur.
+- texto:
+    es: Solo `P ∧ ¬P`
+    en: Only `P ∧ ¬P`
+  porque:
+    es: Eso también, pero no solo eso.
+    en: That too, but not only that.
+- texto:
+    es: 'Nada: las premisas se anulan'
+    en: 'Nothing: the premises cancel out'
+  porque:
+    es: 'No se anulan: dan una contradicción, y de ella sale todo.'
+    en: 'They do not cancel: they give a contradiction, and everything follows from it.'
+- texto:
+    es: Solo enunciados con `P`
+    en: Only statements with `P`
+  porque:
+    es: También los que no tienen `P`.
+    en: Also those without `P`.
+pistas:
+- es: Piensa en por qué un razonamiento con premisas contradictorias no tiene contraejemplo.
+  en: Think about why an argument with contradictory premises has no counterexample.
+explicacion:
+  es: 'Cualquiera: de una contradicción se sigue todo (QS). Por eso unas premisas contradictorias hacen válido cualquier
+    razonamiento.'
+  en: 'Anything: everything follows from a contradiction (QS). That is why contradictory premises make any argument
+    valid.'

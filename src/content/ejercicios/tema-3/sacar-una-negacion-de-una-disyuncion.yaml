@@ -1,0 +1,28 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-de-la-negacion
+- introduccion-de-la-disyuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- ¬(P ∨ Q)
+conclusion: ¬P
+reglas:
+- basicas
+solucion: |
+  (1) ¬(P ∨ Q)     P
+  (2) │ P          H
+  (3) │ P ∨ Q      I∨ 2
+  (4) │ ¬(P ∨ Q)   It 1
+  (5) ¬P           I¬ 2-4
+pistas:
+- es: Supón `P`.
+  en: Assume `P`.
+- es: ¿Qué disyunción puedes construir con `P`?
+  en: Which disjunction can you build with `P`?
+explicacion:
+  es: Con `P` se construye `P ∨ Q`, que contradice la premisa. Por I¬, `¬P`.
+  en: With `P` we build `P ∨ Q`, which contradicts the premise. By I¬, `¬P`.

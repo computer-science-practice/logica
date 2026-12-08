@@ -1,0 +1,31 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-de-la-negacion
+- eliminacion-de-la-negacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- ¬Q → ¬P
+- P
+conclusion: Q
+reglas:
+- basicas
+solucion: |
+  (1) ¬Q → ¬P   P
+  (2) P         P
+  (3) │ ¬Q      H
+  (4) │ ¬P      E→ 1, 3
+  (5) │ P       It 2
+  (6) ¬¬Q       I¬ 3-5
+  (7) Q         E¬ 6
+pistas:
+- es: Para demostrar un átomo, supón su negación.
+  en: To prove an atom, assume its negation.
+- es: Al cerrar con I¬ obtienes `¬¬Q`; quita las dos negaciones.
+  en: Closing with I¬ gives `¬¬Q`; remove both negations.
+explicacion:
+  es: Se supone `¬Q`, sale `¬P`, que choca con `P`. I¬ da `¬¬Q` y E¬ da `Q`.
+  en: We assume `¬Q`, get `¬P`, which clashes with `P`. I¬ gives `¬¬Q` and E¬ gives `Q`.

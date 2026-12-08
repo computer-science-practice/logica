@@ -1,0 +1,27 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- silogismo-disyuntivo
+- eliminacion-de-la-conjuncion
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las derivadas.
+  en: Prove the argument. You may use the basic rules and the derived ones.
+premisas:
+- P ∨ (Q ∧ R)
+- ¬P
+conclusion: R
+reglas:
+- basicas
+- derivadas
+solucion: |
+  (1) P ∨ (Q ∧ R)   P
+  (2) ¬P            P
+  (3) Q ∧ R         SD 1, 2
+  (4) R             E∧ 3
+pistas:
+- es: Descarta `P`.
+  en: Rule out `P`.
+explicacion:
+  es: SD da `Q ∧ R` y E∧ saca `R`.
+  en: SD gives `Q ∧ R` and E∧ takes out `R`.

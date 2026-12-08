@@ -1,0 +1,27 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- equivalencia-deductiva
+- eliminacion-de-la-implicacion
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las equivalencias.
+  en: Prove the argument. You may use the basic rules and the equivalences.
+premisas:
+- ¬P ∨ Q
+- P
+conclusion: Q
+reglas:
+- basicas
+- equivalencias
+solucion: |
+  (1) ¬P ∨ Q   P
+  (2) P        P
+  (3) P → Q    ID 1
+  (4) Q        E→ 3, 2
+pistas:
+- es: '`¬P ∨ Q` es otra forma de escribir una implicación.'
+  en: '`¬P ∨ Q` is another way of writing an implication.'
+explicacion:
+  es: ID convierte `¬P ∨ Q` en `P → Q`, y E→ da `Q`.
+  en: ID turns `¬P ∨ Q` into `P → Q`, and E→ gives `Q`.

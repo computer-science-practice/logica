@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- principio-del-tercero-excluido
+- subdeduccion
+enunciado:
+  es: ¿Cuántas subdeducciones (contando la que va dentro de otra) tiene la demostración del tercero excluido del
+    temario? Responde con un número.
+  en: How many subproofs (counting the one inside another) does the course proof of excluded middle have? Answer
+    with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Una grande con `¬(A ∨ ¬A)` y otra dentro.
+  en: A big one with `¬(A ∨ ¬A)` and another inside.
+explicacion:
+  es: 'Dos: la exterior supone `¬(A ∨ ¬A)` y la interior supone `A` para llegar a `¬A`.'
+  en: 'Two: the outer one assumes `¬(A ∨ ¬A)` and the inner one assumes `A` to reach `¬A`.'

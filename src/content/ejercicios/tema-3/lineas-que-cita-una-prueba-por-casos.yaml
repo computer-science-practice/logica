@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- eliminacion-de-la-disyuncion
+enunciado:
+  es: Haces una prueba por casos sobre la disyunción de la línea 1, con subdeducciones de la 4 a la 6 y de la 7
+    a la 9. ¿Qué escribes en la columna de líneas de E∨?
+  en: You do a proof by cases on the disjunction on line 1, with subproofs from 4 to 6 and from 7 to 9. What do
+    you write in the lines column of E∨?
+respuestas:
+  es:
+  - 1, 4-6, 7-9
+  - 1,4-6,7-9
+  - 1 4-6 7-9
+  en:
+  - 1, 4-6, 7-9
+  - 1,4-6,7-9
+  - 1 4-6 7-9
+pistas:
+- es: La disyunción y las dos subdeducciones enteras.
+  en: The disjunction and both whole subproofs.
+explicacion:
+  es: '`1, 4-6, 7-9`: la línea de la disyunción y las dos subdeducciones, cada una por su primera y su última línea.'
+  en: '`1, 4-6, 7-9`: the disjunction line and both subproofs, each by its first and last line.'

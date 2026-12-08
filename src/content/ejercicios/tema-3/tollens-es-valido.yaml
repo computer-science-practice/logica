@@ -1,0 +1,21 @@
+tipo: contraejemplo
+dificultad: media
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- modus-tollens
+enunciado:
+  es: 'Antes de buscar una demostración, comprueba si el razonamiento es válido: da un contraejemplo o indica que
+    es válido.'
+  en: 'Before looking for a proof, check whether the argument is valid: give a counterexample or state that it is
+    valid.'
+premisas:
+- P → Q
+- ¬Q
+conclusion: ¬P
+pistas:
+- es: Es una de las reglas derivadas.
+  en: It is one of the derived rules.
+explicacion:
+  es: 'Es válido: es el modus tollens. Para `P → Q` y `¬Q` verdaderas, `P` tiene que ser falsa.'
+  en: 'It is valid: it is modus tollens. For `P → Q` and `¬Q` to be true, `P` has to be false.'

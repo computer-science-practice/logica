@@ -1,0 +1,29 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-de-la-disyuncion
+- iteracion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P ∨ P
+conclusion: P
+reglas:
+- basicas
+solucion: |
+  (1) P ∨ P   P
+  (2) │ P     H
+  (3) │ P     It 2
+  (4) │ P     H
+  (5) │ P     It 4
+  (6) P       E∨ 1, 2-3, 4-5
+pistas:
+- es: Aunque los dos casos sean iguales, hay que hacer la prueba por casos.
+  en: Even though both cases are equal, the proof by cases is needed.
+- es: Cada subdeducción puede terminar repitiendo su hipótesis.
+  en: Each subproof can end by repeating its hypothesis.
+explicacion:
+  es: 'Por casos: en los dos se llega a `P` (iterando la hipótesis), así que E∨ da `P`.'
+  en: 'By cases: both reach `P` (iterating the hypothesis), so E∨ gives `P`.'

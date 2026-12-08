@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- introduccion-de-la-implicacion
+enunciado:
+  es: La conclusión es `A → B`. ¿Cuál es el plan habitual?
+  en: The conclusion is `A → B`. What is the usual plan?
+opciones:
+- texto:
+    es: Suponer `A`, llegar a `B` y cerrar con I→
+    en: Assume `A`, reach `B` and close with I→
+  correcta: true
+  porque:
+    es: Es lo que hacemos al razonar «supongamos que…».
+    en: It is what we do when reasoning «suppose that…».
+- texto:
+    es: Suponer `B` y llegar a `A`
+    en: Assume `B` and reach `A`
+  porque:
+    es: Eso demostraría `B → A`.
+    en: That would prove `B → A`.
+- texto:
+    es: Demostrar `A` y `B` por separado y usar I∧
+    en: Prove `A` and `B` separately and use I∧
+  porque:
+    es: Eso da `A ∧ B`.
+    en: That gives `A ∧ B`.
+- texto:
+    es: Suponer `¬B` y cerrar con I¬
+    en: Assume `¬B` and close with I¬
+  porque:
+    es: Eso da `¬¬B`.
+    en: That gives `¬¬B`.
+pistas:
+- es: Mira la conectiva principal de la conclusión.
+  en: Look at the main connective of the conclusion.
+explicacion:
+  es: Se supone el antecedente `A`, se llega al consecuente `B` y se cierra con I→.
+  en: Assume the antecedent `A`, reach the consequent `B` and close with I→.

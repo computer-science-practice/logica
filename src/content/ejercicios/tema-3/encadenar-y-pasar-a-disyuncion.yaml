@@ -1,0 +1,28 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- silogismo-hipotetico
+- equivalencia-deductiva
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas, las derivadas y las equivalencias.
+  en: Prove the argument. You may use the basic rules, the derived ones and the equivalences.
+premisas:
+- P → Q
+- Q → R
+conclusion: ¬P ∨ R
+reglas:
+- basicas
+- derivadas
+- equivalencias
+solucion: |
+  (1) P → Q    P
+  (2) Q → R    P
+  (3) P → R    SH 1, 2
+  (4) ¬P ∨ R   ID 3
+pistas:
+- es: Primero encadena; después cambia la forma.
+  en: Chain first; then change the form.
+explicacion:
+  es: SH da `P → R` e ID lo escribe como `¬P ∨ R`.
+  en: SH gives `P → R` and ID writes it as `¬P ∨ R`.

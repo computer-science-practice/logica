@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- teorema
+- iteracion
+enunciado:
+  es: ¿Cuántas líneas tiene la demostración más corta de `⊢ P → P` con reglas básicas? Responde con un número.
+  en: How many lines does the shortest proof of `⊢ P → P` with basic rules have? Answer with a number.
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: Hipótesis, algo dentro y el cierre.
+  en: Hypothesis, something inside and the closing.
+explicacion:
+  es: 'Tres: `P` como hipótesis, `P` otra vez con It y `P → P` con I→.'
+  en: 'Three: `P` as hypothesis, `P` again with It and `P → P` with I→.'

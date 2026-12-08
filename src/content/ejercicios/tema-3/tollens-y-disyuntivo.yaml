@@ -1,0 +1,29 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- modus-tollens
+- silogismo-disyuntivo
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las derivadas.
+  en: Prove the argument. You may use the basic rules and the derived ones.
+premisas:
+- P ∨ Q
+- P → R
+- ¬R
+conclusion: Q
+reglas:
+- basicas
+- derivadas
+solucion: |
+  (1) P ∨ Q   P
+  (2) P → R   P
+  (3) ¬R      P
+  (4) ¬P      MT 2, 3
+  (5) Q       SD 1, 4
+pistas:
+- es: Descarta primero `P`.
+  en: First rule out `P`.
+explicacion:
+  es: MT da `¬P` y SD da `Q`.
+  en: MT gives `¬P` and SD gives `Q`.

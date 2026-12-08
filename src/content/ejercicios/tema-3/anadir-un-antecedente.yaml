@@ -1,0 +1,28 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-de-la-implicacion
+- iteracion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P
+conclusion: Q → P
+reglas:
+- basicas
+solucion: |
+  (1) P       P
+  (2) │ Q     H
+  (3) │ P     It 1
+  (4) Q → P   I→ 2-3
+pistas:
+- es: Supón `Q` aunque no lo vayas a usar.
+  en: Assume `Q` even though you will not use it.
+- es: Dentro de la subdeducción, ¿cómo consigues `P`?
+  en: Inside the subproof, how do you get `P`?
+explicacion:
+  es: Se supone `Q`, se itera `P` dentro y se cierra con I→. Si `P` es verdadero, cualquier implicación que acabe
+    en `P` también lo es.
+  en: We assume `Q`, iterate `P` inside and close with I→. If `P` is true, any implication ending in `P` is too.

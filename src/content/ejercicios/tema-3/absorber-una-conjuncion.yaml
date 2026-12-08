@@ -1,0 +1,27 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-de-la-disyuncion
+- eliminacion-de-la-conjuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- (P ∧ Q) ∨ P
+conclusion: P
+reglas:
+- basicas
+solucion: |
+  (1) (P ∧ Q) ∨ P   P
+  (2) │ P ∧ Q       H
+  (3) │ P           E∧ 2
+  (4) │ P           H
+  (5) │ P           It 4
+  (6) P             E∨ 1, 2-3, 4-5
+pistas:
+- es: Prueba por casos sobre la premisa.
+  en: Proof by cases on the premise.
+explicacion:
+  es: En el primer caso `P` sale de `P ∧ Q`; en el segundo es la propia hipótesis. E∨ da `P`.
+  en: In the first case `P` comes from `P ∧ Q`; in the second it is the hypothesis itself. E∨ gives `P`.

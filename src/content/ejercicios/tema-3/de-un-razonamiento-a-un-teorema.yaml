@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- teorema
+- introduccion-de-la-implicacion
+enunciado:
+  es: Sabes que `P, Q ⊢ R`. ¿Qué teoremas se obtienen de ahí? Marca todos los correctos.
+  en: You know that `P, Q ⊢ R`. Which theorems follow? Mark all the correct ones.
+opciones:
+- texto:
+    es: '`⊢ P → (Q → R)`'
+    en: '`⊢ P → (Q → R)`'
+  correcta: true
+  porque:
+    es: Se supone `P`, después `Q`, y se cierran dos veces con I→.
+    en: Assume `P`, then `Q`, and close twice with I→.
+- texto:
+    es: '`⊢ (P ∧ Q) → R`'
+    en: '`⊢ (P ∧ Q) → R`'
+  correcta: true
+  porque:
+    es: Se supone `P ∧ Q`, se separa y se repite la demostración.
+    en: Assume `P ∧ Q`, split it and repeat the proof.
+- texto:
+    es: '`⊢ R`'
+    en: '`⊢ R`'
+  porque:
+    es: '`R` depende de las premisas.'
+    en: '`R` depends on the premises.'
+- texto:
+    es: '`⊢ R → (P ∧ Q)`'
+    en: '`⊢ R → (P ∧ Q)`'
+  porque:
+    es: Es el sentido contrario.
+    en: It is the opposite direction.
+pistas:
+- es: Cada premisa puede pasar a ser una hipótesis.
+  en: Each premise can become a hypothesis.
+explicacion:
+  es: 'De `P, Q ⊢ R` salen `⊢ P → (Q → R)` y `⊢ (P ∧ Q) → R`: se supone lo que eran premisas y se cierra con I→.'
+  en: 'From `P, Q ⊢ R` we get `⊢ P → (Q → R)` and `⊢ (P ∧ Q) → R`: what were premises is assumed and closed with
+    I→.'

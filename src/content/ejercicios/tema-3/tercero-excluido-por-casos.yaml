@@ -1,0 +1,33 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- principio-del-tercero-excluido
+- eliminacion-de-la-disyuncion
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y los teoremas (TE y PNC).
+  en: Prove the argument. You may use the basic rules and the theorems (TE and PNC).
+premisas:
+- P → Q
+- ¬P → Q
+conclusion: Q
+reglas:
+- basicas
+- teoremas
+solucion: |
+  (1) P → Q    P
+  (2) ¬P → Q   P
+  (3) P ∨ ¬P   TE
+  (4) │ P      H
+  (5) │ Q      E→ 1, 4
+  (6) │ ¬P     H
+  (7) │ Q      E→ 2, 6
+  (8) Q        E∨ 3, 4-5, 6-7
+pistas:
+- es: Pase lo que pase con `P`, sale `Q`.
+  en: Whatever happens with `P`, `Q` follows.
+- es: Escribe `P ∨ ¬P` y haz una prueba por casos.
+  en: Write `P ∨ ¬P` and do a proof by cases.
+explicacion:
+  es: El tercero excluido da `P ∨ ¬P`, y en los dos casos sale `Q`. E∨ lo saca fuera.
+  en: Excluded middle gives `P ∨ ¬P`, and `Q` follows in both cases. E∨ takes it outside.

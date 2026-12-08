@@ -1,0 +1,23 @@
+tipo: contraejemplo
+dificultad: media
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- implicacion
+enunciado:
+  es: 'Antes de buscar una demostración, comprueba si el razonamiento es válido: da un contraejemplo o indica que
+    es válido.'
+  en: 'Before looking for a proof, check whether the argument is valid: give a counterexample or state that it is
+    valid.'
+premisas:
+- P → Q
+- ¬P
+conclusion: ¬Q
+pistas:
+- es: ¿Qué pasa si `Q` se da por otra razón?
+  en: What if `Q` holds for another reason?
+explicacion:
+  es: 'No es válido: con `P` falsa y `Q` verdadera, las premisas son verdaderas y la conclusión falsa. Por eso no
+    hay demostración posible.'
+  en: 'It is not valid: with `P` false and `Q` true, the premises are true and the conclusion false. That is why
+    no proof is possible.'

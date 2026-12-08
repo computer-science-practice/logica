@@ -1,0 +1,27 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-de-la-negacion
+- doble-negacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P
+conclusion: ¬¬P
+reglas:
+- basicas
+solucion: |
+  (1) P      P
+  (2) │ ¬P   H
+  (3) │ P    It 1
+  (4) ¬¬P    I¬ 2-3
+pistas:
+- es: '`¬¬P` es la negación de `¬P`: supón `¬P`.'
+  en: '`¬¬P` is the negation of `¬P`: assume `¬P`.'
+explicacion:
+  es: Suponiendo `¬P` e iterando `P`, la subdeducción contiene una contradicción. I¬ da `¬¬P`. Es el otro sentido
+    de la doble negación.
+  en: Assuming `¬P` and iterating `P`, the subproof contains a contradiction. I¬ gives `¬¬P`. It is the other direction
+    of double negation.

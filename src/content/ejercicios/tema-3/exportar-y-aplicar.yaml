@@ -1,0 +1,27 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- equivalencia-deductiva
+- eliminacion-de-la-implicacion
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las equivalencias.
+  en: Prove the argument. You may use the basic rules and the equivalences.
+premisas:
+- (P ∧ Q) → R
+- P
+conclusion: Q → R
+reglas:
+- basicas
+- equivalencias
+solucion: |
+  (1) (P ∧ Q) → R   P
+  (2) P             P
+  (3) P → (Q → R)   Exp 1
+  (4) Q → R         E→ 3, 2
+pistas:
+- es: La exportación separa las dos condiciones.
+  en: Exportation separates the two conditions.
+explicacion:
+  es: Exp convierte la premisa en `P → (Q → R)`, y con `P` sale `Q → R`.
+  en: Exp turns the premise into `P → (Q → R)`, and with `P` we get `Q → R`.

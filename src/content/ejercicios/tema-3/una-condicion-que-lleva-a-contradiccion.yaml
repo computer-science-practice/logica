@@ -1,0 +1,27 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-de-la-negacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → Q
+- P → ¬Q
+conclusion: ¬P
+reglas:
+- basicas
+solucion: |
+  (1) P → Q    P
+  (2) P → ¬Q   P
+  (3) │ P      H
+  (4) │ Q      E→ 1, 3
+  (5) │ ¬Q     E→ 2, 3
+  (6) ¬P       I¬ 3-5
+pistas:
+- es: 'Supón `P`: ¿qué sale de cada premisa?'
+  en: 'Assume `P`: what comes from each premise?'
+explicacion:
+  es: 'Con `P` salen `Q` y `¬Q`: contradicción. Por tanto, `¬P`.'
+  en: 'With `P` we get `Q` and `¬Q`: a contradiction. Therefore, `¬P`.'

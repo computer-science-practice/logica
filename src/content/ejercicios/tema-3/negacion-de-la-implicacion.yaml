@@ -1,0 +1,25 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- equivalencia-deductiva
+- eliminacion-de-la-conjuncion
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las equivalencias.
+  en: Prove the argument. You may use the basic rules and the equivalences.
+premisas:
+- ¬(P → Q)
+conclusion: P
+reglas:
+- basicas
+- equivalencias
+solucion: |
+  (1) ¬(P → Q)   P
+  (2) P ∧ ¬Q     NI 1
+  (3) P          E∧ 2
+pistas:
+- es: ¿Cuándo es falsa una implicación?
+  en: When is an implication false?
+explicacion:
+  es: Negar `P → Q` es decir `P ∧ ¬Q` (NI); E∧ saca `P`.
+  en: Negating `P → Q` is saying `P ∧ ¬Q` (NI); E∧ takes out `P`.

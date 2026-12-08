@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- contrarreciproco
+- equivalencia-deductiva
+enunciado:
+  es: ¿Qué enunciados son deductivamente equivalentes a `P → Q`? Marca todos los correctos.
+  en: Which statements are deductively equivalent to `P → Q`? Mark all the correct ones.
+opciones:
+- texto:
+    es: '`¬Q → ¬P`'
+    en: '`¬Q → ¬P`'
+  correcta: true
+  porque:
+    es: Es el contrarrecíproco.
+    en: It is the contrapositive.
+- texto:
+    es: '`¬P ∨ Q`'
+    en: '`¬P ∨ Q`'
+  correcta: true
+  porque:
+    es: Es la implicación como disyunción.
+    en: It is implication as disjunction.
+- texto:
+    es: '`Q → P`'
+    en: '`Q → P`'
+  porque:
+    es: 'Es la recíproca: dice otra cosa.'
+    en: 'It is the converse: it says something else.'
+- texto:
+    es: '`¬P → ¬Q`'
+    en: '`¬P → ¬Q`'
+  porque:
+    es: 'Es la contraria: tampoco equivale.'
+    en: 'It is the inverse: not equivalent either.'
+pistas:
+- es: Cuidado con confundir contrarrecíproco y recíproca.
+  en: Be careful not to mix up contrapositive and converse.
+explicacion:
+  es: '`¬Q → ¬P` (CR) y `¬P ∨ Q` (ID) equivalen a `P → Q`; la recíproca y la contraria no.'
+  en: '`¬Q → ¬P` (CR) and `¬P ∨ Q` (ID) are equivalent to `P → Q`; the converse and the inverse are not.'

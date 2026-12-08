@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- eliminacion-de-la-disyuncion
+- subdeduccion
+enunciado:
+  es: En una prueba por casos, ¿puede la segunda subdeducción usar una línea de la primera?
+  en: In a proof by cases, can the second subproof use a line from the first?
+opciones:
+- texto:
+    es: 'No: la primera ya está cerrada'
+    en: 'No: the first one is already closed'
+  correcta: true
+  porque:
+    es: 'Son independientes: cada una depende de su hipótesis.'
+    en: 'They are independent: each depends on its own hypothesis.'
+- texto:
+    es: Sí, porque está por encima
+    en: Yes, because it is above
+  porque:
+    es: Estar por encima no basta si está cerrada.
+    en: Being above is not enough if it is closed.
+- texto:
+    es: Sí, si se itera
+    en: Yes, if it is iterated
+  porque:
+    es: 'Tampoco iterando: estaría fuera de alcance.'
+    en: 'Not by iterating either: it is out of reach.'
+- texto:
+    es: Solo la última línea de la primera
+    en: Only the last line of the first
+  porque:
+    es: 'Ni esa: dependía de la otra hipótesis.'
+    en: 'Not even that one: it depended on the other hypothesis.'
+pistas:
+- es: ¿De qué hipótesis dependen las líneas de la primera?
+  en: Which hypothesis do the lines of the first depend on?
+explicacion:
+  es: 'No: las dos subdeducciones son independientes. La primera se cierra al abrir la segunda.'
+  en: 'No: the two subproofs are independent. The first closes when the second opens.'

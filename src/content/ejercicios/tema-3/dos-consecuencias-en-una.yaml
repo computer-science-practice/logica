@@ -1,0 +1,29 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-de-la-implicacion
+- introduccion-de-la-conjuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → Q
+- P → R
+conclusion: P → (Q ∧ R)
+reglas:
+- basicas
+solucion: |
+  (1) P → Q         P
+  (2) P → R         P
+  (3) │ P           H
+  (4) │ Q           E→ 1, 3
+  (5) │ R           E→ 2, 3
+  (6) │ Q ∧ R       I∧ 4, 5
+  (7) P → (Q ∧ R)   I→ 3-6
+pistas:
+- es: Supón `P` y usa las dos premisas.
+  en: Assume `P` and use both premises.
+explicacion:
+  es: Con la hipótesis `P` salen `Q` y `R`; I∧ los junta y I→ cierra.
+  en: From the hypothesis `P` we get `Q` and `R`; I∧ joins them and I→ closes.

@@ -1,0 +1,23 @@
+tipo: contraejemplo
+dificultad: media
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- silogismo-hipotetico
+enunciado:
+  es: 'Antes de buscar una demostración, comprueba si el razonamiento es válido: da un contraejemplo o indica que
+    es válido.'
+  en: 'Before looking for a proof, check whether the argument is valid: give a counterexample or state that it is
+    valid.'
+premisas:
+- P → Q
+- Q → R
+conclusion: R → P
+pistas:
+- es: Prueba con `R` verdadera y `P` falsa.
+  en: Try `R` true and `P` false.
+explicacion:
+  es: 'No es válido: con `P` falsa, `Q` y `R` verdaderas, las premisas son verdaderas y `R → P` es falsa. La cadena
+    solo va en un sentido.'
+  en: 'It is not valid: with `P` false, `Q` and `R` true, the premises are true and `R → P` is false. The chain
+    only goes one way.'

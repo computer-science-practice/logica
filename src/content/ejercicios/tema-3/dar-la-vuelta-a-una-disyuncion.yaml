@@ -1,0 +1,29 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- eliminacion-de-la-disyuncion
+- introduccion-de-la-disyuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P ∨ Q
+conclusion: Q ∨ P
+reglas:
+- basicas
+solucion: |
+  (1) P ∨ Q     P
+  (2) │ P       H
+  (3) │ Q ∨ P   I∨ 2
+  (4) │ Q       H
+  (5) │ Q ∨ P   I∨ 4
+  (6) Q ∨ P     E∨ 1, 2-3, 4-5
+pistas:
+- es: Con una disyunción en las premisas, prueba por casos.
+  en: With a disjunction in the premises, use proof by cases.
+- es: En cada caso, I∨ construye `Q ∨ P`.
+  en: In each case, I∨ builds `Q ∨ P`.
+explicacion:
+  es: 'Por casos: con `P` y con `Q` se llega a `Q ∨ P` usando I∨, y E∨ cierra las dos subdeducciones.'
+  en: 'By cases: with `P` and with `Q` we reach `Q ∨ P` using I∨, and E∨ closes both subproofs.'

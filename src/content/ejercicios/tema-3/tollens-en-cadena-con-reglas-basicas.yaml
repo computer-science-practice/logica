@@ -1,0 +1,33 @@
+tipo: deduccion
+dificultad: media
+conceptos:
+- demostracion
+- introduccion-de-la-negacion
+- modus-tollens
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → Q
+- Q → R
+- ¬R
+conclusion: ¬P
+reglas:
+- basicas
+solucion: |
+  (1) P → Q   P
+  (2) Q → R   P
+  (3) ¬R      P
+  (4) │ P     H
+  (5) │ Q     E→ 1, 4
+  (6) │ R     E→ 2, 5
+  (7) │ ¬R    It 3
+  (8) ¬P      I¬ 4-7
+pistas:
+- es: Supón `P` y avanza por la cadena.
+  en: Assume `P` and move along the chain.
+- es: Llegarás a algo que choca con `¬R`.
+  en: You will reach something that clashes with `¬R`.
+explicacion:
+  es: Suponiendo `P` se llega a `R`, que contradice `¬R`. Por I¬, `¬P`.
+  en: Assuming `P` we reach `R`, which contradicts `¬R`. By I¬, `¬P`.

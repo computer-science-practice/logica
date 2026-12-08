@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- doble-negacion
+enunciado:
+  es: ¿Con qué abreviatura se escribe la equivalencia que permite poner o quitar dos negaciones seguidas en cualquier
+    parte de un enunciado?
+  en: Which abbreviation is used for the equivalence that lets you add or remove two negations in a row anywhere
+    in a statement?
+respuestas:
+  es:
+  - DN
+  en:
+  - DN
+pistas:
+- es: Son las iniciales de su nombre.
+  en: They are the initials of its Spanish name.
+explicacion:
+  es: 'DN, de doble negación: `A ⊣⊢ ¬¬A`.'
+  en: 'DN, for double negation (in Spanish, doble negación): `A ⊣⊢ ¬¬A`.'
