@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: ¿Cuál de estas fórmulas dice más (es más fuerte)?
+  en: Which of these formulas says more (is stronger)?
+opciones:
+- texto:
+    es: '`∃y ∀x C(x, y)`'
+    en: '`∃y ∀x C(x, y)`'
+  correcta: true
+  porque:
+    es: La misma persona es conocida por todos.
+    en: The same person is known by everybody.
+- texto:
+    es: '`∀x ∃y C(x, y)`'
+    en: '`∀x ∃y C(x, y)`'
+  porque:
+    es: Cada uno conoce a alguien, quizá distinto.
+    en: Each one knows somebody, maybe different.
+- texto:
+    es: Las dos dicen lo mismo.
+    en: Both say the same.
+  porque:
+    es: El orden de los cuantificadores importa.
+    en: The order of the quantifiers matters.
+- texto:
+    es: No se pueden comparar.
+    en: They cannot be compared.
+  porque:
+    es: La primera implica la segunda.
+    en: The first implies the second.
+pistas:
+- es: Si hay alguien a quien todos conocen, ¿conoce cada uno a alguien?
+  en: If there is somebody everyone knows, does each one know somebody?
+explicacion:
+  es: '`∃y ∀x C(x, y)` implica `∀x ∃y C(x, y)`, pero no al revés.'
+  en: '`∃y ∀x C(x, y)` implies `∀x ∃y C(x, y)`, but not the other way round.'

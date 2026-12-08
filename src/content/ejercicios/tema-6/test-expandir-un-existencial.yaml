@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: Con el dominio `{a, b}`, ¿qué dice `∃x (P(x) ∧ Q(x))`?
+  en: With the domain `{a, b}`, what does `∃x (P(x) ∧ Q(x))` say?
+opciones:
+- texto:
+    es: '`(P(a) ∧ Q(a)) ∨ (P(b) ∧ Q(b))`'
+    en: '`(P(a) ∧ Q(a)) ∨ (P(b) ∧ Q(b))`'
+  correcta: true
+  porque:
+    es: Una disyunción con un término por objeto.
+    en: A disjunction with one term per object.
+- texto:
+    es: '`(P(a) ∨ P(b)) ∧ (Q(a) ∨ Q(b))`'
+    en: '`(P(a) ∨ P(b)) ∧ (Q(a) ∨ Q(b))`'
+  porque:
+    es: Permitiría que `P` y `Q` las cumplieran objetos distintos.
+    en: It would allow `P` and `Q` to be met by different objects.
+- texto:
+    es: '`(P(a) ∧ Q(a)) ∧ (P(b) ∧ Q(b))`'
+    en: '`(P(a) ∧ Q(a)) ∧ (P(b) ∧ Q(b))`'
+  porque:
+    es: Eso es el universal.
+    en: That is the universal.
+- texto:
+    es: '`P(a) ∧ Q(b)`'
+    en: '`P(a) ∧ Q(b)`'
+  porque:
+    es: Mezcla objetos.
+    en: It mixes objects.
+pistas:
+- es: El existencial es una «o», y cada término usa un solo objeto.
+  en: The existential is an «or», and each term uses a single object.
+explicacion:
+  es: Se sustituye `x` por cada objeto y se unen con `∨`.
+  en: '`x` is replaced by each object and joined with `∨`.'

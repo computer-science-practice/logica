@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: 'Con `A(x, y)`: «x admira a y», ¿qué dice `∃y ∀x A(x, y)`?'
+  en: 'With `A(x, y)`: «x admires y», what does `∃y ∀x A(x, y)` say?'
+opciones:
+- texto:
+    es: Hay alguien a quien todos admiran.
+    en: There is somebody whom everybody admires.
+  correcta: true
+  porque:
+    es: Hay un `y` que admiran todos los `x`.
+    en: There is a `y` admired by every `x`.
+- texto:
+    es: Todo el mundo admira a alguien.
+    en: Everybody admires somebody.
+  porque:
+    es: Eso es `∀x ∃y A(x, y)`.
+    en: That is `∀x ∃y A(x, y)`.
+- texto:
+    es: Alguien se admira a sí mismo.
+    en: Somebody admires themselves.
+  porque:
+    es: Eso es `∃x A(x, x)`.
+    en: That is `∃x A(x, x)`.
+- texto:
+    es: Nadie admira a nadie.
+    en: Nobody admires anybody.
+  porque:
+    es: No hay negaciones.
+    en: There are no negations.
+pistas:
+- es: Primero se elige `y`.
+  en: '`y` is chosen first.'
+explicacion:
+  es: 'El `∃y` va delante: el mismo `y` para todos los `x`.'
+  en: 'The `∃y` comes first: the same `y` for every `x`.'

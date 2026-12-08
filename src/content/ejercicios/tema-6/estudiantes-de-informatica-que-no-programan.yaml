@@ -1,0 +1,47 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-existencial
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: T(x)
+  significado:
+    es: x trabaja
+    en: x works
+- atomo: P(x)
+  significado:
+    es: x programa
+    en: x programs
+- atomo: S(x)
+  significado:
+    es: x suspende
+    en: x fails
+- atomo: A(x)
+  significado:
+    es: x aprueba
+    en: x passes
+- atomo: I(x)
+  significado:
+    es: x estudia informática
+    en: x studies computer science
+frases:
+- texto:
+    es: Hay estudiantes de informática que no programan.
+    en: There are computer science students who do not program.
+  solucion: ∃x (E(x) ∧ I(x) ∧ ¬P(x))
+pistas:
+- es: Primero, ¿de quién se habla? Esa es la selección.
+  en: First, who is being talked about? That is the selection.
+- es: La selección puede tener varias condiciones, unidas con `∧`.
+  en: The selection can have several conditions, joined with `∧`.
+explicacion:
+  es: Se formaliza como `∃x (E(x) ∧ I(x) ∧ ¬P(x))`.
+  en: It is formalised as `∃x (E(x) ∧ I(x) ∧ ¬P(x))`.

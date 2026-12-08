@@ -1,0 +1,48 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: P(x)
+  significado:
+    es: x es un programa
+    en: x is a program
+- atomo: F(x)
+  significado:
+    es: x es una función
+    en: x is a function
+- atomo: E(x)
+  significado:
+    es: x tiene errores
+    en: x has bugs
+- atomo: C(x)
+  significado:
+    es: x compila
+    en: x compiles
+- atomo: U(x, y)
+  significado:
+    es: x usa y
+    en: x uses y
+- atomo: a
+  significado:
+    es: el compilador
+    en: the compiler
+frases:
+- texto:
+    es: Ningún programa con errores compila.
+    en: No program with bugs compiles.
+  solucion: ∀x ((P(x) ∧ E(x)) → ¬C(x))
+pistas:
+- es: Primero, ¿de quién se habla? Esa es la selección.
+  en: First, who is being talked about? That is the selection.
+- es: La selección puede tener varias condiciones, unidas con `∧`.
+  en: The selection can have several conditions, joined with `∧`.
+explicacion:
+  es: Se formaliza como `∀x ((P(x) ∧ E(x)) → ¬C(x))`.
+  en: It is formalised as `∀x ((P(x) ∧ E(x)) → ¬C(x))`.

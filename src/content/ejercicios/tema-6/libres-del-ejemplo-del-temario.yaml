@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- variable-libre
+enunciado:
+  es: ¿Cuántas apariciones libres de variables hay en `∀x (P(x) → ∃y R(x, y)) ∧ Q(y)`? Responde con un número.
+  en: How many free occurrences of variables are there in `∀x (P(x) → ∃y R(x, y)) ∧ Q(y)`? Answer with a number.
+respuestas:
+  es:
+  - '1'
+  - uno
+  en:
+  - '1'
+  - one
+pistas:
+- es: Mira el ámbito de cada cuantificador.
+  en: Check the scope of each quantifier.
+explicacion:
+  es: 'Una: la `y` de `Q(y)`.'
+  en: 'One: the `y` in `Q(y)`.'

@@ -1,0 +1,58 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- razonamiento
+enunciado:
+  es: Formaliza el razonamiento con el diccionario.
+  en: Formalise the argument with the dictionary.
+predicados: true
+diccionario:
+- atomo: P(x)
+  significado:
+    es: x es un programa
+    en: x is a program
+- atomo: F(x)
+  significado:
+    es: x es una función
+    en: x is a function
+- atomo: E(x)
+  significado:
+    es: x tiene errores
+    en: x has bugs
+- atomo: C(x)
+  significado:
+    es: x compila
+    en: x compiles
+- atomo: U(x, y)
+  significado:
+    es: x usa y
+    en: x uses y
+- atomo: a
+  significado:
+    es: el compilador
+    en: the compiler
+frases:
+- texto:
+    es: Todos los programas que usan el compilador compilan.
+    en: Every program that uses the compiler compiles.
+  rol: premisa
+  solucion: ∀x ((P(x) ∧ U(x, a)) → C(x))
+- texto:
+    es: Algún programa usa el compilador.
+    en: Some program uses the compiler.
+  rol: premisa
+  solucion: ∃x (P(x) ∧ U(x, a))
+- texto:
+    es: Por tanto, algún programa compila.
+    en: Therefore, some program compiles.
+  rol: conclusion
+  solucion: ∃x (P(x) ∧ C(x))
+pistas:
+- es: Cada frase es una fórmula cerrada por separado.
+  en: Each sentence is a separate closed formula.
+explicacion:
+  es: '«Todos los programas que usan el compilador compilan.»: `∀x ((P(x) ∧ U(x, a)) → C(x))`. «Algún programa usa
+    el compilador.»: `∃x (P(x) ∧ U(x, a))`. «Por tanto, algún programa compila.»: `∃x (P(x) ∧ C(x))`.'
+  en: '«Every program that uses the compiler compiles.»: `∀x ((P(x) ∧ U(x, a)) → C(x))`. «Some program uses the
+    compiler.»: `∃x (P(x) ∧ U(x, a))`. «Therefore, some program compiles.»: `∃x (P(x) ∧ C(x))`.'

@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: Con un dominio de 4 objetos, ¿cuántos términos tiene la conjunción que equivale a `∀x P(x)`? Responde con
+    un número.
+  en: With a 4-object domain, how many terms does the conjunction equivalent to `∀x P(x)` have? Answer with a number.
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: Un término por objeto.
+  en: One term per object.
+explicacion:
+  es: 'Cuatro: `P(1) ∧ P(2) ∧ P(3) ∧ P(4)`.'
+  en: 'Four: `P(1) ∧ P(2) ∧ P(3) ∧ P(4)`.'

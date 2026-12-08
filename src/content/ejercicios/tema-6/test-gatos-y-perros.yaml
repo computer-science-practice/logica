@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- disyuncion
+enunciado:
+  es: ¿Cuál formaliza «Los gatos y los perros duermen mucho»?
+  en: Which one formalises «Cats and dogs sleep a lot»?
+opciones:
+- texto:
+    es: '`∀x ((G(x) ∨ P(x)) → D(x))`'
+    en: '`∀x ((G(x) ∨ P(x)) → D(x))`'
+  correcta: true
+  porque:
+    es: Cualquier animal que sea gato o perro.
+    en: Any animal that is a cat or a dog.
+- texto:
+    es: '`∀x ((G(x) ∧ P(x)) → D(x))`'
+    en: '`∀x ((G(x) ∧ P(x)) → D(x))`'
+  porque:
+    es: Habla de animales que son gato y perro a la vez.
+    en: It talks about animals that are both cat and dog.
+- texto:
+    es: '`∀x (G(x) → (P(x) ∧ D(x)))`'
+    en: '`∀x (G(x) → (P(x) ∧ D(x)))`'
+  porque:
+    es: Dice que los gatos son perros.
+    en: It says cats are dogs.
+- texto:
+    es: '`∃x ((G(x) ∨ P(x)) ∧ D(x))`'
+    en: '`∃x ((G(x) ∨ P(x)) ∧ D(x))`'
+  porque:
+    es: Solo dice que alguno duerme mucho.
+    en: It only says some sleeps a lot.
+pistas:
+- es: ¿Hay algún animal que sea gato y perro a la vez?
+  en: Is there any animal that is both a cat and a dog?
+explicacion:
+  es: 'La «y» de la frase se convierte en `∨` en la selección: vale para los gatos y para los perros.'
+  en: 'The «and» of the sentence becomes `∨` in the selection: it holds for cats and for dogs.'

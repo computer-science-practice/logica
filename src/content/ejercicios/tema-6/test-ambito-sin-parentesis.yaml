@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- ambito
+enunciado:
+  es: En `∃x P(x) ∧ Q(x)`, ¿cuál es el ámbito de `∃x`?
+  en: In `∃x P(x) ∧ Q(x)`, what is the scope of `∃x`?
+opciones:
+- texto:
+    es: '`P(x)`'
+    en: '`P(x)`'
+  correcta: true
+  porque:
+    es: Sin paréntesis, solo lo que va justo detrás.
+    en: Without brackets, only what comes right after.
+- texto:
+    es: '`P(x) ∧ Q(x)`'
+    en: '`P(x) ∧ Q(x)`'
+  porque:
+    es: Haría falta `∃x (P(x) ∧ Q(x))`.
+    en: It would need `∃x (P(x) ∧ Q(x))`.
+- texto:
+    es: '`Q(x)`'
+    en: '`Q(x)`'
+  porque:
+    es: '`Q(x)` está después de la `∧`.'
+    en: '`Q(x)` comes after the `∧`.'
+- texto:
+    es: Ninguno.
+    en: None.
+  porque:
+    es: Siempre tiene ámbito.
+    en: It always has a scope.
+pistas:
+- es: Los cuantificadores son como la negación.
+  en: Quantifiers are like negation.
+explicacion:
+  es: Se lee `(∃x P(x)) ∧ Q(x)`, y la `x` de `Q(x)` queda libre.
+  en: It reads `(∃x P(x)) ∧ Q(x)`, and the `x` in `Q(x)` is left free.

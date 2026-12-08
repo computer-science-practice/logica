@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- predicado
+enunciado:
+  es: ¿Cuántos predicados distintos hay en `∀x ((E(x) ∧ I(x)) → P(x))`? Responde con un número.
+  en: How many different predicates are there in `∀x ((E(x) ∧ I(x)) → P(x))`? Answer with a number.
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: Cuenta las letras mayúsculas distintas.
+  en: Count the different capital letters.
+explicacion:
+  es: 'Tres: `E`, `I` y `P`.'
+  en: 'Three: `E`, `I` and `P`.'

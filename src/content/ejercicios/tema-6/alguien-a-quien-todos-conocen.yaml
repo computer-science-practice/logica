@@ -1,0 +1,46 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conoce a y
+    en: x knows y
+- atomo: A(x, y)
+  significado:
+    es: x admira a y
+    en: x admires y
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: P(x)
+  significado:
+    es: x es profesor
+    en: x is a teacher
+- atomo: a
+  significado:
+    es: Laura
+    en: Laura
+- atomo: b
+  significado:
+    es: Pablo
+    en: Pablo
+frases:
+- texto:
+    es: Hay alguien a quien todo el mundo conoce.
+    en: There is somebody whom everybody knows.
+  solucion: ∃y ∀x C(x, y)
+pistas:
+- es: Primero se elige a esa persona; después se dice que todos la conocen.
+  en: First that person is chosen; then it is said that everybody knows them.
+explicacion:
+  es: 'Se formaliza como `∃y ∀x C(x, y)`. Es más fuerte que `∀x ∃y C(x, y)`: la misma persona para todos.'
+  en: 'It is formalised as `∃y ∀x C(x, y)`. It is stronger than `∀x ∃y C(x, y)`: the same person for everybody.'

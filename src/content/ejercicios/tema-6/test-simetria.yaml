@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificador-universal
+enunciado:
+  es: 'Con `A(x, y)`: «x admira a y», ¿qué dice `∀x ∀y (A(x, y) → A(y, x))`?'
+  en: 'With `A(x, y)`: «x admires y», what does `∀x ∀y (A(x, y) → A(y, x))` say?'
+opciones:
+- texto:
+    es: La admiración siempre es mutua.
+    en: Admiration is always mutual.
+  correcta: true
+  porque:
+    es: Si `x` admira a `y`, `y` admira a `x`.
+    en: If `x` admires `y`, `y` admires `x`.
+- texto:
+    es: Todo el mundo se admira.
+    en: Everybody admires everybody.
+  porque:
+    es: Eso es `∀x ∀y A(x, y)`.
+    en: That is `∀x ∀y A(x, y)`.
+- texto:
+    es: Nadie admira a nadie.
+    en: Nobody admires anybody.
+  porque:
+    es: No hay negaciones.
+    en: There are no negations.
+- texto:
+    es: Cada uno se admira a sí mismo.
+    en: Everyone admires themselves.
+  porque:
+    es: Eso es `∀x A(x, x)`.
+    en: That is `∀x A(x, x)`.
+pistas:
+- es: Lee la implicación con dos personas cualesquiera.
+  en: Read the implication with any two people.
+explicacion:
+  es: Es la propiedad simétrica de la relación.
+  en: It is the symmetric property of the relation.

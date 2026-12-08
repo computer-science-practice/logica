@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+enunciado:
+  es: ¿Cuál formaliza «Algún profesor es estudiante»?
+  en: Which one formalises «Some teacher is a student»?
+opciones:
+- texto:
+    es: '`∃x (P(x) ∧ E(x))`'
+    en: '`∃x (P(x) ∧ E(x))`'
+  correcta: true
+  porque:
+    es: Alguien que es las dos cosas.
+    en: Somebody who is both.
+- texto:
+    es: '`∃x P(x) ∧ ∃x E(x)`'
+    en: '`∃x P(x) ∧ ∃x E(x)`'
+  porque:
+    es: Podrían ser personas distintas.
+    en: They could be different people.
+- texto:
+    es: '`∀x (P(x) → E(x))`'
+    en: '`∀x (P(x) → E(x))`'
+  porque:
+    es: Dice que todos los profesores son estudiantes.
+    en: It says all teachers are students.
+- texto:
+    es: '`∃x (P(x) → E(x))`'
+    en: '`∃x (P(x) → E(x))`'
+  porque:
+    es: '`∃` con `→`.'
+    en: '`∃` with `→`.'
+pistas:
+- es: Patrón existencial.
+  en: Existential pattern.
+explicacion:
+  es: '`∃x (P(x) ∧ E(x))`.'
+  en: '`∃x (P(x) ∧ E(x))`.'

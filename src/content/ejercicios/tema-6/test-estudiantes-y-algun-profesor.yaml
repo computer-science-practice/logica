@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: ¿Cuál formaliza «Todos los estudiantes conocen a algún profesor»?
+  en: Which one formalises «Every student knows some teacher»?
+opciones:
+- texto:
+    es: '`∀x (E(x) → ∃y (P(y) ∧ C(x, y)))`'
+    en: '`∀x (E(x) → ∃y (P(y) ∧ C(x, y)))`'
+  correcta: true
+  porque:
+    es: Para cada estudiante, un profesor al que conoce.
+    en: For each student, a teacher they know.
+- texto:
+    es: '`∃y (P(y) ∧ ∀x (E(x) → C(x, y)))`'
+    en: '`∃y (P(y) ∧ ∀x (E(x) → C(x, y)))`'
+  porque:
+    es: Dice que hay un mismo profesor al que conocen todos.
+    en: It says there is one teacher everybody knows.
+- texto:
+    es: '`∀x ∃y ((E(x) ∧ P(y)) → C(x, y))`'
+    en: '`∀x ∃y ((E(x) ∧ P(y)) → C(x, y))`'
+  porque:
+    es: Basta con elegir como `y` algo que no sea profesor para que sea verdadera.
+    en: Choosing as `y` something that is not a teacher makes it true.
+- texto:
+    es: '`∀x (E(x) → ∃y (P(y) → C(x, y)))`'
+    en: '`∀x (E(x) → ∃y (P(y) → C(x, y)))`'
+  porque:
+    es: '`∃` con `→`.'
+    en: '`∃` with `→`.'
+pistas:
+- es: Dentro del patrón universal hay un patrón existencial.
+  en: Inside the universal pattern there is an existential pattern.
+explicacion:
+  es: 'Las propiedades de cada estudiante son «conoce a algún profesor»: `∃y (P(y) ∧ C(x, y))`.'
+  en: 'The property of each student is «knows some teacher»: `∃y (P(y) ∧ C(x, y))`.'

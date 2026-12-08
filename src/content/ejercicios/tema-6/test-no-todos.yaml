@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- negacion
+enunciado:
+  es: ¿Cuál formaliza «No todos los estudiantes aprueban»?
+  en: Which one formalises «Not all students pass»?
+opciones:
+- texto:
+    es: '`∃x (E(x) ∧ ¬A(x))`'
+    en: '`∃x (E(x) ∧ ¬A(x))`'
+  correcta: true
+  porque:
+    es: «Hay un estudiante que no aprueba».
+    en: «There is a student who does not pass».
+- texto:
+    es: '`∀x (E(x) → ¬A(x))`'
+    en: '`∀x (E(x) → ¬A(x))`'
+  porque:
+    es: Dice que ninguno aprueba.
+    en: It says none passes.
+- texto:
+    es: '`¬∃x (E(x) ∧ A(x))`'
+    en: '`¬∃x (E(x) ∧ A(x))`'
+  porque:
+    es: También dice que ninguno aprueba.
+    en: It also says none passes.
+- texto:
+    es: '`∃x (E(x) → ¬A(x))`'
+    en: '`∃x (E(x) → ¬A(x))`'
+  porque:
+    es: Es verdadera en cuanto hay algo que no es estudiante.
+    en: It is true as soon as there is something that is not a student.
+pistas:
+- es: «No todos» deja abierta la posibilidad de que algunos sí.
+  en: «Not all» leaves open that some do.
+explicacion:
+  es: Equivale a `¬∀x (E(x) → A(x))`.
+  en: It is equivalent to `¬∀x (E(x) → A(x))`.

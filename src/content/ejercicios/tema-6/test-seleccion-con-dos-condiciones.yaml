@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+enunciado:
+  es: En «Los gatos negros maúllan», ¿cuál es la selección?
+  en: In «Black cats meow», what is the selection?
+opciones:
+- texto:
+    es: '`G(x) ∧ N(x)`'
+    en: '`G(x) ∧ N(x)`'
+  correcta: true
+  porque:
+    es: Gatos que además son negros.
+    en: Cats that are also black.
+- texto:
+    es: '`G(x)`'
+    en: '`G(x)`'
+  porque:
+    es: Falta «negros».
+    en: «Black» is missing.
+- texto:
+    es: '`G(x) ∨ N(x)`'
+    en: '`G(x) ∨ N(x)`'
+  porque:
+    es: Incluiría cualquier cosa negra.
+    en: It would include anything black.
+- texto:
+    es: '`M(x)`'
+    en: '`M(x)`'
+  porque:
+    es: Eso es lo que se dice de ellos.
+    en: That is what is said about them.
+pistas:
+- es: ¿De quién se habla?
+  en: Who is being talked about?
+explicacion:
+  es: '`∀x ((G(x) ∧ N(x)) → M(x))`.'
+  en: '`∀x ((G(x) ∧ N(x)) → M(x))`.'

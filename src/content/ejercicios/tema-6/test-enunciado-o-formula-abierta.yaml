@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- formula-cerrada
+- constante
+enunciado:
+  es: ¿Cuál de estas es verdadera o falsa sin saber nada más que la interpretación?
+  en: Which of these is true or false knowing only the interpretation?
+opciones:
+- texto:
+    es: '`P(a)`'
+    en: '`P(a)`'
+  correcta: true
+  porque:
+    es: 'Es cerrada: `a` nombra un objeto.'
+    en: 'It is closed: `a` names an object.'
+- texto:
+    es: '`P(x)`'
+    en: '`P(x)`'
+  porque:
+    es: '`x` es libre.'
+    en: '`x` is free.'
+- texto:
+    es: '`P(x) ∧ P(a)`'
+    en: '`P(x) ∧ P(a)`'
+  porque:
+    es: '`x` es libre.'
+    en: '`x` is free.'
+- texto:
+    es: '`∃y Q(x, y)`'
+    en: '`∃y Q(x, y)`'
+  porque:
+    es: '`x` es libre.'
+    en: '`x` is free.'
+pistas:
+- es: Busca la que no tiene variables libres.
+  en: Look for the one with no free variables.
+explicacion:
+  es: Solo las fórmulas cerradas son V o F en una interpretación.
+  en: Only closed formulas are T or F in an interpretation.

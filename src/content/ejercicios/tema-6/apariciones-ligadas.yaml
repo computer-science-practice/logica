@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- variable-ligada
+enunciado:
+  es: Sin contar la del cuantificador, ¿cuántas apariciones ligadas de `x` hay en `∀x (P(x) → Q(x)) ∧ R(x)`? Responde
+    con un número.
+  en: Not counting the one in the quantifier, how many bound occurrences of `x` are there in `∀x (P(x) → Q(x)) ∧
+    R(x)`? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Las del paréntesis.
+  en: Those in the bracket.
+explicacion:
+  es: 'Dos: las de `P(x)` y `Q(x)`.'
+  en: 'Two: those in `P(x)` and `Q(x)`.'

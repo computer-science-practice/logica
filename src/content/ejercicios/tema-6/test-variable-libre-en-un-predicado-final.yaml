@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- variable-libre
+enunciado:
+  es: ¿Qué apariciones son libres en `∀x (P(x) → ∃y R(x, y)) ∧ Q(y)`?
+  en: Which occurrences are free in `∀x (P(x) → ∃y R(x, y)) ∧ Q(y)`?
+opciones:
+- texto:
+    es: La `y` de `Q(y)`.
+    en: The `y` in `Q(y)`.
+  correcta: true
+  porque:
+    es: Está fuera del ámbito de `∃y`.
+    en: It is outside the scope of `∃y`.
+- texto:
+    es: La `y` de `R(x, y)`.
+    en: The `y` in `R(x, y)`.
+  porque:
+    es: Está ligada por `∃y`.
+    en: It is bound by `∃y`.
+- texto:
+    es: La `x` de `R(x, y)`.
+    en: The `x` in `R(x, y)`.
+  porque:
+    es: Está ligada por `∀x`.
+    en: It is bound by `∀x`.
+- texto:
+    es: Ninguna.
+    en: None.
+  porque:
+    es: La de `Q(y)` no está cuantificada.
+    en: The one in `Q(y)` is not quantified.
+pistas:
+- es: Mira hasta dónde llega cada cuantificador.
+  en: Check how far each quantifier reaches.
+explicacion:
+  es: La `y` de `Q(y)` es libre, así que la fórmula no es cerrada.
+  en: The `y` in `Q(y)` is free, so the formula is not closed.

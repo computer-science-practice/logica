@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificador-universal
+enunciado:
+  es: ¿Son equivalentes `∀x (P(x) ∨ Q(x))` y `∀x P(x) ∨ ∀x Q(x)`?
+  en: Are `∀x (P(x) ∨ Q(x))` and `∀x P(x) ∨ ∀x Q(x)` equivalent?
+opciones:
+- texto:
+    es: 'No: la segunda dice más.'
+    en: 'No: the second says more.'
+  correcta: true
+  porque:
+    es: Con `P(1)` V, `Q(1)` F, `P(2)` F y `Q(2)` V, la primera es V y la segunda F.
+    en: With `P(1)` T, `Q(1)` F, `P(2)` F and `Q(2)` T, the first is T and the second F.
+- texto:
+    es: Sí, siempre.
+    en: Yes, always.
+  porque:
+    es: Cada objeto puede cumplir una propiedad distinta.
+    en: Each object can satisfy a different property.
+- texto:
+    es: 'No: la primera dice más.'
+    en: 'No: the first says more.'
+  porque:
+    es: Es al revés.
+    en: The other way round.
+- texto:
+    es: Solo si el dominio es infinito.
+    en: Only if the domain is infinite.
+  porque:
+    es: Ya fallan con dos objetos.
+    en: They already fail with two objects.
+pistas:
+- es: Prueba con dos objetos, cada uno con una propiedad.
+  en: Try two objects, each with one property.
+explicacion:
+  es: '`∀` no se reparte sobre `∨`: «todos son P o Q» no es «todos son P, o todos son Q».'
+  en: '`∀` does not distribute over `∨`: «everyone is P or Q» is not «everyone is P, or everyone is Q».'

@@ -1,0 +1,49 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: T(x)
+  significado:
+    es: x trabaja
+    en: x works
+- atomo: P(x)
+  significado:
+    es: x programa
+    en: x programs
+- atomo: S(x)
+  significado:
+    es: x suspende
+    en: x fails
+- atomo: A(x)
+  significado:
+    es: x aprueba
+    en: x passes
+- atomo: I(x)
+  significado:
+    es: x estudia informática
+    en: x studies computer science
+frases:
+- texto:
+    es: Solo los estudiantes programan.
+    en: Only students program.
+  solucion: ∀x (P(x) → E(x))
+pistas:
+- es: Ser estudiante es una condición necesaria para programar.
+  en: Being a student is a necessary condition for programming.
+- es: Quien programa, es estudiante.
+  en: Whoever programs is a student.
+explicacion:
+  es: 'Se formaliza como `∀x (P(x) → E(x))`. No dice que todos los estudiantes programen: eso sería `∀x (E(x) →
+    P(x))`.'
+  en: 'It is formalised as `∀x (P(x) → E(x))`. It does not say that all students program: that would be `∀x (E(x)
+    → P(x))`.'

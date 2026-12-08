@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: Con el dominio `{1, 2}`, ¿qué dice `∀x ∃y A(x, y)`?
+  en: With the domain `{1, 2}`, what does `∀x ∃y A(x, y)` say?
+opciones:
+- texto:
+    es: '`(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))`'
+    en: '`(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))`'
+  correcta: true
+  porque:
+    es: 'De fuera adentro: `∀` da `∧`, y cada `∃` da `∨`.'
+    en: 'From the outside in: `∀` gives `∧`, and each `∃` gives `∨`.'
+- texto:
+    es: '`(A(1, 1) ∧ A(1, 2)) ∨ (A(2, 1) ∧ A(2, 2))`'
+    en: '`(A(1, 1) ∧ A(1, 2)) ∨ (A(2, 1) ∧ A(2, 2))`'
+  porque:
+    es: Eso es `∃x ∀y A(x, y)`.
+    en: That is `∃x ∀y A(x, y)`.
+- texto:
+    es: '`(A(1, 1) ∧ A(2, 1)) ∨ (A(1, 2) ∧ A(2, 2))`'
+    en: '`(A(1, 1) ∧ A(2, 1)) ∨ (A(1, 2) ∧ A(2, 2))`'
+  porque:
+    es: Eso es `∃y ∀x A(x, y)`.
+    en: That is `∃y ∀x A(x, y)`.
+- texto:
+    es: '`A(1, 1) ∧ A(2, 2)`'
+    en: '`A(1, 1) ∧ A(2, 2)`'
+  porque:
+    es: Solo se miran dos casos.
+    en: Only two cases are looked at.
+pistas:
+- es: Expande primero `∀x`.
+  en: Expand `∀x` first.
+explicacion:
+  es: '`∃y A(1, y) ∧ ∃y A(2, y)`, y cada `∃y` da una disyunción.'
+  en: '`∃y A(1, y) ∧ ∃y A(2, y)`, and each `∃y` gives a disjunction.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+enunciado:
+  es: ¿Cuándo es verdadera `∃x (E(x) → T(x))`?
+  en: When is `∃x (E(x) → T(x))` true?
+opciones:
+- texto:
+    es: En cuanto hay algo que no es estudiante (o un estudiante que trabaja).
+    en: As soon as there is something that is not a student (or a student who works).
+  correcta: true
+  porque:
+    es: Con el antecedente falso, la implicación es verdadera.
+    en: With a false antecedent, the implication is true.
+- texto:
+    es: Solo si algún estudiante trabaja.
+    en: Only if some student works.
+  porque:
+    es: Basta con algo que no sea estudiante.
+    en: Something that is not a student is enough.
+- texto:
+    es: Solo si todos los estudiantes trabajan.
+    en: Only if all students work.
+  porque:
+    es: Es un existencial.
+    en: It is an existential.
+- texto:
+    es: Nunca.
+    en: Never.
+  porque:
+    es: Es verdadera muy a menudo.
+    en: It is very often true.
+pistas:
+- es: ¿Qué vale `F → F`?
+  en: What is `F → F`?
+explicacion:
+  es: 'Por eso `∃` no va con `→`: la fórmula casi no dice nada sobre los estudiantes.'
+  en: 'That is why `∃` does not go with `→`: the formula says almost nothing about students.'

@@ -1,0 +1,46 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-existencial
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conoce a y
+    en: x knows y
+- atomo: A(x, y)
+  significado:
+    es: x admira a y
+    en: x admires y
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: P(x)
+  significado:
+    es: x es profesor
+    en: x is a teacher
+- atomo: a
+  significado:
+    es: Laura
+    en: Laura
+- atomo: b
+  significado:
+    es: Pablo
+    en: Pablo
+frases:
+- texto:
+    es: Laura no conoce a nadie.
+    en: Laura knows nobody.
+  solucion: ¬∃x C(a, x)
+pistas:
+- es: «No hay nadie a quien Laura conozca».
+  en: «There is nobody whom Laura knows».
+explicacion:
+  es: Se formaliza como `¬∃x C(a, x)`. También vale `∀x ¬C(a, x)`.
+  en: It is formalised as `¬∃x C(a, x)`. `∀x ¬C(a, x)` is also correct.

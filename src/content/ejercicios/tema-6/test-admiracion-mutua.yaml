@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificador-existencial
+- constante
+enunciado:
+  es: ¿Cuál formaliza «Laura admira a alguien que la admira»?
+  en: Which one formalises «Laura admires somebody who admires her»?
+opciones:
+- texto:
+    es: '`∃x (A(a, x) ∧ A(x, a))`'
+    en: '`∃x (A(a, x) ∧ A(x, a))`'
+  correcta: true
+  porque:
+    es: Alguien a quien Laura admira y que la admira.
+    en: Somebody Laura admires and who admires her.
+- texto:
+    es: '`∃x A(a, x) ∧ ∃x A(x, a)`'
+    en: '`∃x A(a, x) ∧ ∃x A(x, a)`'
+  porque:
+    es: Podrían ser personas distintas.
+    en: They could be different people.
+- texto:
+    es: '`∀x (A(x, a) → A(a, x))`'
+    en: '`∀x (A(x, a) → A(a, x))`'
+  porque:
+    es: Dice que Laura admira a todos los que la admiran.
+    en: It says Laura admires everyone who admires her.
+- texto:
+    es: '`∃x (A(x, a) → A(a, x))`'
+    en: '`∃x (A(x, a) → A(a, x))`'
+  porque:
+    es: '`∃` con `→`: casi no dice nada.'
+    en: '`∃` with `→`: it says almost nothing.'
+pistas:
+- es: Tiene que ser la misma persona.
+  en: It must be the same person.
+explicacion:
+  es: Un solo `∃x` para que sea la misma persona.
+  en: A single `∃x` so that it is the same person.

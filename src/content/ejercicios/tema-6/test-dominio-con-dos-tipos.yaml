@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- dominio
+enunciado:
+  es: Quieres formalizar frases sobre personas y libros con un solo dominio. ¿Qué necesitas?
+  en: You want to formalise sentences about people and books with a single domain. What do you need?
+opciones:
+- texto:
+    es: 'Predicados para distinguirlos, como `P(x)`: «x es una persona» y `L(x)`: «x es un libro».'
+    en: 'Predicates to tell them apart, such as `P(x)`: «x is a person» and `L(x)`: «x is a book».'
+  correcta: true
+  porque:
+    es: El dominio tiene los dos tipos de objetos.
+    en: The domain has both kinds of objects.
+- texto:
+    es: Dos dominios distintos.
+    en: Two different domains.
+  porque:
+    es: Hay un único dominio.
+    en: There is a single domain.
+- texto:
+    es: Nada especial.
+    en: Nothing special.
+  porque:
+    es: «Todos leen» hablaría también de los libros.
+    en: «Everybody reads» would also talk about books.
+- texto:
+    es: Usar solo constantes.
+    en: Use only constants.
+  porque:
+    es: Las frases con «todos» necesitan variables.
+    en: Sentences with «all» need variables.
+pistas:
+- es: ¿Qué diría `∀x Lee(x)` si en el dominio hay libros?
+  en: What would `∀x Reads(x)` say if there are books in the domain?
+explicacion:
+  es: Si el dominio mezcla tipos de objetos, hace falta un predicado para seleccionar cada tipo.
+  en: If the domain mixes kinds of objects, a predicate is needed to select each kind.

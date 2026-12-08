@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- predicado
+- dominio
+enunciado:
+  es: Con un dominio de 2 objetos, ¿cuántos valores V/F hay que dar para un predicado de tres argumentos? Responde
+    con un número.
+  en: With a 2-object domain, how many T/F values must be given for a three-argument predicate? Answer with a number.
+respuestas:
+  es:
+  - '8'
+  - ocho
+  en:
+  - '8'
+  - eight
+pistas:
+- es: Uno por cada trío ordenado.
+  en: One per ordered triple.
+explicacion:
+  es: 2 × 2 × 2 = 8.
+  en: 2 × 2 × 2 = 8.

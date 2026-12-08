@@ -1,0 +1,46 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+- disyuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: T(x)
+  significado:
+    es: x trabaja
+    en: x works
+- atomo: P(x)
+  significado:
+    es: x programa
+    en: x programs
+- atomo: S(x)
+  significado:
+    es: x suspende
+    en: x fails
+- atomo: A(x)
+  significado:
+    es: x aprueba
+    en: x passes
+- atomo: I(x)
+  significado:
+    es: x estudia informática
+    en: x studies computer science
+frases:
+- texto:
+    es: Todos los estudiantes aprueban o suspenden.
+    en: Every student passes or fails.
+  solucion: ∀x (E(x) → (A(x) ∨ S(x)))
+pistas:
+- es: Las propiedades de la selección son «aprueba o suspende».
+  en: The property of the selection is «passes or fails».
+explicacion:
+  es: Se formaliza como `∀x (E(x) → (A(x) ∨ S(x)))`.
+  en: It is formalised as `∀x (E(x) → (A(x) ∨ S(x)))`.

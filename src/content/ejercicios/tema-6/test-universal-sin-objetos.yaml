@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificador-universal
+enunciado:
+  es: En un dominio sin gatos, ¿qué vale `∀x (G(x) → M(x))`?
+  en: In a domain with no cats, what is the value of `∀x (G(x) → M(x))`?
+opciones:
+- texto:
+    es: Verdadera.
+    en: True.
+  correcta: true
+  porque:
+    es: Para cada objeto, el antecedente es falso.
+    en: For every object, the antecedent is false.
+- texto:
+    es: Falsa.
+    en: False.
+  porque:
+    es: No hay ningún gato que no maúlle.
+    en: There is no cat that does not meow.
+- texto:
+    es: No tiene valor.
+    en: It has no value.
+  porque:
+    es: 'Es cerrada: tiene valor.'
+    en: 'It is closed: it has a value.'
+- texto:
+    es: Depende de si hay perros.
+    en: It depends on whether there are dogs.
+  porque:
+    es: Los perros no intervienen.
+    en: Dogs play no part.
+pistas:
+- es: ¿Qué vale `F → …`?
+  en: What is `F → …`?
+explicacion:
+  es: 'Con el antecedente siempre falso, todas las implicaciones son V: el universal es verdadero «por vacío».'
+  en: 'With the antecedent always false, every implication is T: the universal is vacuously true.'

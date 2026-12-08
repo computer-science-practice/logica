@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- predicado
+enunciado:
+  es: ¿Cuántos argumentos necesita el predicado «x presta y a z»? Responde con un número.
+  en: How many arguments does the predicate «x lends y to z» need? Answer with a number.
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: Cuenta los huecos.
+  en: Count the gaps.
+explicacion:
+  es: 'Tres: quien presta, lo prestado y a quién.'
+  en: 'Three: the lender, the thing lent and the receiver.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- condicion-necesaria
+enunciado:
+  es: ¿Cuál formaliza «Solo los estudiantes programan»?
+  en: Which one formalises «Only students program»?
+opciones:
+- texto:
+    es: '`∀x (P(x) → E(x))`'
+    en: '`∀x (P(x) → E(x))`'
+  correcta: true
+  porque:
+    es: Quien programa es estudiante.
+    en: Whoever programs is a student.
+- texto:
+    es: '`∀x (E(x) → P(x))`'
+    en: '`∀x (E(x) → P(x))`'
+  porque:
+    es: Dice que todos los estudiantes programan.
+    en: It says all students program.
+- texto:
+    es: '`∃x (E(x) ∧ P(x))`'
+    en: '`∃x (E(x) ∧ P(x))`'
+  porque:
+    es: Dice que algún estudiante programa.
+    en: It says some student programs.
+- texto:
+    es: '`∀x (E(x) ∧ P(x))`'
+    en: '`∀x (E(x) ∧ P(x))`'
+  porque:
+    es: Dice que todo es un estudiante que programa.
+    en: It says everything is a student who programs.
+pistas:
+- es: «Solo» marca una condición necesaria.
+  en: «Only» marks a necessary condition.
+explicacion:
+  es: 'Ser estudiante es necesario para programar: `∀x (P(x) → E(x))`.'
+  en: 'Being a student is necessary to program: `∀x (P(x) → E(x))`.'

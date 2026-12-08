@@ -1,0 +1,46 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-existencial
+- implicacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: T(x)
+  significado:
+    es: x trabaja
+    en: x works
+- atomo: P(x)
+  significado:
+    es: x programa
+    en: x programs
+- atomo: S(x)
+  significado:
+    es: x suspende
+    en: x fails
+- atomo: A(x)
+  significado:
+    es: x aprueba
+    en: x passes
+- atomo: I(x)
+  significado:
+    es: x estudia informática
+    en: x studies computer science
+frases:
+- texto:
+    es: Si alguien suspende, nadie aprueba.
+    en: If somebody fails, nobody passes.
+  solucion: ∃x S(x) → ¬∃x A(x)
+pistas:
+- es: Es una implicación entre dos frases, cada una con su cuantificador.
+  en: It is an implication between two sentences, each with its own quantifier.
+explicacion:
+  es: 'Se formaliza como `∃x S(x) → ¬∃x A(x)`. Los dos cuantificadores son independientes: cada uno liga su `x`.'
+  en: 'It is formalised as `∃x S(x) → ¬∃x A(x)`. The two quantifiers are independent: each binds its own `x`.'

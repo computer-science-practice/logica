@@ -1,0 +1,45 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: G(x)
+  significado:
+    es: x es un gato
+    en: x is a cat
+- atomo: P(x)
+  significado:
+    es: x es un perro
+    en: x is a dog
+- atomo: N(x)
+  significado:
+    es: x es negro
+    en: x is black
+- atomo: M(x)
+  significado:
+    es: x maúlla
+    en: x meows
+- atomo: L(x)
+  significado:
+    es: x ladra
+    en: x barks
+- atomo: D(x)
+  significado:
+    es: x duerme mucho
+    en: x sleeps a lot
+frases:
+- texto:
+    es: Solo los perros ladran.
+    en: Only dogs bark.
+  solucion: ∀x (L(x) → P(x))
+pistas:
+- es: Ser perro es necesario para ladrar.
+  en: Being a dog is necessary for barking.
+explicacion:
+  es: Se formaliza como `∀x (L(x) → P(x))`.
+  en: It is formalised as `∀x (L(x) → P(x))`.

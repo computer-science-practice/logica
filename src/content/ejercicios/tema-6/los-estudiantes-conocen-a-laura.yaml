@@ -1,0 +1,46 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+- constante
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conoce a y
+    en: x knows y
+- atomo: A(x, y)
+  significado:
+    es: x admira a y
+    en: x admires y
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: P(x)
+  significado:
+    es: x es profesor
+    en: x is a teacher
+- atomo: a
+  significado:
+    es: Laura
+    en: Laura
+- atomo: b
+  significado:
+    es: Pablo
+    en: Pablo
+frases:
+- texto:
+    es: Todos los estudiantes conocen a Laura.
+    en: Every student knows Laura.
+  solucion: ∀x (E(x) → C(x, a))
+pistas:
+- es: Primero, ¿de quién se habla? Esa es la selección.
+  en: First, who is being talked about? That is the selection.
+explicacion:
+  es: Se formaliza como `∀x (E(x) → C(x, a))`.
+  en: It is formalised as `∀x (E(x) → C(x, a))`.

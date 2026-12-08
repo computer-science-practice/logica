@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificador-universal
+- cuantificador-existencial
+- negacion
+enunciado:
+  es: ¿Cuál es equivalente a `∀x (E(x) → ¬S(x))`?
+  en: Which one is equivalent to `∀x (E(x) → ¬S(x))`?
+opciones:
+- texto:
+    es: '`¬∃x (E(x) ∧ S(x))`'
+    en: '`¬∃x (E(x) ∧ S(x))`'
+  correcta: true
+  porque:
+    es: Las dos dicen «ningún estudiante suspende».
+    en: Both say «no student fails».
+- texto:
+    es: '`¬∀x (E(x) → S(x))`'
+    en: '`¬∀x (E(x) → S(x))`'
+  porque:
+    es: Dice que no todos suspenden.
+    en: It says not all fail.
+- texto:
+    es: '`∃x (E(x) ∧ ¬S(x))`'
+    en: '`∃x (E(x) ∧ ¬S(x))`'
+  porque:
+    es: Dice que alguno no suspende.
+    en: It says some does not fail.
+- texto:
+    es: '`∀x (¬E(x) → S(x))`'
+    en: '`∀x (¬E(x) → S(x))`'
+  porque:
+    es: Habla de los que no son estudiantes.
+    en: It talks about non-students.
+pistas:
+- es: Las dos formas de decir «ningún».
+  en: The two ways of saying «no».
+explicacion:
+  es: Las dos formalizan «ningún estudiante suspende»; en el tema 8 se demuestra que son equivalentes.
+  en: Both formalise «no student fails»; topic 8 proves they are equivalent.

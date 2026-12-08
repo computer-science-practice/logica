@@ -1,0 +1,46 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+- disyuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: T(x)
+  significado:
+    es: x trabaja
+    en: x works
+- atomo: P(x)
+  significado:
+    es: x programa
+    en: x programs
+- atomo: S(x)
+  significado:
+    es: x suspende
+    en: x fails
+- atomo: A(x)
+  significado:
+    es: x aprueba
+    en: x passes
+- atomo: I(x)
+  significado:
+    es: x estudia informática
+    en: x studies computer science
+frases:
+- texto:
+    es: Todos los que programan estudian informática o trabajan.
+    en: Everyone who programs studies computer science or works.
+  solucion: ∀x (P(x) → (I(x) ∨ T(x)))
+pistas:
+- es: Primero, ¿de quién se habla? Esa es la selección.
+  en: First, who is being talked about? That is the selection.
+explicacion:
+  es: Se formaliza como `∀x (P(x) → (I(x) ∨ T(x)))`.
+  en: It is formalised as `∀x (P(x) → (I(x) ∨ T(x)))`.

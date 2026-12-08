@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- variable-libre
+enunciado:
+  es: ¿Cuántas variables distintas son libres en `∃x (A(x, y) ∧ ∀y B(y, z))`? Responde con un número.
+  en: How many different variables are free in `∃x (A(x, y) ∧ ∀y B(y, z))`? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: La `y` de `A(x, y)` está fuera del ámbito de `∀y`.
+  en: The `y` in `A(x, y)` is outside the scope of `∀y`.
+explicacion:
+  es: 'Dos: `y` (en `A(x, y)`) y `z`.'
+  en: 'Two: `y` (in `A(x, y)`) and `z`.'
