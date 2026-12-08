@@ -1,0 +1,10 @@
+nombre: { es: "Deducción natural", en: "Natural deduction" }
+tipo: metodo
+definicion:
+  es: "Método para demostrar paso a paso que un razonamiento es válido, con reglas de inferencia que copian formas intuitivas de razonar. Cada conectiva tiene una regla para introducirla y otra para eliminarla."
+  en: "A method for proving step by step that an argument is valid, with inference rules that mirror intuitive ways of reasoning. Each connective has one rule to introduce it and another to eliminate it."
+alias: { es: ["cálculo de deducción natural"], en: ["natural deduction calculus"] }
+relacionados: [regla-de-inferencia, demostracion, subdeduccion, razonamiento-valido]
+errores:
+  - es: "Pensar que, si no se encuentra una demostración, el razonamiento no es válido. Puede que aún no se haya encontrado; para descartarlo hace falta un contraejemplo."
+    en: "Thinking that, if no proof is found, the argument is not valid. It may simply not have been found yet; ruling it out takes a counterexample."

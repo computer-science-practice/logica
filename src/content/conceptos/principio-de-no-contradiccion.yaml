@@ -1,0 +1,8 @@
+nombre: { es: "Principio de no contradicción", en: "Law of non-contradiction" }
+tipo: teorema
+definicion:
+  es: "Teorema que dice que un enunciado y su negación no pueden darse a la vez."
+  en: "The theorem saying that a statement and its negation cannot both hold."
+formula: "⊢ ¬(A ∧ ¬A)"
+alias: { es: ["no contradicción"], en: ["non-contradiction"] }
+relacionados: [teorema, principio-del-tercero-excluido]

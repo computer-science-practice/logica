@@ -1,0 +1,11 @@
+nombre: { es: "Modus tollens (MT)", en: "Modus tollens (MT)" }
+tipo: regla
+definicion:
+  es: "De A → B y ¬B se puede escribir ¬A: si no se da la consecuencia, no se da la condición."
+  en: "From A → B and ¬B you can write ¬A: if the consequence does not hold, the condition does not either."
+formula: "A → B, ¬B ⊢ ¬A"
+alias: { es: ["MT"], en: ["MT"] }
+relacionados: [regla-derivada, eliminacion-de-la-implicacion, contrarreciproco]
+errores:
+  - es: "Confundirlo con negar el antecedente: de A → B y ¬A no sale ¬B."
+    en: "Confusing it with denying the antecedent: ¬B does not follow from A → B and ¬A."

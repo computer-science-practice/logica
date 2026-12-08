@@ -1,0 +1,14 @@
+nombre: { es: "Leyes de De Morgan", en: "De Morgan's laws" }
+tipo: ley
+definicion:
+  es: "Negar una conjunción equivale a la disyunción de las negaciones, y negar una disyunción, a la conjunción de las negaciones."
+  en: "Negating a conjunction is equivalent to the disjunction of the negations, and negating a disjunction, to the conjunction of the negations."
+formula: "¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B   ¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B"
+ejemplo:
+  es: "«No es cierto que llueva y haga frío» equivale a «no llueve o no hace frío»."
+  en: "«It is not true that it is raining and cold» is equivalent to «it is not raining or it is not cold»."
+alias: { es: ["De Morgan"], en: ["De Morgan"] }
+relacionados: [equivalencia-deductiva, negacion, conjuncion, disyuncion]
+errores:
+  - es: "Negar las partes sin cambiar la conectiva: ¬(A ∧ B) no equivale a ¬A ∧ ¬B."
+    en: "Negating the parts without switching the connective: ¬(A ∧ B) is not equivalent to ¬A ∧ ¬B."

@@ -1,0 +1,8 @@
+nombre: { es: "Doble negación", en: "Double negation" }
+tipo: ley
+definicion:
+  es: "Un enunciado equivale a su doble negación."
+  en: "A statement is equivalent to its double negation."
+formula: "A ⊣⊢ ¬¬A"
+alias: { es: ["DN"], en: ["DN"] }
+relacionados: [equivalencia-deductiva, eliminacion-de-la-negacion, negacion]

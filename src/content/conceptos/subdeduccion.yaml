@@ -1,0 +1,12 @@
+nombre: { es: "Subdeducción", en: "Subdeduction" }
+tipo: definicion
+definicion:
+  es: "Parte sangrada de una deducción que empieza con una hipótesis: un enunciado que se supone sin ser premisa. Solo se cierra con una regla que lo permita (I→, I¬ o E∨), y lo que hay dentro ya no se puede usar fuera."
+  en: "An indented part of a deduction that starts with a hypothesis: a statement assumed without being a premise. It can only be closed by a rule that allows it (I→, I¬ or E∨), and what is inside can no longer be used outside."
+alias: { es: ["hipótesis", "supuesto", "subdemostración"], en: ["hypothesis", "assumption", "subproof"] }
+relacionados: [introduccion-de-la-implicacion, introduccion-de-la-negacion, eliminacion-de-la-disyuncion, iteracion]
+errores:
+  - es: "Usar fuera de una subdeducción cerrada un enunciado obtenido dentro de ella."
+    en: "Using outside a closed subdeduction a statement obtained inside it."
+  - es: "Terminar la demostración con una subdeducción todavía abierta: la conclusión tiene que quedar en el nivel de las premisas."
+    en: "Ending the proof with a subdeduction still open: the conclusion must be at the level of the premises."

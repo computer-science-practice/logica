@@ -1,0 +1,11 @@
+nombre: { es: "Equivalencia deductiva", en: "Deductive equivalence" }
+tipo: definicion
+definicion:
+  es: "Dos enunciados son equivalentes deductivos si cada uno se demuestra a partir del otro. En una deducción, uno se puede cambiar por el otro, también dentro de un enunciado más grande."
+  en: "Two statements are deductively equivalent if each one can be proved from the other. In a deduction, one can be swapped for the other, also inside a larger statement."
+formula: "A ⊣⊢ B"
+alias: { es: ["equivalentes deductivos", "⊣⊢"], en: ["deductively equivalent", "interderivable", "⊣⊢"] }
+relacionados: [enunciados-equivalentes, doble-negacion, contrarreciproco, leyes-de-morgan]
+errores:
+  - es: "Pensar que una regla derivada también vale al revés. Una regla va en un sentido; una equivalencia, en los dos."
+    en: "Thinking a derived rule also works backwards. A rule goes one way; an equivalence, both ways."

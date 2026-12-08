@@ -1,0 +1,557 @@
+---
+title: 'Tema 3. Deducción natural'
+description: Demostraciones paso a paso con las reglas de la deducción natural, estrategias para plantearlas, reglas derivadas, equivalencias deductivas y teoremas.
+sidebar:
+  label: '3. Deducción natural'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En el tema 2 comprobamos la validez con tablas de verdad. Funciona siempre, pero crece muy
+deprisa: con 10 átomos la tabla tiene 1024 filas. Además, no se parece a cómo razonamos: nadie
+piensa «probemos todas las combinaciones». Lo que hacemos es avanzar paso a paso: «si pasa esto
+y esto otro, entonces…».
+
+Este tema formaliza esa forma de razonar. Una **demostración** es una cadena de pasos pequeños,
+cada uno justificado por una regla aceptada de antemano. Si la cadena llega de las premisas a la
+conclusión, el razonamiento es válido.
+
+## Demostrar paso a paso
+
+<Explica concepto="deduccion-natural">
+
+La **deducción natural** es un método para construir demostraciones. Se llama así porque sus
+reglas copian formas de razonar que usamos sin pensar, como «si sé que A implica B y sé que A,
+entonces sé B».
+
+Tiene nueve reglas básicas. Ocho van por parejas, una pareja por conectiva (`∧`, `∨`, `→` y `¬`):
+
+- una regla de **introducción**, que permite escribir un enunciado con esa conectiva;
+- una regla de **eliminación**, que permite sacar algo de un enunciado con esa conectiva.
+
+La novena, la iteración, sirve para repetir un enunciado. El bicondicional no tiene reglas
+propias: `A ↔ B` se trata como `(A → B) ∧ (B → A)`.
+
+</Explica>
+
+<Explica concepto="regla-de-inferencia">
+
+Una **regla de inferencia** dice qué enunciado se puede escribir a partir de otros que ya
+tenemos. Por ejemplo, la eliminación de la implicación dice que, si tenemos `A → B` y `A`,
+podemos escribir `B`. Las letras `A` y `B` representan **cualquier** enunciado: la regla vale
+igual para `P → Q` y `P` que para `(P ∨ R) → ¬S` y `P ∨ R`.
+
+Una advertencia importante: las reglas solo actúan sobre la **conectiva principal** del
+enunciado, la que lo une todo. De `(P ∧ Q) → R` no se puede sacar `P` eliminando la conjunción,
+porque ese enunciado no es una conjunción: es una implicación.
+
+</Explica>
+
+<Explica concepto="demostracion">
+
+Una **demostración** se escribe como una lista numerada. Cada línea tiene tres partes: el número,
+el enunciado y, a la derecha, por qué se puede escribir:
+
+- las premisas van al principio y se marcan con **P**;
+- cada línea nueva indica la regla que se ha usado y las líneas a las que se ha aplicado.
+
+Por ejemplo, para demostrar `P → Q, P ∧ R ∴ Q`:
+
+```text
+(1) P → Q   P
+(2) P ∧ R   P
+(3) P       E∧ 2
+(4) Q       E→ 1, 3
+```
+
+La línea 3 saca `P` de la conjunción de la línea 2. La línea 4 aplica la eliminación de la
+implicación a las líneas 1 y 3. Como la última línea es la conclusión, la demostración está
+terminada.
+
+Cuando existe una demostración de `C` a partir de `A₁, …, Aₙ`, se escribe `A₁, …, Aₙ ⊢ C`. No
+hay que confundirlo con `⊨` del tema 2: `⊢` dice que hay una **demostración**; `⊨`, que no hay
+ningún **contraejemplo**. En la lógica de enunciados se puede probar que las dos cosas coinciden:
+todo lo que se demuestra es válido, y todo lo válido se puede demostrar.
+
+Eso sí, la deducción natural solo sirve para demostrar que algo **es** válido. Si no encontramos
+la demostración, no sabemos si es porque no existe o porque no la hemos visto. Para demostrar
+que un razonamiento **no** es válido seguimos necesitando un
+[[contraejemplo|contraejemplo]].
+
+</Explica>
+
+## Subdeducciones
+
+<Explica concepto="subdeduccion">
+
+A veces conviene **suponer** algo que no tenemos para ver adónde lleva: «supongamos que llueve;
+entonces…». En una demostración, eso se hace abriendo una **subdeducción**: un bloque sangrado
+que empieza con el enunciado supuesto, la **hipótesis**, marcada con **H**. Aquí marcamos el
+sangrado con una barra vertical:
+
+```text
+(1) P → Q   P
+(2) │ P     H
+(3) │ Q     E→ 1, 2
+```
+
+Las reglas para trabajar con subdeducciones son pocas:
+
+- Se puede abrir una en cualquier momento, con la hipótesis que se quiera.
+- Dentro se pueden usar las líneas de fuera que estén por encima, salvo las que estén en otra
+  subdeducción ya cerrada.
+- Solo se cierra aplicando una regla que lo permita: la introducción de la implicación, la de la
+  negación o la eliminación de la disyunción.
+- Una vez cerrada, lo que hay dentro ya no se puede usar: dependía de una suposición.
+- La demostración tiene que terminar con todas las subdeducciones cerradas.
+
+Para citar una subdeducción entera se dan su primera y su última línea: `2-3`. Si se abren dos
+seguidas en el mismo nivel, las separamos con una línea en blanco.
+
+</Explica>
+
+## Las reglas básicas
+
+### Conjunción
+
+<Explica concepto="introduccion-de-la-conjuncion">
+
+**Introducción de la conjunción (I∧).** Si tenemos `A` y `B`, podemos escribir `A ∧ B`. No
+importa en qué orden ni en qué líneas estén.
+
+</Explica>
+
+<Explica concepto="eliminacion-de-la-conjuncion">
+
+**Eliminación de la conjunción (E∧).** Si tenemos `A ∧ B`, podemos escribir `A`, y también `B`.
+
+Con las dos se demuestra, por ejemplo, que el orden de una conjunción no importa
+(`P ∧ Q ⊢ Q ∧ P`):
+
+```text
+(1) P ∧ Q   P
+(2) P       E∧ 1
+(3) Q       E∧ 1
+(4) Q ∧ P   I∧ 3, 2
+```
+
+</Explica>
+
+### Disyunción
+
+<Explica concepto="introduccion-de-la-disyuncion">
+
+**Introducción de la disyunción (I∨).** Si tenemos `A`, podemos escribir `A ∨ B` con **cualquier**
+`B`. Parece raro, pero es correcto: si `A` es verdadero, «`A` o lo que sea» también lo es.
+
+```text
+(1) P ∧ Q   P
+(2) P       E∧ 1
+(3) P ∨ R   I∨ 2
+```
+
+</Explica>
+
+<Explica concepto="eliminacion-de-la-disyuncion">
+
+**Eliminación de la disyunción (E∨)**, o **prueba por casos**. Con `A ∨ B` sabemos que pasa una
+de las dos, pero no cuál. Si conseguimos llegar a la misma conclusión `C` en los dos casos,
+entonces `C` es segura. En la demostración se abren dos subdeducciones: una con hipótesis `A` que
+llega a `C` y otra con hipótesis `B` que también llega a `C`. Al cerrarlas, se escribe `C`.
+
+Por ejemplo, «Iré en tren o en autobús. Si voy en tren, llego tarde. Si voy en autobús, llego
+tarde. Por tanto, llego tarde» (`P ∨ Q, P → R, Q → R ⊢ R`):
+
+```text
+(1) P ∨ Q   P
+(2) P → R   P
+(3) Q → R   P
+(4) │ P     H
+(5) │ R     E→ 2, 4
+
+(6) │ Q     H
+(7) │ R     E→ 3, 6
+(8) R       E∨ 1, 4-5, 6-7
+```
+
+Las dos subdeducciones son independientes: en la segunda no se puede usar nada de la primera.
+
+</Explica>
+
+### Implicación
+
+<Explica concepto="eliminacion-de-la-implicacion">
+
+**Eliminación de la implicación (E→)**, o **modus ponens**. Si tenemos `A → B` y `A`, podemos
+escribir `B`. Es la regla más usada. Ojo con el orden: de `A → B` y `B` **no** se puede sacar
+`A` (ya vimos en el tema 2 que eso tiene contraejemplo).
+
+</Explica>
+
+<Explica concepto="introduccion-de-la-implicacion">
+
+**Introducción de la implicación (I→).** Para demostrar `A → B` se supone `A` y se intenta
+llegar a `B`. Si se consigue, se cierra la subdeducción y se escribe `A → B` fuera. Es lo que
+hacemos al razonar «supongamos que A; entonces… y por tanto B».
+
+Por ejemplo, `P → Q ⊢ (P ∧ R) → Q`:
+
+```text
+(1) P → Q         P
+(2) │ P ∧ R       H
+(3) │ P           E∧ 2
+(4) │ Q           E→ 1, 3
+(5) (P ∧ R) → Q   I→ 2-4
+```
+
+`Q` se ha obtenido dentro de la subdeducción, así que fuera no se puede usar. `(P ∧ R) → Q` sí,
+porque ya no depende de la hipótesis: dice «**si** pasa `P ∧ R`, pasa `Q`».
+
+</Explica>
+
+### Negación
+
+<Explica concepto="introduccion-de-la-negacion">
+
+**Introducción de la negación (I¬)**, o **reducción al absurdo**. Para demostrar `¬A` se supone
+`A` y se busca una **contradicción**: un enunciado `B` y su negación `¬B`, los dos dentro de la
+subdeducción. Si se encuentra, la hipótesis es insostenible: se cierra la subdeducción y se
+escribe `¬A`.
+
+Por ejemplo, «Si hay luz, el interruptor está encendido. El interruptor no está encendido. Por
+tanto, no hay luz» (`P → Q, ¬Q ⊢ ¬P`):
+
+```text
+(1) P → Q   P
+(2) ¬Q      P
+(3) │ P     H
+(4) │ Q     E→ 1, 3
+(5) │ ¬Q    It 2
+(6) ¬P      I¬ 3-5
+```
+
+La línea 5 repite `¬Q` dentro de la subdeducción para que la contradicción (`Q` y `¬Q`) quede
+completa ahí dentro. Esa regla es la iteración, que veremos enseguida.
+
+</Explica>
+
+<Explica concepto="eliminacion-de-la-negacion">
+
+**Eliminación de la negación (E¬).** Si tenemos `¬¬A`, podemos escribir `A`: dos negaciones
+seguidas se anulan. Suele usarse justo después de una reducción al absurdo. Para demostrar `A`,
+se supone `¬A`, se llega a una contradicción, se escribe `¬¬A` y, con esta regla, `A`.
+
+Por ejemplo, `¬P → Q, ¬Q ⊢ P`:
+
+```text
+(1) ¬P → Q   P
+(2) ¬Q       P
+(3) │ ¬P     H
+(4) │ Q      E→ 1, 3
+(5) │ ¬Q     It 2
+(6) ¬¬P      I¬ 3-5
+(7) P        E¬ 6
+```
+
+</Explica>
+
+### Iteración
+
+<Explica concepto="iteracion">
+
+**Iteración (It).** Permite volver a escribir un enunciado anterior. Sirve sobre todo para
+**meter** un enunciado de fuera en una subdeducción, como en los dos ejemplos de la negación,
+o para cerrar una subdeducción con un enunciado que ya teníamos.
+
+Tiene un límite claro: se puede iterar hacia dentro (al mismo nivel o a una subdeducción más
+interna), pero **nunca hacia fuera**. Sacar algo de una subdeducción sería usarlo sin la
+suposición de la que depende.
+
+</Explica>
+
+## Cómo plantear una demostración
+
+Las reglas dicen qué pasos están permitidos, pero no cuáles conviene dar. Ayuda mucho mirar
+primero la forma de la **conclusión**, porque indica cómo terminará la demostración:
+
+| Si la conclusión es… | Plan |
+|---|---|
+| `A → B` | Suponer `A` y llegar a `B`; cerrar con I→. |
+| `¬A` | Suponer `A` y buscar una contradicción; cerrar con I¬. |
+| `A ∧ B` | Obtener `A` y `B` por separado; unir con I∧. |
+| `A ∨ B` | Obtener `A` o `B` y usar I∨. Si no se puede, por reducción al absurdo. |
+| Un átomo `P` | Sacarlo de las premisas o suponer `¬P` y buscar una contradicción (I¬ y E¬). |
+
+Después, las **premisas** sugieren qué hacer con ellas:
+
+- Con una implicación `A → B`, preguntarse si se puede conseguir `A` para usar E→.
+- Con una conjunción, separarla en sus partes con E∧.
+- Con una disyunción, plantear una prueba por casos (E∨) que llegue a la conclusión en los dos.
+
+Lo normal es combinar las dos ideas: trabajar hacia atrás desde la conclusión para saber qué
+falta, y hacia delante desde las premisas para ver qué se puede conseguir.
+
+**Ejemplo 1.** `P → (Q ∧ R), ¬R ⊢ ¬P`. La conclusión es una negación, así que se supone `P` y se
+busca una contradicción. Con `P`, la primera premisa da `Q ∧ R`, y de ahí sale `R`, que choca con
+la segunda premisa:
+
+```text
+(1) P → (Q ∧ R)   P
+(2) ¬R            P
+(3) │ P           H
+(4) │ Q ∧ R       E→ 1, 3
+(5) │ R           E∧ 4
+(6) │ ¬R          It 2
+(7) ¬P            I¬ 3-6
+```
+
+**Ejemplo 2.** `P ∨ Q, P → R, Q → S ⊢ R ∨ S`. Hay una disyunción entre las premisas: prueba por
+casos. En cada caso se consigue una de las dos partes de la conclusión y se completa con I∨:
+
+```text
+(1)  P ∨ Q     P
+(2)  P → R     P
+(3)  Q → S     P
+(4)  │ P       H
+(5)  │ R       E→ 2, 4
+(6)  │ R ∨ S   I∨ 5
+
+(7)  │ Q       H
+(8)  │ S       E→ 3, 7
+(9)  │ R ∨ S   I∨ 8
+(10) R ∨ S     E∨ 1, 4-6, 7-9
+```
+
+**Ejemplo 3.** `P → Q ⊢ (Q → R) → (P → R)`. La conclusión es una implicación cuyo consecuente
+también lo es, así que se abren dos subdeducciones, una dentro de la otra:
+
+```text
+(1) P → Q               P
+(2) │ Q → R             H
+(3) │ │ P               H
+(4) │ │ Q               E→ 1, 3
+(5) │ │ R               E→ 2, 4
+(6) │ P → R             I→ 3-5
+(7) (Q → R) → (P → R)   I→ 2-6
+```
+
+## Reglas derivadas
+
+<Explica concepto="regla-derivada">
+
+Al hacer demostraciones aparecen una y otra vez los mismos grupos de pasos. Una **regla
+derivada** es un atajo para uno de esos grupos: se demuestra **una vez** con las reglas básicas
+y a partir de ahí se usa directamente, como una función que se escribe una vez y se llama
+muchas. Cualquier demostración que la use se puede rehacer cambiando el atajo por los pasos que
+representa.
+
+Estas son las más habituales.
+
+</Explica>
+
+<Explica concepto="silogismo-hipotetico">
+
+**Silogismo hipotético (SH):** `A → B, B → C ⊢ A → C`. Las implicaciones se encadenan.
+
+```text
+(1) A → B   P
+(2) B → C   P
+(3) │ A     H
+(4) │ B     E→ 1, 3
+(5) │ C     E→ 2, 4
+(6) A → C   I→ 3-5
+```
+
+</Explica>
+
+<Explica concepto="modus-tollens">
+
+**Modus tollens (MT):** `A → B, ¬B ⊢ ¬A`. Si no se da la consecuencia, tampoco la condición. Su
+demostración es la del ejemplo de la introducción de la negación, cambiando `P` y `Q` por `A` y
+`B`.
+
+</Explica>
+
+<Explica concepto="silogismo-disyuntivo">
+
+**Silogismo disyuntivo (SD):** `A ∨ B, ¬A ⊢ B`. Si una de las dos opciones queda descartada,
+queda la otra. Se demuestra por casos. En el caso `A` hay una contradicción con `¬A`, así que
+de ahí puede salir cualquier cosa (también `B`); en el caso `B`, ya tenemos `B`:
+
+```text
+(1)  A ∨ B    P
+(2)  ¬A       P
+(3)  │ A      H
+(4)  │ │ ¬B   H
+(5)  │ │ A    It 3
+(6)  │ │ ¬A   It 2
+(7)  │ ¬¬B    I¬ 4-6
+(8)  │ B      E¬ 7
+
+(9)  │ B      H
+(10) │ B      It 9
+(11) B        E∨ 1, 3-8, 9-10
+```
+
+</Explica>
+
+<Explica concepto="quodlibet-sequitur">
+
+**Quodlibet sequitur (QS):** `A, ¬A ⊢ B`, con cualquier `B`. De una contradicción se sigue
+cualquier cosa. Es lo que explica, desde la deducción, que un razonamiento con
+[[premisas-inconsistentes|premisas inconsistentes]] sea siempre válido.
+
+```text
+(1) A      P
+(2) ¬A     P
+(3) │ ¬B   H
+(4) │ A    It 1
+(5) │ ¬A   It 2
+(6) ¬¬B    I¬ 3-5
+(7) B      E¬ 6
+```
+
+</Explica>
+
+Hay una más que se usa mucho, la **regla de resolución**: `A ∨ B, ¬A ∨ C ⊢ B ∨ C`. Es la base de
+todo el tema 5, así que la veremos allí.
+
+## Equivalencias deductivas
+
+<Explica concepto="equivalencia-deductiva">
+
+Dos enunciados son **equivalentes deductivos** si cada uno se puede demostrar a partir del otro:
+`A ⊢ B` y `B ⊢ A`. Se escribe `A ⊣⊢ B`. Es la versión deductiva de los
+[[enunciados-equivalentes|enunciados equivalentes]] del tema 2, y en la lógica de enunciados
+coinciden.
+
+La diferencia con una regla derivada es que una equivalencia funciona en los dos sentidos y,
+sobre todo, que se puede aplicar a **una parte** de un enunciado: igual que en álgebra se cambia
+`(a + b)²` por `a² + 2ab + b²` dentro de una expresión más grande.
+
+Las más usadas son estas:
+
+| Equivalencia | Nombre |
+|---|---|
+| `A ⊣⊢ ¬¬A` | Doble negación |
+| `A → B ⊣⊢ ¬B → ¬A` | Contrarrecíproco |
+| `A → B ⊣⊢ ¬A ∨ B` | Implicación como disyunción |
+| `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B` | De Morgan |
+| `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B` | De Morgan |
+| `¬(A → B) ⊣⊢ A ∧ ¬B` | Negación de la implicación |
+| `(A ∧ B) → C ⊣⊢ A → (B → C)` | Exportación |
+
+A estas se suman las que dicen que el orden no importa en `∧` y `∨`: `A ∧ B ⊣⊢ B ∧ A` y
+`A ∨ B ⊣⊢ B ∨ A`.
+
+</Explica>
+
+<Explica concepto="doble-negacion">
+
+La **doble negación** (`A ⊣⊢ ¬¬A`) permite poner o quitar dos negaciones seguidas en cualquier
+parte de un enunciado. En un sentido es la regla E¬; en el otro se demuestra con una reducción al
+absurdo.
+
+</Explica>
+
+<Explica concepto="contrarreciproco">
+
+El **contrarrecíproco** (`A → B ⊣⊢ ¬B → ¬A`) ya apareció en el tema 1: «solo si» se puede
+escribir de dos formas, y las dos dicen lo mismo. «Si llueve, me mojo» equivale a «si no me
+mojo, no llueve». No hay que confundirlo con la recíproca, `B → A`, que dice otra cosa.
+
+</Explica>
+
+<Explica concepto="leyes-de-morgan">
+
+Las **leyes de De Morgan** dicen cómo negar una conjunción o una disyunción: se niegan las partes
+**y se cambia la conectiva**.
+
+- `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B`: «no es verdad que llueva y haga frío» equivale a «no llueve o no hace
+  frío».
+- `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B`: «no es verdad que vaya al cine o al teatro» equivale a «no voy al cine
+  y no voy al teatro».
+
+</Explica>
+
+**Ejemplo.** `¬(P ∧ Q), P ⊢ ¬Q`. De Morgan convierte la primera premisa en una disyunción y el
+silogismo disyuntivo termina el trabajo (para descartar `¬P` hace falta `¬¬P`, que sale de `P`
+por la doble negación):
+
+```text
+(1) ¬(P ∧ Q)   P
+(2) P          P
+(3) ¬P ∨ ¬Q    De Morgan 1
+(4) ¬¬P        DN 2
+(5) ¬Q         SD 3, 4
+```
+
+## Teoremas
+
+<Explica concepto="teorema">
+
+Algunos enunciados se pueden demostrar **sin ninguna premisa**: son los **teoremas**, y se
+escriben `⊢ A`. Como no hay premisas, la demostración tiene que empezar abriendo una
+subdeducción. Al final, todas quedan cerradas y el teorema queda fuera, sin depender de nada.
+
+En la lógica de enunciados, los teoremas son exactamente las [[tautologia|tautologías]] del
+tema 2: lo que se demuestra sin premisas es lo que es verdadero en todas las interpretaciones.
+
+El teorema más sencillo es el **principio de identidad**, `⊢ A → A`:
+
+```text
+(1) │ A     H
+(2) │ A     It 1
+(3) A → A   I→ 1-2
+```
+
+Dos propiedades hacen muy útiles los teoremas:
+
+- Un teorema se puede escribir en **cualquier** línea de cualquier demostración, porque no
+  depende de ninguna premisa.
+- Cada razonamiento válido da un teorema: si `A ⊢ B`, entonces `⊢ A → B`. Basta con suponer `A`,
+  repetir la demostración dentro de la subdeducción y cerrar con I→.
+
+</Explica>
+
+<Explica concepto="principio-de-no-contradiccion">
+
+El **principio de no contradicción**, `⊢ ¬(A ∧ ¬A)`, dice que un enunciado y su negación no se
+dan a la vez. Se demuestra suponiendo lo contrario:
+
+```text
+(1) │ A ∧ ¬A    H
+(2) │ A         E∧ 1
+(3) │ ¬A        E∧ 1
+(4) ¬(A ∧ ¬A)   I¬ 1-3
+```
+
+</Explica>
+
+<Explica concepto="principio-del-tercero-excluido">
+
+El **principio del tercero excluido**, `⊢ A ∨ ¬A`, dice que un enunciado o su negación se da:
+no hay una tercera opción. Su demostración es más larga, por reducción al absurdo. Se supone que
+no se da ninguna de las dos y se llega a una contradicción:
+
+```text
+(1) │ ¬(A ∨ ¬A)     H
+(2) │ │ A           H
+(3) │ │ A ∨ ¬A      I∨ 2
+(4) │ │ ¬(A ∨ ¬A)   It 1
+(5) │ ¬A            I¬ 2-4
+(6) │ A ∨ ¬A        I∨ 5
+(7) │ ¬(A ∨ ¬A)     It 1
+(8) ¬¬(A ∨ ¬A)      I¬ 1-7
+(9) A ∨ ¬A          E¬ 8
+```
+
+</Explica>
+
+## Para practicar
+
+- Demuestra `P ∧ (Q ∧ R) ⊢ (P ∧ Q) ∧ R`.
+- Demuestra `P → Q, Q → R, ¬R ⊢ ¬P` con reglas básicas y después con reglas derivadas.
+- Demuestra el teorema `⊢ P → (Q → P)`. Pista: dos subdeducciones, una dentro de otra, y la
+  iteración.

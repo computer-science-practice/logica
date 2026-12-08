@@ -1,0 +1,11 @@
+nombre: { es: "Eliminación de la negación (E¬)", en: "Negation elimination (E¬)" }
+tipo: regla
+definicion:
+  es: "De ¬¬A se puede escribir A: dos negaciones seguidas se anulan."
+  en: "From ¬¬A you can write A: two negations in a row cancel out."
+formula: "¬¬A ⊢ A"
+alias: { es: ["E¬"], en: ["E¬", "¬E", "double negation elimination"] }
+relacionados: [introduccion-de-la-negacion, doble-negacion, negacion]
+errores:
+  - es: "Aplicarla a una sola negación: de ¬A no sale nada con esta regla."
+    en: "Applying it to a single negation: nothing follows from ¬A by this rule."

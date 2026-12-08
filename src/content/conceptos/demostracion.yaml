@@ -1,0 +1,11 @@
+nombre: { es: "Demostración", en: "Proof" }
+tipo: definicion
+definicion:
+  es: "Lista numerada de enunciados en la que cada uno es una premisa, una hipótesis o sale de los anteriores por una regla, y que termina en la conclusión fuera de toda subdeducción. Se escribe A₁, …, Aₙ ⊢ C."
+  en: "A numbered list of statements in which each one is a premise, a hypothesis or follows from earlier ones by a rule, ending in the conclusion outside every subdeduction. It is written A₁, …, Aₙ ⊢ C."
+formula: "A₁, …, Aₙ ⊢ C"
+alias: { es: ["deducción", "derivación", "prueba", "⊢"], en: ["deduction", "derivation", "⊢"] }
+relacionados: [deduccion-natural, razonamiento-valido, teorema]
+errores:
+  - es: "Confundir ⊢ con ⊨. ⊢ dice que hay una demostración; ⊨, que no hay contraejemplo. En la lógica de enunciados coinciden, pero se comprueban de forma distinta."
+    en: "Confusing ⊢ with ⊨. ⊢ says there is a proof; ⊨, that there is no counterexample. In propositional logic they agree, but they are checked differently."

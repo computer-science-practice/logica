@@ -1,0 +1,8 @@
+nombre: { es: "Introducción de la implicación (I→)", en: "Implication introduction (I→)" }
+tipo: regla
+definicion:
+  es: "Si una subdeducción con hipótesis A llega a B, se cierra y se escribe A → B fuera de ella."
+  en: "If a subdeduction with hypothesis A reaches B, it is closed and A → B is written outside it."
+formula: "[A … B] ⊢ A → B"
+alias: { es: ["I→", "demostración condicional"], en: ["I→", "→I", "conditional proof"] }
+relacionados: [eliminacion-de-la-implicacion, subdeduccion, implicacion]

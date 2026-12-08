@@ -12,3 +12,4 @@ A full explanation of each topic of the course.
 
 1. [Language and formalisation](tema-1/)
 2. [Truth tables](tema-2/)
+3. [Natural deduction](tema-3/)

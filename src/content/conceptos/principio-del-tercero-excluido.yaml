@@ -1,0 +1,8 @@
+nombre: { es: "Principio del tercero excluido", en: "Law of excluded middle" }
+tipo: teorema
+definicion:
+  es: "Teorema que dice que un enunciado o su negación es verdadero: no hay una tercera posibilidad."
+  en: "The theorem saying that a statement or its negation is true: there is no third possibility."
+formula: "⊢ A ∨ ¬A"
+alias: { es: ["tercero excluido"], en: ["excluded middle", "tertium non datur"] }
+relacionados: [teorema, principio-de-no-contradiccion]

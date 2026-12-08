@@ -1,0 +1,6 @@
+nombre: { es: "Regla derivada", en: "Derived rule" }
+tipo: definicion
+definicion:
+  es: "Regla que no está entre las básicas pero se demuestra con ellas, así que se puede usar como atajo en cualquier deducción."
+  en: "A rule that is not among the basic ones but is proved with them, so it can be used as a shortcut in any deduction."
+relacionados: [regla-de-inferencia, silogismo-hipotetico, modus-tollens, silogismo-disyuntivo, quodlibet-sequitur]

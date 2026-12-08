@@ -1,0 +1,10 @@
+nombre: { es: "Regla de inferencia", en: "Inference rule" }
+tipo: definicion
+definicion:
+  es: "Regla que permite escribir un enunciado nuevo a partir de otros que ya están en la deducción. Las reglas de introducción hacen aparecer una conectiva y las de eliminación la quitan."
+  en: "A rule that lets you write a new statement from others already in the deduction. Introduction rules make a connective appear and elimination rules remove it."
+alias: { es: ["regla de deducción", "regla de introducción", "regla de eliminación"], en: ["deduction rule", "introduction rule", "elimination rule"] }
+relacionados: [deduccion-natural, regla-derivada]
+errores:
+  - es: "Aplicar una regla a una parte interior de un enunciado. Las reglas básicas solo actúan sobre la conectiva principal: de (P ∧ Q) → R no sale P por eliminación de la conjunción."
+    en: "Applying a rule to an inner part of a statement. The basic rules only act on the main connective: P does not follow from (P ∧ Q) → R by conjunction elimination."

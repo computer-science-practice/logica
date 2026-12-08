@@ -1,0 +1,11 @@
+nombre: { es: "Silogismo disyuntivo (SD)", en: "Disjunctive syllogism (SD)" }
+tipo: regla
+definicion:
+  es: "De A ∨ B y ¬A se puede escribir B: si una de las dos opciones se descarta, queda la otra."
+  en: "From A ∨ B and ¬A you can write B: if one of the two options is ruled out, the other remains."
+formula: "A ∨ B, ¬A ⊢ B"
+alias: { es: ["SD"], en: ["SD", "DS"] }
+relacionados: [regla-derivada, disyuncion]
+errores:
+  - es: "Usarla al revés: de A ∨ B y A no sale ¬B, porque la «o» es inclusiva."
+    en: "Using it backwards: ¬B does not follow from A ∨ B and A, because «or» is inclusive."

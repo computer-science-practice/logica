@@ -1,0 +1,13 @@
+nombre: { es: "Introducción de la negación (I¬)", en: "Negation introduction (I¬)" }
+tipo: regla
+definicion:
+  es: "Si una subdeducción con hipótesis A llega a un enunciado B y también a ¬B, se cierra y se escribe ¬A: la hipótesis lleva a una contradicción."
+  en: "If a subdeduction with hypothesis A reaches a statement B and also ¬B, it is closed and ¬A is written: the hypothesis leads to a contradiction."
+formula: "[A … B, ¬B] ⊢ ¬A"
+alias: { es: ["I¬", "reducción al absurdo"], en: ["I¬", "¬I", "reductio ad absurdum", "proof by contradiction"] }
+relacionados: [eliminacion-de-la-negacion, subdeduccion, negacion]
+errores:
+  - es: "Escribir A al cerrar en lugar de ¬A. Se niega la hipótesis que ha llevado a la contradicción."
+    en: "Writing A when closing instead of ¬A. What gets negated is the hypothesis that led to the contradiction."
+  - es: "Cerrar con B y ¬B si uno de los dos está fuera de la subdeducción. Los dos tienen que estar dentro; si hace falta, se traen con la iteración."
+    en: "Closing with B and ¬B when one of them is outside the subdeduction. Both must be inside; if needed, bring them in with iteration."

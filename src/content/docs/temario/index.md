@@ -12,3 +12,4 @@ Explicación completa de cada tema de la asignatura.
 
 1. [Lenguaje y formalización](tema-1/)
 2. [Tablas de verdad](tema-2/)
+3. [Deducción natural](tema-3/)

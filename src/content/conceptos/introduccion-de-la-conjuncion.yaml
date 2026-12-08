@@ -1,0 +1,8 @@
+nombre: { es: "Introducción de la conjunción (I∧)", en: "Conjunction introduction (I∧)" }
+tipo: regla
+definicion:
+  es: "Si en la deducción están A y B, se puede escribir A ∧ B (o B ∧ A)."
+  en: "If A and B are in the deduction, you can write A ∧ B (or B ∧ A)."
+formula: "A, B ⊢ A ∧ B"
+alias: { es: ["I∧"], en: ["I∧", "∧I"] }
+relacionados: [eliminacion-de-la-conjuncion, conjuncion]

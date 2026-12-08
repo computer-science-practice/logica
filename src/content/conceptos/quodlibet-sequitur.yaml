@@ -1,0 +1,8 @@
+nombre: { es: "Quodlibet sequitur (QS)", en: "Quodlibet sequitur (QS)" }
+tipo: regla
+definicion:
+  es: "De un enunciado y su negación se puede escribir cualquier enunciado: de una contradicción se sigue cualquier cosa."
+  en: "From a statement and its negation you can write any statement: anything follows from a contradiction."
+formula: "A, ¬A ⊢ B"
+alias: { es: ["QS", "ex contradictione quodlibet", "principio de explosión"], en: ["QS", "ex falso quodlibet", "principle of explosion"] }
+relacionados: [regla-derivada, premisas-inconsistentes]

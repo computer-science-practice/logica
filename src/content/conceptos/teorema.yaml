@@ -1,0 +1,7 @@
+nombre: { es: "Teorema", en: "Theorem" }
+tipo: definicion
+definicion:
+  es: "Enunciado que se demuestra sin ninguna premisa. Se escribe ⊢ A. En la lógica de enunciados, los teoremas son justo las tautologías."
+  en: "A statement proved without any premise. It is written ⊢ A. In propositional logic, theorems are exactly the tautologies."
+formula: "⊢ A"
+relacionados: [demostracion, tautologia, principio-del-tercero-excluido, principio-de-no-contradiccion]

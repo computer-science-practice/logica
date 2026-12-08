@@ -1,0 +1,14 @@
+nombre: { es: "Contrarrecíproco", en: "Contrapositive" }
+tipo: ley
+definicion:
+  es: "Una implicación equivale a la que niega sus dos partes y les cambia el orden."
+  en: "An implication is equivalent to the one that negates both its parts and swaps their order."
+formula: "A → B ⊣⊢ ¬B → ¬A"
+ejemplo:
+  es: "«Si llueve, me mojo» equivale a «si no me mojo, no llueve»."
+  en: "«If it rains, I get wet» is equivalent to «if I do not get wet, it does not rain»."
+alias: { es: ["contraposición", "ley del contrarrecíproco"], en: ["contraposition", "law of contraposition"] }
+relacionados: [equivalencia-deductiva, implicacion, modus-tollens, condicion-necesaria]
+errores:
+  - es: "Confundirlo con la recíproca B → A, que no es equivalente."
+    en: "Confusing it with the converse B → A, which is not equivalent."

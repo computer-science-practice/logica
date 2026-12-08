@@ -1,0 +1,552 @@
+---
+title: 'Topic 3. Natural deduction'
+description: Step-by-step proofs with the rules of natural deduction, strategies for planning them, derived rules, deductive equivalences and theorems.
+sidebar:
+  label: '3. Natural deduction'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+In topic 2 we checked validity with truth tables. It always works, but it grows very fast: with
+10 atoms the table has 1024 rows. Besides, it is not how we reason: nobody thinks «let us try
+every combination». What we do is move forward step by step: «if this holds and that holds,
+then…».
+
+This topic formalises that way of reasoning. A **proof** is a chain of small steps, each one
+justified by a rule accepted beforehand. If the chain leads from the premises to the conclusion,
+the argument is valid.
+
+## Proving step by step
+
+<Explica concepto="deduccion-natural">
+
+**Natural deduction** is a method for building proofs. It gets its name because its rules mirror
+ways of reasoning we use without thinking, such as «if I know that A implies B and I know A, then
+I know B».
+
+It has nine basic rules. Eight come in pairs, one pair per connective (`∧`, `∨`, `→` and `¬`):
+
+- an **introduction** rule, which lets you write a statement with that connective;
+- an **elimination** rule, which lets you get something out of a statement with that connective.
+
+The ninth, iteration, is for repeating a statement. The biconditional has no rules of its own:
+`A ↔ B` is treated as `(A → B) ∧ (B → A)`.
+
+</Explica>
+
+<Explica concepto="regla-de-inferencia">
+
+An **inference rule** says which statement can be written from others we already have. For
+example, implication elimination says that, if we have `A → B` and `A`, we can write `B`. The
+letters `A` and `B` stand for **any** statement: the rule works just the same for `P → Q` and `P`
+as for `(P ∨ R) → ¬S` and `P ∨ R`.
+
+An important warning: rules only act on the **main connective** of the statement, the one that
+holds it all together. You cannot get `P` out of `(P ∧ Q) → R` by eliminating the conjunction,
+because that statement is not a conjunction: it is an implication.
+
+</Explica>
+
+<Explica concepto="demostracion">
+
+A **proof** is written as a numbered list. Each line has three parts: the number, the statement
+and, on the right, why it can be written:
+
+- the premises go first and are marked **P**;
+- each new line states the rule used and the lines it was applied to.
+
+For example, to prove `P → Q, P ∧ R ∴ Q`:
+
+```text
+(1) P → Q   P
+(2) P ∧ R   P
+(3) P       E∧ 2
+(4) Q       E→ 1, 3
+```
+
+Line 3 takes `P` out of the conjunction in line 2. Line 4 applies implication elimination to
+lines 1 and 3. Since the last line is the conclusion, the proof is finished.
+
+When there is a proof of `C` from `A₁, …, Aₙ`, we write `A₁, …, Aₙ ⊢ C`. It must not be confused
+with the `⊨` of topic 2: `⊢` says there is a **proof**; `⊨`, that there is no
+**counterexample**. In propositional logic it can be shown that both coincide: everything that
+can be proved is valid, and everything valid can be proved.
+
+Even so, natural deduction can only show that something **is** valid. If we do not find a proof,
+we do not know whether it does not exist or we have just not seen it. To show that an argument
+is **not** valid we still need a [[contraejemplo|counterexample]].
+
+</Explica>
+
+## Subdeductions
+
+<Explica concepto="subdeduccion">
+
+Sometimes it helps to **assume** something we do not have to see where it leads: «suppose it is
+raining; then…». In a proof, this is done by opening a **subdeduction**: an indented block that
+starts with the assumed statement, the **hypothesis**, marked **H**. Here we show the
+indentation with a vertical bar:
+
+```text
+(1) P → Q   P
+(2) │ P     H
+(3) │ Q     E→ 1, 2
+```
+
+The rules for working with subdeductions are few:
+
+- One can be opened at any time, with any hypothesis you like.
+- Inside it you can use the outer lines above it, except those in another subdeduction that is
+  already closed.
+- It can only be closed by applying a rule that allows it: implication introduction, negation
+  introduction or disjunction elimination.
+- Once closed, what is inside can no longer be used: it depended on an assumption.
+- The proof must end with every subdeduction closed.
+
+To cite a whole subdeduction, give its first and last lines: `2-3`. If two are opened one after
+the other at the same level, we separate them with a blank line.
+
+</Explica>
+
+## The basic rules
+
+### Conjunction
+
+<Explica concepto="introduccion-de-la-conjuncion">
+
+**Conjunction introduction (I∧).** If we have `A` and `B`, we can write `A ∧ B`. It does not
+matter in which order or on which lines they are.
+
+</Explica>
+
+<Explica concepto="eliminacion-de-la-conjuncion">
+
+**Conjunction elimination (E∧).** If we have `A ∧ B`, we can write `A`, and also `B`.
+
+With both rules we can prove, for example, that the order of a conjunction does not matter
+(`P ∧ Q ⊢ Q ∧ P`):
+
+```text
+(1) P ∧ Q   P
+(2) P       E∧ 1
+(3) Q       E∧ 1
+(4) Q ∧ P   I∧ 3, 2
+```
+
+</Explica>
+
+### Disjunction
+
+<Explica concepto="introduccion-de-la-disyuncion">
+
+**Disjunction introduction (I∨).** If we have `A`, we can write `A ∨ B` with **any** `B`. It looks
+odd, but it is correct: if `A` is true, «`A` or whatever» is true too.
+
+```text
+(1) P ∧ Q   P
+(2) P       E∧ 1
+(3) P ∨ R   I∨ 2
+```
+
+</Explica>
+
+<Explica concepto="eliminacion-de-la-disyuncion">
+
+**Disjunction elimination (E∨)**, or **proof by cases**. With `A ∨ B` we know one of the two
+holds, but not which. If we can reach the same conclusion `C` in both cases, then `C` is certain.
+In the proof we open two subdeductions: one with hypothesis `A` that reaches `C` and another with
+hypothesis `B` that also reaches `C`. On closing them, we write `C`.
+
+For example, «I will go by train or by bus. If I go by train, I arrive late. If I go by bus, I
+arrive late. So I arrive late» (`P ∨ Q, P → R, Q → R ⊢ R`):
+
+```text
+(1) P ∨ Q   P
+(2) P → R   P
+(3) Q → R   P
+(4) │ P     H
+(5) │ R     E→ 2, 4
+
+(6) │ Q     H
+(7) │ R     E→ 3, 6
+(8) R       E∨ 1, 4-5, 6-7
+```
+
+The two subdeductions are independent: nothing from the first can be used in the second.
+
+</Explica>
+
+### Implication
+
+<Explica concepto="eliminacion-de-la-implicacion">
+
+**Implication elimination (E→)**, or **modus ponens**. If we have `A → B` and `A`, we can write
+`B`. It is the most used rule. Mind the order: `A` does **not** follow from `A → B` and `B` (we
+saw in topic 2 that this has a counterexample).
+
+</Explica>
+
+<Explica concepto="introduccion-de-la-implicacion">
+
+**Implication introduction (I→).** To prove `A → B`, assume `A` and try to reach `B`. If you
+succeed, close the subdeduction and write `A → B` outside it. It is what we do when we reason
+«suppose A; then… and therefore B».
+
+For example, `P → Q ⊢ (P ∧ R) → Q`:
+
+```text
+(1) P → Q         P
+(2) │ P ∧ R       H
+(3) │ P           E∧ 2
+(4) │ Q           E→ 1, 3
+(5) (P ∧ R) → Q   I→ 2-4
+```
+
+`Q` was obtained inside the subdeduction, so it cannot be used outside. `(P ∧ R) → Q` can,
+because it no longer depends on the hypothesis: it says «**if** `P ∧ R` holds, `Q` holds».
+
+</Explica>
+
+### Negation
+
+<Explica concepto="introduccion-de-la-negacion">
+
+**Negation introduction (I¬)**, or **reductio ad absurdum**. To prove `¬A`, assume `A` and look
+for a **contradiction**: a statement `B` and its negation `¬B`, both inside the subdeduction. If
+you find one, the hypothesis is untenable: close the subdeduction and write `¬A`.
+
+For example, «If there is light, the switch is on. The switch is not on. So there is no light»
+(`P → Q, ¬Q ⊢ ¬P`):
+
+```text
+(1) P → Q   P
+(2) ¬Q      P
+(3) │ P     H
+(4) │ Q     E→ 1, 3
+(5) │ ¬Q    It 2
+(6) ¬P      I¬ 3-5
+```
+
+Line 5 repeats `¬Q` inside the subdeduction so that the contradiction (`Q` and `¬Q`) is complete
+in there. That rule is iteration, which we will see shortly.
+
+</Explica>
+
+<Explica concepto="eliminacion-de-la-negacion">
+
+**Negation elimination (E¬).** If we have `¬¬A`, we can write `A`: two negations in a row cancel
+out. It is usually used right after a reductio. To prove `A`, assume `¬A`, reach a
+contradiction, write `¬¬A` and then, with this rule, `A`.
+
+For example, `¬P → Q, ¬Q ⊢ P`:
+
+```text
+(1) ¬P → Q   P
+(2) ¬Q       P
+(3) │ ¬P     H
+(4) │ Q      E→ 1, 3
+(5) │ ¬Q     It 2
+(6) ¬¬P      I¬ 3-5
+(7) P        E¬ 6
+```
+
+</Explica>
+
+### Iteration
+
+<Explica concepto="iteracion">
+
+**Iteration (It).** It lets you write an earlier statement again. It is mostly used to **bring**
+an outer statement into a subdeduction, as in the two negation examples, or to close a
+subdeduction with a statement we already had.
+
+It has a clear limit: you can iterate inwards (at the same level or into a more deeply nested
+subdeduction), but **never outwards**. Taking something out of a subdeduction would mean using
+it without the assumption it depends on.
+
+</Explica>
+
+## How to plan a proof
+
+The rules say which steps are allowed, but not which ones to take. It helps a lot to look first
+at the shape of the **conclusion**, because it tells you how the proof will end:
+
+| If the conclusion is… | Plan |
+|---|---|
+| `A → B` | Assume `A` and reach `B`; close with I→. |
+| `¬A` | Assume `A` and look for a contradiction; close with I¬. |
+| `A ∧ B` | Get `A` and `B` separately; join them with I∧. |
+| `A ∨ B` | Get `A` or `B` and use I∨. If that is not possible, by reductio. |
+| An atom `P` | Get it from the premises, or assume `¬P` and look for a contradiction (I¬ and E¬). |
+
+Then the **premises** suggest what to do with them:
+
+- With an implication `A → B`, ask whether you can get `A` to use E→.
+- With a conjunction, split it into its parts with E∧.
+- With a disjunction, set up a proof by cases (E∨) that reaches the conclusion in both.
+
+The usual thing is to combine both ideas: work backwards from the conclusion to see what is
+missing, and forwards from the premises to see what you can get.
+
+**Example 1.** `P → (Q ∧ R), ¬R ⊢ ¬P`. The conclusion is a negation, so assume `P` and look for a
+contradiction. With `P`, the first premise gives `Q ∧ R`, and from that comes `R`, which clashes
+with the second premise:
+
+```text
+(1) P → (Q ∧ R)   P
+(2) ¬R            P
+(3) │ P           H
+(4) │ Q ∧ R       E→ 1, 3
+(5) │ R           E∧ 4
+(6) │ ¬R          It 2
+(7) ¬P            I¬ 3-6
+```
+
+**Example 2.** `P ∨ Q, P → R, Q → S ⊢ R ∨ S`. There is a disjunction among the premises: proof by
+cases. In each case we get one of the two parts of the conclusion and complete it with I∨:
+
+```text
+(1)  P ∨ Q     P
+(2)  P → R     P
+(3)  Q → S     P
+(4)  │ P       H
+(5)  │ R       E→ 2, 4
+(6)  │ R ∨ S   I∨ 5
+
+(7)  │ Q       H
+(8)  │ S       E→ 3, 7
+(9)  │ R ∨ S   I∨ 8
+(10) R ∨ S     E∨ 1, 4-6, 7-9
+```
+
+**Example 3.** `P → Q ⊢ (Q → R) → (P → R)`. The conclusion is an implication whose consequent is
+also one, so we open two subdeductions, one inside the other:
+
+```text
+(1) P → Q               P
+(2) │ Q → R             H
+(3) │ │ P               H
+(4) │ │ Q               E→ 1, 3
+(5) │ │ R               E→ 2, 4
+(6) │ P → R             I→ 3-5
+(7) (Q → R) → (P → R)   I→ 2-6
+```
+
+## Derived rules
+
+<Explica concepto="regla-derivada">
+
+When writing proofs, the same groups of steps come up again and again. A **derived rule** is a
+shortcut for one of those groups: it is proved **once** with the basic rules and from then on it
+is used directly, like a function written once and called many times. Any proof that uses it can
+be redone by replacing the shortcut with the steps it stands for.
+
+These are the most common ones. We keep the abbreviations used in Spanish courses.
+
+</Explica>
+
+<Explica concepto="silogismo-hipotetico">
+
+**Hypothetical syllogism (SH):** `A → B, B → C ⊢ A → C`. Implications chain together.
+
+```text
+(1) A → B   P
+(2) B → C   P
+(3) │ A     H
+(4) │ B     E→ 1, 3
+(5) │ C     E→ 2, 4
+(6) A → C   I→ 3-5
+```
+
+</Explica>
+
+<Explica concepto="modus-tollens">
+
+**Modus tollens (MT):** `A → B, ¬B ⊢ ¬A`. If the consequence does not hold, neither does the
+condition. Its proof is the one in the negation introduction example, with `A` and `B` in place
+of `P` and `Q`.
+
+</Explica>
+
+<Explica concepto="silogismo-disyuntivo">
+
+**Disjunctive syllogism (SD):** `A ∨ B, ¬A ⊢ B`. If one of the two options is ruled out, the
+other remains. It is proved by cases. In case `A` there is a contradiction with `¬A`, so anything
+can follow from it (`B` included); in case `B`, we already have `B`:
+
+```text
+(1)  A ∨ B    P
+(2)  ¬A       P
+(3)  │ A      H
+(4)  │ │ ¬B   H
+(5)  │ │ A    It 3
+(6)  │ │ ¬A   It 2
+(7)  │ ¬¬B    I¬ 4-6
+(8)  │ B      E¬ 7
+
+(9)  │ B      H
+(10) │ B      It 9
+(11) B        E∨ 1, 3-8, 9-10
+```
+
+</Explica>
+
+<Explica concepto="quodlibet-sequitur">
+
+**Quodlibet sequitur (QS):** `A, ¬A ⊢ B`, with any `B`. Anything follows from a contradiction.
+This is what explains, from the deduction side, why an argument with
+[[premisas-inconsistentes|inconsistent premises]] is always valid.
+
+```text
+(1) A      P
+(2) ¬A     P
+(3) │ ¬B   H
+(4) │ A    It 1
+(5) │ ¬A   It 2
+(6) ¬¬B    I¬ 3-5
+(7) B      E¬ 6
+```
+
+</Explica>
+
+There is one more that is used a lot, the **resolution rule**: `A ∨ B, ¬A ∨ C ⊢ B ∨ C`. It is the
+basis of all of topic 5, so we will see it there.
+
+## Deductive equivalences
+
+<Explica concepto="equivalencia-deductiva">
+
+Two statements are **deductively equivalent** if each one can be proved from the other: `A ⊢ B`
+and `B ⊢ A`. It is written `A ⊣⊢ B`. It is the deductive version of the
+[[enunciados-equivalentes|equivalent statements]] of topic 2, and in propositional logic they
+coincide.
+
+The difference from a derived rule is that an equivalence works both ways and, above all, that it
+can be applied to **a part** of a statement: just as in algebra you replace `(a + b)²` with
+`a² + 2ab + b²` inside a larger expression.
+
+The most used ones are these:
+
+| Equivalence | Name |
+|---|---|
+| `A ⊣⊢ ¬¬A` | Double negation |
+| `A → B ⊣⊢ ¬B → ¬A` | Contrapositive |
+| `A → B ⊣⊢ ¬A ∨ B` | Implication as disjunction |
+| `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B` | De Morgan |
+| `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B` | De Morgan |
+| `¬(A → B) ⊣⊢ A ∧ ¬B` | Negation of an implication |
+| `(A ∧ B) → C ⊣⊢ A → (B → C)` | Exportation |
+
+To these we add the ones saying that order does not matter in `∧` and `∨`: `A ∧ B ⊣⊢ B ∧ A` and
+`A ∨ B ⊣⊢ B ∨ A`.
+
+</Explica>
+
+<Explica concepto="doble-negacion">
+
+**Double negation** (`A ⊣⊢ ¬¬A`) lets you add or remove two negations in a row anywhere in a
+statement. In one direction it is the E¬ rule; in the other it is proved by reductio.
+
+</Explica>
+
+<Explica concepto="contrarreciproco">
+
+The **contrapositive** (`A → B ⊣⊢ ¬B → ¬A`) already came up in topic 1: «only if» can be written
+in two ways, and both say the same. «If it rains, I get wet» is equivalent to «if I do not get
+wet, it does not rain». It must not be confused with the converse, `B → A`, which says something
+else.
+
+</Explica>
+
+<Explica concepto="leyes-de-morgan">
+
+**De Morgan's laws** say how to negate a conjunction or a disjunction: negate the parts **and
+switch the connective**.
+
+- `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B`: «it is not true that it is raining and cold» is equivalent to «it is not
+  raining or it is not cold».
+- `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B`: «it is not true that I go to the cinema or the theatre» is equivalent
+  to «I do not go to the cinema and I do not go to the theatre».
+
+</Explica>
+
+**Example.** `¬(P ∧ Q), P ⊢ ¬Q`. De Morgan turns the first premise into a disjunction and the
+disjunctive syllogism finishes the job (to rule out `¬P` we need `¬¬P`, which comes from `P` by
+double negation):
+
+```text
+(1) ¬(P ∧ Q)   P
+(2) P          P
+(3) ¬P ∨ ¬Q    De Morgan 1
+(4) ¬¬P        DN 2
+(5) ¬Q         SD 3, 4
+```
+
+## Theorems
+
+<Explica concepto="teorema">
+
+Some statements can be proved **without any premise**: they are the **theorems**, written `⊢ A`.
+Since there are no premises, the proof has to start by opening a subdeduction. At the end, all
+of them are closed and the theorem stands outside, depending on nothing.
+
+In propositional logic, theorems are exactly the [[tautologia|tautologies]] of topic 2: what can
+be proved without premises is what is true in every interpretation.
+
+The simplest theorem is the **law of identity**, `⊢ A → A`:
+
+```text
+(1) │ A     H
+(2) │ A     It 1
+(3) A → A   I→ 1-2
+```
+
+Two properties make theorems very useful:
+
+- A theorem can be written on **any** line of any proof, because it depends on no premise.
+- Every valid argument gives a theorem: if `A ⊢ B`, then `⊢ A → B`. Just assume `A`, repeat the
+  proof inside the subdeduction and close with I→.
+
+</Explica>
+
+<Explica concepto="principio-de-no-contradiccion">
+
+The **law of non-contradiction**, `⊢ ¬(A ∧ ¬A)`, says that a statement and its negation do not
+both hold. It is proved by assuming the opposite:
+
+```text
+(1) │ A ∧ ¬A    H
+(2) │ A         E∧ 1
+(3) │ ¬A        E∧ 1
+(4) ¬(A ∧ ¬A)   I¬ 1-3
+```
+
+</Explica>
+
+<Explica concepto="principio-del-tercero-excluido">
+
+The **law of excluded middle**, `⊢ A ∨ ¬A`, says that a statement or its negation holds: there is
+no third option. Its proof is longer, by reductio. Assume that neither holds and reach a
+contradiction:
+
+```text
+(1) │ ¬(A ∨ ¬A)     H
+(2) │ │ A           H
+(3) │ │ A ∨ ¬A      I∨ 2
+(4) │ │ ¬(A ∨ ¬A)   It 1
+(5) │ ¬A            I¬ 2-4
+(6) │ A ∨ ¬A        I∨ 5
+(7) │ ¬(A ∨ ¬A)     It 1
+(8) ¬¬(A ∨ ¬A)      I¬ 1-7
+(9) A ∨ ¬A          E¬ 8
+```
+
+</Explica>
+
+## Practice
+
+- Prove `P ∧ (Q ∧ R) ⊢ (P ∧ Q) ∧ R`.
+- Prove `P → Q, Q → R, ¬R ⊢ ¬P` with basic rules and then with derived rules.
+- Prove the theorem `⊢ P → (Q → P)`. Hint: two subdeductions, one inside the other, and
+  iteration.

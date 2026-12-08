@@ -1,0 +1,11 @@
+nombre: { es: "Introducción de la disyunción (I∨)", en: "Disjunction introduction (I∨)" }
+tipo: regla
+definicion:
+  es: "De A se puede escribir A ∨ B o B ∨ A, sea cual sea B."
+  en: "From A you can write A ∨ B or B ∨ A, whatever B is."
+formula: "A ⊢ A ∨ B"
+alias: { es: ["I∨", "adición"], en: ["I∨", "∨I", "addition"] }
+relacionados: [eliminacion-de-la-disyuncion, disyuncion]
+errores:
+  - es: "Creer que hace falta tener B. B puede ser cualquier enunciado: si A es verdadero, A ∨ B también lo es."
+    en: "Believing you need to have B. B can be any statement: if A is true, so is A ∨ B."

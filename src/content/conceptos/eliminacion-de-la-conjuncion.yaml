@@ -1,0 +1,8 @@
+nombre: { es: "Eliminación de la conjunción (E∧)", en: "Conjunction elimination (E∧)" }
+tipo: regla
+definicion:
+  es: "De A ∧ B se puede escribir A, y también B."
+  en: "From A ∧ B you can write A, and also B."
+formula: "A ∧ B ⊢ A"
+alias: { es: ["E∧", "simplificación"], en: ["E∧", "∧E", "simplification"] }
+relacionados: [introduccion-de-la-conjuncion, conjuncion]

@@ -1,0 +1,11 @@
+nombre: { es: "Iteración (It)", en: "Iteration (It)" }
+tipo: regla
+definicion:
+  es: "Se puede repetir un enunciado anterior en el mismo nivel o dentro de una subdeducción más interna, pero nunca sacarlo a un nivel más externo."
+  en: "An earlier statement can be repeated at the same level or inside a more deeply nested subdeduction, but never taken out to an outer level."
+formula: "A ⊢ A"
+alias: { es: ["It", "repetición"], en: ["It", "reiteration", "repetition"] }
+relacionados: [subdeduccion]
+errores:
+  - es: "Iterar un enunciado de una subdeducción ya cerrada, o sacarlo al nivel de fuera."
+    en: "Iterating a statement from a closed subdeduction, or taking it out to the outer level."

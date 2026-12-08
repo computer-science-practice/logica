@@ -1,0 +1,11 @@
+nombre: { es: "Eliminación de la implicación (E→)", en: "Implication elimination (E→)" }
+tipo: regla
+definicion:
+  es: "De A → B y A se puede escribir B."
+  en: "From A → B and A you can write B."
+formula: "A → B, A ⊢ B"
+alias: { es: ["E→", "modus ponens"], en: ["E→", "→E", "modus ponens"] }
+relacionados: [introduccion-de-la-implicacion, modus-tollens, implicacion]
+errores:
+  - es: "Aplicarla al revés: de A → B y B no sale A. Es el error de afirmar el consecuente."
+    en: "Applying it backwards: A does not follow from A → B and B. It is the error of affirming the consequent."

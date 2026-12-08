@@ -1,0 +1,13 @@
+nombre: { es: "Eliminación de la disyunción (E∨)", en: "Disjunction elimination (E∨)" }
+tipo: regla
+definicion:
+  es: "Si se tiene A ∨ B, una subdeducción que parte de A y llega a C y otra que parte de B y llega también a C, se puede escribir C."
+  en: "If you have A ∨ B, a subdeduction that starts from A and reaches C and another that starts from B and also reaches C, you can write C."
+formula: "A ∨ B, [A … C], [B … C] ⊢ C"
+alias: { es: ["E∨", "prueba por casos"], en: ["E∨", "∨E", "proof by cases"] }
+relacionados: [introduccion-de-la-disyuncion, subdeduccion, disyuncion]
+errores:
+  - es: "Usar en la segunda subdeducción algo obtenido en la primera. Son independientes."
+    en: "Using in the second subdeduction something obtained in the first. They are independent."
+  - es: "Terminar las dos subdeducciones en enunciados distintos. Tienen que llegar al mismo."
+    en: "Ending the two subdeductions in different statements. They must reach the same one."

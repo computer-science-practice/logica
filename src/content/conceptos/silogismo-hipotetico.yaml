@@ -1,0 +1,8 @@
+nombre: { es: "Silogismo hipotético (SH)", en: "Hypothetical syllogism (SH)" }
+tipo: regla
+definicion:
+  es: "De A → B y B → C se puede escribir A → C: las implicaciones se encadenan."
+  en: "From A → B and B → C you can write A → C: implications chain together."
+formula: "A → B, B → C ⊢ A → C"
+alias: { es: ["SH", "transitividad de la implicación"], en: ["SH", "HS", "transitivity of implication"] }
+relacionados: [regla-derivada, implicacion]
