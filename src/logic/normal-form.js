@@ -11,8 +11,11 @@ import { difference, evaluate } from './semantics.js';
 /** Formas que se pueden pedir. */
 export const FORMS = /** @type {const} */ (['fnc', 'fnd']);
 
+/** Átomo de enunciados o predicado con sus argumentos (las formas del tema 9 usan predicados). */
+const isAtomic = (/** @type {Formula} */ formula) => formula.type === 'atom' || formula.type === 'pred';
+
 /** @param {Formula} formula */
-export const isLiteral = (formula) => formula.type === 'atom' || (formula.type === 'not' && formula.arg.type === 'atom');
+export const isLiteral = (formula) => isAtomic(formula) || (formula.type === 'not' && isAtomic(formula.arg));
 
 /**
  * Partes de una cadena de la misma conectiva: `A ∧ B ∧ C` → [A, B, C].
@@ -40,7 +43,7 @@ export function formProblem(formula, form) {
 	/** @param {Formula} node @returns {'connective' | 'negation' | null} */
 	const basic = (node) => {
 		if (node.type === 'imp' || node.type === 'iff') return 'connective';
-		if (node.type === 'not') return node.arg.type === 'atom' ? null : 'negation';
+		if (node.type === 'not') return isAtomic(node.arg) ? null : 'negation';
 		if (node.type === 'and' || node.type === 'or') return basic(node.left) ?? basic(node.right);
 		return null;
 	};
