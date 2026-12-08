@@ -9,6 +9,10 @@ export default defineSubject({
 		tabla: './src/components/exercises/TruthTable.astro',
 		contraejemplo: './src/components/exercises/Counterexample.astro',
 	},
+	parts: [
+		{ label: { es: 'Lógica de enunciados', en: 'Propositional logic' }, topics: [1, 2, 3, 4, 5] },
+		{ label: { es: 'Lógica de predicados', en: 'Predicate logic' }, topics: [6, 7, 8, 9, 10] },
+	],
 	starlight: { customCss: ['./src/styles/logica.css'] },
 	name: { es: 'Lógica', en: 'Logic' },
 	description: {
