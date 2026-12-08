@@ -1,0 +1,219 @@
+---
+// Respuesta de un ejercicio de tabla de verdad: la tabla con los átomos ya puestos y, en las
+// columnas que se rellenan, una casilla por fila que cambia entre V, F y vacía. Se corrige
+// casilla a casilla; la nota es la parte de casillas bien. La tarjeta común (toolkit) pone el resto.
+import { format } from '../../logic/formula.js';
+import { tableLayout } from '../../logic/truth-table.js';
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	inline: (text: string) => string;
+	id: string;
+}
+
+const { exercise } = Astro.props;
+const t = (key: string) => Astro.locals.t(key as any) as string;
+
+const layout = tableLayout(exercise.formula, exercise.columnas);
+const labels = layout.columns.map((column) => format(column.formula, 'estricto'));
+const truth = (value: boolean) => t(value ? 'logica.truthTable.true' : 'logica.truthTable.false');
+const solutions = layout.columns.filter((column) => column.fill).map((column) => column.values);
+let fillIndex = -1;
+const fillColumn = layout.columns.map((column) => (column.fill ? ++fillIndex : -1));
+const messages = {
+	true: t('logica.truthTable.true'),
+	false: t('logica.truthTable.false'),
+	cell: t('logica.truthTable.cell'),
+	empty: t('logica.truthTable.empty'),
+};
+---
+
+<logica-truth-table-answer
+	class="logica-truth-table not-content"
+	data-csp-answer
+	data-solutions={JSON.stringify(solutions)}
+	data-messages={JSON.stringify(messages)}
+>
+	<p class="logica-truth-table-hint">{t('logica.truthTable.hint')}</p>
+	<div class="logica-truth-table-scroll">
+		<table>
+			<thead>
+				<tr>
+					{layout.atoms.map((atom) => <th scope="col">{atom}</th>)}
+					{
+						layout.columns.map((_, c) => (
+							<th scope="col" class:list={{ 'logica-fill-head': layout.columns[c].fill }}>
+								{labels[c]}
+							</th>
+						))
+					}
+				</tr>
+			</thead>
+			<tbody>
+				{
+					layout.rows.map((row, r) => (
+						<tr>
+							{row.map((value) => <td>{truth(value)}</td>)}
+							{layout.columns.map((column, c) =>
+								column.fill ? (
+									<td>
+										<button
+											type="button"
+											class="logica-cell"
+											data-fill={fillColumn[c]}
+											data-row={r}
+											data-cell-label={messages.cell.replace('{row}', String(r + 1)).replace('{column}', labels[c])}
+											aria-label={`${messages.cell.replace('{row}', String(r + 1)).replace('{column}', labels[c])}: ${messages.empty}`}
+										/>
+									</td>
+								) : (
+									<td class="logica-given">{truth(column.values[r])}</td>
+								),
+							)}
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+</logica-truth-table-answer>
+
+<script>
+	import { gradeTable } from '../../logic/truth-table.js';
+
+	type Cell = HTMLButtonElement & { truth?: boolean | null };
+
+	class TruthTableAnswer extends HTMLElement {
+		solutions: boolean[][] = JSON.parse(this.dataset.solutions ?? '[]');
+		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
+		cells = [...this.querySelectorAll<Cell>('.logica-cell')];
+
+		connectedCallback() {
+			for (const cell of this.cells) {
+				cell.truth = null;
+				// Clic: vacía → V → F → vacía. Con el teclado, también V (o T), F y borrar.
+				cell.addEventListener('click', () => {
+					this.set(cell, cell.truth === null ? true : cell.truth ? false : null);
+				});
+				cell.addEventListener('keydown', (event) => {
+					const key = event.key.toLowerCase();
+					const value =
+						key === this.messages.true.toLowerCase() || key === 'v' || key === 't'
+							? true
+							: key === 'f'
+								? false
+								: key === 'backspace' || key === 'delete'
+									? null
+									: undefined;
+					if (value === undefined) return;
+					event.preventDefault();
+					this.set(cell, value);
+				});
+			}
+		}
+
+		set(cell: Cell, value: boolean | null) {
+			cell.truth = value;
+			cell.textContent = value === null ? '' : value ? this.messages.true : this.messages.false;
+			cell.setAttribute('aria-label', `${cell.dataset.cellLabel}: ${cell.textContent || this.messages.empty}`);
+			// Lo corregido deja de valer al cambiarlo.
+			delete cell.dataset.result;
+		}
+
+		answers() {
+			const answers: (boolean | null)[][] = this.solutions.map((column) => column.map(() => null));
+			for (const cell of this.cells) answers[Number(cell.dataset.fill)][Number(cell.dataset.row)] = cell.truth ?? null;
+			return answers;
+		}
+
+		check() {
+			if (this.cells.every((cell) => cell.truth == null)) return null;
+			const result = gradeTable(this.answers(), this.solutions);
+			for (const cell of this.cells) {
+				const right = result.marks[Number(cell.dataset.fill)][Number(cell.dataset.row)];
+				cell.dataset.result = right ? 'correct' : 'incorrect';
+			}
+			return { correct: result.correct, score: result.score };
+		}
+
+		reveal() {
+			for (const cell of this.cells) {
+				this.set(cell, this.solutions[Number(cell.dataset.fill)][Number(cell.dataset.row)]);
+				cell.dataset.result = 'correct';
+			}
+		}
+	}
+
+	customElements.define('logica-truth-table-answer', TruthTableAnswer);
+</script>
+
+<style>
+	.logica-truth-table {
+		display: block;
+		margin-top: 1rem;
+	}
+
+	.logica-truth-table-hint {
+		margin: 0 0 0.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+
+	.logica-truth-table-scroll {
+		overflow-x: auto;
+	}
+
+	table {
+		border-collapse: collapse;
+		text-align: center;
+	}
+
+	th,
+	td {
+		padding: 0.25rem 0.75rem;
+		border-bottom: 1px solid var(--sl-color-gray-5);
+		white-space: nowrap;
+	}
+
+	th {
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+
+	th.logica-fill-head {
+		color: var(--sl-color-accent-high);
+	}
+
+	td.logica-given {
+		color: var(--sl-color-gray-3);
+	}
+
+	.logica-cell {
+		width: 2.25rem;
+		height: 2rem;
+		font: inherit;
+		font-weight: 700;
+		color: var(--sl-color-white);
+		background: var(--sl-color-gray-6);
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 0.375rem;
+		cursor: pointer;
+		transition: border-color var(--csp-duration, 150ms) var(--csp-ease, ease);
+	}
+
+	.logica-cell:hover,
+	.logica-cell:focus-visible {
+		border-color: var(--sl-color-accent);
+	}
+
+	.logica-cell[data-result='correct'] {
+		border-color: var(--sl-color-green);
+		background: var(--sl-color-green-low);
+	}
+
+	.logica-cell[data-result='incorrect'] {
+		border-color: var(--sl-color-red);
+		background: var(--sl-color-red-low);
+	}
+</style>

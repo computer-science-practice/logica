@@ -4,7 +4,10 @@ import { defineSubject } from '@computer-science-practice/toolkit';
 export default defineSubject({
 	slug: 'logica',
 	headerControls: './src/components/HeaderControls.astro',
-	exerciseTypes: { formalizacion: './src/components/exercises/Formalization.astro' },
+	exerciseTypes: {
+		formalizacion: './src/components/exercises/Formalization.astro',
+		tabla: './src/components/exercises/TruthTable.astro',
+	},
 	starlight: { customCss: ['./src/styles/logica.css'] },
 	name: { es: 'Lógica', en: 'Logic' },
 	description: {

@@ -9,6 +9,7 @@ import {
 	topicsLoader,
 } from '@computer-science-practice/toolkit/exercises';
 import { formalizationExercise } from './exercises/formalization.js';
+import { truthTableExercise } from './exercises/truth-table.js';
 
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
@@ -18,7 +19,7 @@ export const collections = {
 	conceptos: defineCollection({ loader: conceptsLoader(), schema: conceptSchema }),
 	// Ejercicios: un YAML por ejercicio en src/content/ejercicios/<tema>/.
 	// Además de los tipos comunes (test, respuesta corta), los propios de Lógica.
-	ejercicios: defineCollection({ loader: exercisesLoader(), schema: exerciseSchema([formalizationExercise]) }),
+	ejercicios: defineCollection({ loader: exercisesLoader(), schema: exerciseSchema([formalizationExercise, truthTableExercise]) }),
 	// Configuración de cada tema (cuántos ejercicios de cada nivel se sortean): src/content/temas/.
 	temas: defineCollection({ loader: topicsLoader(), schema: topicSchema }),
 };

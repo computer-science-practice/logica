@@ -36,5 +36,10 @@
   "logica.formalization.value": "{atom} is {value}",
   "logica.formalization.and": "and",
   "logica.formalization.true": "true",
-  "logica.formalization.false": "false"
+  "logica.formalization.false": "false",
+  "logica.truthTable.hint": "Click each cell to switch between T and F (or type T or F).",
+  "logica.truthTable.true": "T",
+  "logica.truthTable.false": "F",
+  "logica.truthTable.cell": "Row {row}, column {column}",
+  "logica.truthTable.empty": "empty"
 }

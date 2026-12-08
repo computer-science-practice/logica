@@ -36,5 +36,10 @@
   "logica.formalization.value": "{atom} es {value}",
   "logica.formalization.and": "y",
   "logica.formalization.true": "verdadera",
-  "logica.formalization.false": "falsa"
+  "logica.formalization.false": "falsa",
+  "logica.truthTable.hint": "Pulsa cada casilla para cambiar entre V y F (o escribe V o F).",
+  "logica.truthTable.true": "V",
+  "logica.truthTable.false": "F",
+  "logica.truthTable.cell": "Fila {row}, columna {column}",
+  "logica.truthTable.empty": "vacía"
 }
