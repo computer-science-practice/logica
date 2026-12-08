@@ -1,0 +1,20 @@
+tipo: test
+dificultad: media
+conceptos: [condicion-suficiente, condicion-necesaria]
+enunciado:
+  es: "En «Para ver la película hace falta tener entrada», ¿qué es tener entrada respecto a ver la película?"
+  en: "In «Seeing the film requires having a ticket», what is having a ticket with respect to seeing the film?"
+opciones:
+  - texto: { es: "Una condición suficiente.", en: "A sufficient condition." }
+    porque: { es: "Tener entrada no basta (puede que no vayas): la frase no lo dice.", en: "Having a ticket is not enough (you might not go): the sentence does not say so." }
+  - texto: { es: "Una condición necesaria.", en: "A necessary condition." }
+    correcta: true
+    porque: { es: "Sin entrada no hay película: hace falta, aunque no baste.", en: "No ticket, no film: it is needed, even if it is not enough." }
+  - texto: { es: "Una condición necesaria y suficiente.", en: "A necessary and sufficient condition." }
+    porque: { es: "La frase no dice que con la entrada baste: solo que hace falta.", en: "The sentence does not say the ticket is enough: only that it is needed." }
+pistas:
+  - es: "¿La frase dice que con la entrada basta, o que sin ella no se puede?"
+    en: "Does the sentence say that the ticket is enough, or that it cannot be done without it?"
+explicacion:
+  es: "«Hace falta» marca una [[condicion-necesaria|condición necesaria]]: sin entrada no se ve la película. Con V: «Veo la película» y T: «Tengo entrada», se formaliza `V → T`."
+  en: "«Requires» marks a [[condicion-necesaria|necessary condition]]: without a ticket you do not see the film. With F: «I see the film» and T: «I have a ticket», it is formalised `F → T`."

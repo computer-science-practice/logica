@@ -1,0 +1,23 @@
+tipo: test
+dificultad: media
+conceptos: [enunciado]
+enunciado:
+  es: "¿Cuáles de estas expresiones son enunciados bien construidos?"
+  en: "Which of these expressions are well-built statements?"
+opciones:
+  - texto: { es: "`(P → ¬Q) ∨ R`", en: "`(P → ¬Q) ∨ R`" }
+    correcta: true
+    porque: { es: "`¬Q` es un enunciado, `P → ¬Q` también, y unido a R con `∨`, también.", en: "`¬Q` is a statement, so is `P → ¬Q`, and joined to R with `∨`, so is the whole." }
+  - texto: { es: "`P ¬ Q`", en: "`P ¬ Q`" }
+    porque: { es: "`¬` actúa sobre un solo enunciado: no une dos.", en: "`¬` acts on a single statement: it does not join two." }
+  - texto: { es: "`¬¬P`", en: "`¬¬P`" }
+    correcta: true
+    porque: { es: "La negación de `¬P`, que es un enunciado: se puede negar dos veces.", en: "The negation of `¬P`, which is a statement: you can negate twice." }
+  - texto: { es: "`(P ∧ Q`", en: "`(P ∧ Q`" }
+    porque: { es: "Falta cerrar el paréntesis.", en: "The parenthesis is not closed." }
+pistas:
+  - es: "Construye cada expresión desde los átomos con las reglas: ¿se puede?"
+    en: "Build each expression from the atoms using the rules: can it be done?"
+explicacion:
+  es: "Un [[enunciado]] se construye con átomos, la negación de un enunciado y dos enunciados unidos por una conectiva binaria. `¬` nunca une dos enunciados, y los paréntesis tienen que cerrarse."
+  en: "A [[enunciado|statement]] is built from atoms, the negation of a statement and two statements joined by a binary connective. `¬` never joins two statements, and parentheses must be closed."

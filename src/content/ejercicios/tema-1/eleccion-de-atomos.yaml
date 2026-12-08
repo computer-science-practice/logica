@@ -1,0 +1,20 @@
+tipo: test
+dificultad: baja
+conceptos: [atomo]
+enunciado:
+  es: "Para formalizar «Si no llueve, salgo a correr», ¿qué átomos son los adecuados?"
+  en: "To formalise «If it does not rain, I go for a run», which atoms are the right ones?"
+opciones:
+  - texto: { es: "L: «No llueve»; C: «Salgo a correr».", en: "R: «It does not rain»; G: «I go for a run»." }
+    porque: { es: "El átomo no debe llevar la negación: se pone en positivo y la negación se añade con ¬.", en: "The atom should not contain the negation: it is stated positively and the negation is added with ¬." }
+  - texto: { es: "L: «Llueve»; C: «Salgo a correr».", en: "R: «It rains»; G: «I go for a run»." }
+    correcta: true
+    porque: { es: "Frases simples, en positivo y sin conectivas. La fórmula es `¬L → C`.", en: "Simple, positive sentences without connectives. The formula is `¬R → G`." }
+  - texto: { es: "L: «Si no llueve»; C: «Salgo a correr».", en: "R: «If it does not rain»; G: «I go for a run»." }
+    porque: { es: "«Si» y «no» son conectivas: no van dentro del átomo.", en: "«If» and «not» are connectives: they do not go inside the atom." }
+pistas:
+  - es: "¿Qué palabras de la frase son conectivas?"
+    en: "Which words in the sentence are connectives?"
+explicacion:
+  es: "Un [[atomo|átomo]] es una frase simple, sin conectivas dentro y en positivo. «Si» y «no» se formalizan con `→` y `¬`: la frase queda `¬L → C`."
+  en: "An [[atomo|atom]] is a simple sentence, with no connectives inside and stated positively. «If» and «not» are formalised with `→` and `¬`: the sentence becomes `¬R → G`."

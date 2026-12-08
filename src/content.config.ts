@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 import { conceptSchema, conceptsLoader } from '@computer-science-practice/toolkit/concepts';
+import { exerciseSchema, exercisesLoader } from '@computer-science-practice/toolkit/exercises';
 
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
@@ -9,4 +10,6 @@ export const collections = {
 	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
 	// Fichas de concepto: un YAML por concepto en src/content/conceptos/.
 	conceptos: defineCollection({ loader: conceptsLoader(), schema: conceptSchema }),
+	// Ejercicios: un YAML por ejercicio en src/content/ejercicios/<tema>/.
+	ejercicios: defineCollection({ loader: exercisesLoader(), schema: exerciseSchema() }),
 };

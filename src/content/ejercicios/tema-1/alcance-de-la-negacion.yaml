@@ -1,0 +1,20 @@
+tipo: test
+dificultad: media
+conceptos: [prioridad-de-las-conectivas, negacion]
+enunciado:
+  es: "¿Cómo se lee la fórmula `¬P ∧ Q`?"
+  en: "How is the formula `¬P ∧ Q` read?"
+opciones:
+  - texto: { es: "`(¬P) ∧ Q`", en: "`(¬P) ∧ Q`" }
+    correcta: true
+    porque: { es: "`¬` tiene la máxima prioridad: solo afecta a lo que tiene justo al lado.", en: "`¬` has the highest precedence: it only affects what is right next to it." }
+  - texto: { es: "`¬(P ∧ Q)`", en: "`¬(P ∧ Q)`" }
+    porque: { es: "Para negar la conjunción entera hacen falta paréntesis.", en: "Negating the whole conjunction needs parentheses." }
+  - texto: { es: "Depende del convenio.", en: "It depends on the convention." }
+    porque: { es: "En la prioridad de `¬` coinciden todos los convenios.", en: "All conventions agree on the precedence of `¬`." }
+pistas:
+  - es: "¿Qué conectiva tiene más prioridad en todos los convenios?"
+    en: "Which connective has the highest precedence in every convention?"
+explicacion:
+  es: "En todos los convenios `¬` va primero, así que `¬P ∧ Q` es `(¬P) ∧ Q`. Para negar todo hay que escribir `¬(P ∧ Q)`. Ver [[prioridad-de-las-conectivas|prioridad de las conectivas]]."
+  en: "In every convention `¬` comes first, so `¬P ∧ Q` is `(¬P) ∧ Q`. To negate everything, write `¬(P ∧ Q)`. See [[prioridad-de-las-conectivas|connective precedence]]."

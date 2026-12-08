@@ -1,0 +1,24 @@
+tipo: test
+dificultad: media
+conceptos: [disyuncion, disyuncion-exclusiva]
+enunciado:
+  es: "Con C: «Voy al cine» y T: «Voy al teatro», ¿cómo se formaliza «Esta tarde voy al cine o al teatro, pero no a los dos»?"
+  en: "With C: «I go to the cinema» and T: «I go to the theatre», how is «This evening I go to the cinema or the theatre, but not both» formalised?"
+opciones:
+  - texto: { es: "`C ∨ T`", en: "`C ∨ T`" }
+    porque: { es: "`∨` admite que pasen las dos cosas, y la frase lo descarta.", en: "`∨` allows both to happen, and the sentence rules that out." }
+  - texto: { es: "`(C ∨ T) ∧ ¬(C ∧ T)`", en: "`(C ∨ T) ∧ ¬(C ∧ T)`" }
+    correcta: true
+    porque: { es: "Al menos una (`C ∨ T`) y no las dos (`¬(C ∧ T)`).", en: "At least one (`C ∨ T`) and not both (`¬(C ∧ T)`)." }
+  - texto: { es: "`(C ∨ T) ∧ (¬C ∧ ¬T)`", en: "`(C ∨ T) ∧ (¬C ∧ ¬T)`" }
+    porque: { es: "`¬C ∧ ¬T` dice que no va a ninguno: contradice la primera parte.", en: "`¬C ∧ ¬T` says I go to neither: it contradicts the first part." }
+  - texto: { es: "`C ∧ ¬T`", en: "`C ∧ ¬T`" }
+    porque: { es: "Eso dice que va al cine, y la frase no lo asegura: podría ir al teatro.", en: "That says I go to the cinema, and the sentence does not guarantee it: I might go to the theatre." }
+pistas:
+  - es: "«Pero no a los dos» es la clave: la «o» es exclusiva."
+    en: "«But not both» is the key: the «or» is exclusive."
+  - es: "Divide la frase en «al menos una» y «no las dos»."
+    en: "Split the sentence into «at least one» and «not both»."
+explicacion:
+  es: "Toda «o» es inclusiva salvo que el texto diga lo contrario. Aquí lo dice, así que es una [[disyuncion-exclusiva|disyunción exclusiva]]: `(C ∨ T) ∧ ¬(C ∧ T)`."
+  en: "Every «or» is inclusive unless the text says otherwise. Here it does, so it is an [[disyuncion-exclusiva|exclusive disjunction]]: `(C ∨ T) ∧ ¬(C ∧ T)`."

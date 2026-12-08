@@ -1,8 +1,12 @@
 ---
 title: Exercises
 description: Interactive Logic exercises.
+sidebar:
+  order: 0
 ---
 
 Interactive exercises, each linked to the concepts it practises.
 
-Coming soon.
+## Propositional logic
+
+1. [Language and formalisation](tema-1/)

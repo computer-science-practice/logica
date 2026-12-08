@@ -1,0 +1,25 @@
+tipo: test
+dificultad: media
+conceptos: [condicion-necesaria, implicacion]
+enunciado:
+  es: "Con A: «Apruebo» y E: «Entrego las prácticas», ¿cómo se formaliza «Solo apruebo si entrego las prácticas»?"
+  en: "With P: «I pass» and H: «I hand in the assignments», how is «I pass only if I hand in the assignments» formalised?"
+opciones:
+  - texto: { es: "`E → A`", en: "`H → P`" }
+    porque: { es: "Eso dice que entregar basta para aprobar, y la frase no lo asegura.", en: "That says handing in is enough to pass, and the sentence does not guarantee that." }
+  - texto: { es: "`A → E`", en: "`P → H`" }
+    correcta: true
+    porque: { es: "Entregar es necesario para aprobar: si apruebo, es que entregué.", en: "Handing in is necessary to pass: if I pass, I handed in." }
+  - texto: { es: "`¬E → ¬A`", en: "`¬H → ¬P`" }
+    correcta: true
+    porque: { es: "Es otra forma de decir lo mismo: sin entregar, no apruebo.", en: "It is another way of saying the same: without handing in, I do not pass." }
+  - texto: { es: "`¬A → ¬E`", en: "`¬P → ¬H`" }
+    porque: { es: "Equivale a `E → A`: dice que entregar basta para aprobar.", en: "It is equivalent to `H → P`: it says handing in is enough to pass." }
+pistas:
+  - es: "«Solo si» expresa una condición necesaria. ¿Qué hace falta para qué?"
+    en: "«Only if» expresses a necessary condition. What is needed for what?"
+  - es: "Una condición necesaria A para B se escribe `B → A`, o también `¬A → ¬B`."
+    en: "A necessary condition A for B is written `B → A`, or also `¬A → ¬B`."
+explicacion:
+  es: "«Solo si» indica una [[condicion-necesaria|condición necesaria]]: entregar hace falta para aprobar. Se formaliza `A → E` o, de forma equivalente, `¬E → ¬A`. Escribir `E → A` es el error típico: da la vuelta a la flecha."
+  en: "«Only if» marks a [[condicion-necesaria|necessary condition]]: handing in is needed to pass. It is formalised `P → H` or, equivalently, `¬H → ¬P`. Writing `H → P` is the typical mistake: it turns the arrow around."

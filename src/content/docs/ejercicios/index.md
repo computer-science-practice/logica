@@ -1,8 +1,12 @@
 ---
 title: Ejercicios
 description: Ejercicios interactivos de Lógica.
+sidebar:
+  order: 0
 ---
 
 Ejercicios interactivos, cada uno ligado a los conceptos que practica.
 
-En preparación.
+## Lógica de enunciados
+
+1. [Lenguaje y formalización](tema-1/)

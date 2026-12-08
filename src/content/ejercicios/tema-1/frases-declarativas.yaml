@@ -1,0 +1,25 @@
+tipo: test
+dificultad: baja
+conceptos: [frase-declarativa]
+enunciado:
+  es: "¿Cuáles de estas frases se pueden formalizar en lógica de enunciados?"
+  en: "Which of these sentences can be formalised in propositional logic?"
+opciones:
+  - texto: { es: "«La biblioteca abre a las nueve».", en: "«The library opens at nine»." }
+    correcta: true
+    porque: { es: "Es declarativa: puede ser verdadera o falsa.", en: "It is declarative: it can be true or false." }
+  - texto: { es: "«¿A qué hora abre la biblioteca?»", en: "«What time does the library open?»" }
+    porque: { es: "Es una pregunta: no es verdadera ni falsa.", en: "It is a question: it is neither true nor false." }
+  - texto: { es: "«Dos y dos son cinco».", en: "«Two plus two is five»." }
+    correcta: true
+    porque: { es: "Es falsa, pero es declarativa: tiene sentido preguntarse si es verdad.", en: "It is false, but it is declarative: it makes sense to ask whether it is true." }
+  - texto: { es: "«¡Apaga la luz!»", en: "«Turn off the light!»" }
+    porque: { es: "Es una orden: no es verdadera ni falsa.", en: "It is an order: it is neither true nor false." }
+pistas:
+  - es: "Pregúntate de cada frase: ¿puede ser verdadera o falsa?"
+    en: "Ask yourself about each sentence: can it be true or false?"
+  - es: "Que una frase sea falsa no impide formalizarla."
+    en: "A sentence being false does not stop it from being formalised."
+explicacion:
+  es: "Solo se formalizan las [[frase-declarativa|frases declarativas]]: las que pueden ser verdaderas o falsas. Da igual que de hecho sean falsas; preguntas, órdenes y deseos no se formalizan."
+  en: "Only [[frase-declarativa|declarative sentences]] are formalised: those that can be true or false. It does not matter whether they are actually false; questions, orders and wishes are not formalised."
