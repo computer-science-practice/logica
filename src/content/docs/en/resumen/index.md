@@ -10,3 +10,4 @@ A condensed version of each topic, meant for review.
 ## Propositional logic
 
 1. [Language and formalisation](tema-1/)
+2. [Truth tables](tema-2/)
