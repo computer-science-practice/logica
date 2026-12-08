@@ -1,5 +1,5 @@
 tipo: test
-dificultad: alta
+dificultad: media
 conceptos: [implicacion, condicion-suficiente]
 enunciado:
   es: "Con H: «Hay humo» y F: «Hay fuego», ¿cómo se formaliza «Cuando hay humo, hay fuego»?"

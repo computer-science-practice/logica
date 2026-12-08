@@ -1,5 +1,5 @@
 tipo: respuesta-corta
-dificultad: alta
+dificultad: media
 conceptos: [atomo, formalizacion]
 enunciado:
   es: "¿Cuántos átomos distintos hacen falta para formalizar este texto? «Si Ana viene, Luis no viene. Si Luis no viene, la reunión se aplaza. Ana ha venido, así que la reunión se aplaza.» Responde con un número."
