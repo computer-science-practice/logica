@@ -1,0 +1,30 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-de-la-implicacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → Q
+- Q → R
+- R → S
+- P
+conclusion: S
+reglas:
+- basicas
+solucion: |
+  (1) P → Q   P
+  (2) Q → R   P
+  (3) R → S   P
+  (4) P       P
+  (5) Q       E→ 1, 4
+  (6) R       E→ 2, 5
+  (7) S       E→ 3, 6
+pistas:
+- es: Avanza por la cadena desde `P`.
+  en: Move along the chain from `P`.
+explicacion:
+  es: 'E→ tres veces seguidas: `P` da `Q`, `Q` da `R` y `R` da `S`.'
+  en: 'E→ three times in a row: `P` gives `Q`, `Q` gives `R` and `R` gives `S`.'

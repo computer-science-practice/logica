@@ -1,0 +1,22 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- introduccion-de-la-disyuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P
+conclusion: P ∨ Q
+reglas:
+- basicas
+solucion: |
+  (1) P       P
+  (2) P ∨ Q   I∨ 1
+pistas:
+- es: Si `P` es verdadero, «`P` o lo que sea» también.
+  en: If `P` is true, «`P` or anything» is too.
+explicacion:
+  es: 'I∨ permite añadir cualquier enunciado con una disyunción: de `P` se escribe `P ∨ Q`.'
+  en: 'I∨ lets you add any statement with a disjunction: from `P` we write `P ∨ Q`.'

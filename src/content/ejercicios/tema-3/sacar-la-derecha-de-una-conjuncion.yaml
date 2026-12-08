@@ -1,0 +1,22 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-de-la-conjuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P ∧ Q
+conclusion: Q
+reglas:
+- basicas
+solucion: |
+  (1) P ∧ Q   P
+  (2) Q       E∧ 1
+pistas:
+- es: Una conjunción se puede partir en sus dos lados.
+  en: A conjunction can be split into its two sides.
+explicacion:
+  es: 'E∧ permite escribir cualquiera de los dos lados de una conjunción: aquí, el derecho.'
+  en: 'E∧ lets you write either side of a conjunction: here, the right one.'

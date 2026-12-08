@@ -1,0 +1,27 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-de-la-implicacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → Q
+- Q → R
+- P
+conclusion: R
+reglas:
+- basicas
+solucion: |
+  (1) P → Q   P
+  (2) Q → R   P
+  (3) P       P
+  (4) Q       E→ 1, 3
+  (5) R       E→ 2, 4
+pistas:
+- es: Empieza por la implicación cuyo antecedente ya tienes.
+  en: Start with the implication whose antecedent you already have.
+explicacion:
+  es: 'Se aplica E→ dos veces: primero a `P → Q` con `P`, y después a `Q → R` con el `Q` obtenido.'
+  en: 'E→ is applied twice: first to `P → Q` with `P`, then to `Q → R` with the `Q` obtained.'

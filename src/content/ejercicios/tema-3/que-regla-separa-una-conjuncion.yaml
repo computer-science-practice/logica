@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eliminacion-de-la-conjuncion
+- regla-de-inferencia
+enunciado:
+  es: En una demostración, la línea 1 es `P ∧ Q` y la línea 2 es `Q`. ¿Qué regla justifica la línea 2?
+  en: In a proof, line 1 is `P ∧ Q` and line 2 is `Q`. Which rule justifies line 2?
+opciones:
+- texto:
+    es: E∧
+    en: E∧
+  correcta: true
+  porque:
+    es: La eliminación de la conjunción saca uno de sus lados.
+    en: Conjunction elimination takes out one of its sides.
+- texto:
+    es: I∧
+    en: I∧
+  porque:
+    es: I∧ construye una conjunción; aquí se deshace.
+    en: I∧ builds a conjunction; here one is taken apart.
+- texto:
+    es: E→
+    en: E→
+  porque:
+    es: No hay ninguna implicación.
+    en: There is no implication.
+- texto:
+    es: It
+    en: It
+  porque:
+    es: La iteración repite una línea tal cual, y `Q` no es `P ∧ Q`.
+    en: Iteration repeats a line as it is, and `Q` is not `P ∧ Q`.
+pistas:
+- es: ¿Se construye o se deshace una conjunción?
+  en: Is a conjunction being built or taken apart?
+explicacion:
+  es: 'Es E∧: de una conjunción se puede escribir cualquiera de sus dos lados.'
+  en: 'It is E∧: from a conjunction either side can be written.'

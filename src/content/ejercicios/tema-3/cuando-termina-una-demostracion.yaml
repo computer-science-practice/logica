@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- demostracion
+- subdeduccion
+enunciado:
+  es: ¿Cuándo está terminada una demostración?
+  en: When is a proof finished?
+opciones:
+- texto:
+    es: Cuando la última línea es la conclusión, fuera de toda subdeducción
+    en: When the last line is the conclusion, outside every subproof
+  correcta: true
+  porque:
+    es: Así la conclusión depende solo de las premisas.
+    en: That way the conclusion depends only on the premises.
+- texto:
+    es: Cuando aparece la conclusión en cualquier línea
+    en: When the conclusion appears on any line
+  porque:
+    es: Si está dentro de una subdeducción, depende de una hipótesis.
+    en: If it is inside a subproof, it depends on a hypothesis.
+- texto:
+    es: Cuando se han usado todas las premisas
+    en: When all the premises have been used
+  porque:
+    es: No hace falta usarlas todas.
+    en: You do not need to use all of them.
+- texto:
+    es: Cuando ya no se puede aplicar ninguna regla
+    en: When no rule can be applied any more
+  porque:
+    es: Siempre se puede aplicar alguna (I∨, por ejemplo).
+    en: Some rule can always be applied (I∨, for instance).
+pistas:
+- es: Piensa en de qué depende la última línea.
+  en: Think about what the last line depends on.
+explicacion:
+  es: Termina cuando la última línea es la conclusión y todas las subdeducciones están cerradas.
+  en: It ends when the last line is the conclusion and all subproofs are closed.

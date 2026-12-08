@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- iteracion
+- subdeduccion
+enunciado:
+  es: ¿Se puede iterar una línea de dentro de una subdeducción a una línea de fuera?
+  en: Can a line from inside a subproof be iterated to a line outside it?
+opciones:
+- texto:
+    es: 'No: dependía de la hipótesis'
+    en: 'No: it depended on the hypothesis'
+  correcta: true
+  porque:
+    es: Sacarla sería usarla sin la suposición.
+    en: Taking it out would use it without the assumption.
+- texto:
+    es: Sí, siempre que esté por encima
+    en: Yes, as long as it is above
+  porque:
+    es: Estar por encima no basta si está en una subdeducción cerrada.
+    en: Being above is not enough if it is in a closed subproof.
+- texto:
+    es: Sí, si la subdeducción ya está cerrada
+    en: Yes, if the subproof is already closed
+  porque:
+    es: 'Al revés: una vez cerrada, lo de dentro ya no se puede usar.'
+    en: 'The opposite: once closed, what is inside can no longer be used.'
+- texto:
+    es: Solo con I→
+    en: Only with I→
+  porque:
+    es: 'I→ no saca la línea: escribe una implicación nueva.'
+    en: 'I→ does not take the line out: it writes a new implication.'
+pistas:
+- es: ¿De qué depende lo que hay dentro de una subdeducción?
+  en: What does what is inside a subproof depend on?
+explicacion:
+  es: 'No. La iteración funciona hacia dentro, nunca hacia fuera: lo de dentro depende de una suposición.'
+  en: 'No. Iteration works inwards, never outwards: what is inside depends on an assumption.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- introduccion-de-la-disyuncion
+enunciado:
+  es: Si una línea dice `P`, ¿se puede escribir `P ∨ Q` en la siguiente?
+  en: If a line says `P`, can `P ∨ Q` be written on the next one?
+opciones:
+- texto:
+    es: Sí, con I∨, sea cual sea `Q`
+    en: Yes, with I∨, whatever `Q` is
+  correcta: true
+  porque:
+    es: Si `P` es verdadero, la disyunción también lo es.
+    en: If `P` is true, so is the disjunction.
+- texto:
+    es: Solo si `Q` es una premisa
+    en: Only if `Q` is a premise
+  porque:
+    es: '`Q` no hace falta: basta con uno de los dos lados.'
+    en: '`Q` is not needed: one side is enough.'
+- texto:
+    es: Solo si antes se ha demostrado `Q`
+    en: Only if `Q` has been proved before
+  porque:
+    es: Con `Q` también valdría, pero no hace falta.
+    en: With `Q` it would also work, but it is not needed.
+- texto:
+    es: No, porque `Q` no aparece en ninguna línea
+    en: No, because `Q` does not appear on any line
+  porque:
+    es: I∨ permite añadir cualquier enunciado.
+    en: I∨ lets you add any statement.
+pistas:
+- es: Piensa en cuándo es verdadera una «o».
+  en: Think about when an «or» is true.
+explicacion:
+  es: 'I∨ permite añadir cualquier enunciado: si `P` es verdadero, `P ∨ Q` también.'
+  en: 'I∨ lets you add any statement: if `P` is true, so is `P ∨ Q`.'

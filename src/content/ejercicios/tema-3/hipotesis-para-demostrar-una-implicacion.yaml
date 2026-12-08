@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- introduccion-de-la-implicacion
+enunciado:
+  es: Quieres demostrar `P → Q` con I→. ¿Qué enunciado supones como hipótesis? Escribe solo la letra.
+  en: You want to prove `P → Q` with I→. Which statement do you assume as hypothesis? Write just the letter.
+respuestas:
+  es:
+  - P
+  en:
+  - P
+pistas:
+- es: Se supone la parte del «si».
+  en: You assume the «if» part.
+explicacion:
+  es: Se supone el antecedente, `P`, y se intenta llegar a `Q`.
+  en: You assume the antecedent, `P`, and try to reach `Q`.

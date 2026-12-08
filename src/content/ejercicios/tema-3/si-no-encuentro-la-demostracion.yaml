@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- demostracion
+- contraejemplo
+enunciado:
+  es: Llevas un rato y no encuentras una demostración de un razonamiento. ¿Qué puedes concluir?
+  en: You have been trying for a while and cannot find a proof of an argument. What can you conclude?
+opciones:
+- texto:
+    es: 'Nada todavía: para saber que no es válido hace falta un contraejemplo'
+    en: 'Nothing yet: to know it is not valid you need a counterexample'
+  correcta: true
+  porque:
+    es: La deducción solo demuestra validez.
+    en: Deduction only proves validity.
+- texto:
+    es: Que el razonamiento no es válido
+    en: That the argument is not valid
+  porque:
+    es: Puede que la demostración exista y no la hayas visto.
+    en: The proof may exist and you have not seen it.
+- texto:
+    es: Que las premisas son contradictorias
+    en: That the premises are contradictory
+  porque:
+    es: Con premisas contradictorias se demuestra cualquier cosa.
+    en: With contradictory premises anything can be proved.
+- texto:
+    es: Que hay que usar más premisas
+    en: That more premises are needed
+  porque:
+    es: Las premisas las fija el razonamiento.
+    en: The premises are fixed by the argument.
+pistas:
+- es: ¿Qué herramienta demuestra que algo no es válido?
+  en: Which tool shows that something is not valid?
+explicacion:
+  es: 'No encontrar la demostración no prueba nada: para demostrar que no es válido se busca un [[contraejemplo]].'
+  en: 'Not finding a proof proves nothing: to show it is not valid we look for a [[contraejemplo|counterexample]].'

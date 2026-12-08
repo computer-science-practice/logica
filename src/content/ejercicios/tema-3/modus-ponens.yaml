@@ -1,0 +1,24 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-de-la-implicacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → Q
+- P
+conclusion: Q
+reglas:
+- basicas
+solucion: |
+  (1) P → Q   P
+  (2) P       P
+  (3) Q       E→ 1, 2
+pistas:
+- es: Tienes una implicación y su antecedente.
+  en: You have an implication and its antecedent.
+explicacion:
+  es: 'Es la eliminación de la implicación (modus ponens): de `P → Q` y `P` se escribe `Q`.'
+  en: 'This is implication elimination (modus ponens): from `P → Q` and `P` we write `Q`.'

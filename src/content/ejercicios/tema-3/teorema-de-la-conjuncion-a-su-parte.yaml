@@ -1,0 +1,25 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- teorema
+- subdeduccion
+- introduccion-de-la-implicacion
+- eliminacion-de-la-conjuncion
+enunciado:
+  es: Demuestra el teorema con las reglas básicas.
+  en: Prove the theorem with the basic rules.
+premisas: []
+conclusion: (P ∧ Q) → P
+reglas:
+- basicas
+solucion: |
+  (1) │ P ∧ Q       H
+  (2) │ P           E∧ 1
+  (3) (P ∧ Q) → P   I→ 1-2
+pistas:
+- es: Para demostrar una implicación, supón su antecedente.
+  en: To prove an implication, assume its antecedent.
+explicacion:
+  es: Se supone `P ∧ Q`, se saca `P` con E∧ y se cierra con I→.
+  en: We assume `P ∧ Q`, take out `P` with E∧ and close with I→.

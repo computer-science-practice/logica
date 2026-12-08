@@ -1,0 +1,26 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- silogismo-hipotetico
+- regla-derivada
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las derivadas.
+  en: Prove the argument. You may use the basic rules and the derived ones.
+premisas:
+- P → Q
+- Q → R
+conclusion: P → R
+reglas:
+- basicas
+- derivadas
+solucion: |
+  (1) P → Q   P
+  (2) Q → R   P
+  (3) P → R   SH 1, 2
+pistas:
+- es: Las dos implicaciones se encadenan.
+  en: The two implications chain together.
+explicacion:
+  es: El silogismo hipotético encadena `P → Q` y `Q → R` en `P → R` sin abrir ninguna subdeducción.
+  en: Hypothetical syllogism chains `P → Q` and `Q → R` into `P → R` without opening any subproof.

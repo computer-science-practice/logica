@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- teorema
+enunciado:
+  es: ¿Cuántas premisas tiene la demostración de un teorema? Responde con un número.
+  en: How many premises does the proof of a theorem have? Answer with a number.
+respuestas:
+  es:
+  - '0'
+  - cero
+  - ninguna
+  en:
+  - '0'
+  - zero
+  - none
+pistas:
+- es: Se escribe `⊢ A`, sin nada a la izquierda.
+  en: It is written `⊢ A`, with nothing on the left.
+explicacion:
+  es: 'Ninguna: un teorema se demuestra sin premisas, empezando con una hipótesis.'
+  en: 'None: a theorem is proved without premises, starting with a hypothesis.'

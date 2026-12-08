@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eliminacion-de-la-implicacion
+- contraejemplo
+enunciado:
+  es: Tienes `P → Q` y `Q`. ¿Puedes escribir `P` con E→?
+  en: You have `P → Q` and `Q`. Can you write `P` with E→?
+opciones:
+- texto:
+    es: 'No: E→ va del antecedente al consecuente'
+    en: 'No: E→ goes from the antecedent to the consequent'
+  correcta: true
+  porque:
+    es: Al revés es la falacia de afirmar el consecuente.
+    en: The other way round is the fallacy of affirming the consequent.
+- texto:
+    es: Sí, es lo mismo en los dos sentidos
+    en: Yes, it is the same in both directions
+  porque:
+    es: La implicación no es simétrica.
+    en: Implication is not symmetric.
+- texto:
+    es: Sí, si antes se usa la iteración
+    en: Yes, if iteration is used first
+  porque:
+    es: Iterar no cambia el sentido de la implicación.
+    en: Iterating does not change the direction of the implication.
+- texto:
+    es: Solo si `Q` es una premisa
+    en: Only if `Q` is a premise
+  porque:
+    es: Da igual de dónde salga `Q`.
+    en: It does not matter where `Q` comes from.
+pistas:
+- es: Recuerda el contraejemplo del tema 2 con `P` falsa y `Q` verdadera.
+  en: Remember the topic 2 counterexample with `P` false and `Q` true.
+explicacion:
+  es: 'No. Con `P` falsa y `Q` verdadera, las dos premisas son verdaderas y `P` es falsa: es la falacia de afirmar
+    el consecuente.'
+  en: 'No. With `P` false and `Q` true, both premises are true and `P` is false: it is the fallacy of affirming
+    the consequent.'

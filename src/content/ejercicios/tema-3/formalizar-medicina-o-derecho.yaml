@@ -1,0 +1,55 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- razonamiento
+- condicion-suficiente
+- eliminacion-de-la-disyuncion
+enunciado:
+  es: 'Formaliza el razonamiento: cada premisa y la conclusión.'
+  en: 'Formalise the argument: each premise and the conclusion.'
+diccionario:
+- atomo: M
+  significado:
+    es: Estudio Medicina
+    en: I study Medicine
+- atomo: D
+  significado:
+    es: Estudio Derecho
+    en: I study Law
+- atomo: A
+  significado:
+    es: Me mudo a Madrid
+    en: I move to Madrid
+- atomo: S
+  significado:
+    es: Me mudo a Sevilla
+    en: I move to Seville
+frases:
+- texto:
+    es: «Si estudio Medicina, me mudo a Madrid».
+    en: «If I study Medicine, I move to Madrid».
+  rol: premisa
+  solucion: M → A
+- texto:
+    es: «Si estudio Derecho, me mudo a Sevilla».
+    en: «If I study Law, I move to Seville».
+  rol: premisa
+  solucion: D → S
+- texto:
+    es: «Estudiaré Medicina o Derecho».
+    en: «I will study Medicine or Law».
+  rol: premisa
+  solucion: M ∨ D
+- texto:
+    es: «Por tanto, me mudaré a Madrid o a Sevilla».
+    en: «Therefore, I will move to Madrid or to Seville».
+  rol: conclusion
+  solucion: A ∨ S
+pistas:
+- es: 'Usa los mismos átomos aunque cambie el tiempo verbal: «estudio» y «estudiaré» son la misma frase.'
+  en: 'Use the same atoms even if the tense changes: «I study» and «I will study» are the same sentence.'
+explicacion:
+  es: El [[razonamiento]] queda `M → A, D → S, M ∨ D ∴ A ∨ S`. Se demuestra con una prueba por casos (E∨) sobre
+    `M ∨ D`.
+  en: The [[razonamiento|argument]] becomes `M → A, D → S, M ∨ D ∴ A ∨ S`. It is proved by cases (E∨) on `M ∨ D`.

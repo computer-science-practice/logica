@@ -1,0 +1,55 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- razonamiento
+- conclusion
+- silogismo-hipotetico
+- modus-tollens
+enunciado:
+  es: 'Formaliza el razonamiento: cada premisa y la conclusión.'
+  en: 'Formalise the argument: each premise and the conclusion.'
+diccionario:
+- atomo: C
+  significado:
+    es: El servidor se cae
+    en: The server goes down
+- atomo: W
+  significado:
+    es: La web carga
+    en: The website loads
+- atomo: Q
+  significado:
+    es: Los clientes se quejan
+    en: Customers complain
+frases:
+- texto:
+    es: «Si el servidor se cae, la web no carga».
+    en: «If the server goes down, the website does not load».
+  rol: premisa
+  solucion: C → ¬W
+- texto:
+    es: «Cuando la web no carga, los clientes se quejan».
+    en: «When the website does not load, customers complain».
+  rol: premisa
+  solucion: ¬W → Q
+- texto:
+    es: «Los clientes no se quejan».
+    en: «Customers are not complaining».
+  rol: premisa
+  solucion: ¬Q
+- texto:
+    es: «Por tanto, el servidor no se ha caído».
+    en: «Therefore, the server has not gone down».
+  rol: conclusion
+  solucion: ¬C
+pistas:
+- es: Usa los mismos átomos en todas las frases; las negaciones van en la fórmula.
+  en: Use the same atoms in every sentence; negations go in the formula.
+- es: '«Por tanto» no forma parte de la conclusión: solo la anuncia.'
+  en: '«Therefore» is not part of the conclusion: it only announces it.'
+explicacion:
+  es: El [[razonamiento]] queda `C → ¬W, ¬W → Q, ¬Q ∴ ¬C`. «Se ha caído» y «se cae» dicen lo mismo, así que usan
+    el mismo átomo. Se demuestra con SH, que da `C → Q`, y MT con `¬Q`, que da `¬C`.
+  en: The [[razonamiento|argument]] becomes `C → ¬W, ¬W → Q, ¬Q ∴ ¬C`. «Has gone down» and «goes down» say the same,
+    so they use the same atom. It is proved with SH, which gives `C → Q`, and MT with `¬Q`, which gives `¬C`.

@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- introduccion-de-la-negacion
+enunciado:
+  es: Quieres demostrar `¬R` por reducción al absurdo (I¬). ¿Qué enunciado supones como hipótesis? Escribe solo
+    la letra.
+  en: You want to prove `¬R` by reductio (I¬). Which statement do you assume as hypothesis? Write just the letter.
+respuestas:
+  es:
+  - R
+  en:
+  - R
+pistas:
+- es: Se supone lo contrario de lo que se quiere demostrar.
+  en: You assume the opposite of what you want to prove.
+explicacion:
+  es: Se supone `R` y se busca una contradicción; al encontrarla, se cierra con I¬ y se escribe `¬R`.
+  en: You assume `R` and look for a contradiction; once found, you close with I¬ and write `¬R`.

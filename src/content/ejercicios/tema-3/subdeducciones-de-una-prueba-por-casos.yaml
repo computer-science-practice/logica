@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- eliminacion-de-la-disyuncion
+enunciado:
+  es: ¿Cuántas subdeducciones hay que abrir para aplicar E∨ (la prueba por casos)? Responde con un número.
+  en: How many subproofs do you have to open to apply E∨ (proof by cases)? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Una por cada lado de la disyunción.
+  en: One for each side of the disjunction.
+explicacion:
+  es: 'Dos: una con cada lado de la disyunción como hipótesis, y las dos tienen que llegar a la misma conclusión.'
+  en: 'Two: one with each side of the disjunction as hypothesis, and both have to reach the same conclusion.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- demostracion
+- razonamiento-valido
+enunciado:
+  es: ¿Qué afirma `P → Q, P ⊢ Q`?
+  en: What does `P → Q, P ⊢ Q` state?
+opciones:
+- texto:
+    es: Que hay una demostración de `Q` a partir de las premisas
+    en: That there is a proof of `Q` from the premises
+  correcta: true
+  porque:
+    es: '`⊢` habla de demostraciones.'
+    en: '`⊢` is about proofs.'
+- texto:
+    es: Que `Q` es una tautología
+    en: That `Q` is a tautology
+  porque:
+    es: '`Q` solo se sigue de las premisas; sola no es una tautología.'
+    en: '`Q` only follows from the premises; on its own it is not a tautology.'
+- texto:
+    es: Que las premisas son verdaderas
+    en: That the premises are true
+  porque:
+    es: No dice nada sobre si las premisas son verdaderas.
+    en: It says nothing about whether the premises are true.
+- texto:
+    es: Que la tabla de verdad tiene un contraejemplo
+    en: That the truth table has a counterexample
+  porque:
+    es: 'Es al revés: si hay demostración, no hay contraejemplo.'
+    en: 'It is the other way round: if there is a proof, there is no counterexample.'
+pistas:
+- es: '`⊢` y `⊨` se parecen, pero no son lo mismo.'
+  en: '`⊢` and `⊨` look alike, but they are not the same.'
+explicacion:
+  es: '`⊢` dice que existe una demostración. En la lógica de enunciados coincide con `⊨` (no hay contraejemplo).'
+  en: '`⊢` says a proof exists. In propositional logic it coincides with `⊨` (there is no counterexample).'

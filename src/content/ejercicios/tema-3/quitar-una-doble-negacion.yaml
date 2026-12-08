@@ -1,0 +1,22 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-de-la-negacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- ¬¬P
+conclusion: P
+reglas:
+- basicas
+solucion: |
+  (1) ¬¬P   P
+  (2) P     E¬ 1
+pistas:
+- es: Dos negaciones seguidas se anulan.
+  en: Two negations in a row cancel out.
+explicacion:
+  es: 'E¬ quita dos negaciones seguidas: de `¬¬P` se escribe `P`.'
+  en: 'E¬ removes two negations in a row: from `¬¬P` we write `P`.'

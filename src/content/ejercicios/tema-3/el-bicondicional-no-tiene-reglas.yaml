@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- deduccion-natural
+- bicondicional
+enunciado:
+  es: ¿Cómo se trabaja con `A ↔ B` en la deducción natural del temario?
+  en: How is `A ↔ B` handled in the natural deduction of the course?
+opciones:
+- texto:
+    es: Como `(A → B) ∧ (B → A)`
+    en: As `(A → B) ∧ (B → A)`
+  correcta: true
+  porque:
+    es: No tiene reglas propias.
+    en: It has no rules of its own.
+- texto:
+    es: Con las reglas I↔ y E↔
+    en: With the rules I↔ and E↔
+  porque:
+    es: Esas reglas no están entre las básicas del temario.
+    en: Those rules are not among the basic ones of the course.
+- texto:
+    es: Como `A ∧ B`
+    en: As `A ∧ B`
+  porque:
+    es: '`A ↔ B` también es verdadero con las dos falsas.'
+    en: '`A ↔ B` is also true with both false.'
+- texto:
+    es: No se puede usar
+    en: It cannot be used
+  porque:
+    es: Se puede, escrito como dos implicaciones.
+    en: It can, written as two implications.
+pistas:
+- es: El bicondicional son dos implicaciones.
+  en: The biconditional is two implications.
+explicacion:
+  es: 'El bicondicional no tiene reglas propias: `A ↔ B` se trata como `(A → B) ∧ (B → A)`.'
+  en: 'The biconditional has no rules of its own: `A ↔ B` is treated as `(A → B) ∧ (B → A)`.'

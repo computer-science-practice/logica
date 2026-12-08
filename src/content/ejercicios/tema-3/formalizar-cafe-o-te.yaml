@@ -1,0 +1,42 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- razonamiento
+- disyuncion
+- silogismo-disyuntivo
+enunciado:
+  es: 'Formaliza el razonamiento: cada premisa y la conclusión.'
+  en: 'Formalise the argument: each premise and the conclusion.'
+diccionario:
+- atomo: C
+  significado:
+    es: Tomo café
+    en: I drink coffee
+- atomo: T
+  significado:
+    es: Tomo té
+    en: I drink tea
+frases:
+- texto:
+    es: «Por la mañana tomo café o té».
+    en: «In the morning I drink coffee or tea».
+  rol: premisa
+  solucion: C ∨ T
+- texto:
+    es: «Hoy no he tomado café».
+    en: «Today I have not had coffee».
+  rol: premisa
+  solucion: ¬C
+- texto:
+    es: «Luego he tomado té».
+    en: «So I have had tea».
+  rol: conclusion
+  solucion: T
+pistas:
+- es: Los cambios de tiempo verbal no cambian el átomo.
+  en: Changes of tense do not change the atom.
+explicacion:
+  es: El [[razonamiento]] queda `C ∨ T, ¬C ∴ T`. Es un [[silogismo-disyuntivo|silogismo disyuntivo]] (SD).
+  en: The [[razonamiento|argument]] becomes `C ∨ T, ¬C ∴ T`. It is a [[silogismo-disyuntivo|disjunctive syllogism]]
+    (SD).

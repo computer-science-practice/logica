@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regla-derivada
+enunciado:
+  es: ¿Qué es una regla derivada, como el modus tollens?
+  en: What is a derived rule, such as modus tollens?
+opciones:
+- texto:
+    es: Un atajo para unos pasos que se pueden hacer con las reglas básicas
+    en: A shortcut for steps that can be done with the basic rules
+  correcta: true
+  porque:
+    es: Se demuestra una vez y se usa muchas.
+    en: It is proved once and used many times.
+- texto:
+    es: Una regla nueva que permite demostrar más cosas
+    en: A new rule that lets you prove more things
+  porque:
+    es: No añade nada que no se pudiera demostrar ya.
+    en: It adds nothing that could not be proved already.
+- texto:
+    es: Una regla que solo vale para teoremas
+    en: A rule that only works for theorems
+  porque:
+    es: Se usa en cualquier demostración.
+    en: It is used in any proof.
+- texto:
+    es: Otro nombre de las equivalencias
+    en: Another name for equivalences
+  porque:
+    es: Las equivalencias funcionan en los dos sentidos y sobre partes.
+    en: Equivalences work both ways and on parts.
+pistas:
+- es: Como una función que se escribe una vez y se llama muchas.
+  en: Like a function written once and called many times.
+explicacion:
+  es: 'Es un atajo: cualquier demostración que la use se puede rehacer con las reglas básicas.'
+  en: 'It is a shortcut: any proof that uses it can be redone with the basic rules.'

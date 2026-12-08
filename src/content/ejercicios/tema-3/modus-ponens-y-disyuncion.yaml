@@ -1,0 +1,26 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-de-la-implicacion
+- introduccion-de-la-disyuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → Q
+- P
+conclusion: Q ∨ R
+reglas:
+- basicas
+solucion: |
+  (1) P → Q   P
+  (2) P       P
+  (3) Q       E→ 1, 2
+  (4) Q ∨ R   I∨ 3
+pistas:
+- es: '`R` no aparece en las premisas: solo puede entrar con I∨.'
+  en: '`R` does not appear in the premises: it can only come in with I∨.'
+explicacion:
+  es: E→ da `Q` y, con I∨, se añade `R` en una disyunción.
+  en: E→ gives `Q` and I∨ adds `R` in a disjunction.

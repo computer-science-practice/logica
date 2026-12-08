@@ -1,0 +1,28 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- modus-tollens
+- regla-derivada
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las derivadas.
+  en: Prove the argument. You may use the basic rules and the derived ones.
+premisas:
+- P → Q
+- ¬Q
+conclusion: ¬P
+reglas:
+- basicas
+- derivadas
+solucion: |
+  (1) P → Q   P
+  (2) ¬Q      P
+  (3) ¬P      MT 1, 2
+pistas:
+- es: Hay una regla derivada que hace exactamente esto.
+  en: There is a derived rule that does exactly this.
+explicacion:
+  es: 'Es el modus tollens: si no se da la consecuencia, tampoco la condición. Con reglas básicas haría falta una
+    reducción al absurdo.'
+  en: 'It is modus tollens: if the consequence does not hold, neither does the condition. With basic rules it would
+    need a reductio.'

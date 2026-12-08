@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regla-de-inferencia
+- eliminacion-de-la-conjuncion
+enunciado:
+  es: De `(P ∧ Q) → R`, ¿se puede escribir `P` con E∧?
+  en: From `(P ∧ Q) → R`, can `P` be written with E∧?
+opciones:
+- texto:
+    es: 'No: su conectiva principal es `→`, no `∧`'
+    en: 'No: its main connective is `→`, not `∧`'
+  correcta: true
+  porque:
+    es: Las reglas solo actúan sobre la conectiva principal.
+    en: Rules only act on the main connective.
+- texto:
+    es: 'Sí: `P ∧ Q` está dentro'
+    en: 'Yes: `P ∧ Q` is inside'
+  porque:
+    es: 'Estar dentro no basta: `P ∧ Q` es solo el antecedente.'
+    en: 'Being inside is not enough: `P ∧ Q` is only the antecedent.'
+- texto:
+    es: Sí, pero solo si también se tiene `R`
+    en: Yes, but only if `R` is also available
+  porque:
+    es: 'Ni con `R`: de `R` no se sigue el antecedente.'
+    en: 'Not even with `R`: the antecedent does not follow from `R`.'
+- texto:
+    es: Solo con la iteración
+    en: Only with iteration
+  porque:
+    es: La iteración repite la línea entera.
+    en: Iteration repeats the whole line.
+pistas:
+- es: ¿Qué conectiva une todo el enunciado?
+  en: Which connective joins the whole statement?
+explicacion:
+  es: 'No. Es una implicación: `P ∧ Q` es su antecedente, y de una implicación no se sacan partes de su antecedente.'
+  en: 'No. It is an implication: `P ∧ Q` is its antecedent, and parts of the antecedent cannot be taken out of an
+    implication.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- deduccion-natural
+enunciado:
+  es: ¿Cuántas reglas básicas tiene la deducción natural del temario?
+  en: How many basic rules does the natural deduction of the course have?
+opciones:
+- texto:
+    es: 'Nueve: introducción y eliminación de `∧`, `∨`, `→` y `¬`, más la iteración'
+    en: 'Nine: introduction and elimination of `∧`, `∨`, `→` and `¬`, plus iteration'
+  correcta: true
+  porque:
+    es: Ocho van por parejas y la novena es la iteración.
+    en: Eight come in pairs and the ninth is iteration.
+- texto:
+    es: 'Diez: también hay dos para `↔`'
+    en: 'Ten: there are also two for `↔`'
+  porque:
+    es: '`↔` no tiene reglas propias.'
+    en: '`↔` has no rules of its own.'
+- texto:
+    es: 'Cuatro: una por conectiva'
+    en: 'Four: one per connective'
+  porque:
+    es: 'Cada conectiva tiene dos: introducción y eliminación.'
+    en: 'Each connective has two: introduction and elimination.'
+- texto:
+    es: 'Doce: también cuentan SH, MT y SD'
+    en: 'Twelve: SH, MT and SD also count'
+  porque:
+    es: Esas son reglas derivadas, no básicas.
+    en: Those are derived rules, not basic ones.
+pistas:
+- es: Una pareja por conectiva y una regla suelta.
+  en: One pair per connective and one rule on its own.
+explicacion:
+  es: 'Son nueve: las parejas de `∧`, `∨`, `→` y `¬`, y la iteración.'
+  en: 'There are nine: the pairs for `∧`, `∨`, `→` and `¬`, and iteration.'

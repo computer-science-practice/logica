@@ -1,0 +1,26 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- silogismo-disyuntivo
+- regla-derivada
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las derivadas.
+  en: Prove the argument. You may use the basic rules and the derived ones.
+premisas:
+- P ∨ Q
+- ¬P
+conclusion: Q
+reglas:
+- basicas
+- derivadas
+solucion: |
+  (1) P ∨ Q   P
+  (2) ¬P      P
+  (3) Q       SD 1, 2
+pistas:
+- es: Una de las dos opciones queda descartada.
+  en: One of the two options is ruled out.
+explicacion:
+  es: 'El silogismo disyuntivo: si se da `P ∨ Q` y no se da `P`, se da `Q`.'
+  en: 'Disjunctive syllogism: if `P ∨ Q` holds and `P` does not, `Q` does.'

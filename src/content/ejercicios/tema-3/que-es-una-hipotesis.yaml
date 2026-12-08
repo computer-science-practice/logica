@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- subdeduccion
+enunciado:
+  es: ¿Qué es la línea marcada con H al empezar una subdeducción?
+  en: What is the line marked H at the start of a subproof?
+opciones:
+- texto:
+    es: Algo que se supone para ver adónde lleva
+    en: Something assumed to see where it leads
+  correcta: true
+  porque:
+    es: Es la hipótesis de la subdeducción.
+    en: It is the hypothesis of the subproof.
+- texto:
+    es: Una premisa más del razonamiento
+    en: One more premise of the argument
+  porque:
+    es: Las premisas se marcan con P y no se cierran.
+    en: Premises are marked P and are never closed.
+- texto:
+    es: La conclusión
+    en: The conclusion
+  porque:
+    es: La conclusión va al final, fuera de toda subdeducción.
+    en: The conclusion goes at the end, outside every subproof.
+- texto:
+    es: Un teorema
+    en: A theorem
+  porque:
+    es: Un teorema se demuestra sin premisas; la H solo se supone.
+    en: A theorem is proved without premises; H is only assumed.
+pistas:
+- es: «Supongamos que…».
+  en: «Suppose that…».
+explicacion:
+  es: 'La H es una hipótesis: se supone para ver adónde lleva, y lo que depende de ella no se puede usar fuera de
+    la subdeducción.'
+  en: 'H is a hypothesis: it is assumed to see where it leads, and what depends on it cannot be used outside the
+    subproof.'

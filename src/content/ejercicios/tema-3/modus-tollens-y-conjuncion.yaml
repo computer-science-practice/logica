@@ -1,0 +1,29 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- modus-tollens
+- introduccion-de-la-conjuncion
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las derivadas.
+  en: Prove the argument. You may use the basic rules and the derived ones.
+premisas:
+- P → Q
+- ¬Q
+- R
+conclusion: ¬P ∧ R
+reglas:
+- basicas
+- derivadas
+solucion: |
+  (1) P → Q    P
+  (2) ¬Q       P
+  (3) R        P
+  (4) ¬P       MT 1, 2
+  (5) ¬P ∧ R   I∧ 4, 3
+pistas:
+- es: Consigue `¬P` primero.
+  en: Get `¬P` first.
+explicacion:
+  es: MT da `¬P`, y con I∧ se junta con `R`.
+  en: MT gives `¬P`, and I∧ joins it with `R`.

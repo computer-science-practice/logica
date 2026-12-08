@@ -1,0 +1,23 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-de-la-conjuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P ∧ (Q ∧ R)
+conclusion: R
+reglas:
+- basicas
+solucion: |
+  (1) P ∧ (Q ∧ R)   P
+  (2) Q ∧ R         E∧ 1
+  (3) R             E∧ 2
+pistas:
+- es: La conjunción principal une `P` y `Q ∧ R`.
+  en: The main conjunction joins `P` and `Q ∧ R`.
+explicacion:
+  es: 'Hay que aplicar E∧ dos veces, de fuera adentro: primero se obtiene `Q ∧ R` y después `R`.'
+  en: 'E∧ has to be applied twice, from the outside in: first `Q ∧ R`, then `R`.'

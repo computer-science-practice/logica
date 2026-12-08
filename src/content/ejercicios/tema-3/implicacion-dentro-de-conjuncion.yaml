@@ -1,0 +1,25 @@
+tipo: deduccion
+dificultad: baja
+conceptos:
+- demostracion
+- eliminacion-de-la-conjuncion
+- eliminacion-de-la-implicacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P ∧ (P → Q)
+conclusion: Q
+reglas:
+- basicas
+solucion: |
+  (1) P ∧ (P → Q)   P
+  (2) P             E∧ 1
+  (3) P → Q         E∧ 1
+  (4) Q             E→ 3, 2
+pistas:
+- es: Separa los dos lados de la conjunción.
+  en: Split the two sides of the conjunction.
+explicacion:
+  es: E∧ da `P` y `P → Q` por separado; con E→ sale `Q`.
+  en: E∧ gives `P` and `P → Q` separately; E→ gives `Q`.
