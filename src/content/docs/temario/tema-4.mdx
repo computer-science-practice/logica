@@ -1,0 +1,208 @@
+---
+title: 'Tema 4. Formas normales'
+description: Leyes del álgebra de Boole, literales, forma normal conjuntiva y forma normal disyuntiva, y cómo usarlas para simplificar y comparar enunciados.
+sidebar:
+  label: '4. Formas normales'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En los temas 2 y 3 vimos que un mismo enunciado se puede escribir de muchas formas equivalentes.
+Eso tiene un problema práctico: ¿cómo comparamos dos enunciados que se escriben distinto? ¿Y cómo
+se lo damos a un programa, que necesita una forma fija?
+
+La solución es la misma que en álgebra, donde `(a + b)²` se desarrolla siempre de la misma
+manera: transformar el enunciado con unas leyes fijas hasta llegar a una **forma normal**, una
+estructura estándar. Este tema presenta esas leyes y las dos formas normales más usadas. La
+primera, la forma normal conjuntiva, es la puerta de entrada al método de resolución del tema 5.
+
+## El álgebra de los enunciados
+
+<Explica concepto="algebra-de-boole">
+
+Los enunciados, con `∧`, `∨` y `¬`, forman un **álgebra de Boole**: se comportan como los
+números con la suma y el producto, pero con unas leyes propias. Si estudias circuitos digitales
+la reconocerás: `∧` es la puerta AND, `∨` la OR y `¬` la NOT.
+
+En este álgebra hacen falta dos enunciados especiales:
+
+- `⊤` representa un enunciado **siempre verdadero** (una [[tautologia|tautología]], como
+  `P ∨ ¬P`);
+- `⊥` representa uno **siempre falso** (una [[antinomia|antinomia]], como `P ∧ ¬P`).
+
+Las leyes son estas. Cada una tiene dos versiones: se pasa de una a otra cambiando `∧` por `∨`
+y `⊤` por `⊥`.
+
+| Ley | Con `∧` | Con `∨` |
+|---|---|---|
+| Idempotencia | `A ∧ A ≡ A` | `A ∨ A ≡ A` |
+| Conmutatividad | `A ∧ B ≡ B ∧ A` | `A ∨ B ≡ B ∨ A` |
+| Asociatividad | `A ∧ (B ∧ C) ≡ (A ∧ B) ∧ C` | `A ∨ (B ∨ C) ≡ (A ∨ B) ∨ C` |
+| Absorción | `A ∧ (A ∨ B) ≡ A` | `A ∨ (A ∧ B) ≡ A` |
+| Distributividad | `A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C)` | `A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C)` |
+| Ínfimo | `A ∧ ⊥ ≡ ⊥` | `A ∨ ⊥ ≡ A` |
+| Supremo | `A ∧ ⊤ ≡ A` | `A ∨ ⊤ ≡ ⊤` |
+| Complementariedad | `A ∧ ¬A ≡ ⊥` | `A ∨ ¬A ≡ ⊤` |
+
+A estas se añaden dos que ya conocemos del tema 3: las [[leyes-de-morgan|leyes de De Morgan]]
+(`¬(A ∧ B) ≡ ¬A ∨ ¬B` y `¬(A ∨ B) ≡ ¬A ∧ ¬B`) y la [[doble-negacion|doble negación]]
+(`¬¬A ≡ A`).
+
+El álgebra no tiene `→` ni `↔`. Se escriben con las otras conectivas:
+
+- `A → B ≡ ¬A ∨ B`
+- `A ↔ B ≡ (¬A ∨ B) ∧ (¬B ∨ A)`
+
+Gracias a la asociatividad, en una cadena de `∧` (o de `∨`) se pueden quitar los paréntesis:
+`P ∧ Q ∧ R` no es ambiguo.
+
+</Explica>
+
+Cuatro de estas leyes son las que más trabajo hacen al transformar enunciados:
+
+<Explica concepto="distributividad">
+
+La **distributividad** reparte una operación sobre la otra. En los números solo vale en un
+sentido: el producto se reparte sobre la suma, pero la suma no se reparte sobre el producto. En
+los enunciados valen **los dos**:
+
+- `A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C)`
+- `A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C)`
+
+La segunda es la que sirve para sacar las `∧` fuera de los paréntesis.
+
+</Explica>
+
+<Explica concepto="absorcion">
+
+La **absorción** elimina partes que sobran: `A ∧ (A ∨ B) ≡ A`. Si ya exigimos `A`, exigir
+además «`A` o `B`» no añade nada. Del mismo modo, `A ∨ (A ∧ B) ≡ A`.
+
+</Explica>
+
+<Explica concepto="idempotencia">
+
+La **idempotencia** quita repeticiones: `A ∧ A ≡ A` y `A ∨ A ≡ A`. Decir algo dos veces no lo
+hace más cierto.
+
+</Explica>
+
+<Explica concepto="complementariedad">
+
+La **complementariedad** detecta lo que es siempre verdadero o siempre falso: `A ∧ ¬A ≡ ⊥` y
+`A ∨ ¬A ≡ ⊤`. Junto con el ínfimo y el supremo, permite simplificar mucho. Por ejemplo,
+`(P ∨ Q) ∧ (P ∨ ¬Q)` se simplifica así:
+
+1. `P ∨ (Q ∧ ¬Q)`, por distributividad (al revés).
+2. `P ∨ ⊥`, por complementariedad.
+3. `P`, por la ley del ínfimo.
+
+</Explica>
+
+## Las formas normales
+
+<Explica concepto="literal">
+
+Un **literal** es un átomo o un átomo negado: `P`, `¬P`, `Q`, `¬Q`… Son las piezas más pequeñas
+con las que se construyen las formas normales. `¬¬P` no es un literal (antes hay que quitar la
+doble negación), y `P ∧ Q` tampoco.
+
+</Explica>
+
+<Explica concepto="forma-normal-conjuntiva">
+
+Un enunciado está en **forma normal conjuntiva (FNC)** si es una conjunción de disyunciones de
+literales: **«y» por fuera, «o» por dentro**.
+
+```text
+(P ∨ ¬Q) ∧ (¬P ∨ R ∨ S) ∧ Q
+```
+
+Cada paréntesis es una disyunción de literales, y todos se unen con `∧`. Un literal solo, como
+`Q`, cuenta como una disyunción de un elemento.
+
+Todo enunciado tiene una FNC equivalente, y se obtiene siempre con los mismos pasos:
+
+1. **Quitar `→` y `↔`**, con `A → B ≡ ¬A ∨ B` (y el bicondicional como dos implicaciones).
+2. **Llevar las negaciones hasta los átomos**, con las leyes de De Morgan.
+3. **Quitar las dobles negaciones**, con `¬¬A ≡ A`.
+4. **Distribuir `∨` sobre `∧`** hasta que todas las `∧` queden fuera de los paréntesis.
+5. **Simplificar** con idempotencia, absorción, complementariedad, ínfimo y supremo.
+
+El orden importa: aplicar De Morgan antes de quitar las implicaciones, por ejemplo, obliga a
+trabajar con negaciones de implicaciones.
+
+**Ejemplo.** La FNC de `(P ∨ Q) → (R ∧ ¬P)`:
+
+| Paso | Enunciado | Ley |
+|---|---|---|
+| 1 | `¬(P ∨ Q) ∨ (R ∧ ¬P)` | Quitar `→` |
+| 2 | `(¬P ∧ ¬Q) ∨ (R ∧ ¬P)` | De Morgan |
+| 3 | `(¬P ∨ R) ∧ (¬P ∨ ¬P) ∧ (¬Q ∨ R) ∧ (¬Q ∨ ¬P)` | Distributividad |
+| 4 | `(¬P ∨ R) ∧ ¬P ∧ (¬Q ∨ R) ∧ (¬Q ∨ ¬P)` | Idempotencia |
+| 5 | `¬P ∧ (¬Q ∨ R)` | Absorción (dos veces) |
+
+En el paso 3 se ha distribuido dos veces: primero `(¬P ∧ ¬Q) ∨ X` da `(¬P ∨ X) ∧ (¬Q ∨ X)`, y
+después cada parte se reparte sobre `X = R ∧ ¬P`. En el paso 5, `¬P` absorbe a `¬P ∨ R` y a
+`¬Q ∨ ¬P`, porque las dos contienen `¬P`.
+
+El resultado se lee fácil: «`P` es falso y, si `Q` es verdadero, `R` también».
+
+</Explica>
+
+<Explica concepto="forma-normal-disyuntiva">
+
+La **forma normal disyuntiva (FND)** es la contraria: una disyunción de conjunciones de
+literales, **«o» por fuera, «y» por dentro**.
+
+```text
+(P ∧ ¬Q) ∨ (¬P ∧ R ∧ S) ∨ Q
+```
+
+Se obtiene con los mismos pasos, salvo el 4: ahora se distribuye `∧` sobre `∨`, para que las
+`∨` queden fuera. En el ejemplo anterior, el paso 2 ya estaba en FND:
+`(¬P ∧ ¬Q) ∨ (R ∧ ¬P)`.
+
+Hay otra forma de conseguir la FND, directamente desde la [[tabla-de-verdad|tabla de verdad]]:
+cada fila donde el enunciado vale V se describe con una conjunción (el átomo si vale V y su
+negación si vale F), y se unen todas con `∨`. Para `(P ∨ Q) → (R ∧ ¬P)`, que es V en las filas
+\{P = F, Q = V, R = V\}, \{P = F, Q = F, R = V\} y \{P = F, Q = F, R = F\}:
+
+```text
+(¬P ∧ Q ∧ R) ∨ (¬P ∧ ¬Q ∧ R) ∨ (¬P ∧ ¬Q ∧ ¬R)
+```
+
+Es correcta, pero larga: conviene simplificarla después.
+
+Algunos enunciados están en las dos formas a la vez. `P ∧ Q` es una FND con una sola conjunción
+y también una FNC con dos disyunciones de un literal cada una. Lo mismo pasa con `P ∨ ¬Q` o con
+un literal solo.
+
+</Explica>
+
+## Para qué sirven
+
+**Para comparar enunciados.** Si dos enunciados tienen la misma FNC (o la misma FND), son
+[[enunciados-equivalentes|equivalentes]]. Por ejemplo, `(P → Q) ∧ (P → R)` y `P → (Q ∧ R)`:
+
+- `(P → Q) ∧ (P → R)` da `(¬P ∨ Q) ∧ (¬P ∨ R)` al quitar las implicaciones.
+- `P → (Q ∧ R)` da `¬P ∨ (Q ∧ R)`, y distribuyendo, `(¬P ∨ Q) ∧ (¬P ∨ R)`.
+
+Coinciden, así que son equivalentes. Al revés no funciona: dos FNC distintas **no** prueban que
+los enunciados sean distintos, porque una FNC se puede simplificar más o menos. `(P ∨ Q) ∧ (P ∨ ¬Q)`
+y `P` están las dos en FNC y, como vimos, son equivalentes.
+
+**Para reconocer tautologías.** Una FNC es una tautología si y solo si **cada** disyunción
+contiene un literal y su negación (como `P ∨ ¬P ∨ Q`): cada una vale `⊤`, y la conjunción de
+`⊤` es `⊤`. Del mismo modo, una FND es una antinomia si cada conjunción contiene un literal y su
+negación.
+
+**Para preparar la resolución.** El método del tema 5 trabaja solo con disyunciones de
+literales, las piezas de la FNC.
+
+## Para practicar
+
+- Calcula la FNC y la FND de `¬(P → (Q ∧ R))`.
+- Calcula la FNC de `(P ↔ Q) ∨ R`.
+- Comprueba con las formas normales que `¬(P ∨ Q) ∨ (¬P ∧ Q)` es equivalente a `¬P`.

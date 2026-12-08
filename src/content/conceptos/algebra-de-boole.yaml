@@ -1,0 +1,7 @@
+nombre: { es: "Álgebra de Boole", en: "Boolean algebra" }
+tipo: definicion
+definicion:
+  es: "Conjunto con dos operaciones (para los enunciados, ∧ y ∨), una negación y dos elementos especiales, ⊥ y ⊤, que cumple unas leyes fijas. Permite transformar enunciados en otros equivalentes como en el álgebra de los números."
+  en: "A set with two operations (for statements, ∧ and ∨), a negation and two special elements, ⊥ and ⊤, satisfying a fixed set of laws. It lets you turn statements into equivalent ones as in the algebra of numbers."
+alias: { es: ["leyes del álgebra de Boole", "álgebra de enunciados", "⊤", "⊥"], en: ["laws of Boolean algebra", "algebra of statements", "⊤", "⊥"] }
+relacionados: [distributividad, absorcion, idempotencia, complementariedad, leyes-de-morgan, enunciados-equivalentes]

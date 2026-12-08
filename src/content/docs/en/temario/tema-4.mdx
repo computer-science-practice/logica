@@ -1,0 +1,206 @@
+---
+title: 'Topic 4. Normal forms'
+description: Laws of Boolean algebra, literals, conjunctive and disjunctive normal form, and how to use them to simplify and compare statements.
+sidebar:
+  label: '4. Normal forms'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+In topics 2 and 3 we saw that the same statement can be written in many equivalent ways. That
+raises a practical problem: how do we compare two statements written differently? And how do we
+hand one to a program, which needs a fixed shape?
+
+The solution is the same as in algebra, where `(a + b)²` is always expanded the same way:
+transform the statement with fixed laws until it reaches a **normal form**, a standard structure.
+This topic presents those laws and the two most used normal forms. The first, conjunctive normal
+form, is the gateway to the resolution method of topic 5.
+
+## The algebra of statements
+
+<Explica concepto="algebra-de-boole">
+
+Statements, with `∧`, `∨` and `¬`, form a **Boolean algebra**: they behave like numbers with
+addition and multiplication, but with laws of their own. If you study digital circuits you will
+recognise it: `∧` is the AND gate, `∨` the OR gate and `¬` the NOT gate.
+
+This algebra needs two special statements:
+
+- `⊤` stands for a statement that is **always true** (a [[tautologia|tautology]], such as
+  `P ∨ ¬P`);
+- `⊥` stands for one that is **always false** (a [[antinomia|contradiction]], such as `P ∧ ¬P`).
+
+These are the laws. Each one has two versions: you go from one to the other by swapping `∧` for
+`∨` and `⊤` for `⊥`.
+
+| Law | With `∧` | With `∨` |
+|---|---|---|
+| Idempotence | `A ∧ A ≡ A` | `A ∨ A ≡ A` |
+| Commutativity | `A ∧ B ≡ B ∧ A` | `A ∨ B ≡ B ∨ A` |
+| Associativity | `A ∧ (B ∧ C) ≡ (A ∧ B) ∧ C` | `A ∨ (B ∨ C) ≡ (A ∨ B) ∨ C` |
+| Absorption | `A ∧ (A ∨ B) ≡ A` | `A ∨ (A ∧ B) ≡ A` |
+| Distributivity | `A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C)` | `A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C)` |
+| Bottom (infimum) | `A ∧ ⊥ ≡ ⊥` | `A ∨ ⊥ ≡ A` |
+| Top (supremum) | `A ∧ ⊤ ≡ A` | `A ∨ ⊤ ≡ ⊤` |
+| Complementation | `A ∧ ¬A ≡ ⊥` | `A ∨ ¬A ≡ ⊤` |
+
+To these we add two we already know from topic 3: [[leyes-de-morgan|De Morgan's laws]]
+(`¬(A ∧ B) ≡ ¬A ∨ ¬B` and `¬(A ∨ B) ≡ ¬A ∧ ¬B`) and [[doble-negacion|double negation]]
+(`¬¬A ≡ A`).
+
+The algebra has no `→` or `↔`. They are written with the other connectives:
+
+- `A → B ≡ ¬A ∨ B`
+- `A ↔ B ≡ (¬A ∨ B) ∧ (¬B ∨ A)`
+
+Thanks to associativity, the brackets can be dropped in a chain of `∧` (or of `∨`): `P ∧ Q ∧ R`
+is not ambiguous.
+
+</Explica>
+
+Four of these laws do most of the work when transforming statements:
+
+<Explica concepto="distributividad">
+
+**Distributivity** spreads one operation over the other. With numbers it only works one way:
+multiplication distributes over addition, but addition does not distribute over multiplication.
+With statements **both** work:
+
+- `A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C)`
+- `A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C)`
+
+The second is the one that moves the `∧` out of the brackets.
+
+</Explica>
+
+<Explica concepto="absorcion">
+
+**Absorption** removes redundant parts: `A ∧ (A ∨ B) ≡ A`. If we already require `A`, also
+requiring «`A` or `B`» adds nothing. In the same way, `A ∨ (A ∧ B) ≡ A`.
+
+</Explica>
+
+<Explica concepto="idempotencia">
+
+**Idempotence** removes repetitions: `A ∧ A ≡ A` and `A ∨ A ≡ A`. Saying something twice does not
+make it truer.
+
+</Explica>
+
+<Explica concepto="complementariedad">
+
+**Complementation** spots what is always true or always false: `A ∧ ¬A ≡ ⊥` and `A ∨ ¬A ≡ ⊤`.
+Together with the bottom and top laws, it simplifies a lot. For example, `(P ∨ Q) ∧ (P ∨ ¬Q)`
+simplifies like this:
+
+1. `P ∨ (Q ∧ ¬Q)`, by distributivity (backwards).
+2. `P ∨ ⊥`, by complementation.
+3. `P`, by the bottom law.
+
+</Explica>
+
+## Normal forms
+
+<Explica concepto="literal">
+
+A **literal** is an atom or a negated atom: `P`, `¬P`, `Q`, `¬Q`… They are the smallest pieces
+normal forms are built from. `¬¬P` is not a literal (the double negation must be removed first),
+and neither is `P ∧ Q`.
+
+</Explica>
+
+<Explica concepto="forma-normal-conjuntiva">
+
+A statement is in **conjunctive normal form (CNF)** if it is a conjunction of disjunctions of
+literals: **«and» outside, «or» inside**.
+
+```text
+(P ∨ ¬Q) ∧ (¬P ∨ R ∨ S) ∧ Q
+```
+
+Each bracket is a disjunction of literals, and they are all joined with `∧`. A single literal,
+such as `Q`, counts as a disjunction of one element.
+
+Every statement has an equivalent CNF, and it is always obtained with the same steps:
+
+1. **Remove `→` and `↔`**, with `A → B ≡ ¬A ∨ B` (and the biconditional as two implications).
+2. **Push negations down to the atoms**, with De Morgan's laws.
+3. **Remove double negations**, with `¬¬A ≡ A`.
+4. **Distribute `∨` over `∧`** until every `∧` is outside the brackets.
+5. **Simplify** with idempotence, absorption, complementation, bottom and top.
+
+The order matters: applying De Morgan before removing implications, for example, forces you to
+work with negated implications.
+
+**Example.** The CNF of `(P ∨ Q) → (R ∧ ¬P)`:
+
+| Step | Statement | Law |
+|---|---|---|
+| 1 | `¬(P ∨ Q) ∨ (R ∧ ¬P)` | Remove `→` |
+| 2 | `(¬P ∧ ¬Q) ∨ (R ∧ ¬P)` | De Morgan |
+| 3 | `(¬P ∨ R) ∧ (¬P ∨ ¬P) ∧ (¬Q ∨ R) ∧ (¬Q ∨ ¬P)` | Distributivity |
+| 4 | `(¬P ∨ R) ∧ ¬P ∧ (¬Q ∨ R) ∧ (¬Q ∨ ¬P)` | Idempotence |
+| 5 | `¬P ∧ (¬Q ∨ R)` | Absorption (twice) |
+
+Step 3 distributes twice: first `(¬P ∧ ¬Q) ∨ X` gives `(¬P ∨ X) ∧ (¬Q ∨ X)`, and then each part
+is spread over `X = R ∧ ¬P`. In step 5, `¬P` absorbs `¬P ∨ R` and `¬Q ∨ ¬P`, because both
+contain `¬P`.
+
+The result is easy to read: «`P` is false and, if `Q` is true, so is `R`».
+
+</Explica>
+
+<Explica concepto="forma-normal-disyuntiva">
+
+**Disjunctive normal form (DNF)** is the opposite: a disjunction of conjunctions of literals,
+**«or» outside, «and» inside**.
+
+```text
+(P ∧ ¬Q) ∨ (¬P ∧ R ∧ S) ∨ Q
+```
+
+It is obtained with the same steps, except step 4: now `∧` is distributed over `∨`, so that the
+`∨` end up outside. In the previous example, step 2 was already in DNF: `(¬P ∧ ¬Q) ∨ (R ∧ ¬P)`.
+
+There is another way to get the DNF, straight from the [[tabla-de-verdad|truth table]]: each row
+where the statement is T is described by a conjunction (the atom if it is T and its negation if
+it is F), and they are all joined with `∨`. For `(P ∨ Q) → (R ∧ ¬P)`, which is T in the rows
+\{P = F, Q = T, R = T\}, \{P = F, Q = F, R = T\} and \{P = F, Q = F, R = F\}:
+
+```text
+(¬P ∧ Q ∧ R) ∨ (¬P ∧ ¬Q ∧ R) ∨ (¬P ∧ ¬Q ∧ ¬R)
+```
+
+It is correct, but long: it is worth simplifying afterwards.
+
+Some statements are in both forms at once. `P ∧ Q` is a DNF with a single conjunction and also a
+CNF with two disjunctions of one literal each. The same goes for `P ∨ ¬Q` or a single literal.
+
+</Explica>
+
+## What they are for
+
+**Comparing statements.** If two statements have the same CNF (or the same DNF), they are
+[[enunciados-equivalentes|equivalent]]. For example, `(P → Q) ∧ (P → R)` and `P → (Q ∧ R)`:
+
+- `(P → Q) ∧ (P → R)` gives `(¬P ∨ Q) ∧ (¬P ∨ R)` once the implications are removed.
+- `P → (Q ∧ R)` gives `¬P ∨ (Q ∧ R)`, and distributing, `(¬P ∨ Q) ∧ (¬P ∨ R)`.
+
+They match, so they are equivalent. It does not work the other way round: two different CNFs do
+**not** prove the statements are different, because a CNF can be simplified more or less.
+`(P ∨ Q) ∧ (P ∨ ¬Q)` and `P` are both in CNF and, as we saw, they are equivalent.
+
+**Recognising tautologies.** A CNF is a tautology if and only if **each** disjunction contains a
+literal and its negation (such as `P ∨ ¬P ∨ Q`): each one is `⊤`, and a conjunction of `⊤` is
+`⊤`. In the same way, a DNF is a contradiction if each conjunction contains a literal and its
+negation.
+
+**Preparing for resolution.** The method of topic 5 works only with disjunctions of literals, the
+pieces of the CNF.
+
+## Practice
+
+- Find the CNF and the DNF of `¬(P → (Q ∧ R))`.
+- Find the CNF of `(P ↔ Q) ∨ R`.
+- Check with normal forms that `¬(P ∨ Q) ∨ (¬P ∧ Q)` is equivalent to `¬P`.

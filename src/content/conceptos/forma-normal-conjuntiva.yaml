@@ -1,0 +1,15 @@
+nombre: { es: "Forma normal conjuntiva (FNC)", en: "Conjunctive normal form (CNF)" }
+tipo: definicion
+definicion:
+  es: "Un enunciado está en forma normal conjuntiva si es una conjunción de disyunciones de literales: «y» por fuera, «o» por dentro. Todo enunciado tiene una equivalente."
+  en: "A statement is in conjunctive normal form if it is a conjunction of disjunctions of literals: «and» outside, «or» inside. Every statement has an equivalent one."
+ejemplo:
+  es: "(P ∨ ¬Q) ∧ (¬P ∨ R) ∧ Q"
+  en: "(P ∨ ¬Q) ∧ (¬P ∨ R) ∧ Q"
+alias: { es: ["FNC"], en: ["CNF"] }
+relacionados: [forma-normal-disyuntiva, literal, distributividad]
+errores:
+  - es: "Dejar una negación delante de un paréntesis, como ¬(P ∨ Q) ∧ R. Las negaciones solo pueden ir delante de los átomos."
+    en: "Leaving a negation in front of a bracket, as in ¬(P ∨ Q) ∧ R. Negations may only stand in front of atoms."
+  - es: "Pensar que dos enunciados con FNC distintas no pueden ser equivalentes. La FNC no es única: puede hacer falta simplificar más."
+    en: "Thinking two statements with different CNFs cannot be equivalent. The CNF is not unique: further simplification may be needed."

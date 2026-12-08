@@ -1,0 +1,8 @@
+nombre: { es: "Absorción", en: "Absorption" }
+tipo: ley
+definicion:
+  es: "Si un enunciado aparece solo y también dentro de la otra operación, la parte grande sobra: queda el enunciado solo."
+  en: "If a statement appears on its own and also inside the other operation, the larger part is redundant: only the statement remains."
+formula: "A ∧ (A ∨ B) ≡ A   A ∨ (A ∧ B) ≡ A"
+alias: { es: ["ley de absorción"], en: ["absorption law"] }
+relacionados: [algebra-de-boole, idempotencia]

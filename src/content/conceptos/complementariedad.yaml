@@ -1,0 +1,8 @@
+nombre: { es: "Complementariedad", en: "Complementation" }
+tipo: ley
+definicion:
+  es: "Un enunciado y su negación juntos con ∧ dan siempre falso (⊥) y juntos con ∨ dan siempre verdadero (⊤)."
+  en: "A statement and its negation joined by ∧ are always false (⊥) and joined by ∨ are always true (⊤)."
+formula: "A ∧ ¬A ≡ ⊥   A ∨ ¬A ≡ ⊤"
+alias: { es: ["ley del complemento"], en: ["complement law"] }
+relacionados: [algebra-de-boole, principio-de-no-contradiccion, principio-del-tercero-excluido]

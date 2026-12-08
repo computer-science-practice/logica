@@ -1,0 +1,10 @@
+nombre: { es: "Literal", en: "Literal" }
+tipo: definicion
+definicion:
+  es: "Un átomo o la negación de un átomo."
+  en: "An atom or the negation of an atom."
+ejemplo:
+  es: "P y ¬Q son literales; ¬¬P y P ∧ Q no lo son."
+  en: "P and ¬Q are literals; ¬¬P and P ∧ Q are not."
+alias: { es: ["literal positivo", "literal negativo"], en: ["positive literal", "negative literal"] }
+relacionados: [atomo, negacion, forma-normal-conjuntiva, forma-normal-disyuntiva]

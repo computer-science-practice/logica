@@ -13,3 +13,4 @@ Versión condensada de cada tema, pensada para repasar.
 1. [Lenguaje y formalización](tema-1/)
 2. [Tablas de verdad](tema-2/)
 3. [Deducción natural](tema-3/)
+4. [Formas normales](tema-4/)

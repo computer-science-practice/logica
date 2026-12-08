@@ -1,0 +1,8 @@
+nombre: { es: "Idempotencia", en: "Idempotence" }
+tipo: ley
+definicion:
+  es: "Unir un enunciado consigo mismo, con ∧ o con ∨, no cambia nada."
+  en: "Combining a statement with itself, by ∧ or by ∨, changes nothing."
+formula: "A ∧ A ≡ A   A ∨ A ≡ A"
+alias: { es: ["ley de idempotencia"], en: ["idempotent law"] }
+relacionados: [algebra-de-boole, absorcion]

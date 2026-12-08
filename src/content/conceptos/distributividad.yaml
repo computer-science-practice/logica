@@ -1,0 +1,11 @@
+nombre: { es: "Distributividad", en: "Distributivity" }
+tipo: ley
+definicion:
+  es: "Cada una de las dos operaciones se reparte sobre la otra: ∧ sobre ∨ y ∨ sobre ∧."
+  en: "Each of the two operations distributes over the other: ∧ over ∨ and ∨ over ∧."
+formula: "A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C)   A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C)"
+alias: { es: ["propiedad distributiva"], en: ["distributive law"] }
+relacionados: [algebra-de-boole, forma-normal-conjuntiva, forma-normal-disyuntiva]
+errores:
+  - es: "Pensar que solo vale la versión de los números, ∧ sobre ∨. En los enunciados también ∨ se reparte sobre ∧, y es la que se usa para llegar a la FNC."
+    en: "Thinking only the number-style version, ∧ over ∨, holds. With statements ∨ also distributes over ∧, and that is the one used to reach CNF."

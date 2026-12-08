@@ -1,0 +1,10 @@
+nombre: { es: "Forma normal disyuntiva (FND)", en: "Disjunctive normal form (DNF)" }
+tipo: definicion
+definicion:
+  es: "Un enunciado está en forma normal disyuntiva si es una disyunción de conjunciones de literales: «o» por fuera, «y» por dentro. Todo enunciado tiene una equivalente."
+  en: "A statement is in disjunctive normal form if it is a disjunction of conjunctions of literals: «or» outside, «and» inside. Every statement has an equivalent one."
+ejemplo:
+  es: "(P ∧ ¬Q) ∨ (¬P ∧ R) ∨ Q"
+  en: "(P ∧ ¬Q) ∨ (¬P ∧ R) ∨ Q"
+alias: { es: ["FND"], en: ["DNF"] }
+relacionados: [forma-normal-conjuntiva, literal, distributividad, tabla-de-verdad]
