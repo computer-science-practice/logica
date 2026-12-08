@@ -1,0 +1,152 @@
+---
+// Respuesta de un ejercicio de forma normal: el enunciado de partida y un editor para escribir
+// uno equivalente en FNC o FND. Si no es equivalente, dice en qué interpretación se nota; si lo
+// es pero no tiene la forma, dice qué le falta (ver src/logic/normal-form.js). La tarjeta común
+// (toolkit) pone el resto.
+import FormulaEditor from '../FormulaEditor.astro';
+import { parse } from '../../logic/formula.js';
+import { atoms } from '../../logic/semantics.js';
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	inline: (text: string) => string;
+	id: string;
+}
+
+const { exercise } = Astro.props;
+const t = (key: string) => Astro.locals.t(key as any) as string;
+
+const names = atoms(parse(exercise.formula, 'estricto'));
+const keys = ['correct', 'empty', 'invalid', 'different', 'value', 'and', 'true', 'false', 'connective', 'negation', `nesting.${exercise.forma}`];
+const messages = Object.fromEntries(keys.map((key) => [key.replace(/\..*$/, ''), t(`logica.normalForm.${key}`)]));
+---
+
+<logica-normal-form-answer
+	class="logica-normal-form not-content"
+	data-csp-answer
+	data-formula={exercise.formula}
+	data-form={exercise.forma}
+	data-solution={exercise.solucion}
+	data-messages={JSON.stringify(messages)}
+>
+	<p class="logica-normal-form-start">
+		<span>{t('logica.normalForm.start')}</span>
+		<code>{exercise.formula}</code>
+	</p>
+	<FormulaEditor label={t(`logica.normalForm.label.${exercise.forma}`)} atoms={names} />
+	<p class="logica-normal-form-result" aria-live="polite"></p>
+</logica-normal-form-answer>
+
+<script>
+	import { format, parse, type Formula } from '../../logic/formula.js';
+	import { checkNormalForm } from '../../logic/normal-form.js';
+	import { loadConvention } from '../../scripts/convention.js';
+
+	type Editor = HTMLElement & { formula: Formula | null; text: string };
+
+	class NormalFormAnswer extends HTMLElement {
+		original = parse(this.dataset.formula ?? '', 'estricto');
+		solution = parse(this.dataset.solution ?? '', 'estricto');
+		form = this.dataset.form as 'fnc' | 'fnd';
+		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
+		result = this.querySelector('.logica-normal-form-result') as HTMLElement;
+		editor = this.querySelector('logica-formula-editor') as Editor;
+
+		connectedCallback() {
+			this.addEventListener('csp:formula', () => this.show('', ''));
+		}
+
+		check() {
+			if (!this.editor.text.trim()) return null;
+			if (!this.editor.formula) {
+				this.show(this.messages.invalid, 'incorrect');
+				return { correct: false, score: 0 };
+			}
+			const result = checkNormalForm(this.original, this.editor.formula, this.form);
+			if (result.result === 'correct') {
+				this.show(this.messages.correct, 'correct');
+				return { correct: true, score: 1 };
+			}
+			if (result.result === 'different') {
+				this.show(
+					this.messages.different
+						.replace('{interpretation}', this.describe(result.interpretation))
+						.replace('{answer}', this.value(result.answer))
+						.replace('{original}', this.value(result.original)),
+					'incorrect',
+				);
+			} else {
+				this.show(this.messages[result.reason], 'incorrect');
+			}
+			return { correct: false, score: 0 };
+		}
+
+		reveal() {
+			const input = this.editor.querySelector('input') as HTMLInputElement;
+			input.value = format(this.solution, loadConvention());
+			input.dispatchEvent(new Event('input', { bubbles: true }));
+			this.show('', 'correct');
+		}
+
+		value(truth: boolean) {
+			return truth ? this.messages.true : this.messages.false;
+		}
+
+		describe(interpretation: Record<string, boolean>) {
+			const parts = Object.entries(interpretation).map(([atom, truth]) =>
+				this.messages.value.replace('{atom}', atom).replace('{value}', this.value(truth)),
+			);
+			return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} ${this.messages.and} ${parts.at(-1)}` : parts[0];
+		}
+
+		show(message: string, result: string) {
+			this.result.textContent = message;
+			if (result) this.dataset.result = result;
+			else delete this.dataset.result;
+		}
+	}
+
+	if (!customElements.get('logica-normal-form-answer')) customElements.define('logica-normal-form-answer', NormalFormAnswer);
+</script>
+
+<style>
+	.logica-normal-form {
+		display: block;
+		margin-top: 1rem;
+	}
+
+	.logica-normal-form-start {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0.75rem 1rem;
+		font-size: var(--sl-text-lg);
+		background: var(--sl-color-gray-6);
+		border-radius: 0.5rem;
+	}
+
+	.logica-normal-form-start span {
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+
+	.logica-normal-form-result {
+		margin: 0;
+		font-size: var(--sl-text-sm);
+	}
+
+	.logica-normal-form-result:empty {
+		display: none;
+	}
+
+	.logica-normal-form[data-result='correct'] .logica-normal-form-result {
+		color: var(--sl-color-green);
+	}
+
+	.logica-normal-form[data-result='incorrect'] .logica-normal-form-result {
+		color: var(--sl-color-red-high);
+	}
+</style>

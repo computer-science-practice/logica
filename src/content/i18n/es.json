@@ -109,5 +109,20 @@
   "logica.deduction.uses.1-0": "una línea",
   "logica.deduction.uses.2-0": "dos líneas",
   "logica.deduction.uses.0-1": "una subdeducción entera",
-  "logica.deduction.uses.1-2": "una línea y dos subdeducciones enteras"
+  "logica.deduction.uses.1-2": "una línea y dos subdeducciones enteras",
+  "logica.normalForm.start": "Enunciado:",
+  "logica.normalForm.label.fnc": "Tu enunciado en FNC",
+  "logica.normalForm.label.fnd": "Tu enunciado en FND",
+  "logica.normalForm.correct": "Correcto: es equivalente y tiene la forma pedida.",
+  "logica.normalForm.empty": "Escribe el enunciado.",
+  "logica.normalForm.invalid": "Corrige el error de la fórmula.",
+  "logica.normalForm.different": "No es equivalente: si {interpretation}, tu enunciado es {answer} y el de partida es {original}.",
+  "logica.normalForm.value": "{atom} es {value}",
+  "logica.normalForm.and": "y",
+  "logica.normalForm.true": "verdadero",
+  "logica.normalForm.false": "falso",
+  "logica.normalForm.connective": "Es equivalente, pero todavía tiene → o ↔: quítalos.",
+  "logica.normalForm.negation": "Es equivalente, pero hay una negación delante de algo que no es un átomo: llévala hasta los átomos.",
+  "logica.normalForm.nesting.fnc": "Es equivalente, pero no está en FNC: hay una ∧ dentro de una disyunción. Distribuye ∨ sobre ∧.",
+  "logica.normalForm.nesting.fnd": "Es equivalente, pero no está en FND: hay una ∨ dentro de una conjunción. Distribuye ∧ sobre ∨."
 }

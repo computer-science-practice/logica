@@ -109,5 +109,20 @@
   "logica.deduction.uses.1-0": "one line",
   "logica.deduction.uses.2-0": "two lines",
   "logica.deduction.uses.0-1": "one whole subproof",
-  "logica.deduction.uses.1-2": "one line and two whole subproofs"
+  "logica.deduction.uses.1-2": "one line and two whole subproofs",
+  "logica.normalForm.start": "Statement:",
+  "logica.normalForm.label.fnc": "Your statement in CNF",
+  "logica.normalForm.label.fnd": "Your statement in DNF",
+  "logica.normalForm.correct": "Correct: it is equivalent and has the required form.",
+  "logica.normalForm.empty": "Write the statement.",
+  "logica.normalForm.invalid": "Fix the error in the formula.",
+  "logica.normalForm.different": "It is not equivalent: if {interpretation}, your statement is {answer} and the original is {original}.",
+  "logica.normalForm.value": "{atom} is {value}",
+  "logica.normalForm.and": "and",
+  "logica.normalForm.true": "true",
+  "logica.normalForm.false": "false",
+  "logica.normalForm.connective": "It is equivalent, but it still has → or ↔: remove them.",
+  "logica.normalForm.negation": "It is equivalent, but there is a negation in front of something that is not an atom: push it down to the atoms.",
+  "logica.normalForm.nesting.fnc": "It is equivalent, but it is not in CNF: there is a ∧ inside a disjunction. Distribute ∨ over ∧.",
+  "logica.normalForm.nesting.fnd": "It is equivalent, but it is not in DNF: there is a ∨ inside a conjunction. Distribute ∧ over ∨."
 }
