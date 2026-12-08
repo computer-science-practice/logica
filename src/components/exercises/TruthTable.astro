@@ -20,6 +20,17 @@ const layout = tableLayout(exercise.formula, exercise.columnas);
 const labels = layout.columns.map((column, c) =>
 	c === layout.columns.length - 1 ? exercise.formula : format(column.formula, 'estricto'),
 );
+// Las cabeceras largas pueden partirse en varias líneas para que la tabla quepa sin barra de
+// desplazamiento, pero solo antes de una conectiva y nunca dentro de un paréntesis sin otros
+// paréntesis dentro, como «(P ∨ Q)»: esos espacios pasan a ser fijos. Las cabeceras sin
+// paréntesis, como «P ∨ Q», no se parten.
+const NBSP = '\u00a0';
+const breakable = (label: string) =>
+	label.includes('(')
+		? label
+				.replace(/\([^()]*\)/g, (group) => group.replaceAll(' ', NBSP))
+				.replace(/([∧∨→↔]) /g, `$1${NBSP}`)
+		: label.replaceAll(' ', NBSP);
 const truth = (value: boolean) => t(value ? 'logica.truthTable.true' : 'logica.truthTable.false');
 const solutions = layout.columns.filter((column) => column.fill).map((column) => column.values);
 let fillIndex = -1;
@@ -47,7 +58,7 @@ const messages = {
 					{
 						layout.columns.map((_, c) => (
 							<th scope="col" class:list={{ 'logica-fill-head': layout.columns[c].fill }}>
-								{labels[c]}
+								{breakable(labels[c])}
 							</th>
 						))
 					}
@@ -174,12 +185,15 @@ const messages = {
 
 	th,
 	td {
-		padding: 0.25rem 0.75rem;
+		padding: 0.25rem 0.5rem;
 		border-bottom: 1px solid var(--sl-color-gray-5);
 		white-space: nowrap;
 	}
 
 	th {
+		white-space: normal;
+		text-wrap: balance;
+		vertical-align: bottom;
 		font-weight: 600;
 		color: var(--sl-color-white);
 	}
