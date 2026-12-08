@@ -1,0 +1,47 @@
+tipo: resolucion
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x ∀y (P(x, y) → P(y, x))
+- ∀x ∀y (P(x, y) → Q(x))
+- P(a, b)
+conclusion: Q(b)
+clausulas:
+- ¬P(x, y) ∨ P(y, x)
+- ¬P(x, y) ∨ Q(x)
+- P(a, b)
+- ¬Q(b)
+predicados: true
+solucion:
+- - ¬Q(b)
+  - ¬P(x, y) ∨ Q(x)
+  - '{x/b}'
+  - ¬P(b, y)
+- - ¬P(b, y)
+  - ¬P(x, z) ∨ P(z, x)
+  - '{z/b, y/x}'
+  - ¬P(x, b)
+- - ¬P(x, b)
+  - P(a, b)
+  - '{x/a}'
+  - ■
+pistas:
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+- es: En cada paso, busca la sustitución que hace contrarios un literal de la troncal y uno de la lateral.
+  en: In each step, look for the substitution that makes a trunk literal and a side literal complementary.
+explicacion:
+  es: '`¬Q(b)` con `¬P(x, y) ∨ Q(x)` y `{x/b}` da `¬P(b, y)`; `¬P(b, y)` con `¬P(x, z) ∨ P(z, x)` y `{z/b, y/x}`
+    da `¬P(x, b)`; `¬P(x, b)` con `P(a, b)` y `{x/a}` da ■. Se llega a ■, así que el razonamiento es válido. En
+    el paso 2, la lateral es una copia de una cláusula del conjunto con las variables renombradas, para que no choquen
+    con las de la troncal.'
+  en: '`¬Q(b)` with `¬P(x, y) ∨ Q(x)` and `{x/b}` gives `¬P(b, y)`; `¬P(b, y)` with `¬P(x, z) ∨ P(z, x)` and `{z/b,
+    y/x}` gives `¬P(x, b)`; `¬P(x, b)` with `P(a, b)` and `{x/a}` gives ■. We reach ■, so the argument is valid.
+    In step 2, the side clause is a copy of a clause from the set with its variables renamed, so that they do not
+    clash with the trunk''s.'

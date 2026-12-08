@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+enunciado:
+  es: Con predicados, ¿la resolución termina siempre? Responde sí o no.
+  en: With predicates, does resolution always end? Answer yes or no.
+respuestas:
+  es:
+  - 'no'
+  en:
+  - 'no'
+pistas:
+- es: Piensa en `f(a)`, `f(f(a))`…
+  en: Think of `f(a)`, `f(f(a))`…
+explicacion:
+  es: No. Si el razonamiento es válido, una búsqueda ordenada encuentra ■; si no lo es, puede no acabar.
+  en: No. If the argument is valid, a systematic search finds ■; if it is not, it may never end.

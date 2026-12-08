@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- sustitucion
+- resolucion-en-predicados
+enunciado:
+  es: ¿Qué sustitución permite resolver `¬Q(a, y)` con `Q(x, b) ∨ R(x)`?
+  en: Which substitution lets you resolve `¬Q(a, y)` with `Q(x, b) ∨ R(x)`?
+opciones:
+- texto:
+    es: '`{x/a, y/b}`'
+    en: '`{x/a, y/b}`'
+  correcta: true
+  porque:
+    es: Deja `¬Q(a, b)` y `Q(a, b) ∨ R(a)`.
+    en: It leaves `¬Q(a, b)` and `Q(a, b) ∨ R(a)`.
+- texto:
+    es: '`{x/a}`'
+    en: '`{x/a}`'
+  porque:
+    es: 'Falta cambiar `y`: quedan `¬Q(a, y)` y `Q(a, b)`.'
+    en: '`y` still needs changing: you get `¬Q(a, y)` and `Q(a, b)`.'
+- texto:
+    es: '`{a/x, b/y}`'
+    en: '`{a/x, b/y}`'
+  porque:
+    es: Las constantes no se cambian.
+    en: Constants are not changed.
+- texto:
+    es: '`{x/b, y/a}`'
+    en: '`{x/b, y/a}`'
+  porque:
+    es: Quedan `¬Q(a, a)` y `Q(b, b)`.
+    en: You get `¬Q(a, a)` and `Q(b, b)`.
+pistas:
+- es: 'Compara los argumentos posición por posición: cada pareja distinta es una discrepancia.'
+  en: 'Compare the arguments position by position: each differing pair is a disagreement.'
+explicacion:
+  es: '`{x/a, y/b}`; la resolvente es `R(a)`.'
+  en: '`{x/a, y/b}`; the resolvent is `R(a)`.'

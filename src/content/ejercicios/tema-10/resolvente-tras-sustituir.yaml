@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- sustitucion
+enunciado:
+  es: ¿Qué resolvente sale de `¬A(x, b) ∨ C(x)` y `A(a, y) ∨ D(y)` con `{x/a, y/b}`?
+  en: What resolvent comes from `¬A(x, b) ∨ C(x)` and `A(a, y) ∨ D(y)` with `{x/a, y/b}`?
+opciones:
+- texto:
+    es: '`C(a) ∨ D(b)`'
+    en: '`C(a) ∨ D(b)`'
+  correcta: true
+  porque:
+    es: Se elimina `A(a, b)` y queda lo demás, con la sustitución aplicada.
+    en: '`A(a, b)` is removed and the rest remains, with the substitution applied.'
+- texto:
+    es: '`C(x) ∨ D(y)`'
+    en: '`C(x) ∨ D(y)`'
+  porque:
+    es: Falta aplicar la sustitución a lo que queda.
+    en: The substitution must be applied to what remains.
+- texto:
+    es: '`C(a)`'
+    en: '`C(a)`'
+  porque:
+    es: Falta lo que queda de la lateral.
+    en: What remains of the side clause is missing.
+- texto:
+    es: '`■`'
+    en: '`■`'
+  porque:
+    es: Quedan otros literales.
+    en: Other literals remain.
+pistas:
+- es: La sustitución se aplica a las cláusulas enteras.
+  en: The substitution is applied to the whole clauses.
+explicacion:
+  es: '`C(a) ∨ D(b)`.'
+  en: '`C(a) ∨ D(b)`.'

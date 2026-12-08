@@ -1,0 +1,32 @@
+tipo: resolucion
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+enunciado:
+  es: Llega a ■ con una resolución lineal a partir de este conjunto de cláusulas.
+  en: Reach ■ with a linear resolution from this set of clauses.
+clausulas:
+- ¬P(x) ∨ Q(f(x))
+- P(a)
+- ¬Q(f(a))
+predicados: true
+solucion:
+- - ¬Q(f(a))
+  - ¬P(x) ∨ Q(f(x))
+  - '{x/a}'
+  - ¬P(a)
+- - ¬P(a)
+  - P(a)
+  - ''
+  - ■
+pistas:
+- es: En cada paso, busca la sustitución que hace contrarios un literal de la troncal y uno de la lateral.
+  en: In each step, look for the substitution that makes a trunk literal and a side literal complementary.
+- es: Unifica `Q(f(x))` con `Q(f(a))`.
+  en: Unify `Q(f(x))` with `Q(f(a))`.
+explicacion:
+  es: '`¬Q(f(a))` con `¬P(x) ∨ Q(f(x))` y `{x/a}` da `¬P(a)`; `¬P(a)` con `P(a)` da ■. Se llega a ■, así que el
+    conjunto es inconsistente.'
+  en: '`¬Q(f(a))` with `¬P(x) ∨ Q(f(x))` and `{x/a}` gives `¬P(a)`; `¬P(a)` with `P(a)` gives ■. We reach ■, so
+    the set is inconsistent.'

@@ -1,0 +1,22 @@
+tipo: unificacion
+dificultad: media
+conceptos:
+- unificacion
+- algoritmo-de-unificacion
+enunciado:
+  es: 'Unifica estas dos fórmulas atómicas, si se puede: escribe el unificador más general o marca que no son unificables.'
+  en: 'Unify these two atomic formulas, if possible: write the most general unifier or tick that they cannot be
+    unified.'
+formulas:
+- P(f(x), g(y))
+- P(f(g(a)), z)
+unificable: true
+solucion: '{x/g(a), z/g(y)}'
+pistas:
+- es: Si las dos son la misma función, unifica sus argumentos.
+  en: If both are the same function, unify their arguments.
+explicacion:
+  es: 'El algoritmo añade `x/g(a)` (de `⟨x, g(a)⟩`), luego `z/g(y)` (de `⟨g(y), z⟩`). Unificador: `{x/g(a), z/g(y)}`;
+    las dos quedan `P(f(g(a)), g(y))`.'
+  en: 'The algorithm adds `x/g(a)` (from `⟨x, g(a)⟩`), then `z/g(y)` (from `⟨g(y), z⟩`). Unifier: `{x/g(a), z/g(y)}`;
+    both become `P(f(g(a)), g(y))`.'

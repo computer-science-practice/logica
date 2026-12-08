@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- algoritmo-de-unificacion
+enunciado:
+  es: Al unificar `P(x, f(y))` y `P(a, z)`, ¿cuál es el primer cambio que añade el algoritmo? Escríbelo como `variable/término`.
+  en: When unifying `P(x, f(y))` and `P(a, z)`, what is the first change the algorithm adds? Write it as `variable/term`.
+respuestas:
+  es:
+  - x/a
+  - '{x/a}'
+  en:
+  - x/a
+  - '{x/a}'
+pistas:
+- es: 'Compara los argumentos posición por posición: cada pareja distinta es una discrepancia.'
+  en: 'Compare the arguments position by position: each differing pair is a disagreement.'
+explicacion:
+  es: '`x/a`, de la primera discrepancia `⟨x, a⟩`. Después viene `z/f(y)`.'
+  en: '`x/a`, from the first disagreement `⟨x, a⟩`. Then comes `z/f(y)`.'

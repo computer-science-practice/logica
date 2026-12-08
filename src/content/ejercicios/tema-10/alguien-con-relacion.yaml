@@ -1,0 +1,37 @@
+tipo: resolucion
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x ∀y (A(x, y) → B(x))
+- A(a, c)
+conclusion: ∃x B(x)
+clausulas:
+- ¬A(x, y) ∨ B(x)
+- A(a, c)
+- ¬B(z)
+predicados: true
+solucion:
+- - ¬B(z)
+  - ¬A(x, y) ∨ B(x)
+  - '{z/x}'
+  - ¬A(x, y)
+- - ¬A(x, y)
+  - A(a, c)
+  - '{x/a, y/c}'
+  - ■
+pistas:
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+- es: En cada paso, busca la sustitución que hace contrarios un literal de la troncal y uno de la lateral.
+  en: In each step, look for the substitution that makes a trunk literal and a side literal complementary.
+explicacion:
+  es: '`¬B(z)` con `¬A(x, y) ∨ B(x)` y `{z/x}` da `¬A(x, y)`; `¬A(x, y)` con `A(a, c)` y `{x/a, y/c}` da ■. Se llega
+    a ■, así que el razonamiento es válido.'
+  en: '`¬B(z)` with `¬A(x, y) ∨ B(x)` and `{z/x}` gives `¬A(x, y)`; `¬A(x, y)` with `A(a, c)` and `{x/a, y/c}` gives
+    ■. We reach ■, so the argument is valid.'

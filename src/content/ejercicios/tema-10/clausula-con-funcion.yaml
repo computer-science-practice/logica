@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+- resolucion-en-predicados
+enunciado:
+  es: ¿Qué cláusula sale de `∀x (P(x) → ∃y Q(x, y))`?
+  en: Which clause comes from `∀x (P(x) → ∃y Q(x, y))`?
+opciones:
+- texto:
+    es: '`¬P(x) ∨ Q(x, f(x))`'
+    en: '`¬P(x) ∨ Q(x, f(x))`'
+  correcta: true
+  porque:
+    es: 'El `∃y` está dentro del `∀x`: `y` pasa a ser `f(x)`.'
+    en: '`∃y` is inside `∀x`: `y` becomes `f(x)`.'
+- texto:
+    es: '`¬P(x) ∨ Q(x, a)`'
+    en: '`¬P(x) ∨ Q(x, a)`'
+  porque:
+    es: 'Una constante no vale: `y` depende de `x`.'
+    en: 'A constant will not do: `y` depends on `x`.'
+- texto:
+    es: '`¬P(x) ∨ Q(x, y)`'
+    en: '`¬P(x) ∨ Q(x, y)`'
+  porque:
+    es: Así `y` sería universal.
+    en: That way `y` would be universal.
+- texto:
+    es: '`P(x) ∨ Q(x, f(x))`'
+    en: '`P(x) ∨ Q(x, f(x))`'
+  porque:
+    es: Falta negar el antecedente al quitar la flecha.
+    en: The antecedent must be negated when removing the arrow.
+pistas:
+- es: 'Calcula la forma de Skolem: un `∃` dentro de un `∀` da una función de Skolem.'
+  en: 'Compute the Skolem form: an `∃` inside a `∀` gives a Skolem function.'
+explicacion:
+  es: '`¬P(x) ∨ Q(x, f(x))`.'
+  en: '`¬P(x) ∨ Q(x, f(x))`.'

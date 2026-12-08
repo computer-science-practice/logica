@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- unificacion
+enunciado:
+  es: La troncal es `¬P(f(a))`. ¿Con qué lateral se puede resolver?
+  en: The trunk is `¬P(f(a))`. Which side clause can it be resolved with?
+opciones:
+- texto:
+    es: '`P(x) ∨ Q(x)`'
+    en: '`P(x) ∨ Q(x)`'
+  correcta: true
+  porque:
+    es: Con `{x/f(a)}`.
+    en: With `{x/f(a)}`.
+- texto:
+    es: '`P(g(y))`'
+    en: '`P(g(y))`'
+  porque:
+    es: '`f` y `g` son funciones distintas.'
+    en: '`f` and `g` are different functions.'
+- texto:
+    es: '`P(a)`'
+    en: '`P(a)`'
+  porque:
+    es: '`f(a)` y `a` son términos distintos.'
+    en: '`f(a)` and `a` are different terms.'
+- texto:
+    es: '`¬P(x)`'
+    en: '`¬P(x)`'
+  porque:
+    es: Tiene el mismo signo.
+    en: It has the same sign.
+pistas:
+- es: Hace falta un literal `P` sin negar que se unifique con `P(f(a))`.
+  en: You need an unnegated `P` literal that unifies with `P(f(a))`.
+explicacion:
+  es: '`P(x) ∨ Q(x)`, con `{x/f(a)}`; la resolvente es `Q(f(a))`.'
+  en: '`P(x) ∨ Q(x)`, with `{x/f(a)}`; the resolvent is `Q(f(a))`.'

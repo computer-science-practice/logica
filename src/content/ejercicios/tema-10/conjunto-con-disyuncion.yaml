@@ -1,0 +1,30 @@
+tipo: resolucion
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+enunciado:
+  es: Llega a ■ con una resolución lineal a partir de este conjunto de cláusulas.
+  en: Reach ■ with a linear resolution from this set of clauses.
+clausulas:
+- P(x) ∨ Q(x)
+- ¬P(a)
+- ¬Q(y)
+predicados: true
+solucion:
+- - ¬Q(y)
+  - P(x) ∨ Q(x)
+  - '{y/x}'
+  - P(x)
+- - P(x)
+  - ¬P(a)
+  - '{x/a}'
+  - ■
+pistas:
+- es: En cada paso, busca la sustitución que hace contrarios un literal de la troncal y uno de la lateral.
+  en: In each step, look for the substitution that makes a trunk literal and a side literal complementary.
+explicacion:
+  es: '`¬Q(y)` con `P(x) ∨ Q(x)` y `{y/x}` da `P(x)`; `P(x)` con `¬P(a)` y `{x/a}` da ■. Se llega a ■, así que el
+    conjunto es inconsistente.'
+  en: '`¬Q(y)` with `P(x) ∨ Q(x)` and `{y/x}` gives `P(x)`; `P(x)` with `¬P(a)` and `{x/a}` gives ■. We reach ■,
+    so the set is inconsistent.'

@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- sustitucion
+enunciado:
+  es: Aplica `{x/f(z), y/a}` a `P(x, y)`. Escribe la fórmula que queda.
+  en: Apply `{x/f(z), y/a}` to `P(x, y)`. Write the resulting formula.
+respuestas:
+  es:
+  - P(f(z), a)
+  - P(f(z),a)
+  en:
+  - P(f(z), a)
+  - P(f(z),a)
+pistas:
+- es: Cambia cada variable por su término.
+  en: Replace each variable with its term.
+explicacion:
+  es: '`P(f(z), a)`.'
+  en: '`P(f(z), a)`.'

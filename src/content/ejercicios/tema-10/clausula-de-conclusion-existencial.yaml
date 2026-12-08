@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+enunciado:
+  es: Escribe la cláusula que sale de negar la conclusión `∃x P(x)`.
+  en: Write the clause that comes from negating the conclusion `∃x P(x)`.
+respuestas:
+  es:
+  - ¬P(x)
+  - ¬P(y)
+  - ¬P(z)
+  - ¬P(u)
+  - ¬P(v)
+  - ¬P(w)
+  en:
+  - ¬P(x)
+  - ¬P(y)
+  - ¬P(z)
+  - ¬P(u)
+  - ¬P(v)
+  - ¬P(w)
+pistas:
+- es: '`¬∃x P(x)` es `∀x ¬P(x)`.'
+  en: '`¬∃x P(x)` is `∀x ¬P(x)`.'
+explicacion:
+  es: '`¬P(x)` (vale cualquier variable).'
+  en: '`¬P(x)` (any variable will do).'

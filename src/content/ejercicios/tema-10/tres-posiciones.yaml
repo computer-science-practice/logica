@@ -1,0 +1,23 @@
+tipo: unificacion
+dificultad: media
+conceptos:
+- unificacion
+- algoritmo-de-unificacion
+enunciado:
+  es: 'Unifica estas dos fórmulas atómicas, si se puede: escribe el unificador más general o marca que no son unificables.'
+  en: 'Unify these two atomic formulas, if possible: write the most general unifier or tick that they cannot be
+    unified.'
+formulas:
+- P(a, x, f(x))
+- P(y, b, f(y))
+unificable: false
+pistas:
+- es: Cada cambio que añades se aplica también a las discrepancias que quedan.
+  en: Each change you add is also applied to the remaining disagreements.
+- es: Si las dos son la misma función, unifica sus argumentos.
+  en: If both are the same function, unify their arguments.
+explicacion:
+  es: 'El algoritmo añade `y/a` (de `⟨a, y⟩`), luego `x/b` (de `⟨x, b⟩`). Después queda la discrepancia `⟨b, a⟩`:
+    dos constantes distintas, que no se pueden cambiar. No son unificables.'
+  en: 'The algorithm adds `y/a` (from `⟨a, y⟩`), then `x/b` (from `⟨x, b⟩`). Then the disagreement `⟨b, a⟩` remains:
+    two different constants, which cannot be changed. They cannot be unified.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- sustitucion
+enunciado:
+  es: ¿Cuál de estas sustituciones no cumple las reglas?
+  en: Which of these substitutions breaks the rules?
+opciones:
+- texto:
+    es: '`{x/g(y, x)}`'
+    en: '`{x/g(y, x)}`'
+  correcta: true
+  porque:
+    es: Cambia `x` por un término que contiene `x`.
+    en: It replaces `x` with a term containing `x`.
+- texto:
+    es: '`{x/g(y, z)}`'
+    en: '`{x/g(y, z)}`'
+  porque:
+    es: Es correcta.
+    en: It is correct.
+- texto:
+    es: '`{x/y, y/a}`'
+    en: '`{x/y, y/a}`'
+  porque:
+    es: 'Es correcta: dos variables distintas.'
+    en: 'It is correct: two different variables.'
+- texto:
+    es: '`{z/f(f(a))}`'
+    en: '`{z/f(f(a))}`'
+  porque:
+    es: Es correcta.
+    en: It is correct.
+pistas:
+- es: Una variable no se puede cambiar por un término que la contiene.
+  en: A variable cannot be replaced by a term that contains it.
+explicacion:
+  es: '`{x/g(y, x)}`: `x` no puede cambiarse por una función de sí misma.'
+  en: '`{x/g(y, x)}`: `x` cannot be replaced by a function of itself.'

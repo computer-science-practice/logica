@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- sustitucion
+enunciado:
+  es: Resuelves `¬Q(y)` con `¬P(x) ∨ Q(x)` usando `{y/x}`. ¿Qué resolvente queda?
+  en: You resolve `¬Q(y)` with `¬P(x) ∨ Q(x)` using `{y/x}`. What resolvent remains?
+respuestas:
+  es:
+  - ¬P(x)
+  en:
+  - ¬P(x)
+pistas:
+- es: Con `{y/x}`, la troncal es `¬Q(x)`.
+  en: With `{y/x}`, the trunk is `¬Q(x)`.
+explicacion:
+  es: '`¬P(x)`.'
+  en: '`¬P(x)`.'

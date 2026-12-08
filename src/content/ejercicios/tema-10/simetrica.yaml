@@ -1,0 +1,37 @@
+tipo: resolucion
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x ∀y (A(x, y) → A(y, x))
+- A(a, b)
+conclusion: A(b, a)
+clausulas:
+- ¬A(x, y) ∨ A(y, x)
+- A(a, b)
+- ¬A(b, a)
+predicados: true
+solucion:
+- - ¬A(b, a)
+  - ¬A(x, y) ∨ A(y, x)
+  - '{y/b, x/a}'
+  - ¬A(a, b)
+- - ¬A(a, b)
+  - A(a, b)
+  - ''
+  - ■
+pistas:
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+- es: Cada variable de la lateral recibe su propio término.
+  en: Each variable of the side clause gets its own term.
+explicacion:
+  es: '`¬A(b, a)` con `¬A(x, y) ∨ A(y, x)` y `{y/b, x/a}` da `¬A(a, b)`; `¬A(a, b)` con `A(a, b)` da ■. Se llega
+    a ■, así que el razonamiento es válido.'
+  en: '`¬A(b, a)` with `¬A(x, y) ∨ A(y, x)` and `{y/b, x/a}` gives `¬A(a, b)`; `¬A(a, b)` with `A(a, b)` gives ■.
+    We reach ■, so the argument is valid.'

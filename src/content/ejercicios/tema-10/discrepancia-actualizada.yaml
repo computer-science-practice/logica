@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- algoritmo-de-unificacion
+enunciado:
+  es: Al unificar `Q(x, g(x), a)` y `Q(f(z), u, w)`, el algoritmo añade primero `x/f(z)`. ¿Cuál es la siguiente
+    discrepancia?
+  en: When unifying `Q(x, g(x), a)` and `Q(f(z), u, w)`, the algorithm first adds `x/f(z)`. What is the next disagreement?
+opciones:
+- texto:
+    es: '`⟨g(f(z)), u⟩`'
+    en: '`⟨g(f(z)), u⟩`'
+  correcta: true
+  porque:
+    es: El cambio `x/f(z)` se aplica también a las discrepancias que quedan.
+    en: The change `x/f(z)` is also applied to the remaining disagreements.
+- texto:
+    es: '`⟨g(x), u⟩`'
+    en: '`⟨g(x), u⟩`'
+  porque:
+    es: 'Falta aplicar `x/f(z)`: es el error más frecuente.'
+    en: '`x/f(z)` has not been applied: it is the most common mistake.'
+- texto:
+    es: '`⟨a, w⟩`'
+    en: '`⟨a, w⟩`'
+  porque:
+    es: Esa va después.
+    en: That one comes later.
+- texto:
+    es: '`⟨x, f(z)⟩`'
+    en: '`⟨x, f(z)⟩`'
+  porque:
+    es: Esa ya está resuelta.
+    en: That one is already resolved.
+pistas:
+- es: Cada cambio que añades se aplica también a las discrepancias que quedan.
+  en: Each change you add is also applied to the remaining disagreements.
+explicacion:
+  es: '`⟨g(f(z)), u⟩`. Es el paso que más se olvida en el ejemplo del tema.'
+  en: '`⟨g(f(z)), u⟩`. It is the step most often forgotten in the topic''s example.'

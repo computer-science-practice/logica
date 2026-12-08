@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+enunciado:
+  es: Escribe la cláusula que sale de `∀x ∃y A(x, y)`, usando `f` como función de Skolem.
+  en: Write the clause that comes from `∀x ∃y A(x, y)`, using `f` as the Skolem function.
+respuestas:
+  es:
+  - A(x, f(x))
+  - A(x,f(x))
+  - A(y, f(y))
+  - A(y,f(y))
+  - A(z, f(z))
+  - A(z,f(z))
+  en:
+  - A(x, f(x))
+  - A(x,f(x))
+  - A(y, f(y))
+  - A(y,f(y))
+  - A(z, f(z))
+  - A(z,f(z))
+pistas:
+- es: 'Calcula la forma de Skolem: un `∃` dentro de un `∀` da una función de Skolem.'
+  en: 'Compute the Skolem form: an `∃` inside a `∀` gives a Skolem function.'
+explicacion:
+  es: '`A(x, f(x))`.'
+  en: '`A(x, f(x))`.'

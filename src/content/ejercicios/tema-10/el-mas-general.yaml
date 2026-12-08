@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- unificacion
+- algoritmo-de-unificacion
+enunciado:
+  es: ¿Cuál es el unificador más general de `P(x)` y `P(y)`?
+  en: What is the most general unifier of `P(x)` and `P(y)`?
+opciones:
+- texto:
+    es: '`{x/y}`'
+    en: '`{x/y}`'
+  correcta: true
+  porque:
+    es: Hace iguales las dos sin fijar ningún objeto.
+    en: It makes them equal without fixing any object.
+- texto:
+    es: '`{x/a, y/a}`'
+    en: '`{x/a, y/a}`'
+  porque:
+    es: Es un unificador, pero fija `a` sin necesidad.
+    en: It is a unifier, but it fixes `a` needlessly.
+- texto:
+    es: '`{x/f(y)}`'
+    en: '`{x/f(y)}`'
+  porque:
+    es: Deja `P(f(y))` y `P(y)`, que no son iguales.
+    en: It leaves `P(f(y))` and `P(y)`, which are not equal.
+- texto:
+    es: '`{}`'
+    en: '`{}`'
+  porque:
+    es: Sin cambios, `P(x)` y `P(y)` siguen siendo distintas.
+    en: With no changes, `P(x)` and `P(y)` are still different.
+pistas:
+- es: El más general es el que cambia lo justo.
+  en: The most general one changes just what is needed.
+explicacion:
+  es: '`{x/y}` (o `{y/x}`). `{x/a, y/a}` también unifica, pero es menos general: se obtiene de `{x/y}` cambiando
+    después `y` por `a`.'
+  en: '`{x/y}` (or `{y/x}`). `{x/a, y/a}` also unifies, but it is less general: it comes from `{x/y}` by then replacing
+    `y` with `a`.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- eskolemizacion
+enunciado:
+  es: La conclusión de un razonamiento es `∃x A(x)`. ¿Qué cláusula sale de negarla?
+  en: The conclusion of an argument is `∃x A(x)`. Which clause comes from negating it?
+opciones:
+- texto:
+    es: '`¬A(y)`'
+    en: '`¬A(y)`'
+  correcta: true
+  porque:
+    es: '`¬∃x A(x)` es `∀x ¬A(x)`, y la variable se puede llamar como se quiera.'
+    en: '`¬∃x A(x)` is `∀x ¬A(x)`, and the variable can have any name.'
+- texto:
+    es: '`¬A(a)`'
+    en: '`¬A(a)`'
+  porque:
+    es: 'Se ha eskolemizado antes de negar: la negación cambia el `∃` por un `∀`.'
+    en: 'It was skolemised before negating: the negation turns the `∃` into a `∀`.'
+- texto:
+    es: '`A(a)`'
+    en: '`A(a)`'
+  porque:
+    es: Falta negar.
+    en: It has not been negated.
+- texto:
+    es: '`A(y)`'
+    en: '`A(y)`'
+  porque:
+    es: Falta negar.
+    en: It has not been negated.
+pistas:
+- es: Primero se niega y se lleva la negación hacia dentro; después se eskolemiza.
+  en: First negate and move the negation inwards; then skolemise.
+explicacion:
+  es: '`¬A(y)`: universal, porque `¬∃x A(x)` equivale a `∀x ¬A(x)`.'
+  en: '`¬A(y)`: universal, because `¬∃x A(x)` is equivalent to `∀x ¬A(x)`.'

@@ -1,0 +1,42 @@
+tipo: resolucion
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x (H(x) → M(x))
+- ∀x (M(x) → ¬I(x))
+conclusion: ∀x (H(x) → ¬I(x))
+clausulas:
+- ¬H(x) ∨ M(x)
+- ¬M(x) ∨ ¬I(x)
+- H(a)
+- I(a)
+predicados: true
+solucion:
+- - H(a)
+  - ¬H(x) ∨ M(x)
+  - '{x/a}'
+  - M(a)
+- - M(a)
+  - ¬M(x) ∨ ¬I(x)
+  - '{x/a}'
+  - ¬I(a)
+- - ¬I(a)
+  - I(a)
+  - ''
+  - ■
+pistas:
+- es: La negación de `∀x (H(x) → ¬I(x))` es `∃x (H(x) ∧ I(x))`, que da dos cláusulas con una constante.
+  en: The negation of `∀x (H(x) → ¬I(x))` is `∃x (H(x) ∧ I(x))`, which gives two clauses with a constant.
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+explicacion:
+  es: '`H(a)` con `¬H(x) ∨ M(x)` y `{x/a}` da `M(a)`; `M(a)` con `¬M(x) ∨ ¬I(x)` y `{x/a}` da `¬I(a)`; `¬I(a)` con
+    `I(a)` da ■. Se llega a ■, así que el razonamiento es válido.'
+  en: '`H(a)` with `¬H(x) ∨ M(x)` and `{x/a}` gives `M(a)`; `M(a)` with `¬M(x) ∨ ¬I(x)` and `{x/a}` gives `¬I(a)`;
+    `¬I(a)` with `I(a)` gives ■. We reach ■, so the argument is valid.'

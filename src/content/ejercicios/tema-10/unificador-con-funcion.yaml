@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- unificacion
+enunciado:
+  es: Escribe el unificador más general de `Q(a, y)` y `Q(a, f(b))`.
+  en: Write the most general unifier of `Q(a, y)` and `Q(a, f(b))`.
+respuestas:
+  es:
+  - y/f(b)
+  - '{y/f(b)}'
+  - '{ y/f(b) }'
+  en:
+  - y/f(b)
+  - '{y/f(b)}'
+  - '{ y/f(b) }'
+pistas:
+- es: 'Compara los argumentos posición por posición: cada pareja distinta es una discrepancia.'
+  en: 'Compare the arguments position by position: each differing pair is a disagreement.'
+explicacion:
+  es: '`{y/f(b)}`: la única discrepancia es `⟨y, f(b)⟩`.'
+  en: '`{y/f(b)}`: the only disagreement is `⟨y, f(b)⟩`.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- sustitucion
+- resolucion-en-predicados
+enunciado:
+  es: La troncal es `¬P(x)` y quieres usar la lateral `P(f(x))`. ¿Qué haces?
+  en: The trunk is `¬P(x)` and you want to use the side clause `P(f(x))`. What do you do?
+opciones:
+- texto:
+    es: Copiar la lateral como `P(f(y))` y usar `{x/f(y)}`.
+    en: Copy the side clause as `P(f(y))` and use `{x/f(y)}`.
+  correcta: true
+  porque:
+    es: Sus variables son independientes, así que se pueden renombrar.
+    en: Their variables are independent, so they can be renamed.
+- texto:
+    es: 'Nada: no se pueden resolver, porque `x/f(x)` no vale.'
+    en: 'Nothing: they cannot be resolved, because `x/f(x)` is not allowed.'
+  porque:
+    es: 'Las dos `x` no son la misma: basta con renombrar una.'
+    en: 'The two `x`s are not the same: renaming one is enough.'
+- texto:
+    es: Usar `{x/f(x)}`.
+    en: Use `{x/f(x)}`.
+  porque:
+    es: Una variable no se puede cambiar por una función de sí misma.
+    en: A variable cannot be replaced with a function of itself.
+- texto:
+    es: Usar `{f(x)/x}`.
+    en: Use `{f(x)/x}`.
+  porque:
+    es: Solo se cambian variables.
+    en: Only variables are changed.
+pistas:
+- es: Las variables de cláusulas distintas son independientes.
+  en: Variables of different clauses are independent.
+explicacion:
+  es: 'Se renombra la `x` de la lateral, por ejemplo a `y`: `P(f(y))`. Con `{x/f(y)}` la troncal queda `¬P(f(y))`
+    y se llega a ■.'
+  en: 'Rename the side clause''s `x`, for instance to `y`: `P(f(y))`. With `{x/f(y)}` the trunk becomes `¬P(f(y))`
+    and ■ is reached.'

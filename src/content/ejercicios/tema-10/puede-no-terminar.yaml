@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+enunciado:
+  es: ¿Qué puede pasar con la resolución en predicados que no pasaba en el tema 5?
+  en: What can happen with predicate resolution that did not happen in topic 5?
+opciones:
+- texto:
+    es: Que no termine nunca.
+    en: That it never ends.
+  correcta: true
+  porque:
+    es: Las funciones de Skolem permiten términos cada vez más largos.
+    en: Skolem functions allow ever longer terms.
+- texto:
+    es: Que llegue a ■ con un razonamiento no válido.
+    en: That it reaches ■ with an invalid argument.
+  porque:
+    es: Si llega a ■, el razonamiento es válido.
+    en: If it reaches ■, the argument is valid.
+- texto:
+    es: Que haga falta la tabla de verdad.
+    en: That a truth table is needed.
+  porque:
+    es: Con predicados no hay tablas de verdad finitas.
+    en: With predicates there are no finite truth tables.
+- texto:
+    es: 'Nada: funciona exactamente igual.'
+    en: 'Nothing: it works exactly the same.'
+  porque:
+    es: Hay una diferencia importante.
+    en: There is an important difference.
+pistas:
+- es: Recuerda la advertencia final del tema.
+  en: Remember the topic's final warning.
+explicacion:
+  es: 'Puede no terminar: con funciones de Skolem salen `f(a)`, `f(f(a))`… sin llegar a ■ ni a un bloqueo.'
+  en: 'It may not end: with Skolem functions you get `f(a)`, `f(f(a))`… without reaching ■ or a dead end.'

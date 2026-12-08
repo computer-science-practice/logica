@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Cuántas cláusulas tiene el conjunto de `∀x (P(x) → Q(x) ∧ R(x)), P(a) ∴ R(a)` (premisas y conclusión negada)?
+    Responde con un número.
+  en: How many clauses does the set of `∀x (P(x) → Q(x) ∧ R(x)), P(a) ∴ R(a)` (premises and negated conclusion)
+    have? Answer with a number.
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: La primera premisa da dos cláusulas.
+  en: The first premise gives two clauses.
+explicacion:
+  es: 'Cuatro: `¬P(x) ∨ Q(x)`, `¬P(x) ∨ R(x)`, `P(a)` y `¬R(a)`.'
+  en: 'Four: `¬P(x) ∨ Q(x)`, `¬P(x) ∨ R(x)`, `P(a)` and `¬R(a)`.'

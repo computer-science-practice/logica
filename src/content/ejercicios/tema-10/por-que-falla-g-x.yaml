@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- unificacion
+- algoritmo-de-unificacion
+enunciado:
+  es: ¿Por qué no se pueden unificar `Q(x, g(x))` y `Q(y, y)`?
+  en: Why can `Q(x, g(x))` and `Q(y, y)` not be unified?
+opciones:
+- texto:
+    es: Porque tras `x/y` habría que cambiar `y` por `g(y)`.
+    en: Because after `x/y`, `y` would have to be replaced by `g(y)`.
+  correcta: true
+  porque:
+    es: Una variable no puede cambiarse por una función de sí misma.
+    en: A variable cannot be replaced by a function of itself.
+- texto:
+    es: Porque `x` e `y` son variables distintas.
+    en: Because `x` and `y` are different variables.
+  porque:
+    es: Dos variables sí se pueden unificar.
+    en: Two variables can be unified.
+- texto:
+    es: Porque `g` es una función.
+    en: Because `g` is a function.
+  porque:
+    es: Una variable se puede cambiar por una función de otras variables.
+    en: A variable can be replaced by a function of other variables.
+- texto:
+    es: Porque las dos tienen `Q`.
+    en: Because both have `Q`.
+  porque:
+    es: Tener el mismo predicado es necesario, no un problema.
+    en: Having the same predicate is required, not a problem.
+pistas:
+- es: Cada cambio que añades se aplica también a las discrepancias que quedan.
+  en: Each change you add is also applied to the remaining disagreements.
+- es: Una variable no se puede cambiar por un término que la contiene.
+  en: A variable cannot be replaced by a term that contains it.
+explicacion:
+  es: Tras `x/y` quedan `Q(y, g(y))` y `Q(y, y)`, y la discrepancia `⟨g(y), y⟩` pediría `y/g(y)`.
+  en: After `x/y` you get `Q(y, g(y))` and `Q(y, y)`, and the disagreement `⟨g(y), y⟩` would require `y/g(y)`.

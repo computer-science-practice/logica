@@ -1,0 +1,37 @@
+tipo: resolucion
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+enunciado:
+  es: Demuestra por resolución que este razonamiento es válido. Las cláusulas ya están calculadas; empieza por el
+    conjunto de apoyo.
+  en: Prove by resolution that this argument is valid. The clauses are already computed; start with the set of support.
+premisas:
+- ∀x (P(x) → Q(x))
+- ∃x ¬Q(x)
+conclusion: ∃x ¬P(x)
+clausulas:
+- ¬P(x) ∨ Q(x)
+- ¬Q(a)
+- P(y)
+predicados: true
+solucion:
+- - P(y)
+  - ¬P(x) ∨ Q(x)
+  - '{y/x}'
+  - Q(x)
+- - Q(x)
+  - ¬Q(a)
+  - '{x/a}'
+  - ■
+pistas:
+- es: Empieza por las cláusulas de la conclusión negada.
+  en: Start with the clauses from the negated conclusion.
+- es: '`¬∃x ¬P(x)` es `∀x P(x)`.'
+  en: '`¬∃x ¬P(x)` is `∀x P(x)`.'
+explicacion:
+  es: '`P(y)` con `¬P(x) ∨ Q(x)` y `{y/x}` da `Q(x)`; `Q(x)` con `¬Q(a)` y `{x/a}` da ■. Se llega a ■, así que el
+    razonamiento es válido.'
+  en: '`P(y)` with `¬P(x) ∨ Q(x)` and `{y/x}` gives `Q(x)`; `Q(x)` with `¬Q(a)` and `{x/a}` gives ■. We reach ■,
+    so the argument is valid.'

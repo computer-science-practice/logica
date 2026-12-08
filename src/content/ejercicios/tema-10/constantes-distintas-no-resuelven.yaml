@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- unificacion
+enunciado:
+  es: ¿Se puede resolver `P(a)` con `¬P(b)`?
+  en: Can `P(a)` be resolved with `¬P(b)`?
+opciones:
+- texto:
+    es: 'No: `P(a)` y `P(b)` no son unificables.'
+    en: 'No: `P(a)` and `P(b)` are not unifiable.'
+  correcta: true
+  porque:
+    es: Las constantes no se cambian.
+    en: Constants are not changed.
+- texto:
+    es: Sí, con `{a/b}`.
+    en: Yes, with `{a/b}`.
+  porque:
+    es: '`a` no es una variable.'
+    en: '`a` is not a variable.'
+- texto:
+    es: Sí, sin sustitución.
+    en: Yes, without a substitution.
+  porque:
+    es: No son contrarios exactos.
+    en: They are not exact complements.
+- texto:
+    es: Sí, porque los dos son `P`.
+    en: Yes, because both are `P`.
+  porque:
+    es: Hace falta que los argumentos coincidan.
+    en: The arguments must match.
+pistas:
+- es: ¿Hay alguna variable que cambiar?
+  en: Is there any variable to change?
+explicacion:
+  es: 'No: no hay variables, y `a` y `b` son constantes distintas.'
+  en: 'No: there are no variables, and `a` and `b` are different constants.'
