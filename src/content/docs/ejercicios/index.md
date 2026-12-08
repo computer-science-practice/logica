@@ -14,3 +14,4 @@ Ejercicios interactivos, cada uno ligado a los conceptos que practica.
 2. [Tablas de verdad](tema-2/) · [examen](tema-2/examen/)
 3. [Deducción natural](tema-3/) · [examen](tema-3/examen/)
 4. [Formas normales](tema-4/) · [examen](tema-4/examen/)
+5. [Resolución](tema-5/) · [examen](tema-5/examen/)
