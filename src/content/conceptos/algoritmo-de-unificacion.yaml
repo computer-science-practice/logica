@@ -1,0 +1,10 @@
+nombre: { es: "Algoritmo de unificación", en: "Unification algorithm" }
+tipo: metodo
+definicion:
+  es: "Procedimiento que encuentra un unificador o dice que no existe: recorre las discrepancias entre las dos fórmulas y resuelve cada una cambiando una variable por el término de enfrente, si se puede."
+  en: "A procedure that finds a unifier or says none exists: it goes through the discrepancies between the two formulas and resolves each one by replacing a variable with the opposite term, when possible."
+alias: { es: ["conjunto de discrepancias", "discrepancia"], en: ["disagreement set", "discrepancy"] }
+relacionados: [unificacion, sustitucion]
+errores:
+  - es: "Olvidar aplicar cada sustitución nueva al resto de las discrepancias antes de seguir."
+    en: "Forgetting to apply each new substitution to the remaining discrepancies before carrying on."

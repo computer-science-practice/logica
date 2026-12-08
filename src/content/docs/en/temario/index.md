@@ -22,3 +22,4 @@ A full explanation of each topic of the course.
 7. [Interpretations and counterexamples](tema-7/)
 8. [Natural deduction with quantifiers](tema-8/)
 9. [Skolem normal form](tema-9/)
+10. [Resolution and unification](tema-10/)

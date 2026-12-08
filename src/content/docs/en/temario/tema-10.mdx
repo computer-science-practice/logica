@@ -1,0 +1,165 @@
+---
+title: 'Topic 10. Resolution and unification'
+description: The resolution method for predicate logic, substitutions of variables by terms and the unification algorithm.
+sidebar:
+  label: '10. Resolution and unification'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+This topic closes the course by putting the pieces together. The
+[[metodo-de-resolucion|resolution method]] of topic 5 also works with predicates, with two new
+features:
+
+- Formulas are put in [[forma-normal-de-skolem|Skolem normal form]] (topic 9) instead of CNF.
+- Clauses have variables, and to remove two literals they must be made **identical** by
+  substituting variables. This is called **unifying**.
+
+Everything else stays the same: reductio, the resolution rule, linear resolution, the set of
+support and revising the last decision.
+
+## An example to start with
+
+The argument from topic 6: «All computer scientists can program. Laura is a computer scientist.
+So Laura can program»: `∀x (I(x) → P(x)), I(a) ∴ P(a)`.
+
+The Skolem forms of the premises and the negated conclusion are `∀x (¬I(x) ∨ P(x))`, `I(a)` and
+`¬P(a)`. Quantifiers are not written in clauses: **every variable left is universal**. The set is
+
+```text
+S = { ¬I(x) ∨ P(x),  I(a),  ¬P(a) }
+```
+
+with the set of support `{ ¬P(a) }`. We start with `¬P(a)` and look for a clause with `P(…)`. There
+is `¬I(x) ∨ P(x)`, but `P(x)` and `P(a)` are not exact opposites: one has `x` and the other `a`.
+
+However, `¬I(x) ∨ P(x)` is really `∀x (¬I(x) ∨ P(x))`, and by the
+[[eliminacion-del-cuantificador-universal|E∀]] rule we can put any term in place of `x`, `a`
+included: `¬I(a) ∨ P(a)`. With that we can resolve:
+
+| Trunk | Side | Substitution | Resolvent |
+|---|---|---|---|
+| `¬P(a)` | `¬I(x) ∨ P(x)` | `x/a` | `¬I(a)` |
+| `¬I(a)` | `I(a)` | | ■ |
+
+We reach ■: the argument is valid.
+
+## Substitutions
+
+<Explica concepto="sustitucion">
+
+A **substitution** is a list of replacements of variables by terms. We write `x/a` for «replace `x`
+with `a`», and several together like this: `{x/a, y/f(z)}`. Rules:
+
+1. **Only variables are replaced.** A variable can be replaced with a constant, another variable
+   or a function. Constants and functions are not replaced with anything.
+2. **A variable cannot be replaced with a function of itself.** `x/f(y)` or `x/g(y, z)` are fine;
+   `x/f(x)` or `x/g(y, x)` are not.
+3. **All occurrences** of the variable in the clause are replaced.
+4. **The original clause is left untouched.** The substitution is applied to the copy used in that
+   step of the tree; the original stays in the set and can be used again with another
+   substitution.
+
+When resolving, choose the substitution that lets you remove the rightmost literal of the trunk
+clause. If several are possible, use one and keep the rest as alternatives in case the last
+decision has to be revised.
+
+Variables in different clauses are independent: the `x` of one clause has nothing to do with the
+`x` of another. If they clash and get in the way, rename them.
+
+</Explica>
+
+## Unification
+
+<Explica concepto="unificacion">
+
+Two atomic formulas are **unifiable** if some substitution makes them identical. That substitution
+is a **unifier**. To resolve two opposite literals with variables, they must be unified first.
+
+| Formulas | Unifiable? |
+|---|---|
+| `P(x, a)` and `P(b, y)` | Yes, with `{x/b, y/a}`: both become `P(b, a)`. |
+| `P(x, f(x))` and `P(a, y)` | Yes, with `{x/a, y/f(a)}`: they become `P(a, f(a))`. |
+| `P(a, x)` and `P(b, y)` | No: `a` and `b` are different constants. |
+| `P(x, x)` and `P(a, b)` | No: `x` cannot be `a` and `b` at once. |
+| `P(x)` and `P(f(x))` | No: `x` would have to be replaced with a function of itself. |
+| `P(x)` and `Q(x)` | No: they are different predicates. |
+
+</Explica>
+
+<Explica concepto="algoritmo-de-unificacion">
+
+For more complicated cases there is a systematic procedure, the **unification algorithm**. For two
+formulas with the same predicate and the same number of arguments:
+
+1. Build the list of **discrepancies**: the pairs of arguments in the same position that are not
+   equal. The substitution starts empty.
+2. Take the first discrepancy `⟨t₁, t₂⟩`:
+   - If one of the two is a variable that does not occur in the other, add `variable/term` to the
+     substitution and apply it **to both formulas and to the remaining discrepancies**.
+   - If both are the same function with different arguments, unify their arguments with this same
+     algorithm.
+   - In any other case (two different constants, different functions, a variable inside its own
+     term), **they are not unifiable**.
+3. Repeat until no discrepancies are left. The accumulated substitution is the unifier.
+
+**Example.** Unify `Q(x, g(x), a)` and `Q(f(z), u, w)`.
+
+| Discrepancies | Chosen | Substitution | Formulas |
+|---|---|---|---|
+| `⟨x, f(z)⟩`, `⟨g(x), u⟩`, `⟨a, w⟩` | `x/f(z)` | `{x/f(z)}` | `Q(f(z), g(f(z)), a)` and `Q(f(z), u, w)` |
+| `⟨g(f(z)), u⟩`, `⟨a, w⟩` | `u/g(f(z))` | `{x/f(z), u/g(f(z))}` | `Q(f(z), g(f(z)), a)` and `Q(f(z), g(f(z)), w)` |
+| `⟨a, w⟩` | `w/a` | `{x/f(z), u/g(f(z)), w/a}` | Both: `Q(f(z), g(f(z)), a)` |
+
+When `x/f(z)` is applied in the first row, the discrepancy `⟨g(x), u⟩` becomes `⟨g(f(z)), u⟩`.
+That is the step most often forgotten.
+
+</Explica>
+
+## The complete method
+
+<Explica concepto="resolucion-en-predicados">
+
+**Resolution in predicate logic** follows these steps:
+
+1. Take the premises and the **negated conclusion**.
+2. Find the **Skolem normal form** of each one, drop the quantifiers (all universal) and split the
+   clauses.
+3. Apply **linear resolution**, starting from the set of support. Before each step, **unify** the
+   rightmost literal of the trunk clause with the opposite literal of the side clause.
+4. If ■ is reached, the argument is **valid**.
+
+**Example.** «Everyone who studies passes. Someone has studied. So someone has passed»:
+`∀x (E(x) → A(x)), ∃x E(x) ∴ ∃x A(x)`.
+
+| Formula | Skolem form | Clauses |
+|---|---|---|
+| `∀x (E(x) → A(x))` | `∀x (¬E(x) ∨ A(x))` | `¬E(x) ∨ A(x)` |
+| `∃x E(x)` | `E(a)` | `E(a)` |
+| `¬∃x A(x)` (negated conclusion) | `∀y ¬A(y)` | `¬A(y)` |
+
+In the negated conclusion, De Morgan turns `¬∃x A(x)` into `∀x ¬A(x)`; we rename the variable to
+`y` so as not to confuse it with the one in the first clause.
+
+| Trunk | Side | Substitution | Resolvent |
+|---|---|---|---|
+| `¬A(y)` | `¬E(x) ∨ A(x)` | `y/x` | `¬E(x)` |
+| `¬E(x)` | `E(a)` | `x/a` | ■ |
+
+The argument is valid.
+
+**A final warning.** With predicates, resolution may not terminate: with Skolem functions,
+ever longer terms can be generated (`f(a)`, `f(f(a))`…) without ever reaching ■ or a dead end. If
+the argument is valid, an orderly search eventually finds ■; if it is not, the search may never
+end. It is the same limitation we saw in topic 7: with predicates there is no method that always
+decides.
+
+</Explica>
+
+## Practice
+
+- Unify, if possible, `R(x, f(y), y)` and `R(g(z), f(a), z)`.
+- Show by resolution that `∀x (P(x) → Q(x)), ∀x (Q(x) → R(x)), P(a) ∴ R(a)` is valid.
+- Show by resolution that `∀x ∃y M(x, y), ∀x ∀y (M(x, y) → P(y)) ∴ ∃y P(y)` is valid. Hint: the
+  first premise gives the clause `M(x, f(x))`.

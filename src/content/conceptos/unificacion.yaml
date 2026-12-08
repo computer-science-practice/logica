@@ -1,0 +1,13 @@
+nombre: { es: "Unificación", en: "Unification" }
+tipo: definicion
+definicion:
+  es: "Dos fórmulas atómicas son unificables si alguna sustitución, el unificador, las hace idénticas."
+  en: "Two atomic formulas are unifiable if some substitution, the unifier, makes them identical."
+ejemplo:
+  es: "P(x, a) y P(b, y) se unifican con {x/b, y/a}: las dos quedan P(b, a)."
+  en: "P(x, a) and P(b, y) are unified by {x/b, y/a}: both become P(b, a)."
+alias: { es: ["unificador", "unificables"], en: ["unifier", "unifiable"] }
+relacionados: [sustitucion, algoritmo-de-unificacion, resolucion-en-predicados]
+errores:
+  - es: "Intentar unificar fórmulas con predicados distintos, o con el mismo predicado y distinto número de argumentos. Nunca son unificables."
+    en: "Trying to unify formulas with different predicates, or with the same predicate and a different number of arguments. They are never unifiable."

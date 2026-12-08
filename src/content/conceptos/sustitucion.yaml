@@ -1,0 +1,14 @@
+nombre: { es: "Sustitución", en: "Substitution" }
+tipo: definicion
+definicion:
+  es: "Lista de cambios de variables por términos, como {x/a, y/f(z)}. Solo se sustituyen variables; una variable no se puede cambiar por una función de sí misma, y se cambian todas sus apariciones en la cláusula."
+  en: "A list of replacements of variables by terms, such as {x/a, y/f(z)}. Only variables are replaced; a variable cannot be replaced by a function of itself, and all its occurrences in the clause are replaced."
+ejemplo:
+  es: "Aplicar {x/a} a ¬I(x) ∨ P(x) da ¬I(a) ∨ P(a)."
+  en: "Applying {x/a} to ¬I(x) ∨ P(x) gives ¬I(a) ∨ P(a)."
+relacionados: [unificacion, termino, eliminacion-del-cuantificador-universal]
+errores:
+  - es: "Sustituir una constante o una función: a o f(x) no se pueden cambiar por nada."
+    en: "Replacing a constant or a function: a or f(x) cannot be replaced by anything."
+  - es: "Cambiar x por f(x). Una variable no puede sustituirse por un término que la contenga."
+    en: "Replacing x with f(x). A variable cannot be replaced by a term that contains it."

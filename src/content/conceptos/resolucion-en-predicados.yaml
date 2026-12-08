@@ -1,0 +1,10 @@
+nombre: { es: "Resolución en predicados", en: "Resolution in predicate logic" }
+tipo: metodo
+definicion:
+  es: "El método de resolución aplicado a fórmulas: las premisas y la negación de la conclusión se pasan a forma normal de Skolem, se separan en cláusulas y se resuelve como siempre, unificando antes los literales que se quieren eliminar."
+  en: "The resolution method applied to formulas: the premises and the negated conclusion are put in Skolem normal form, split into clauses and resolved as usual, first unifying the literals to be removed."
+alias: { es: ["resolución con unificación"], en: ["resolution with unification"] }
+relacionados: [metodo-de-resolucion, forma-normal-de-skolem, unificacion]
+errores:
+  - es: "Aplicar la sustitución a la cláusula original del conjunto. Se aplica a la copia que se usa en el árbol; la original se puede volver a usar con otra sustitución."
+    en: "Applying the substitution to the original clause in the set. It is applied to the copy used in the tree; the original can be reused with another substitution."

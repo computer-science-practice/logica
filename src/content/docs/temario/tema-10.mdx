@@ -1,0 +1,166 @@
+---
+title: 'Tema 10. Resolución y unificación'
+description: El método de resolución para la lógica de predicados, las sustituciones de variables por términos y el algoritmo de unificación.
+sidebar:
+  label: '10. Resolución y unificación'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Este tema cierra la asignatura juntando las piezas. El [[metodo-de-resolucion|método de
+resolución]] del tema 5 funciona también con predicados, con dos novedades:
+
+- Las fórmulas se pasan a [[forma-normal-de-skolem|forma normal de Skolem]] (tema 9) en lugar de
+  a FNC.
+- Las cláusulas tienen variables, y para eliminar dos literales hay que hacerlos **iguales**
+  sustituyendo variables. Esto se llama **unificar**.
+
+Todo lo demás sigue igual: reducción al absurdo, la regla de resolución, la resolución lineal, el
+conjunto de apoyo y el replanteamiento de la última decisión.
+
+## Un ejemplo para empezar
+
+El razonamiento del tema 6: «Todos los informáticos saben programar. Laura es informática. Por
+tanto, Laura sabe programar»: `∀x (I(x) → P(x)), I(a) ∴ P(a)`.
+
+Las formas de Skolem de las premisas y de la conclusión negada son `∀x (¬I(x) ∨ P(x))`, `I(a)` y
+`¬P(a)`. En las cláusulas no se escriben los cuantificadores: **todas las variables que quedan
+son universales**. El conjunto es
+
+```text
+S = { ¬I(x) ∨ P(x),  I(a),  ¬P(a) }
+```
+
+con el conjunto de apoyo `{ ¬P(a) }`. Empezamos por `¬P(a)` y buscamos una cláusula con `P(…)`.
+Está `¬I(x) ∨ P(x)`, pero `P(x)` y `P(a)` no son contrarios exactos: uno lleva `x` y el otro `a`.
+
+Sin embargo, `¬I(x) ∨ P(x)` es en realidad `∀x (¬I(x) ∨ P(x))`, y por la regla
+[[eliminacion-del-cuantificador-universal|E∀]] podemos poner cualquier término en lugar de `x`,
+también `a`: `¬I(a) ∨ P(a)`. Con eso ya se puede resolver:
+
+| Troncal | Lateral | Sustitución | Resolvente |
+|---|---|---|---|
+| `¬P(a)` | `¬I(x) ∨ P(x)` | `x/a` | `¬I(a)` |
+| `¬I(a)` | `I(a)` | | ■ |
+
+Llegamos a ■: el razonamiento es válido.
+
+## Sustituciones
+
+<Explica concepto="sustitucion">
+
+Una **sustitución** es una lista de cambios de variables por términos. Se escribe `x/a` para
+«cambiar `x` por `a`», y varias juntas así: `{x/a, y/f(z)}`. Reglas:
+
+1. **Solo se sustituyen variables.** Una variable se puede cambiar por una constante, por otra
+   variable o por una función. Las constantes y las funciones no se cambian por nada.
+2. **Una variable no se puede cambiar por una función de sí misma.** `x/f(y)` o `x/g(y, z)` valen;
+   `x/f(x)` o `x/g(y, x)`, no.
+3. **Se cambian todas las apariciones** de la variable en la cláusula.
+4. **La cláusula original no se toca.** La sustitución se aplica a la copia que se usa en ese paso
+   del árbol; la original sigue en el conjunto y se puede volver a usar con otra sustitución.
+
+Al resolver, se elige la sustitución que permite eliminar el literal de más a la derecha de la
+troncal. Si hay varias posibles, se usa una y las demás quedan como alternativas por si hay que
+replantear la última decisión.
+
+Las variables de cláusulas distintas son independientes: la `x` de una cláusula no tiene nada que
+ver con la `x` de otra. Si coinciden y molestan, se renombran.
+
+</Explica>
+
+## Unificación
+
+<Explica concepto="unificacion">
+
+Dos fórmulas atómicas son **unificables** si hay alguna sustitución que las hace idénticas. Esa
+sustitución es un **unificador**. Para resolver dos literales contrarios con variables, primero hay
+que unificarlos.
+
+| Fórmulas | ¿Unificables? |
+|---|---|
+| `P(x, a)` y `P(b, y)` | Sí, con `{x/b, y/a}`: las dos quedan `P(b, a)`. |
+| `P(x, f(x))` y `P(a, y)` | Sí, con `{x/a, y/f(a)}`: quedan `P(a, f(a))`. |
+| `P(a, x)` y `P(b, y)` | No: `a` y `b` son constantes distintas. |
+| `P(x, x)` y `P(a, b)` | No: `x` no puede valer `a` y `b` a la vez. |
+| `P(x)` y `P(f(x))` | No: habría que cambiar `x` por una función de sí misma. |
+| `P(x)` y `Q(x)` | No: son predicados distintos. |
+
+</Explica>
+
+<Explica concepto="algoritmo-de-unificacion">
+
+Para casos más complicados hay un procedimiento sistemático, el **algoritmo de unificación**. Para
+dos fórmulas con el mismo predicado y el mismo número de argumentos:
+
+1. Se forma la lista de **discrepancias**: las parejas de argumentos que ocupan la misma posición
+   y no son iguales. La sustitución empieza vacía.
+2. Se toma la primera discrepancia `⟨t₁, t₂⟩`:
+   - Si uno de los dos es una variable que no aparece en el otro, se añade `variable/término` a la
+     sustitución y se aplica **a las dos fórmulas y al resto de discrepancias**.
+   - Si los dos son la misma función con argumentos distintos, se unifican sus argumentos con este
+     mismo algoritmo.
+   - En cualquier otro caso (dos constantes distintas, funciones distintas, una variable dentro de
+     su propio término), **no son unificables**.
+3. Se repite hasta que no queden discrepancias. La sustitución acumulada es el unificador.
+
+**Ejemplo.** Unificar `Q(x, g(x), a)` y `Q(f(z), u, w)`.
+
+| Discrepancias | Se elige | Sustitución | Fórmulas |
+|---|---|---|---|
+| `⟨x, f(z)⟩`, `⟨g(x), u⟩`, `⟨a, w⟩` | `x/f(z)` | `{x/f(z)}` | `Q(f(z), g(f(z)), a)` y `Q(f(z), u, w)` |
+| `⟨g(f(z)), u⟩`, `⟨a, w⟩` | `u/g(f(z))` | `{x/f(z), u/g(f(z))}` | `Q(f(z), g(f(z)), a)` y `Q(f(z), g(f(z)), w)` |
+| `⟨a, w⟩` | `w/a` | `{x/f(z), u/g(f(z)), w/a}` | Las dos: `Q(f(z), g(f(z)), a)` |
+
+Al aplicar `x/f(z)` en la primera fila, la discrepancia `⟨g(x), u⟩` pasa a ser `⟨g(f(z)), u⟩`.
+Ese es el paso que más se olvida.
+
+</Explica>
+
+## El método completo
+
+<Explica concepto="resolucion-en-predicados">
+
+La **resolución en predicados** sigue estos pasos:
+
+1. Tomar las premisas y la **negación de la conclusión**.
+2. Calcular la **forma normal de Skolem** de cada una, quitar los cuantificadores (todos
+   universales) y separar las cláusulas.
+3. Aplicar la **resolución lineal**, empezando por el conjunto de apoyo. Antes de cada paso,
+   **unificar** el literal de más a la derecha de la troncal con el contrario de la lateral.
+4. Si se llega a ■, el razonamiento es **válido**.
+
+**Ejemplo.** «Todos los que estudian aprueban. Alguien ha estudiado. Por tanto, alguien ha
+aprobado»: `∀x (E(x) → A(x)), ∃x E(x) ∴ ∃x A(x)`.
+
+| Fórmula | Forma de Skolem | Cláusulas |
+|---|---|---|
+| `∀x (E(x) → A(x))` | `∀x (¬E(x) ∨ A(x))` | `¬E(x) ∨ A(x)` |
+| `∃x E(x)` | `E(a)` | `E(a)` |
+| `¬∃x A(x)` (conclusión negada) | `∀y ¬A(y)` | `¬A(y)` |
+
+En la negación de la conclusión, De Morgan convierte `¬∃x A(x)` en `∀x ¬A(x)`; renombramos la
+variable a `y` para no confundirla con la de la primera cláusula.
+
+| Troncal | Lateral | Sustitución | Resolvente |
+|---|---|---|---|
+| `¬A(y)` | `¬E(x) ∨ A(x)` | `y/x` | `¬E(x)` |
+| `¬E(x)` | `E(a)` | `x/a` | ■ |
+
+El razonamiento es válido.
+
+**Una advertencia final.** Con predicados, la resolución puede no terminar: con funciones de
+Skolem se pueden generar términos cada vez más largos (`f(a)`, `f(f(a))`…) sin llegar nunca a ■ ni
+a un bloqueo. Si el razonamiento es válido, una búsqueda ordenada acaba encontrando ■; si no lo es,
+puede que la búsqueda no acabe. Es la misma limitación que vimos en el tema 7: con predicados no
+hay un método que decida siempre.
+
+</Explica>
+
+## Para practicar
+
+- Unifica, si se puede, `R(x, f(y), y)` y `R(g(z), f(a), z)`.
+- Demuestra por resolución que `∀x (P(x) → Q(x)), ∀x (Q(x) → R(x)), P(a) ∴ R(a)` es válido.
+- Demuestra por resolución que `∀x ∃y M(x, y), ∀x ∀y (M(x, y) → P(y)) ∴ ∃y P(y)` es válido. Pista:
+  la primera premisa da la cláusula `M(x, f(x))`.

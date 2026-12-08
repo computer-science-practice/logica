@@ -22,3 +22,4 @@ Explicación completa de cada tema de la asignatura.
 7. [Interpretaciones y contraejemplos](tema-7/)
 8. [Deducción natural con cuantificadores](tema-8/)
 9. [Forma normal de Skolem](tema-9/)
+10. [Resolución y unificación](tema-10/)
