@@ -1,0 +1,18 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+- funcion-de-skolem
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ∀x ∃y ∀z ∃w (A(x, y) ∧ A(z, w))
+forma: fns
+solucion: ∀x ∀z (A(x, f(x)) ∧ A(z, g(x, z)))
+pistas:
+- es: Para cada `∃`, mira en el ámbito de qué `∀` está de verdad, no qué `∀` aparecen antes en el texto.
+  en: For each `∃`, check which `∀` it is really in the scope of, not which `∀` appear earlier in the text.
+explicacion:
+  es: '`y` depende de `x` (`f(x)`) y `w` de `x` y de `z` (`g(x, z)`): `∀x ∀z (A(x, f(x)) ∧ A(z, g(x, z)))`.'
+  en: '`y` depends on `x` (`f(x)`) and `w` on `x` and `z` (`g(x, z)`): `∀x ∀z (A(x, f(x)) ∧ A(z, g(x, z)))`.'

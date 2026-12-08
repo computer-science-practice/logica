@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuántas cláusulas tiene la matriz de la FNS de `∀x (P(x) → ∃y (A(x, y) ∧ ∀z (A(y, z) → P(z))))`? Responde
+    con un número.
+  en: How many clauses does the matrix of the SNF of `∀x (P(x) → ∃y (A(x, y) ∧ ∀z (A(y, z) → P(z))))` have? Answer
+    with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Al final, distribuye para dejar la matriz en FNC.
+  en: Finally, distribute to leave the matrix in CNF.
+explicacion:
+  es: 'Dos: `¬P(x) ∨ A(x, f(x))` y `¬P(x) ∨ ¬A(f(x), z) ∨ P(z)`.'
+  en: 'Two: `¬P(x) ∨ A(x, f(x))` and `¬P(x) ∨ ¬A(f(x), z) ∨ P(z)`.'

@@ -1,0 +1,25 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+- de-morgan-cuantificadores
+- forma-normal-conjuntiva
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ∀x (P(x) ∨ Q(x)) → ∃y (P(y) ∧ Q(y))
+forma: fns
+solucion: (¬P(a) ∨ P(b)) ∧ (¬P(a) ∨ Q(b)) ∧ (¬Q(a) ∨ P(b)) ∧ (¬Q(a) ∨ Q(b))
+pistas:
+- es: 'Quita primero las flechas: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrows first: a quantifier in the antecedent ends up negated.'
+- es: 'Lleva las negaciones hacia dentro: cada cuantificador que cruzan cambia.'
+  en: 'Move the negations inwards: each quantifier they cross flips.'
+- es: Al final, distribuye para dejar la matriz en FNC.
+  en: Finally, distribute to leave the matrix in CNF.
+explicacion:
+  es: '`∃x (¬P(x) ∧ ¬Q(x)) ∨ ∃y (P(y) ∧ Q(y))` → `(¬P(a) ∧ ¬Q(a)) ∨ (P(b) ∧ Q(b))`, y distribuyendo salen cuatro
+    cláusulas.'
+  en: '`∃x (¬P(x) ∧ ¬Q(x)) ∨ ∃y (P(y) ∧ Q(y))` → `(¬P(a) ∧ ¬Q(a)) ∨ (P(b) ∧ Q(b))`, and distributing gives four
+    clauses.'

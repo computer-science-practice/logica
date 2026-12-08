@@ -1,0 +1,23 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+- funcion-de-skolem
+- de-morgan-cuantificadores
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ∀x (∃y A(x, y) → ∃z A(z, x))
+forma: fns
+solucion: ∀x ∀y (¬A(x, y) ∨ A(f(x), x))
+pistas:
+- es: 'Quita primero las flechas: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrows first: a quantifier in the antecedent ends up negated.'
+- es: Para cada `∃`, mira en el ámbito de qué `∀` está de verdad, no qué `∀` aparecen antes en el texto.
+  en: For each `∃`, check which `∀` it is really in the scope of, not which `∀` appear earlier in the text.
+explicacion:
+  es: '`∀x (∀y ¬A(x, y) ∨ ∃z A(z, x))`: el `∃z` está en el ámbito de `∀x`, pero no en el de `∀y`, que solo abarca
+    su disyunto. Queda `∀x ∀y (¬A(x, y) ∨ A(f(x), x))`.'
+  en: '`∀x (∀y ¬A(x, y) ∨ ∃z A(z, x))`: `∃z` is in the scope of `∀x`, but not of `∀y`, which only covers its disjunct.
+    It becomes `∀x ∀y (¬A(x, y) ∨ A(f(x), x))`.'

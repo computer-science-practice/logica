@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- funcion-de-skolem
+enunciado:
+  es: ¿Cuántos argumentos tiene la función de Skolem de `∀x (∃y A(x, y) → ∃z A(z, x))`? Responde con un número.
+  en: How many arguments does the Skolem function of `∀x (∃y A(x, y) → ∃z A(z, x))` have? Answer with a number.
+respuestas:
+  es:
+  - '1'
+  - uno
+  en:
+  - '1'
+  - one
+pistas:
+- es: Para cada `∃`, mira en el ámbito de qué `∀` está de verdad, no qué `∀` aparecen antes en el texto.
+  en: For each `∃`, check which `∀` it is really in the scope of, not which `∀` appear earlier in the text.
+explicacion:
+  es: 'Uno: `f(x)`, porque el `∀y` que sale del antecedente no abarca el `∃z`.'
+  en: 'One: `f(x)`, because the `∀y` from the antecedent does not cover `∃z`.'

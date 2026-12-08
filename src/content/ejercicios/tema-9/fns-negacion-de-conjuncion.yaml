@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+enunciado:
+  es: ¿Cuál es la FNS de `¬(∃x P(x) ∧ ∀y Q(y))`?
+  en: What is the SNF of `¬(∃x P(x) ∧ ∀y Q(y))`?
+opciones:
+- texto:
+    es: '`∀x (¬P(x) ∨ ¬Q(a))`'
+    en: '`∀x (¬P(x) ∨ ¬Q(a))`'
+  correcta: true
+  porque:
+    es: El `∃y` no está en el ámbito de `∀x`.
+    en: '`∃y` is not in the scope of `∀x`.'
+- texto:
+    es: '`∀x (¬P(x) ∨ ¬Q(f(x)))`'
+    en: '`∀x (¬P(x) ∨ ¬Q(f(x)))`'
+  porque:
+    es: Sale de sacar el `∀x` antes de eskolemizar.
+    en: It comes from moving `∀x` out before skolemising.
+- texto:
+    es: '`¬P(a) ∨ ¬Q(b)`'
+    en: '`¬P(a) ∨ ¬Q(b)`'
+  porque:
+    es: El `∃x` negado era un `∀x`.
+    en: The negated `∃x` was a `∀x`.
+- texto:
+    es: '`∀x ∀y (¬P(x) ∨ ¬Q(y))`'
+    en: '`∀x ∀y (¬P(x) ∨ ¬Q(y))`'
+  porque:
+    es: El `∀y` negado era un `∃y`.
+    en: The negated `∀y` was an `∃y`.
+pistas:
+- es: 'Lleva las negaciones hacia dentro: cada cuantificador que cruzan cambia.'
+  en: 'Move the negations inwards: each quantifier they cross flips.'
+- es: Para cada `∃`, mira en el ámbito de qué `∀` está de verdad, no qué `∀` aparecen antes en el texto.
+  en: For each `∃`, check which `∀` it is really in the scope of, not which `∀` appear earlier in the text.
+explicacion:
+  es: '`∀x ¬P(x) ∨ ∃y ¬Q(y)` → `∀x ¬P(x) ∨ ¬Q(a)` → `∀x (¬P(x) ∨ ¬Q(a))`.'
+  en: '`∀x ¬P(x) ∨ ∃y ¬Q(y)` → `∀x ¬P(x) ∨ ¬Q(a)` → `∀x (¬P(x) ∨ ¬Q(a))`.'

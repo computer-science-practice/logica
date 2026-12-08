@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: Al quitar `↔` en `∃x P(x) ↔ Q(a)`, el `∃x P(x)` aparece dos veces. ¿Qué pasa con esas dos copias?
+  en: Removing `↔` in `∃x P(x) ↔ Q(a)`, `∃x P(x)` appears twice. What happens with those two copies?
+opciones:
+- texto:
+    es: Una queda negada y pasa a ser `∀`; conviene renombrar una de las dos variables antes de sacarlas.
+    en: One is negated and becomes `∀`; one of the two variables should be renamed before moving them out.
+  correcta: true
+  porque:
+    es: '`(∀x ¬P(x) ∨ Q(a)) ∧ (¬Q(a) ∨ ∃y P(y))`.'
+    en: '`(∀x ¬P(x) ∨ Q(a)) ∧ (¬Q(a) ∨ ∃y P(y))`.'
+- texto:
+    es: Las dos siguen siendo `∃x` y se sacan juntas.
+    en: Both stay `∃x` and come out together.
+  porque:
+    es: Una queda negada.
+    en: One is negated.
+- texto:
+    es: Se juntan en una sola.
+    en: They are merged into one.
+  porque:
+    es: Son dos cuantificadores distintos.
+    en: They are two different quantifiers.
+- texto:
+    es: No se puede pasar a forma prenexa.
+    en: It cannot be put in prenex form.
+  porque:
+    es: Siempre se puede.
+    en: It always can.
+pistas:
+- es: Escribe `A ↔ B` como `(¬A ∨ B) ∧ (¬B ∨ A)`.
+  en: Write `A ↔ B` as `(¬A ∨ B) ∧ (¬B ∨ A)`.
+explicacion:
+  es: 'Por eso el paso 2 (renombrar) es útil: cada cuantificador con su variable.'
+  en: 'That is why step 2 (renaming) is useful: each quantifier with its own variable.'

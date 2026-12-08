@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Puede una FNS no tener ningún cuantificador?
+  en: Can an SNF have no quantifier at all?
+opciones:
+- texto:
+    es: Sí, si todos los cuantificadores acaban siendo existenciales que no dependen de ningún universal.
+    en: Yes, if all quantifiers end up as existentials that depend on no universal.
+  correcta: true
+  porque:
+    es: Por ejemplo, `¬P(a) ∨ Q(b)`.
+    en: For example, `¬P(a) ∨ Q(b)`.
+- texto:
+    es: No, siempre queda algún `∀`.
+    en: No, some `∀` always remains.
+  porque:
+    es: '`∃x P(x)` da `P(a)`.'
+    en: '`∃x P(x)` gives `P(a)`.'
+- texto:
+    es: Solo si la fórmula ya no tenía cuantificadores.
+    en: Only if the formula had no quantifiers already.
+  porque:
+    es: También si eran existenciales.
+    en: Also if they were existentials.
+- texto:
+    es: No, la FNS siempre empieza por `∀`.
+    en: No, the SNF always starts with `∀`.
+  porque:
+    es: El prefijo puede estar vacío.
+    en: The prefix can be empty.
+pistas:
+- es: Piensa en `∀x P(x) → ∃y Q(y)`.
+  en: Think of `∀x P(x) → ∃y Q(y)`.
+explicacion:
+  es: El prefijo solo tiene universales, y puede no tener ninguno.
+  en: The prefix has only universals, and may have none.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+- funcion-de-skolem
+enunciado:
+  es: Para refutar un conjunto de fórmulas, ¿cómo se calculan sus FNS?
+  en: To refute a set of formulas, how are their SNFs computed?
+opciones:
+- texto:
+    es: Cada una por separado, con símbolos de Skolem distintos en cada fórmula.
+    en: Each separately, with different Skolem symbols in each formula.
+  correcta: true
+  porque:
+    es: Cada constante o función de Skolem es nueva.
+    en: Each Skolem constant or function is new.
+- texto:
+    es: Juntándolas antes en una sola conjunción, obligatoriamente.
+    en: Joining them first into a single conjunction, necessarily.
+  porque:
+    es: No hace falta.
+    en: It is not needed.
+- texto:
+    es: Cada una por separado, y se puede repetir la misma constante.
+    en: Each separately, and the same constant can be repeated.
+  porque:
+    es: Las de Skolem tienen que ser nuevas.
+    en: Skolem ones must be new.
+- texto:
+    es: 'No se calculan: se usan las fórmulas tal cual.'
+    en: 'They are not computed: the formulas are used as they are.'
+  porque:
+    es: La resolución necesita cláusulas.
+    en: Resolution needs clauses.
+pistas:
+- es: Recuerda que cada símbolo de Skolem es nuevo.
+  en: Remember that each Skolem symbol is new.
+explicacion:
+  es: Si se repitiera una constante, se diría que dos testigos son el mismo objeto.
+  en: If a constant were repeated, two witnesses would be said to be the same object.

@@ -1,0 +1,20 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+- de-morgan-cuantificadores
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ∀x P(x) → ∃y Q(y)
+forma: fns
+solucion: ¬P(a) ∨ Q(b)
+pistas:
+- es: 'Quita primero las flechas: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrows first: a quantifier in the antecedent ends up negated.'
+- es: Al final no queda ningún universal.
+  en: In the end no universal is left.
+explicacion:
+  es: '`∃x ¬P(x) ∨ ∃y Q(y)`: dos existenciales sin universales, dos constantes: `¬P(a) ∨ Q(b)`.'
+  en: '`∃x ¬P(x) ∨ ∃y Q(y)`: two existentials with no universals, two constants: `¬P(a) ∨ Q(b)`.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- eskolemizacion
+- funcion-de-skolem
+enunciado:
+  es: En la FNS de `∀x ∃y (P(x) ↔ Q(y))`, al quitar `↔` la `y` aparece dos veces. ¿Qué se pone en su lugar?
+  en: In the SNF of `∀x ∃y (P(x) ↔ Q(y))`, removing `↔` makes `y` appear twice. What replaces it?
+opciones:
+- texto:
+    es: '`f(x)` en los dos sitios.'
+    en: '`f(x)` in both places.'
+  correcta: true
+  porque:
+    es: Es la misma variable del mismo `∃y`.
+    en: It is the same variable of the same `∃y`.
+- texto:
+    es: '`f(x)` en uno y `g(x)` en el otro.'
+    en: '`f(x)` in one and `g(x)` in the other.'
+  porque:
+    es: Solo hay un existencial.
+    en: There is only one existential.
+- texto:
+    es: Una constante.
+    en: A constant.
+  porque:
+    es: El `∃y` está dentro del `∀x`.
+    en: The `∃y` is inside `∀x`.
+- texto:
+    es: '`x` en los dos sitios.'
+    en: '`x` in both places.'
+  porque:
+    es: Hace falta un término nuevo.
+    en: A new term is needed.
+pistas:
+- es: ¿Cuántos existenciales hay?
+  en: How many existentials are there?
+explicacion:
+  es: '`∀x ((¬P(x) ∨ Q(f(x))) ∧ (¬Q(f(x)) ∨ P(x)))`.'
+  en: '`∀x ((¬P(x) ∨ Q(f(x))) ∧ (¬Q(f(x)) ∨ P(x)))`.'

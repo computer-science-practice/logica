@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- funcion-de-skolem
+enunciado:
+  es: La FNS `P(a) ∧ Q(b)` tiene dos constantes de Skolem. ¿Pueden `a` y `b` nombrar el mismo objeto en una interpretación?
+  en: The SNF `P(a) ∧ Q(b)` has two Skolem constants. Can `a` and `b` name the same object in an interpretation?
+opciones:
+- texto:
+    es: 'Sí: «nuevas» quiere decir símbolos nuevos, no objetos distintos.'
+    en: 'Yes: «new» means new symbols, not different objects.'
+  correcta: true
+  porque:
+    es: Simplemente no se obliga a que sean el mismo.
+    en: They are simply not forced to be the same.
+- texto:
+    es: No, nunca.
+    en: No, never.
+  porque:
+    es: Nada lo impide.
+    en: Nothing prevents it.
+- texto:
+    es: Solo si `P` y `Q` son el mismo predicado.
+    en: Only if `P` and `Q` are the same predicate.
+  porque:
+    es: No depende de eso.
+    en: It does not depend on that.
+- texto:
+    es: No, porque entonces la FNS sería falsa.
+    en: No, because then the SNF would be false.
+  porque:
+    es: Puede ser verdadera igualmente.
+    en: It can still be true.
+pistas:
+- es: ¿Qué diría `P(a) ∧ Q(a)`?
+  en: What would `P(a) ∧ Q(a)` say?
+explicacion:
+  es: Con dos constantes no se afirma que sea el mismo objeto, pero tampoco se prohíbe.
+  en: With two constants, it is not claimed to be the same object, but it is not forbidden either.

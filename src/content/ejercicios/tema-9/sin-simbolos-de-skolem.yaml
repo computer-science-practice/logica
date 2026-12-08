@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+enunciado:
+  es: ¿Cuál de estas fórmulas tiene una FNS sin ningún símbolo de Skolem?
+  en: Which of these formulas has an SNF with no Skolem symbol?
+opciones:
+- texto:
+    es: '`∀x (∃y A(x, y) → P(x))`'
+    en: '`∀x (∃y A(x, y) → P(x))`'
+  correcta: true
+  porque:
+    es: El `∃y` del antecedente pasa a ser `∀y`.
+    en: The `∃y` in the antecedent becomes `∀y`.
+- texto:
+    es: '`∀x (P(x) → ∃y A(x, y))`'
+    en: '`∀x (P(x) → ∃y A(x, y))`'
+  porque:
+    es: El `∃y` del consecuente se eskolemiza.
+    en: The `∃y` in the consequent is skolemised.
+- texto:
+    es: '`¬∀x P(x)`'
+    en: '`¬∀x P(x)`'
+  porque:
+    es: Queda un `∃x`.
+    en: An `∃x` remains.
+- texto:
+    es: '`∀x P(x) ∧ ∃y Q(y)`'
+    en: '`∀x P(x) ∧ ∃y Q(y)`'
+  porque:
+    es: Queda un `∃y`.
+    en: An `∃y` remains.
+pistas:
+- es: ¿Qué existenciales quedan después de llevar las negaciones?
+  en: Which existentials remain after moving the negations?
+explicacion:
+  es: '`∀x ∀y (¬A(x, y) ∨ P(x))`: no hay nada que eskolemizar.'
+  en: '`∀x ∀y (¬A(x, y) ∨ P(x))`: there is nothing to skolemise.'

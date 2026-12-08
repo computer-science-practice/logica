@@ -1,0 +1,21 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+- funcion-de-skolem
+- forma-normal-conjuntiva
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ∀x ∀y (A(x, y) → ∃z (A(x, z) ∧ A(z, y)))
+forma: fns
+solucion: ∀x ∀y ((¬A(x, y) ∨ A(x, f(x, y))) ∧ (¬A(x, y) ∨ A(f(x, y), y)))
+pistas:
+- es: 'Quita primero las flechas: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrows first: a quantifier in the antecedent ends up negated.'
+- es: Al final, distribuye para dejar la matriz en FNC.
+  en: Finally, distribute to leave the matrix in CNF.
+explicacion:
+  es: '`z` depende de `x` y de `y`: `∀x ∀y ((¬A(x, y) ∨ A(x, f(x, y))) ∧ (¬A(x, y) ∨ A(f(x, y), y)))`.'
+  en: '`z` depends on `x` and `y`: `∀x ∀y ((¬A(x, y) ∨ A(x, f(x, y))) ∧ (¬A(x, y) ∨ A(f(x, y), y)))`.'

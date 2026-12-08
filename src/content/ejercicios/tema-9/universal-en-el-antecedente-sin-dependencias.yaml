@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- eskolemizacion
+- de-morgan-cuantificadores
+enunciado:
+  es: En `∀x (P(x) ∨ Q(x)) → ∃y (P(y) ∧ Q(y))`, ¿por qué se cambia la `x` al eskolemizar?
+  en: In `∀x (P(x) ∨ Q(x)) → ∃y (P(y) ∧ Q(y))`, what replaces `x` when skolemising?
+opciones:
+- texto:
+    es: 'Por una constante: el `∀x` del antecedente pasa a ser `∃x` sin universales alrededor.'
+    en: 'By a constant: the `∀x` in the antecedent becomes `∃x` with no universals around.'
+  correcta: true
+  porque:
+    es: Queda `¬P(a) ∧ ¬Q(a)` en esa parte.
+    en: That part becomes `¬P(a) ∧ ¬Q(a)`.
+- texto:
+    es: 'No se cambia: es un universal.'
+    en: 'It is not replaced: it is a universal.'
+  porque:
+    es: Al quitar la flecha queda negado.
+    en: Removing the arrow negates it.
+- texto:
+    es: Por `f(y)`.
+    en: By `f(y)`.
+  porque:
+    es: No está en el ámbito de ningún `∀`.
+    en: It is not in the scope of any `∀`.
+- texto:
+    es: Por la misma constante que `y`.
+    en: By the same constant as `y`.
+  porque:
+    es: Cada existencial, su constante.
+    en: Each existential, its own constant.
+pistas:
+- es: 'Quita primero las flechas: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrows first: a quantifier in the antecedent ends up negated.'
+explicacion:
+  es: '`∃x (¬P(x) ∧ ¬Q(x)) ∨ ∃y (P(y) ∧ Q(y))`: dos existenciales, dos constantes.'
+  en: '`∃x (¬P(x) ∧ ¬Q(x)) ∨ ∃y (P(y) ∧ Q(y))`: two existentials, two constants.'

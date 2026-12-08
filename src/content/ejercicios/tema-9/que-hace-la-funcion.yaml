@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- funcion-de-skolem
+enunciado:
+  es: En `∀x A(x, f(x))`, la FNS de `∀x ∃y A(x, y)`, ¿qué hace `f`?
+  en: In `∀x A(x, f(x))`, the SNF of `∀x ∃y A(x, y)`, what does `f` do?
+opciones:
+- texto:
+    es: Para cada `x`, nombra un objeto `y` con `A(x, y)`.
+    en: For each `x`, it names an object `y` with `A(x, y)`.
+  correcta: true
+  porque:
+    es: Elige el testigo de cada existencial.
+    en: It picks the witness of each existential.
+- texto:
+    es: Nombra un único objeto para todos los `x`.
+    en: It names a single object for all `x`.
+  porque:
+    es: Eso sería una constante.
+    en: That would be a constant.
+- texto:
+    es: Dice si `A(x, y)` es verdadero.
+    en: It says whether `A(x, y)` is true.
+  porque:
+    es: Es un término, no un predicado.
+    en: It is a term, not a predicate.
+- texto:
+    es: 'Nada: es una abreviatura de `∃y`.'
+    en: 'Nothing: it is an abbreviation of `∃y`.'
+  porque:
+    es: Es un símbolo nuevo con su propia interpretación.
+    en: It is a new symbol with its own interpretation.
+pistas:
+- es: Una función da un objeto para cada argumento.
+  en: A function gives an object for each argument.
+explicacion:
+  es: La función de Skolem elige, para cada valor de los universales, el objeto que aseguraba el existencial.
+  en: The Skolem function chooses, for each value of the universals, the object the existential guaranteed.

@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+enunciado:
+  es: ¿Cuántos cuantificadores universales tiene la FNS de `∃x ∀y (P(y) → A(x, y)) ∧ ∀z ∃w A(w, z)`? Responde con
+    un número.
+  en: How many universal quantifiers does the SNF of `∃x ∀y (P(y) → A(x, y)) ∧ ∀z ∃w A(w, z)` have? Answer with
+    a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Cuenta los universales de partida.
+  en: Count the original universals.
+explicacion:
+  es: 'Dos: `∀y` y `∀z`.'
+  en: 'Two: `∀y` and `∀z`.'

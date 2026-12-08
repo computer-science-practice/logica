@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-prenexa
+enunciado:
+  es: ¿Cuál de estas es una forma prenexa de `∀x P(x) → ∀y Q(y)`?
+  en: Which of these is a prenex form of `∀x P(x) → ∀y Q(y)`?
+opciones:
+- texto:
+    es: '`∃x ∀y (¬P(x) ∨ Q(y))`'
+    en: '`∃x ∀y (¬P(x) ∨ Q(y))`'
+  correcta: true
+  porque:
+    es: El `∀x` del antecedente sale como `∃x`.
+    en: The `∀x` in the antecedent comes out as `∃x`.
+- texto:
+    es: '`∀x ∀y (¬P(x) ∨ Q(y))`'
+    en: '`∀x ∀y (¬P(x) ∨ Q(y))`'
+  porque:
+    es: No cambia el cuantificador del antecedente.
+    en: It does not flip the antecedent quantifier.
+- texto:
+    es: '`∀x ∃y (¬P(x) ∨ Q(y))`'
+    en: '`∀x ∃y (¬P(x) ∨ Q(y))`'
+  porque:
+    es: Cambia el cuantificador equivocado.
+    en: It flips the wrong quantifier.
+- texto:
+    es: '`∃x ∃y (¬P(x) ∨ Q(y))`'
+    en: '`∃x ∃y (¬P(x) ∨ Q(y))`'
+  porque:
+    es: El `∀y` del consecuente no cambia.
+    en: The `∀y` in the consequent does not flip.
+pistas:
+- es: 'Quita primero las flechas: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrows first: a quantifier in the antecedent ends up negated.'
+explicacion:
+  es: Solo cambia el cuantificador que queda negado.
+  en: Only the quantifier that ends up negated flips.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+enunciado:
+  es: ¿Cuál es la FNS de `∀x (∃y A(x, y) → ∃z A(z, x))`?
+  en: What is the SNF of `∀x (∃y A(x, y) → ∃z A(z, x))`?
+opciones:
+- texto:
+    es: '`∀x ∀y (¬A(x, y) ∨ A(f(x), x))`'
+    en: '`∀x ∀y (¬A(x, y) ∨ A(f(x), x))`'
+  correcta: true
+  porque:
+    es: '`z` solo está en el ámbito de `∀x`.'
+    en: '`z` is only in the scope of `∀x`.'
+- texto:
+    es: '`∀x ∀y (¬A(x, y) ∨ A(f(x, y), x))`'
+    en: '`∀x ∀y (¬A(x, y) ∨ A(f(x, y), x))`'
+  porque:
+    es: El `∀y` no abarca el consecuente.
+    en: '`∀y` does not cover the consequent.'
+- texto:
+    es: '`∀x (¬A(x, f(x)) ∨ A(g(x), x))`'
+    en: '`∀x (¬A(x, f(x)) ∨ A(g(x), x))`'
+  porque:
+    es: El `∃y` del antecedente era un `∀y`.
+    en: The `∃y` in the antecedent was a `∀y`.
+- texto:
+    es: '`∀x ∀y (¬A(x, y) ∨ A(a, x))`'
+    en: '`∀x ∀y (¬A(x, y) ∨ A(a, x))`'
+  porque:
+    es: '`z` depende de `x`.'
+    en: '`z` depends on `x`.'
+pistas:
+- es: Para cada `∃`, mira en el ámbito de qué `∀` está de verdad, no qué `∀` aparecen antes en el texto.
+  en: For each `∃`, check which `∀` it is really in the scope of, not which `∀` appear earlier in the text.
+explicacion:
+  es: '`∀x (∀y ¬A(x, y) ∨ ∃z A(z, x))`: el `∀y` solo abarca su disyunto.'
+  en: '`∀x (∀y ¬A(x, y) ∨ ∃z A(z, x))`: `∀y` only covers its disjunct.'

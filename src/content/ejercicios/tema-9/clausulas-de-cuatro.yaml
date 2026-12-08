@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuántas cláusulas tiene la matriz de la FNS de `∀x (P(x) ∨ Q(x)) → ∃y (P(y) ∧ Q(y))`? Responde con un número.
+  en: How many clauses does the matrix of the SNF of `∀x (P(x) ∨ Q(x)) → ∃y (P(y) ∧ Q(y))` have? Answer with a number.
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: Distribuye `(¬P(a) ∧ ¬Q(a)) ∨ (P(b) ∧ Q(b))`.
+  en: Distribute `(¬P(a) ∧ ¬Q(a)) ∨ (P(b) ∧ Q(b))`.
+explicacion:
+  es: 'Cuatro: `¬P(a) ∨ P(b)`, `¬P(a) ∨ Q(b)`, `¬Q(a) ∨ P(b)` y `¬Q(a) ∨ Q(b)`.'
+  en: 'Four: `¬P(a) ∨ P(b)`, `¬P(a) ∨ Q(b)`, `¬Q(a) ∨ P(b)` and `¬Q(a) ∨ Q(b)`.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+enunciado:
+  es: ¿Cuál es la FNS de `∀x P(x) → ∃y Q(y)`?
+  en: What is the SNF of `∀x P(x) → ∃y Q(y)`?
+opciones:
+- texto:
+    es: '`¬P(a) ∨ Q(b)`'
+    en: '`¬P(a) ∨ Q(b)`'
+  correcta: true
+  porque:
+    es: Dos existenciales sin universales.
+    en: Two existentials with no universals.
+- texto:
+    es: '`∀x (¬P(x) ∨ Q(f(x)))`'
+    en: '`∀x (¬P(x) ∨ Q(f(x)))`'
+  porque:
+    es: El `∀x` del antecedente era un `∃x`.
+    en: The `∀x` in the antecedent was an `∃x`.
+- texto:
+    es: '`¬P(a) ∨ Q(a)`'
+    en: '`¬P(a) ∨ Q(a)`'
+  porque:
+    es: Cada existencial necesita su constante.
+    en: Each existential needs its own constant.
+- texto:
+    es: '`∀x (¬P(x) ∨ Q(a))`'
+    en: '`∀x (¬P(x) ∨ Q(a))`'
+  porque:
+    es: El `∀x` del antecedente cambia.
+    en: The `∀x` in the antecedent flips.
+pistas:
+- es: 'Quita primero las flechas: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrows first: a quantifier in the antecedent ends up negated.'
+explicacion:
+  es: '`∃x ¬P(x) ∨ ∃y Q(y)` → `¬P(a) ∨ Q(b)`.'
+  en: '`∃x ¬P(x) ∨ ∃y Q(y)` → `¬P(a) ∨ Q(b)`.'

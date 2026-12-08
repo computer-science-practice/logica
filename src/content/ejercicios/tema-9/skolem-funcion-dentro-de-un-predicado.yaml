@@ -1,0 +1,25 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-de-skolem
+- eskolemizacion
+- funcion-de-skolem
+- forma-normal-conjuntiva
+enunciado:
+  es: Calcula la forma normal de Skolem (FNS) de esta fórmula.
+  en: Compute the Skolem normal form (SNF) of this formula.
+formula: ∀x (P(x) → ∃y (A(x, y) ∧ ∀z (A(y, z) → P(z))))
+forma: fns
+solucion: ∀x ∀z ((¬P(x) ∨ A(x, f(x))) ∧ (¬P(x) ∨ ¬A(f(x), z) ∨ P(z)))
+pistas:
+- es: 'Quita primero las flechas: un cuantificador en el antecedente queda negado.'
+  en: 'Remove the arrows first: a quantifier in the antecedent ends up negated.'
+- es: Para cada `∃`, mira en el ámbito de qué `∀` está de verdad, no qué `∀` aparecen antes en el texto.
+  en: For each `∃`, check which `∀` it is really in the scope of, not which `∀` appear earlier in the text.
+- es: Al final, distribuye para dejar la matriz en FNC.
+  en: Finally, distribute to leave the matrix in CNF.
+explicacion:
+  es: '`y` depende de `x`: `∀x ∀z (¬P(x) ∨ (A(x, f(x)) ∧ (¬A(f(x), z) ∨ P(z))))`, y en FNC, `∀x ∀z ((¬P(x) ∨ A(x,
+    f(x))) ∧ (¬P(x) ∨ ¬A(f(x), z) ∨ P(z)))`.'
+  en: '`y` depends on `x`: `∀x ∀z (¬P(x) ∨ (A(x, f(x)) ∧ (¬A(f(x), z) ∨ P(z))))`, and in CNF, `∀x ∀z ((¬P(x) ∨ A(x,
+    f(x))) ∧ (¬P(x) ∨ ¬A(f(x), z) ∨ P(z)))`.'
