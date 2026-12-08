@@ -1,11 +1,13 @@
 ---
 // Respuesta de un ejercicio de forma normal: el enunciado de partida y un editor para escribir
-// uno equivalente en FNC o FND. Si no es equivalente, dice en qué interpretación se nota; si lo
-// es pero no tiene la forma, dice qué le falta (ver src/logic/normal-form.js). La tarjeta común
-// (toolkit) pone el resto.
+// uno equivalente en FNC o FND, o una fórmula con predicados en forma prenexa o en FNS. Si no es
+// equivalente, dice en qué interpretación se nota; si lo es pero no tiene la forma, dice qué le
+// falta (ver src/logic/normal-form.js y src/logic/skolem.js). La tarjeta común (toolkit) pone el
+// resto.
 import FormulaEditor from '../FormulaEditor.astro';
 import { parse } from '../../logic/formula.js';
 import { atoms } from '../../logic/semantics.js';
+import { usesPredicates } from '../../logic/skolem.js';
 
 interface Props {
 	exercise: any;
@@ -17,8 +19,12 @@ interface Props {
 const { exercise } = Astro.props;
 const t = (key: string) => Astro.locals.t(key as any) as string;
 
-const names = atoms(parse(exercise.formula, 'estricto'));
-const keys = ['correct', 'empty', 'invalid', 'different', 'value', 'and', 'true', 'false', 'connective', 'negation', `nesting.${exercise.forma}`];
+const predicates = usesPredicates(exercise.forma);
+const names = predicates ? [] : atoms(parse(exercise.formula, 'estricto'));
+const keys = [
+	'correct', 'empty', 'invalid', 'different', 'value', 'and', 'true', 'false', 'connective', 'negation', `nesting.${predicates ? 'fnc' : exercise.forma}`,
+	'correctSkolem', 'free', 'differentModel', 'notPrenex', 'existential', 'matrix', 'differentSkolem', 'truthLetter', 'falsityLetter',
+];
 const messages = Object.fromEntries(keys.map((key) => [key.replace(/\..*$/, ''), t(`logica.normalForm.${key}`)]));
 ---
 
@@ -27,28 +33,31 @@ const messages = Object.fromEntries(keys.map((key) => [key.replace(/\..*$/, ''),
 	data-csp-answer
 	data-formula={exercise.formula}
 	data-form={exercise.forma}
+	data-predicates={predicates ? '' : undefined}
 	data-solution={exercise.solucion}
 	data-messages={JSON.stringify(messages)}
 >
 	<p class="logica-normal-form-start">
-		<span>{t('logica.normalForm.start')}</span>
+		<span>{t(predicates ? 'logica.normalForm.startFormula' : 'logica.normalForm.start')}</span>
 		<code>{exercise.formula}</code>
 	</p>
-	<FormulaEditor label={t(`logica.normalForm.label.${exercise.forma}`)} atoms={names} />
+	<FormulaEditor label={t(`logica.normalForm.label.${exercise.forma}`)} atoms={names} predicates={predicates} />
 	<p class="logica-normal-form-result" aria-live="polite"></p>
 </logica-normal-form-answer>
 
 <script>
 	import { format, parse, type Formula } from '../../logic/formula.js';
-	import { checkNormalForm } from '../../logic/normal-form.js';
+	import { checkForm } from '../../logic/skolem.js';
+	import { describeModel, signatureOf } from '../../logic/models.js';
 	import { loadConvention } from '../../scripts/convention.js';
 
 	type Editor = HTMLElement & { formula: Formula | null; text: string };
 
 	class NormalFormAnswer extends HTMLElement {
-		original = parse(this.dataset.formula ?? '', 'estricto');
-		solution = parse(this.dataset.solution ?? '', 'estricto');
-		form = this.dataset.form as 'fnc' | 'fnd';
+		predicates = this.hasAttribute('data-predicates');
+		original = parse(this.dataset.formula ?? '', 'estricto', { predicates: this.predicates });
+		solution = parse(this.dataset.solution ?? '', 'estricto', { predicates: this.predicates });
+		form = this.dataset.form ?? 'fnc';
 		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
 		result = this.querySelector('.logica-normal-form-result') as HTMLElement;
 		editor = this.querySelector('logica-formula-editor') as Editor;
@@ -63,12 +72,24 @@ const messages = Object.fromEntries(keys.map((key) => [key.replace(/\..*$/, ''),
 				this.show(this.messages.invalid, 'incorrect');
 				return { correct: false, score: 0 };
 			}
-			const result = checkNormalForm(this.original, this.editor.formula, this.form);
+			const answer = this.editor.formula;
+			const result = checkForm(this.original, answer, this.form, this.solution);
 			if (result.result === 'correct') {
-				this.show(this.messages.correct, 'correct');
+				this.show(this.form === 'fns' ? this.messages.correctSkolem : this.messages.correct, 'correct');
 				return { correct: true, score: 1 };
 			}
-			if (result.result === 'different') {
+			if (result.result === 'free') this.show(this.messages.free, 'incorrect');
+			else if (result.result === 'different-skolem') this.show(this.messages.differentSkolem, 'incorrect');
+			else if (result.result === 'different-model') {
+				const letters = { truth: this.messages.truthLetter, falsity: this.messages.falsityLetter };
+				this.show(
+					this.messages.differentModel
+						.replace('{model}', describeModel(result.model, signatureOf(this.original, answer), letters))
+						.replace('{answer}', result.answer ? letters.truth : letters.falsity)
+						.replace('{original}', result.original ? letters.truth : letters.falsity),
+					'incorrect',
+				);
+			} else if (result.result === 'different') {
 				this.show(
 					this.messages.different
 						.replace('{interpretation}', this.describe(result.interpretation))
@@ -77,7 +98,8 @@ const messages = Object.fromEntries(keys.map((key) => [key.replace(/\..*$/, ''),
 					'incorrect',
 				);
 			} else {
-				this.show(this.messages[result.reason], 'incorrect');
+				const key = { 'not-prenex': 'notPrenex' }[result.reason as string] ?? result.reason;
+				this.show(this.messages[key], 'incorrect');
 			}
 			return { correct: false, score: 0 };
 		}
