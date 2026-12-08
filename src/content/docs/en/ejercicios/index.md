@@ -15,3 +15,4 @@ Interactive exercises, each linked to the concepts it practises.
 3. [Natural deduction](tema-3/) · [exam](tema-3/examen/)
 4. [Normal forms](tema-4/) · [exam](tema-4/examen/)
 5. [Resolution](tema-5/) · [exam](tema-5/examen/)
+6. [Predicate language](tema-6/) · [exam](tema-6/examen/)
