@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- conjuncion
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: A
+  significado:
+    es: Suena la alarma
+    en: The alarm goes off
+- atomo: S
+  significado:
+    es: Salimos del edificio
+    en: We leave the building
+- atomo: T
+  significado:
+    es: Seguimos trabajando
+    en: We keep working
+frases:
+- texto:
+    es: «Si suena la alarma, salimos del edificio, pero si no suena, seguimos trabajando».
+    en: «If the alarm goes off, we leave the building, but if it does not, we keep working».
+  solucion: (A → S) ∧ (¬A → T)
+pistas:
+- es: «Pero» une dos condicionales, como una «y».
+  en: «But» joins two conditionals, like an «and».
+explicacion:
+  es: 'Dos condicionales unidos por «pero», que es una [[conjuncion|conjunción]]: `(A → S) ∧ (¬A → T)`.'
+  en: 'Two conditionals joined by «but», which is a [[conjuncion|conjunction]]: `(A → S) ∧ (¬A → T)`.'

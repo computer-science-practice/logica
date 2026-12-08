@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- disyuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: C
+  significado:
+    es: Hay concierto
+    en: The concert goes ahead
+- atomo: V
+  significado:
+    es: Se venden todas las entradas
+    en: All tickets are sold
+- atomo: P
+  significado:
+    es: Llega el patrocinador
+    en: The sponsor arrives
+frases:
+- texto:
+    es: «Solo hay concierto si se venden todas las entradas o llega el patrocinador».
+    en: «The concert only goes ahead if all tickets are sold or the sponsor arrives».
+  solucion: C → (V ∨ P)
+pistas:
+- es: Lo necesario es una de dos cosas.
+  en: What is necessary is one of two things.
+explicacion:
+  es: 'Hace falta al menos una de las dos: `C → (V ∨ P)`.'
+  en: 'At least one of the two is needed: `C → (V ∨ P)`.'

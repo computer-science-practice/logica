@@ -1,0 +1,33 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: L
+  significado:
+    es: Es lunes
+    en: It is Monday
+- atomo: A
+  significado:
+    es: El museo abre
+    en: The museum opens
+- atomo: F
+  significado:
+    es: Es festivo
+    en: It is a holiday
+frases:
+- texto:
+    es: «Los lunes, el museo solo abre si es festivo».
+    en: «On Mondays, the museum only opens if it is a holiday».
+  solucion: L → (A → F)
+pistas:
+- es: «Los lunes» funciona como «si es lunes».
+  en: «On Mondays» works like «if it is Monday».
+explicacion:
+  es: 'Si es lunes, ser festivo es [[condicion-necesaria|necesario]] para que abra: `L → (A → F)`.'
+  en: 'If it is Monday, being a holiday is [[condicion-necesaria|necessary]] for it to open: `L → (A → F)`.'

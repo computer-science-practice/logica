@@ -1,0 +1,36 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicion-necesaria
+- conjuncion
+enunciado:
+  es: 'Con A: «Apruebo», E: «Estudio» y S: «Asisto a clase», ¿cómo se formaliza «Para aprobar hace falta estudiar
+    y asistir a clase»?'
+  en: 'With P: «I pass», S: «I study» and C: «I attend class», how is «To pass you need to study and attend class»
+    formalised?'
+opciones:
+- texto:
+    es: '`A → (E ∧ S)`'
+    en: '`P → (S ∧ C)`'
+  correcta: true
+  porque:
+    es: Si apruebo, es que he hecho las dos cosas.
+    en: If I pass, I have done both things.
+- texto:
+    es: '`(E ∧ S) → A`'
+    en: '`(S ∧ C) → P`'
+  porque:
+    es: Eso diría que las dos cosas bastan para aprobar.
+    en: That would say both things are enough to pass.
+- texto:
+    es: '`A → (E ∨ S)`'
+    en: '`P → (S ∨ C)`'
+  porque:
+    es: La frase pide las dos, no una de ellas.
+    en: The sentence requires both, not one of them.
+pistas:
+- es: ¿Lo necesario es una cosa o dos a la vez?
+  en: Is what is necessary one thing or two at once?
+explicacion:
+  es: 'Las dos son [[condicion-necesaria|necesarias]]: `A → (E ∧ S)`.'
+  en: 'Both are [[condicion-necesaria|necessary]]: `P → (S ∧ C)`.'

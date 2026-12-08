@@ -1,0 +1,34 @@
+tipo: test
+dificultad: media
+conceptos:
+- bicondicional
+- implicacion
+enunciado:
+  es: ¿Qué fórmula dice lo mismo que `A ↔ B`?
+  en: Which formula says the same as `A ↔ B`?
+opciones:
+- texto:
+    es: '`(A → B) ∧ (B → A)`'
+    en: '`(A → B) ∧ (B → A)`'
+  correcta: true
+  porque:
+    es: Una implicación en cada sentido.
+    en: One implication in each direction.
+- texto:
+    es: '`(A → B) ∨ (B → A)`'
+    en: '`(A → B) ∨ (B → A)`'
+  porque:
+    es: Con «o» bastaría uno de los dos sentidos.
+    en: With «or», one direction would be enough.
+- texto:
+    es: '`A ∧ B`'
+    en: '`A ∧ B`'
+  porque:
+    es: Eso afirma las dos; el bicondicional solo dice que van juntas.
+    en: That asserts both; the biconditional only says they go together.
+pistas:
+- es: '«Si y solo si» son dos condiciones: «si» y «solo si».'
+  en: '«If and only if» is two conditions: «if» and «only if».'
+explicacion:
+  es: 'Un [[bicondicional]] equivale a dos implicaciones: `(A → B) ∧ (B → A)`.'
+  en: 'A [[bicondicional|biconditional]] is equivalent to two implications: `(A → B) ∧ (B → A)`.'

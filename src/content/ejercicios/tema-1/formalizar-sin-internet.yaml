@@ -1,0 +1,37 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- negacion
+- conjuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: I
+  significado:
+    es: Hay conexión a internet
+    en: There is an internet connection
+- atomo: V
+  significado:
+    es: Hago la videollamada
+    en: I make the video call
+- atomo: C
+  significado:
+    es: Leo el correo
+    en: I read my email
+frases:
+- texto:
+    es: «Sin conexión a internet, no hago la videollamada ni leo el correo».
+    en: «Without an internet connection, I neither make the video call nor read my email».
+  solucion: ¬I → (¬V ∧ ¬C)
+pistas:
+- es: «Sin A» es «si no A»; después hay un «ni».
+  en: «Without A» is «if not A»; then there is a «neither… nor».
+explicacion:
+  es: 'Internet es [[condicion-necesaria|necesario]] para las dos cosas: `¬I → (¬V ∧ ¬C)`, que equivale a `(V ∨
+    C) → I`.'
+  en: 'The internet is [[condicion-necesaria|necessary]] for both things: `¬I → (¬V ∧ ¬C)`, which is equivalent
+    to `(V ∨ C) → I`.'

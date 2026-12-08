@@ -1,0 +1,36 @@
+tipo: test
+dificultad: media
+conceptos:
+- implicacion
+- conjuncion
+enunciado:
+  es: 'Con L: «Llueve», M: «Me mojo» y R: «Me resfrío», ¿cómo se formaliza «Si llueve, me mojo, y si me mojo, me
+    resfrío»?'
+  en: 'With R: «It rains», W: «I get wet» and C: «I catch a cold», how is «If it rains, I get wet, and if I get
+    wet, I catch a cold» formalised?'
+opciones:
+- texto:
+    es: '`(L → M) ∧ (M → R)`'
+    en: '`(R → W) ∧ (W → C)`'
+  correcta: true
+  porque:
+    es: Dos condicionales unidos por «y».
+    en: Two conditionals joined by «and».
+- texto:
+    es: '`L → (M ∧ R)`'
+    en: '`R → (W ∧ C)`'
+  porque:
+    es: 'No dice nada de mojarse sin que llueva, y la frase sí: si me mojo, me resfrío.'
+    en: 'It says nothing about getting wet without rain, and the sentence does: if I get wet, I catch a cold.'
+- texto:
+    es: '`(L ∧ M) → R`'
+    en: '`(R ∧ W) → C`'
+  porque:
+    es: Eso pide que llueva y me moje a la vez para resfriarme.
+    en: That requires rain and getting wet together to catch a cold.
+pistas:
+- es: Busca la «y» que separa los dos condicionales.
+  en: Find the «and» separating the two conditionals.
+explicacion:
+  es: 'Cada «si…» es un condicional y la «y» los une: `(L → M) ∧ (M → R)`.'
+  en: 'Each «if…» is a conditional and the «and» joins them: `(R → W) ∧ (W → C)`.'

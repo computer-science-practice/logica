@@ -1,0 +1,37 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- conjuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: L
+  significado:
+    es: Llueve
+    en: It is raining
+- atomo: P
+  significado:
+    es: Cojo el paraguas
+    en: I take the umbrella
+- atomo: S
+  significado:
+    es: Hace sol
+    en: It is sunny
+- atomo: G
+  significado:
+    es: Cojo la gorra
+    en: I take the cap
+frases:
+- texto:
+    es: «Si llueve, cojo el paraguas, y si hace sol, la gorra».
+    en: «If it is raining, I take the umbrella, and if it is sunny, the cap».
+  solucion: (L → P) ∧ (S → G)
+pistas:
+- es: 'La segunda parte omite el verbo: «si hace sol, cojo la gorra».'
+  en: 'The second part leaves out the verb: «if it is sunny, I take the cap».'
+explicacion:
+  es: 'Dos condicionales unidos por [[conjuncion|conjunción]]: `(L → P) ∧ (S → G)`.'
+  en: 'Two conditionals joined by [[conjuncion|conjunction]]: `(L → P) ∧ (S → G)`.'

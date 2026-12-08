@@ -1,0 +1,38 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- conjuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: E
+  significado:
+    es: Estudias
+    en: You study
+- atomo: P
+  significado:
+    es: Practicas
+    en: You practise
+- atomo: A
+  significado:
+    es: Apruebas
+    en: You pass
+- atomo: N
+  significado:
+    es: Sacas buena nota
+    en: You get a good grade
+frases:
+- texto:
+    es: «Solo si estudias y practicas, aprobarás con buena nota».
+    en: «Only if you study and practise will you pass with a good grade».
+  solucion: (A ∧ N) → (E ∧ P)
+pistas:
+- es: A los dos lados de la flecha hay una conjunción.
+  en: There is a conjunction on each side of the arrow.
+explicacion:
+  es: 'Estudiar y practicar es [[condicion-necesaria|necesario]] para aprobar con buena nota: `(A ∧ N) → (E ∧ P)`.'
+  en: 'Studying and practising is [[condicion-necesaria|necessary]] to pass with a good grade: `(A ∧ N) → (E ∧ P)`.'

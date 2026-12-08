@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- disyuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: P
+  significado:
+    es: Pago con tarjeta
+    en: I pay by card
+- atomo: S
+  significado:
+    es: Tengo saldo
+    en: I have funds
+- atomo: C
+  significado:
+    es: Tengo crédito
+    en: I have credit
+frases:
+- texto:
+    es: «Para pagar con tarjeta hace falta tener saldo o crédito».
+    en: «To pay by card you need funds or credit».
+  solucion: P → (S ∨ C)
+pistas:
+- es: Lo necesario es una de dos cosas.
+  en: What is necessary is one of two things.
+explicacion:
+  es: 'Hace falta al menos una de las dos: `P → (S ∨ C)`.'
+  en: 'At least one of the two is needed: `P → (S ∨ C)`.'

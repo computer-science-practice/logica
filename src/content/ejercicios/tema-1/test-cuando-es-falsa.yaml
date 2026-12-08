@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicion-necesaria
+- implicacion
+enunciado:
+  es: 'Con V: «Voy» e I: «Me invitan», la frase «Solo voy si me invitan» es `V → I`. ¿En qué caso es **falsa**?'
+  en: 'With G: «I go» and I: «I am invited», the sentence «I only go if I am invited» is `G → I`. In which case
+    is it **false**?'
+opciones:
+- texto:
+    es: Voy sin que me inviten.
+    en: I go without being invited.
+  correcta: true
+  porque:
+    es: Es justo lo que la frase prohíbe.
+    en: It is exactly what the sentence forbids.
+- texto:
+    es: Me invitan y no voy.
+    en: I am invited and I do not go.
+  porque:
+    es: 'La frase no obliga a ir: la invitación es necesaria, no suficiente.'
+    en: 'The sentence does not force me to go: the invitation is necessary, not sufficient.'
+- texto:
+    es: Ni me invitan ni voy.
+    en: I am not invited and I do not go.
+  porque:
+    es: Es compatible con la frase.
+    en: It is compatible with the sentence.
+pistas:
+- es: Una implicación solo dice que no se da A sin B.
+  en: An implication only says A does not happen without B.
+explicacion:
+  es: '`V → I` solo es falsa si se da V sin I: voy sin invitación.'
+  en: '`G → I` is only false if G happens without I: I go uninvited.'

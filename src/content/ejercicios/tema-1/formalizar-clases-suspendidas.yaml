@@ -1,0 +1,33 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- bicondicional
+- disyuncion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: C
+  significado:
+    es: Se suspenden las clases
+    en: Classes are cancelled
+- atomo: N
+  significado:
+    es: Nieva
+    en: It is snowing
+- atomo: H
+  significado:
+    es: Hay huelga
+    en: There is a strike
+frases:
+- texto:
+    es: «Las clases se suspenden si y solo si nieva o hay huelga».
+    en: «Classes are cancelled if and only if it snows or there is a strike».
+  solucion: C ↔ (N ∨ H)
+pistas:
+- es: Un lado del «si y solo si» es una disyunción.
+  en: One side of the «if and only if» is a disjunction.
+explicacion:
+  es: 'Es un [[bicondicional]] con una [[disyuncion|disyunción]] a la derecha: `C ↔ (N ∨ H)`.'
+  en: 'It is a [[bicondicional|biconditional]] with a [[disyuncion|disjunction]] on the right: `C ↔ (N ∨ H)`.'

@@ -1,0 +1,37 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicion-necesaria
+- condicion-suficiente
+- implicacion
+enunciado:
+  es: En `P → Q`, ¿qué es Q para P?
+  en: In `P → Q`, what is Q for P?
+opciones:
+- texto:
+    es: Una condición necesaria.
+    en: A necessary condition.
+  correcta: true
+  porque:
+    es: No se da P sin Q.
+    en: P does not happen without Q.
+- texto:
+    es: Una condición suficiente.
+    en: A sufficient condition.
+  porque:
+    es: 'Es al revés: P es suficiente para Q.'
+    en: 'It is the other way round: P is sufficient for Q.'
+- texto:
+    es: Ninguna de las dos.
+    en: Neither.
+  porque:
+    es: 'La implicación da las dos a la vez: P suficiente y Q necesaria.'
+    en: 'The implication gives both at once: P sufficient and Q necessary.'
+pistas:
+- es: ¿Puede darse P sin Q?
+  en: Can P happen without Q?
+explicacion:
+  es: En `P → Q`, P es [[condicion-suficiente|suficiente]] para Q y Q es [[condicion-necesaria|necesaria]] para
+    P.
+  en: In `P → Q`, P is [[condicion-suficiente|sufficient]] for Q and Q is [[condicion-necesaria|necessary]] for
+    P.

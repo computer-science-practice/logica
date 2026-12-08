@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: R
+  significado:
+    es: Hay rebajas
+    en: There are sales
+- atomo: C
+  significado:
+    es: Compro ropa
+    en: I buy clothes
+- atomo: N
+  significado:
+    es: Necesito ropa
+    en: I need clothes
+frases:
+- texto:
+    es: «Si no hay rebajas, solo compro ropa cuando la necesito».
+    en: «If there are no sales, I only buy clothes when I need them».
+  solucion: ¬R → (C → N)
+pistas:
+- es: Fuera, «si no hay rebajas»; dentro, un «solo cuando».
+  en: Outside, «if there are no sales»; inside, an «only when».
+explicacion:
+  es: 'Sin rebajas, necesitarla es [[condicion-necesaria|necesario]] para comprarla: `¬R → (C → N)`.'
+  en: 'Without sales, needing them is [[condicion-necesaria|necessary]] to buy them: `¬R → (C → N)`.'

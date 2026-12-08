@@ -1,0 +1,29 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: S
+  significado:
+    es: Hace sol
+    en: It is sunny
+- atomo: T
+  significado:
+    es: La ropa tendida se seca
+    en: The washing on the line dries
+frases:
+- texto:
+    es: «Es necesario que haga sol para que se seque la ropa tendida».
+    en: «It needs to be sunny for the washing on the line to dry».
+  solucion: T → S
+pistas:
+- es: ¿Qué es lo necesario y para qué?
+  en: What is necessary, and for what?
+explicacion:
+  es: 'El sol es [[condicion-necesaria|necesario]]: si la ropa se seca, es que hace sol, `T → S`.'
+  en: 'Sun is [[condicion-necesaria|necessary]]: if the washing dries, it is sunny, `T → S`.'

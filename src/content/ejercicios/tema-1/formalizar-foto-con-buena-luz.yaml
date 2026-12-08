@@ -1,0 +1,35 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+- conjuncion
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: F
+  significado:
+    es: Hago la foto
+    en: I take the photo
+- atomo: L
+  significado:
+    es: Hay buena luz
+    en: The light is good
+- atomo: N
+  significado:
+    es: Hay alguien delante
+    en: Someone is in the way
+frases:
+- texto:
+    es: «Solo hago la foto si hay buena luz y no hay nadie delante».
+    en: «I only take the photo if the light is good and nobody is in the way».
+  solucion: F → (L ∧ ¬N)
+pistas:
+- es: Lo necesario son dos cosas, una de ellas negada.
+  en: What is necessary is two things, one of them negated.
+explicacion:
+  es: 'Las dos cosas son [[condicion-necesaria|necesarias]] para la foto: `F → (L ∧ ¬N)`.'
+  en: 'Both things are [[condicion-necesaria|necessary]] for the photo: `F → (L ∧ ¬N)`.'

@@ -1,0 +1,33 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- formalizacion
+- implicacion
+- condicion-necesaria
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: T
+  significado:
+    es: Hay tormenta
+    en: There is a storm
+- atomo: N
+  significado:
+    es: Salgo a navegar
+    en: I go sailing
+- atomo: P
+  significado:
+    es: Tengo el permiso del puerto
+    en: I have the harbour permit
+frases:
+- texto:
+    es: «Cuando hay tormenta, para salir a navegar es necesario el permiso del puerto».
+    en: «When there is a storm, the harbour permit is necessary to go sailing».
+  solucion: T → (N → P)
+pistas:
+- es: Fuera, «cuando hay tormenta»; dentro, una condición necesaria.
+  en: Outside, «when there is a storm»; inside, a necessary condition.
+explicacion:
+  es: 'Con tormenta, el permiso es [[condicion-necesaria|necesario]] para navegar: `T → (N → P)`.'
+  en: 'In a storm, the permit is [[condicion-necesaria|necessary]] to sail: `T → (N → P)`.'
