@@ -1,0 +1,66 @@
+tipo: test
+dificultad: alta
+conceptos:
+- eliminacion-del-cuantificador-existencial
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: |-
+    ¿Qué falla en esta deducción?
+
+    (1) `∀x (P(x) → Q(x))` — P
+
+    (2) `∃x P(x)` — P
+
+    (3) `P(a) → Q(a)` — E∀ 1
+
+    (4) `P(a)` — E∃ 2
+
+    (5) `Q(a)` — E→ 3, 4
+
+    (6) `∃x Q(x)` — I∃ 5
+  en: |-
+    What is wrong with this proof?
+
+    (1) `∀x (P(x) → Q(x))` — P
+
+    (2) `∃x P(x)` — P
+
+    (3) `P(a) → Q(a)` — E∀ 1
+
+    (4) `P(a)` — E∃ 2
+
+    (5) `Q(a)` — E→ 3, 4
+
+    (6) `∃x Q(x)` — I∃ 5
+opciones:
+- texto:
+    es: 'En la línea 4, `a` ya no es nueva: hay que eliminar antes el existencial.'
+    en: 'On line 4, `a` is no longer new: the existential must be eliminated first.'
+  correcta: true
+  porque:
+    es: Apareció en la línea 3.
+    en: It appeared on line 3.
+- texto:
+    es: E∀ no se puede usar con constantes.
+    en: E∀ cannot be used with constants.
+  porque:
+    es: Sí se puede.
+    en: It can.
+- texto:
+    es: La línea 6 debería ser I∀.
+    en: Line 6 should be I∀.
+  porque:
+    es: La conclusión es existencial.
+    en: The conclusion is existential.
+- texto:
+    es: Nada.
+    en: Nothing.
+  porque:
+    es: La línea 4 no cumple las condiciones de E∃.
+    en: Line 4 does not meet the conditions of E∃.
+pistas:
+- es: Revisa las constantes de E∃.
+  en: Check the E∃ constants.
+explicacion:
+  es: 'Basta con cambiar el orden: E∃ primero y E∀ después.'
+  en: 'Just change the order: E∃ first and E∀ afterwards.'

@@ -1,0 +1,37 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+- eliminacion-del-cuantificador-existencial
+- introduccion-del-cuantificador-existencial
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x ∃y A(x, y)
+- ∀x ∀y (A(x, y) → A(y, x))
+conclusion: ∀x ∃y A(y, x)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∀x ∃y A(x, y)               P
+  (2) ∀x ∀y (A(x, y) → A(y, x))   P
+  (3) ∃y A(u, y)                  E∀ 1
+  (4) A(u, a)                     E∃ 3
+  (5) ∀y (A(u, y) → A(y, u))      E∀ 2
+  (6) A(u, a) → A(a, u)           E∀ 5
+  (7) A(a, u)                     E→ 6, 4
+  (8) ∃y A(y, u)                  I∃ 7
+  (9) ∀x ∃y A(y, x)               I∀ 8
+pistas:
+- es: Elimina el `∀x` con una variable `u` y el `∃y` con una constante nueva.
+  en: Eliminate `∀x` with a variable `u` and `∃y` with a new constant.
+- es: Antes de generalizar `u`, haz desaparecer la constante con I∃.
+  en: Before generalising `u`, make the constant disappear with I∃.
+explicacion:
+  es: La constante `a` depende de `u`, pero en la línea 8 ya no aparece, así que la I∀ es correcta.
+  en: The constant `a` depends on `u`, but it no longer appears on line 8, so the I∀ is correct.

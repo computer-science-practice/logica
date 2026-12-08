@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- demostracion
+- conmutatividad-de-los-cuantificadores
+enunciado:
+  es: ¿Por qué no hay ninguna deducción de `∀x ∃y A(x, y) ⊢ ∃y ∀x A(x, y)`?
+  en: Why is there no proof of `∀x ∃y A(x, y) ⊢ ∃y ∀x A(x, y)`?
+opciones:
+- texto:
+    es: Porque no es válido, y la deducción natural solo demuestra lo válido.
+    en: Because it is not valid, and natural deduction only proves what is valid.
+  correcta: true
+  porque:
+    es: Tiene un contraejemplo con dos objetos.
+    en: It has a two-object counterexample.
+- texto:
+    es: Porque faltan reglas.
+    en: Because rules are missing.
+  porque:
+    es: 'No faltan: es que no es válido.'
+    en: 'None are missing: it is just not valid.'
+- texto:
+    es: Porque no se pueden eliminar dos cuantificadores seguidos.
+    en: Because two quantifiers in a row cannot be eliminated.
+  porque:
+    es: Sí se puede.
+    en: They can.
+- texto:
+    es: Sí la hay.
+    en: There is one.
+  porque:
+    es: Cualquier intento falla en la restricción de dependencias.
+    en: Any attempt fails on the dependency restriction.
+pistas:
+- es: Recuerda el contraejemplo del tema 7.
+  en: Recall the counterexample from topic 7.
+explicacion:
+  es: La restricción de dependencias de I∀ es lo que impide «demostrarlo».
+  en: The I∀ dependency restriction is what prevents «proving» it.

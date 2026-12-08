@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- de-morgan-cuantificadores
+enunciado:
+  es: ¿Qué regla pasa de `∀x ¬(P(x) ∧ Q(x))` a `∀x (¬P(x) ∨ ¬Q(x))` en un paso?
+  en: Which rule goes from `∀x ¬(P(x) ∧ Q(x))` to `∀x (¬P(x) ∨ ¬Q(x))` in one step?
+opciones:
+- texto:
+    es: DM, aplicada dentro del universal.
+    en: DM, applied inside the universal.
+  correcta: true
+  porque:
+    es: Las equivalencias valen en cualquier parte de la fórmula.
+    en: Equivalences hold anywhere in the formula.
+- texto:
+    es: E∀ seguida de I∀.
+    en: E∀ followed by I∀.
+  porque:
+    es: Serían tres pasos.
+    en: That would be three steps.
+- texto:
+    es: ID
+    en: ID
+  porque:
+    es: ID relaciona `→` con `∨`.
+    en: ID relates `→` with `∨`.
+- texto:
+    es: No se puede en un paso.
+    en: It cannot be done in one step.
+  porque:
+    es: DM lo hace.
+    en: DM does it.
+pistas:
+- es: Las equivalencias se aplican en cualquier parte.
+  en: Equivalences apply anywhere.
+explicacion:
+  es: DM para la conjunción, dentro del cuantificador.
+  en: DM for the conjunction, inside the quantifier.

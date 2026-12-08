@@ -1,0 +1,52 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-existencial
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: '«Hay un paciente que confía en todos los médicos. Ningún paciente confía en ningún curandero. Por tanto,
+    ningún médico es curandero.» Con `P(x)`: «x es paciente», `M(x)`: «x es médico», `K(x)`: «x es curandero» y
+    `C(x, y)`: «x confía en y», demuestra el razonamiento con las reglas básicas y las de los cuantificadores.'
+  en: '«There is a patient who trusts every doctor. No patient trusts any healer. Therefore, no doctor is a healer.»
+    With `P(x)`: «x is a patient», `M(x)`: «x is a doctor», `K(x)`: «x is a healer» and `C(x, y)`: «x trusts y»,
+    prove the argument with the basic rules and the quantifier rules.'
+premisas:
+- ∃x (P(x) ∧ ∀y (M(y) → C(x, y)))
+- ∀x (P(x) → ∀y (K(y) → ¬C(x, y)))
+conclusion: ∀x (M(x) → ¬K(x))
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1)  ∃x (P(x) ∧ ∀y (M(y) → C(x, y)))    P
+  (2)  ∀x (P(x) → ∀y (K(y) → ¬C(x, y)))   P
+  (3)  P(a) ∧ ∀y (M(y) → C(a, y))         E∃ 1
+  (4)  P(a)                               E∧ 3
+  (5)  ∀y (M(y) → C(a, y))                E∧ 3
+  (6)  P(a) → ∀y (K(y) → ¬C(a, y))        E∀ 2
+  (7)  ∀y (K(y) → ¬C(a, y))               E→ 6, 4
+  (8)  M(u) → C(a, u)                     E∀ 5
+  (9)  K(u) → ¬C(a, u)                    E∀ 7
+  (10) │ M(u)                             H
+  (11) │ C(a, u)                          E→ 8, 10
+  (12) │ │ K(u)                           H
+  (13) │ │ ¬C(a, u)                       E→ 9, 12
+  (14) │ │ C(a, u)                        It 11
+  (15) │ ¬K(u)                            I¬ 12-14
+  (16) M(u) → ¬K(u)                       I→ 10-15
+  (17) ∀x (M(x) → ¬K(x))                  I∀ 16
+pistas:
+- es: Elimina primero el existencial, con una constante nueva.
+  en: Eliminate the existential first, with a new constant.
+- es: Elimina los universales de dentro con una variable `u`.
+  en: Eliminate the inner universals with a variable `u`.
+- es: Para `M(u) → ¬K(u)`, supón `M(u)` y después `K(u)`.
+  en: For `M(u) → ¬K(u)`, assume `M(u)` and then `K(u)`.
+explicacion:
+  es: Hay un paciente, `a`, que confía en todos los médicos y en ningún curandero; así que ningún médico es curandero.
+    La constante `a` no depende de `u`, y no aparece en la línea 16.
+  en: There is a patient, `a`, who trusts every doctor and no healer; so no doctor is a healer. The constant `a`
+    does not depend on `u`, and does not appear on line 16.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- demostracion
+enunciado:
+  es: ¿Cuál de estos razonamientos **no** se puede demostrar?
+  en: Which of these arguments can **not** be proved?
+opciones:
+- texto:
+    es: '`∀x (P(x) ∨ Q(x)) ⊢ ∀x P(x) ∨ ∀x Q(x)`'
+    en: '`∀x (P(x) ∨ Q(x)) ⊢ ∀x P(x) ∨ ∀x Q(x)`'
+  correcta: true
+  porque:
+    es: 'No es válido: cada objeto puede cumplir uno distinto.'
+    en: 'It is not valid: each object may satisfy a different one.'
+- texto:
+    es: '`∀x (P(x) ∨ Q(x)) ⊢ ∀x P(x) ∨ ∃x Q(x)`'
+    en: '`∀x (P(x) ∨ Q(x)) ⊢ ∀x P(x) ∨ ∃x Q(x)`'
+  porque:
+    es: Es válido.
+    en: It is valid.
+- texto:
+    es: '`∀x P(x) ∨ ∀x Q(x) ⊢ ∀x (P(x) ∨ Q(x))`'
+    en: '`∀x P(x) ∨ ∀x Q(x) ⊢ ∀x (P(x) ∨ Q(x))`'
+  porque:
+    es: Es válido.
+    en: It is valid.
+- texto:
+    es: '`∃x P(x) ∨ ∃x Q(x) ⊢ ∃x (P(x) ∨ Q(x))`'
+    en: '`∃x P(x) ∨ ∃x Q(x) ⊢ ∃x (P(x) ∨ Q(x))`'
+  porque:
+    es: Es válido.
+    en: It is valid.
+pistas:
+- es: Busca un contraejemplo.
+  en: Look for a counterexample.
+explicacion:
+  es: Que todo número sea par o impar no significa que todos sean pares o todos impares.
+  en: That every number is even or odd does not mean that all are even or all odd.

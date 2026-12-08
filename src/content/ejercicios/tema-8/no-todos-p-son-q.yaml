@@ -1,0 +1,29 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- de-morgan-cuantificadores
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas, las derivadas, las equivalencias y las de los cuantificadores.
+  en: Prove the argument. You may use the basic rules, the derived ones, the equivalences and the quantifier rules.
+premisas:
+- ¬∀x (P(x) → Q(x))
+conclusion: ∃x (P(x) ∧ ¬Q(x))
+predicados: true
+reglas:
+- basicas
+- derivadas
+- equivalencias
+- cuantificadores
+solucion: |
+  (1) ¬∀x (P(x) → Q(x))   P
+  (2) ∃x ¬(P(x) → Q(x))   DM 1
+  (3) ∃x (P(x) ∧ ¬Q(x))   NI 2
+pistas:
+- es: Mueve la negación con De Morgan.
+  en: Move the negation with De Morgan.
+- es: Las equivalencias se pueden aplicar dentro de un cuantificador.
+  en: Equivalences can be applied inside a quantifier.
+explicacion:
+  es: DM y NI, que se aplica dentro del existencial.
+  en: DM and NI, applied inside the existential.

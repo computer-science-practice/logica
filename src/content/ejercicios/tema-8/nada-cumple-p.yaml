@@ -1,0 +1,40 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- de-morgan-cuantificadores
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-universal
+- introduccion-de-la-negacion
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas, las derivadas, las equivalencias y las de los cuantificadores.
+  en: Prove the argument. You may use the basic rules, the derived ones, the equivalences and the quantifier rules.
+premisas:
+- ¬∃x P(x)
+conclusion: ∀x (P(x) → Q(x))
+predicados: true
+reglas:
+- basicas
+- derivadas
+- equivalencias
+- cuantificadores
+solucion: |
+  (1)  ¬∃x P(x)           P
+  (2)  ∀x ¬P(x)           DM 1
+  (3)  ¬P(u)              E∀ 2
+  (4)  │ P(u)             H
+  (5)  │ │ ¬Q(u)          H
+  (6)  │ │ P(u)           It 4
+  (7)  │ │ ¬P(u)          It 3
+  (8)  │ ¬¬Q(u)           I¬ 5-7
+  (9)  │ Q(u)             E¬ 8
+  (10) P(u) → Q(u)        I→ 4-9
+  (11) ∀x (P(x) → Q(x))   I∀ 10
+pistas:
+- es: De Morgan da `∀x ¬P(x)`.
+  en: De Morgan gives `∀x ¬P(x)`.
+- es: 'De una contradicción sale cualquier cosa: supón `¬Q(u)`.'
+  en: 'Anything follows from a contradiction: assume `¬Q(u)`.'
+explicacion:
+  es: Si nada cumple `P`, la implicación `P(x) → Q(x)` es verdadera para todos.
+  en: If nothing satisfies `P`, the implication `P(x) → Q(x)` is true for all.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- eliminacion-del-cuantificador-existencial
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: En una deducción, `∃y A(u, y)` sale de E∀ y después se escribe `A(u, a)` con E∃. ¿De qué depende `a`?
+  en: In a proof, `∃y A(u, y)` comes from E∀ and then `A(u, a)` is written by E∃. What does `a` depend on?
+opciones:
+- texto:
+    es: De `u`.
+    en: On `u`.
+  correcta: true
+  porque:
+    es: El objeto relacionado con `u` puede cambiar con `u`.
+    en: The object related to `u` can change with `u`.
+- texto:
+    es: De nada.
+    en: On nothing.
+  porque:
+    es: Depende de `u`, que estaba libre en `∃y A(u, y)`.
+    en: It depends on `u`, which was free in `∃y A(u, y)`.
+- texto:
+    es: De `y`.
+    en: On `y`.
+  porque:
+    es: '`y` es la variable que se ha eliminado.'
+    en: '`y` is the variable that was eliminated.'
+- texto:
+    es: De la línea anterior a la premisa.
+    en: On the line before the premise.
+  porque:
+    es: Depende de las variables libres.
+    en: It depends on the free variables.
+pistas:
+- es: Mira qué variables libres tenía la fórmula de la E∃.
+  en: Look at which free variables the E∃ formula had.
+explicacion:
+  es: Por eso después no se puede generalizar `u` mientras aparezca `a`.
+  en: That is why `u` cannot be generalised afterwards while `a` appears.

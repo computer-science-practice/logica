@@ -1,0 +1,54 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- eliminacion-del-cuantificador-existencial
+enunciado:
+  es: |-
+    ¿Qué línea de esta deducción es incorrecta? Responde con un número.
+
+    (1) `∀x (Q(x) → R(x))` — P
+
+    (2) `∃x (P(x) ∧ Q(x))` — P
+
+    (3) `Q(b) → R(b)` — E∀ 1
+
+    (4) `P(c) ∧ Q(c)` — E∃ 2
+
+    (5) `P(b) ∧ Q(b)` — E∃ 2
+
+    (6) `Q(b)` — E∧ 5
+
+    (7) `R(b)` — E→ 3, 6
+
+    (8) `∃x R(x)` — I∃ 7
+  en: |-
+    Which line of this proof is wrong? Answer with a number.
+
+    (1) `∀x (Q(x) → R(x))` — P
+
+    (2) `∃x (P(x) ∧ Q(x))` — P
+
+    (3) `Q(b) → R(b)` — E∀ 1
+
+    (4) `P(c) ∧ Q(c)` — E∃ 2
+
+    (5) `P(b) ∧ Q(b)` — E∃ 2
+
+    (6) `Q(b)` — E∧ 5
+
+    (7) `R(b)` — E→ 3, 6
+
+    (8) `∃x R(x)` — I∃ 7
+respuestas:
+  es:
+  - '5'
+  - cinco
+  en:
+  - '5'
+  - five
+pistas:
+- es: Revisa las constantes de cada E∃.
+  en: Check the constants of each E∃.
+explicacion:
+  es: 'La 5: `b` ya apareció en la línea 3. La línea 4 es correcta, aunque no sirva para nada.'
+  en: 'Line 5: `b` already appeared on line 3. Line 4 is correct, even if useless.'

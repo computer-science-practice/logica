@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- de-morgan-cuantificadores
+enunciado:
+  es: ¿A qué equivale `¬∃x ∀y A(x, y)`?
+  en: What is `¬∃x ∀y A(x, y)` equivalent to?
+opciones:
+- texto:
+    es: '`∀x ∃y ¬A(x, y)`'
+    en: '`∀x ∃y ¬A(x, y)`'
+  correcta: true
+  porque:
+    es: Cada cuantificador cambia al pasar la negación.
+    en: Each quantifier flips as the negation passes.
+- texto:
+    es: '`∃x ∀y ¬A(x, y)`'
+    en: '`∃x ∀y ¬A(x, y)`'
+  porque:
+    es: Los cuantificadores no han cambiado.
+    en: The quantifiers have not flipped.
+- texto:
+    es: '`∀x ∀y ¬A(x, y)`'
+    en: '`∀x ∀y ¬A(x, y)`'
+  porque:
+    es: Solo ha cambiado el primero.
+    en: Only the first has flipped.
+- texto:
+    es: '`∃x ∃y ¬A(x, y)`'
+    en: '`∃x ∃y ¬A(x, y)`'
+  porque:
+    es: El primero no ha cambiado.
+    en: The first has not flipped.
+pistas:
+- es: Aplica De Morgan dos veces.
+  en: Apply De Morgan twice.
+explicacion:
+  es: '`¬∃x ∀y` → `∀x ¬∀y` → `∀x ∃y ¬`.'
+  en: '`¬∃x ∀y` → `∀x ¬∀y` → `∀x ∃y ¬`.'

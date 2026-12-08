@@ -1,0 +1,27 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- de-morgan-cuantificadores
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas, las derivadas, las equivalencias y las de los cuantificadores.
+  en: Prove the argument. You may use the basic rules, the derived ones, the equivalences and the quantifier rules.
+premisas:
+- ¬∃x ∀y A(x, y)
+conclusion: ∀x ∃y ¬A(x, y)
+predicados: true
+reglas:
+- basicas
+- derivadas
+- equivalencias
+- cuantificadores
+solucion: |
+  (1) ¬∃x ∀y A(x, y)   P
+  (2) ∀x ¬∀y A(x, y)   DM 1
+  (3) ∀x ∃y ¬A(x, y)   DM 2
+pistas:
+- es: 'De Morgan dos veces: la negación entra y cambia cada cuantificador.'
+  en: 'De Morgan twice: the negation goes in and flips each quantifier.'
+explicacion:
+  es: «Nadie está relacionado con todos» es «cada uno tiene alguien con quien no lo está».
+  en: «Nobody is related to all» is «each has someone they are not related to».

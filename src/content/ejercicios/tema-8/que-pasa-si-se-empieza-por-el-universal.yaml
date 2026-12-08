@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- eliminacion-del-cuantificador-existencial
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: En `∀x (E(x) → A(x)), ∃x E(x) ⊢ ∃x A(x)`, alguien escribe primero `E(a) → A(a)` con E∀. ¿Qué pasa al eliminar
+    el existencial?
+  en: In `∀x (E(x) → A(x)), ∃x E(x) ⊢ ∃x A(x)`, someone first writes `E(a) → A(a)` by E∀. What happens when eliminating
+    the existential?
+opciones:
+- texto:
+    es: Tiene que usar otra constante, como `b`, y `E(b)` no encaja con `E(a) → A(a)`.
+    en: They must use another constant, such as `b`, and `E(b)` does not fit `E(a) → A(a)`.
+  correcta: true
+  porque:
+    es: Por eso se elimina primero el existencial.
+    en: That is why the existential is eliminated first.
+- texto:
+    es: Puede usar `a` sin problema.
+    en: They can use `a` with no problem.
+  porque:
+    es: '`a` ya no es nueva.'
+    en: '`a` is no longer new.'
+- texto:
+    es: No puede eliminarlo de ninguna forma.
+    en: They cannot eliminate it at all.
+  porque:
+    es: Puede, con otra constante.
+    en: They can, with another constant.
+- texto:
+    es: Tiene que usar una variable.
+    en: They must use a variable.
+  porque:
+    es: E∃ pone una constante.
+    en: E∃ uses a constant.
+pistas:
+- es: ¿Es nueva `a` después de la E∀?
+  en: Is `a` new after the E∀?
+explicacion:
+  es: 'No es un error, pero lleva a un callejón sin salida: después habría que volver a eliminar el universal con
+    `b`.'
+  en: 'It is not an error, but it leads to a dead end: the universal would have to be eliminated again with `b`.'

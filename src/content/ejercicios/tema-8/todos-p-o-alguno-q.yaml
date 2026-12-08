@@ -1,0 +1,42 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- de-morgan-cuantificadores
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-universal
+- introduccion-de-la-negacion
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas, las derivadas, las equivalencias y las de los cuantificadores.
+  en: Prove the argument. You may use the basic rules, the derived ones, the equivalences and the quantifier rules.
+premisas:
+- ∀x (P(x) ∨ Q(x))
+conclusion: ∀x P(x) ∨ ∃x Q(x)
+predicados: true
+reglas:
+- basicas
+- derivadas
+- equivalencias
+- cuantificadores
+solucion: |
+  (1)  ∀x (P(x) ∨ Q(x))         P
+  (2)  │ ¬(∀x P(x) ∨ ∃x Q(x))   H
+  (3)  │ ¬∀x P(x) ∧ ¬∃x Q(x)    DM 2
+  (4)  │ ¬∃x Q(x)               E∧ 3
+  (5)  │ ∀x ¬Q(x)               DM 4
+  (6)  │ P(u) ∨ Q(u)            E∀ 1
+  (7)  │ ¬Q(u)                  E∀ 5
+  (8)  │ Q(u) ∨ P(u)            Conm 6
+  (9)  │ P(u)                   SD 8, 7
+  (10) │ ∀x P(x)                I∀ 9
+  (11) │ ¬∀x P(x)               E∧ 3
+  (12) ¬¬(∀x P(x) ∨ ∃x Q(x))    I¬ 2-11
+  (13) ∀x P(x) ∨ ∃x Q(x)        E¬ 12
+pistas:
+- es: 'Reducción al absurdo: supón la negación de la conclusión.'
+  en: 'Reductio: assume the negation of the conclusion.'
+- es: De Morgan dos veces da `¬∀x P(x)` y `∀x ¬Q(x)`.
+  en: De Morgan twice gives `¬∀x P(x)` and `∀x ¬Q(x)`.
+explicacion:
+  es: 'La I∀ de la línea 10 es correcta: la hipótesis abierta no tiene `u` libre.'
+  en: 'The I∀ on line 10 is correct: the open hypothesis has no free `u`.'

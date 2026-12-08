@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- de-morgan-cuantificadores
+enunciado:
+  es: ¿Qué equivalencia pasa de `¬∀x ∃y A(x, y)` a `∃x ¬∃y A(x, y)`? Escribe su abreviatura.
+  en: Which equivalence goes from `¬∀x ∃y A(x, y)` to `∃x ¬∃y A(x, y)`? Write its abbreviation.
+respuestas:
+  es:
+  - DM
+  - De Morgan
+  en:
+  - DM
+  - De Morgan
+pistas:
+- es: Cambia el cuantificador y mete la negación.
+  en: It flips the quantifier and moves the negation in.
+explicacion:
+  es: DM, De Morgan para cuantificadores.
+  en: DM, De Morgan for quantifiers.

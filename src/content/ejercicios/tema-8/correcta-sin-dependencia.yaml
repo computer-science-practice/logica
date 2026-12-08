@@ -1,0 +1,74 @@
+tipo: test
+dificultad: alta
+conceptos:
+- introduccion-del-cuantificador-universal
+- eliminacion-del-cuantificador-existencial
+enunciado:
+  es: |-
+    ¿Es correcta esta deducción?
+
+    (1) `∃y Q(y) ∧ ∀x P(x)` — P
+
+    (2) `∃y Q(y)` — E∧ 1
+
+    (3) `∀x P(x)` — E∧ 1
+
+    (4) `Q(a)` — E∃ 2
+
+    (5) `P(u)` — E∀ 3
+
+    (6) `P(u) ∧ Q(a)` — I∧ 5, 4
+
+    (7) `∀x (P(x) ∧ Q(a))` — I∀ 6
+
+    (8) `∃y ∀x (P(x) ∧ Q(y))` — I∃ 7
+  en: |-
+    Is this proof correct?
+
+    (1) `∃y Q(y) ∧ ∀x P(x)` — P
+
+    (2) `∃y Q(y)` — E∧ 1
+
+    (3) `∀x P(x)` — E∧ 1
+
+    (4) `Q(a)` — E∃ 2
+
+    (5) `P(u)` — E∀ 3
+
+    (6) `P(u) ∧ Q(a)` — I∧ 5, 4
+
+    (7) `∀x (P(x) ∧ Q(a))` — I∀ 6
+
+    (8) `∃y ∀x (P(x) ∧ Q(y))` — I∃ 7
+opciones:
+- texto:
+    es: 'Sí: `a` no sale de un `∃` que estuviera dentro del ámbito del `∀`.'
+    en: 'Yes: `a` does not come from an `∃` inside the scope of the `∀`.'
+  correcta: true
+  porque:
+    es: Los dos cuantificadores eran independientes.
+    en: The two quantifiers were independent.
+- texto:
+    es: 'No: la línea 7 generaliza `u` en una fórmula con una constante de E∃.'
+    en: 'No: line 7 generalises `u` in a formula with an E∃ constant.'
+  porque:
+    es: Eso solo está prohibido si la constante depende de `u`.
+    en: That is only forbidden if the constant depends on `u`.
+- texto:
+    es: 'No: `a` no es nueva.'
+    en: 'No: `a` is not new.'
+  porque:
+    es: Sí lo es.
+    en: It is.
+- texto:
+    es: 'No: no se puede eliminar un cuantificador dentro de una conjunción.'
+    en: 'No: a quantifier cannot be eliminated inside a conjunction.'
+  porque:
+    es: Primero se separa la conjunción, como en las líneas 2 y 3.
+    en: The conjunction is split first, as on lines 2 and 3.
+pistas:
+- es: ¿Dependía `a` de `u`?
+  en: Did `a` depend on `u`?
+explicacion:
+  es: 'Es el caso permitido del tema: de `∃y Q(y) ∧ ∀x P(x)` sí sale `∃y ∀x (P(x) ∧ Q(y))`.'
+  en: 'It is the allowed case from the topic: `∃y ∀x (P(x) ∧ Q(y))` does follow from `∃y Q(y) ∧ ∀x P(x)`.'

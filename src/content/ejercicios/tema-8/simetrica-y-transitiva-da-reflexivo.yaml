@@ -1,0 +1,44 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-existencial
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-existencial
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x ∀y (A(x, y) → A(y, x))
+- ∀x ∀y ∀z ((A(x, y) ∧ A(y, z)) → A(x, z))
+- ∃x ∃y A(x, y)
+conclusion: ∃x A(x, x)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1)  ∀x ∀y (A(x, y) → A(y, x))                  P
+  (2)  ∀x ∀y ∀z ((A(x, y) ∧ A(y, z)) → A(x, z))   P
+  (3)  ∃x ∃y A(x, y)                              P
+  (4)  ∃y A(a, y)                                 E∃ 3
+  (5)  A(a, b)                                    E∃ 4
+  (6)  ∀y (A(a, y) → A(y, a))                     E∀ 1
+  (7)  A(a, b) → A(b, a)                          E∀ 6
+  (8)  A(b, a)                                    E→ 7, 5
+  (9)  ∀y ∀z ((A(a, y) ∧ A(y, z)) → A(a, z))      E∀ 2
+  (10) ∀z ((A(a, b) ∧ A(b, z)) → A(a, z))         E∀ 9
+  (11) (A(a, b) ∧ A(b, a)) → A(a, a)              E∀ 10
+  (12) A(a, b) ∧ A(b, a)                          I∧ 5, 8
+  (13) A(a, a)                                    E→ 11, 12
+  (14) ∃x A(x, x)                                 I∃ 13
+pistas:
+- es: Elimina primero el existencial, con una constante nueva.
+  en: Eliminate the existential first, with a new constant.
+- es: Por simetría, `A(b, a)`; por transitividad con `a`, `b`, `a`, `A(a, a)`.
+  en: By symmetry, `A(b, a)`; by transitivity with `a`, `b`, `a`, `A(a, a)`.
+explicacion:
+  es: 'Es el razonamiento válido del tema 7: simetría y transitividad llevan de una pareja relacionada a un objeto
+    relacionado consigo mismo.'
+  en: 'It is the valid argument from topic 7: symmetry and transitivity lead from a related pair to an object related
+    to itself.'

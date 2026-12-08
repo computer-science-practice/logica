@@ -1,0 +1,40 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-existencial
+- eliminacion-del-cuantificador-universal
+- subdeduccion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x ¬P(x) ∨ ∀x ¬Q(x)
+conclusion: ¬∃x (P(x) ∧ Q(x))
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1)  ∀x ¬P(x) ∨ ∀x ¬Q(x)    P
+  (2)  │ ∀x ¬P(x)             H
+  (3)  │ │ ∃x (P(x) ∧ Q(x))   H
+  (4)  │ │ P(a) ∧ Q(a)        E∃ 3
+  (5)  │ │ P(a)               E∧ 4
+  (6)  │ │ ¬P(a)              E∀ 2
+  (7)  │ ¬∃x (P(x) ∧ Q(x))    I¬ 3-6
+  (8)  │ ∀x ¬Q(x)             H
+  (9)  │ │ ∃x (P(x) ∧ Q(x))   H
+  (10) │ │ P(b) ∧ Q(b)        E∃ 9
+  (11) │ │ Q(b)               E∧ 10
+  (12) │ │ ¬Q(b)              E∀ 8
+  (13) │ ¬∃x (P(x) ∧ Q(x))    I¬ 9-12
+  (14) ¬∃x (P(x) ∧ Q(x))      E∨ 1, 2-7, 8-13
+pistas:
+- es: 'Por casos: en cada uno, reducción al absurdo.'
+  en: 'By cases: in each, a reductio.'
+- es: En el segundo caso, `a` ya ha aparecido.
+  en: In the second case, `a` has already appeared.
+explicacion:
+  es: E∨ con una reducción al absurdo en cada caso. La segunda E∃ usa `b` porque `a` ya aparece antes.
+  en: E∨ with a reductio in each case. The second E∃ uses `b` because `a` already appears earlier.

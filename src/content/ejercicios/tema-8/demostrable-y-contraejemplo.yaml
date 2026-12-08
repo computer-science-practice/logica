@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- demostracion
+- contraejemplo
+enunciado:
+  es: Un razonamiento se ha demostrado con deducción natural. ¿Puede tener un contraejemplo?
+  en: An argument has been proved with natural deduction. Can it have a counterexample?
+opciones:
+- texto:
+    es: 'No: lo que se demuestra es válido.'
+    en: 'No: what is proved is valid.'
+  correcta: true
+  porque:
+    es: Las reglas no llevan de premisas verdaderas a conclusiones falsas.
+    en: The rules do not lead from true premises to false conclusions.
+- texto:
+    es: Sí, con un dominio grande.
+    en: Yes, with a large domain.
+  porque:
+    es: Ninguno, de ningún tamaño.
+    en: None, of any size.
+- texto:
+    es: Sí, si usa E∃.
+    en: Yes, if it uses E∃.
+  porque:
+    es: Con las restricciones, E∃ es segura.
+    en: With its restrictions, E∃ is safe.
+- texto:
+    es: Depende de las constantes.
+    en: It depends on the constants.
+  porque:
+    es: No.
+    en: No.
+pistas:
+- es: ¿Para qué sirven las restricciones de las reglas?
+  en: What are the rule restrictions for?
+explicacion:
+  es: 'Las restricciones están para eso: que nada demostrado tenga contraejemplo.'
+  en: 'That is what the restrictions are for: nothing proved has a counterexample.'

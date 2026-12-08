@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- eliminacion-del-cuantificador-existencial
+- introduccion-del-cuantificador-universal
+enunciado:
+  es: ¿Cuántas líneas, contando la premisa, tiene la deducción más corta de `∃x ∀y A(x, y) ⊢ ∀y ∃x A(x, y)`? Responde
+    con un número.
+  en: How many lines, counting the premise, does the shortest proof of `∃x ∀y A(x, y) ⊢ ∀y ∃x A(x, y)` have? Answer
+    with a number.
+respuestas:
+  es:
+  - '5'
+  - cinco
+  en:
+  - '5'
+  - five
+pistas:
+- es: Dos eliminaciones y dos introducciones.
+  en: Two eliminations and two introductions.
+explicacion:
+  es: 'Cinco: la premisa, E∃, E∀, I∃ e I∀.'
+  en: 'Five: the premise, E∃, E∀, I∃ and I∀.'

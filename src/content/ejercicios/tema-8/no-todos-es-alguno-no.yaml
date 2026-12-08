@@ -1,0 +1,40 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- de-morgan-cuantificadores
+- introduccion-del-cuantificador-universal
+- introduccion-del-cuantificador-existencial
+- introduccion-de-la-negacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ¬∀x P(x)
+conclusion: ∃x ¬P(x)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1)  ¬∀x P(x)        P
+  (2)  │ ¬∃x ¬P(x)     H
+  (3)  │ │ ¬P(u)       H
+  (4)  │ │ ∃x ¬P(x)    I∃ 3
+  (5)  │ │ ¬∃x ¬P(x)   It 2
+  (6)  │ ¬¬P(u)        I¬ 3-5
+  (7)  │ P(u)          E¬ 6
+  (8)  │ ∀x P(x)       I∀ 7
+  (9)  │ ¬∀x P(x)      It 1
+  (10) ¬¬∃x ¬P(x)      I¬ 2-9
+  (11) ∃x ¬P(x)        E¬ 10
+pistas:
+- es: 'Reducción al absurdo: supón `¬∃x ¬P(x)`.'
+  en: 'Reductio: assume `¬∃x ¬P(x)`.'
+- es: Dentro, otra reducción al absurdo para llegar a `P(u)`.
+  en: Inside, another reductio to reach `P(u)`.
+explicacion:
+  es: 'Es el ejercicio del final del tema: dos reducciones al absurdo. La I∀ de la línea 8 es correcta porque la
+    hipótesis `¬P(u)` ya está cerrada.'
+  en: 'It is the exercise at the end of the topic: two reductios. The I∀ on line 8 is correct because the hypothesis
+    `¬P(u)` is already closed.'

@@ -1,0 +1,38 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+- eliminacion-del-cuantificador-existencial
+- introduccion-del-cuantificador-existencial
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas y las de los cuantificadores.
+  en: Prove the argument with the basic rules and the quantifier rules.
+premisas:
+- ∀x (P(x) → ∃y A(x, y))
+- ∀x ∀y (A(x, y) → Q(y))
+- P(a)
+conclusion: ∃x Q(x)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1)  ∀x (P(x) → ∃y A(x, y))   P
+  (2)  ∀x ∀y (A(x, y) → Q(y))   P
+  (3)  P(a)                     P
+  (4)  P(a) → ∃y A(a, y)        E∀ 1
+  (5)  ∃y A(a, y)               E→ 4, 3
+  (6)  A(a, b)                  E∃ 5
+  (7)  ∀y (A(a, y) → Q(y))      E∀ 2
+  (8)  A(a, b) → Q(b)           E∀ 7
+  (9)  Q(b)                     E→ 8, 6
+  (10) ∃x Q(x)                  I∃ 9
+pistas:
+- es: Elimina el primer universal con `a`.
+  en: Eliminate the first universal with `a`.
+- es: La E∃ necesita una constante distinta de `a`.
+  en: The E∃ needs a constant other than `a`.
+explicacion:
+  es: E∀ con `a`, E→, E∃ con `b` nueva, dos E∀, E→ e I∃.
+  en: E∀ with `a`, E→, E∃ with a new `b`, two E∀, E→ and I∃.

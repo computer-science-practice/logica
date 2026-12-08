@@ -1,0 +1,35 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- eliminacion-del-cuantificador-universal
+- introduccion-del-cuantificador-existencial
+- constante
+enunciado:
+  es: '«Todos los que conocen a Laura la admiran. Pablo conoce a todo el mundo. Por tanto, alguien admira a Laura.»
+    Con `C(x, y)`: «x conoce a y», `A(x, y)`: «x admira a y», `a`: Laura y `b`: Pablo, demuestra el razonamiento
+    con las reglas básicas y las de los cuantificadores.'
+  en: '«Everyone who knows Laura admires her. Pablo knows everybody. Therefore, somebody admires Laura.» With `C(x,
+    y)`: «x knows y», `A(x, y)`: «x admires y», `a`: Laura and `b`: Pablo, prove the argument with the basic rules
+    and the quantifier rules.'
+premisas:
+- ∀x (C(x, a) → A(x, a))
+- ∀x C(b, x)
+conclusion: ∃x A(x, a)
+predicados: true
+reglas:
+- basicas
+- cuantificadores
+solucion: |
+  (1) ∀x (C(x, a) → A(x, a))   P
+  (2) ∀x C(b, x)               P
+  (3) C(b, a) → A(b, a)        E∀ 1
+  (4) C(b, a)                  E∀ 2
+  (5) A(b, a)                  E→ 3, 4
+  (6) ∃x A(x, a)               I∃ 5
+pistas:
+- es: Elimina el primer universal con `b` y el segundo con `a`.
+  en: Eliminate the first universal with `b` and the second with `a`.
+explicacion:
+  es: Pablo conoce a Laura, así que la admira; luego alguien admira a Laura.
+  en: Pablo knows Laura, so he admires her; hence somebody admires Laura.

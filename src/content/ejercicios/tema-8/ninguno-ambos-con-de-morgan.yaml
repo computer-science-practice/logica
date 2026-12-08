@@ -1,0 +1,35 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- de-morgan-cuantificadores
+- eliminacion-del-cuantificador-universal
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas, las derivadas, las equivalencias y las de los cuantificadores.
+  en: Prove the argument. You may use the basic rules, the derived ones, the equivalences and the quantifier rules.
+premisas:
+- ¬∃x (P(x) ∧ Q(x))
+- P(a)
+conclusion: ¬Q(a)
+predicados: true
+reglas:
+- basicas
+- derivadas
+- equivalencias
+- cuantificadores
+solucion: |
+  (1) ¬∃x (P(x) ∧ Q(x))   P
+  (2) P(a)                P
+  (3) ∀x ¬(P(x) ∧ Q(x))   DM 1
+  (4) ¬(P(a) ∧ Q(a))      E∀ 3
+  (5) ¬P(a) ∨ ¬Q(a)       DM 4
+  (6) ¬¬P(a)              DN 2
+  (7) ¬Q(a)               SD 5, 6
+pistas:
+- es: Con De Morgan, convierte `¬∃` en `∀¬`.
+  en: With De Morgan, turn `¬∃` into `∀¬`.
+- es: Después, De Morgan otra vez y SD.
+  en: Then De Morgan again and SD.
+explicacion:
+  es: DM para cuantificadores, E∀, DM para la conjunción, DN y SD.
+  en: DM for quantifiers, E∀, DM for the conjunction, DN and SD.

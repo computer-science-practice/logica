@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- de-morgan-cuantificadores
+enunciado:
+  es: ¿Cuántas equivalencias hacen falta para pasar de `¬∃x (E(x) ∧ S(x))` a `∀x (E(x) → ¬S(x))`? Responde con un
+    número.
+  en: How many equivalences are needed to go from `¬∃x (E(x) ∧ S(x))` to `∀x (E(x) → ¬S(x))`? Answer with a number.
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: De Morgan para el cuantificador, De Morgan para la conjunción y…
+  en: De Morgan for the quantifier, De Morgan for the conjunction and…
+explicacion:
+  es: 'Tres: DM, DM e ID.'
+  en: 'Three: DM, DM and ID.'

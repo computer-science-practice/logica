@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- demostracion
+enunciado:
+  es: ¿Qué equivalencia pasa de `∃x ¬(P(x) → Q(x))` a `∃x (P(x) ∧ ¬Q(x))`?
+  en: Which equivalence goes from `∃x ¬(P(x) → Q(x))` to `∃x (P(x) ∧ ¬Q(x))`?
+opciones:
+- texto:
+    es: NI
+    en: NI
+  correcta: true
+  porque:
+    es: Negación de la implicación.
+    en: Negation of the implication.
+- texto:
+    es: DM
+    en: DM
+  porque:
+    es: No hay ninguna `∧` ni `∨` negada.
+    en: There is no negated `∧` or `∨`.
+- texto:
+    es: ID
+    en: ID
+  porque:
+    es: Daría `¬(¬P(x) ∨ Q(x))`.
+    en: It would give `¬(¬P(x) ∨ Q(x))`.
+- texto:
+    es: CR
+    en: CR
+  porque:
+    es: El contrarrecíproco no quita la negación de fuera.
+    en: The contrapositive does not remove the outer negation.
+pistas:
+- es: '`¬(A → B)` ⊣⊢ `A ∧ ¬B`.'
+  en: '`¬(A → B)` ⊣⊢ `A ∧ ¬B`.'
+explicacion:
+  es: NI, aplicada dentro del existencial.
+  en: NI, applied inside the existential.

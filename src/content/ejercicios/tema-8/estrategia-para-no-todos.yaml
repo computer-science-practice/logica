@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- introduccion-de-la-negacion
+- de-morgan-cuantificadores
+enunciado:
+  es: Para demostrar `¬∀x P(x) ⊢ ∃x ¬P(x)` solo con las reglas básicas y las de los cuantificadores, ¿qué estrategia
+    funciona?
+  en: To prove `¬∀x P(x) ⊢ ∃x ¬P(x)` with only the basic and quantifier rules, which strategy works?
+opciones:
+- texto:
+    es: 'Reducción al absurdo dos veces: suponer `¬∃x ¬P(x)` y, dentro, `¬P(u)`.'
+    en: 'Reductio twice: assume `¬∃x ¬P(x)` and, inside, `¬P(u)`.'
+  correcta: true
+  porque:
+    es: Se llega a `∀x P(x)` y choca con la premisa.
+    en: It reaches `∀x P(x)`, which clashes with the premise.
+- texto:
+    es: Eliminar el universal de la premisa.
+    en: Eliminate the universal of the premise.
+  porque:
+    es: La premisa es una negación, no un universal.
+    en: The premise is a negation, not a universal.
+- texto:
+    es: Aplicar E∃ a la premisa.
+    en: Apply E∃ to the premise.
+  porque:
+    es: La premisa no es un existencial.
+    en: The premise is not an existential.
+- texto:
+    es: Una sola I∃.
+    en: A single I∃.
+  porque:
+    es: No hay ningún `¬P(a)` del que partir.
+    en: There is no `¬P(a)` to start from.
+pistas:
+- es: 'La premisa empieza por `¬`: no se le puede aplicar ninguna regla de cuantificadores.'
+  en: 'The premise starts with `¬`: no quantifier rule applies to it.'
+explicacion:
+  es: Con DM sería un solo paso; sin equivalencias, hace falta la doble reducción al absurdo.
+  en: With DM it would be a single step; without equivalences, the double reductio is needed.

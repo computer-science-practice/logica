@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- demostracion
+- conmutatividad-de-los-cuantificadores
+enunciado:
+  es: ¿Se puede demostrar `∃y ∀x A(x, y) ⊢ ∀x ∃y A(x, y)`? Responde sí o no.
+  en: Can `∃y ∀x A(x, y) ⊢ ∀x ∃y A(x, y)` be proved? Answer yes or no.
+respuestas:
+  es:
+  - sí
+  - si
+  en:
+  - 'yes'
+pistas:
+- es: Si alguien está relacionado con todos…
+  en: If someone is related to everyone…
+explicacion:
+  es: 'Sí: E∃, E∀, I∃ e I∀. Es la dirección válida del cambio de orden.'
+  en: 'Yes: E∃, E∀, I∃ and I∀. It is the valid direction of the swap.'

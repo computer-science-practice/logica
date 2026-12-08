@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- demostracion
+enunciado:
+  es: ¿Qué equivalencia pasa de `∀x (¬E(x) ∨ ¬S(x))` a `∀x (E(x) → ¬S(x))`? Escribe su abreviatura.
+  en: Which equivalence goes from `∀x (¬E(x) ∨ ¬S(x))` to `∀x (E(x) → ¬S(x))`? Write its abbreviation.
+respuestas:
+  es:
+  - ID
+  en:
+  - ID
+pistas:
+- es: Relaciona la implicación con la disyunción.
+  en: It relates implication with disjunction.
+explicacion:
+  es: 'ID: `A → B` ⊣⊢ `¬A ∨ B`.'
+  en: 'ID: `A → B` ⊣⊢ `¬A ∨ B`.'
