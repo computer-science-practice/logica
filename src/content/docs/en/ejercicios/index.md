@@ -3,6 +3,7 @@ title: Exercises
 description: Interactive Logic exercises.
 sidebar:
   order: 0
+tableOfContents: false
 ---
 
 Interactive exercises, each linked to the concepts it practises.

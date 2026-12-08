@@ -3,6 +3,7 @@ title: Ejercicios
 description: Ejercicios interactivos de Lógica.
 sidebar:
   order: 0
+tableOfContents: false
 ---
 
 Ejercicios interactivos, cada uno ligado a los conceptos que practica.
