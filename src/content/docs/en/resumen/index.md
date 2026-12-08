@@ -5,4 +5,6 @@ description: Logic summaries for review.
 
 A condensed version of each topic, meant for review.
 
-Coming soon.
+## Propositional logic
+
+1. [Language and formalisation](tema-1/)
