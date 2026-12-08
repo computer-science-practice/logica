@@ -1,6 +1,14 @@
 # Tema 1. Lenguaje y formalización.
+
 # Cuántos ejercicios de cada nivel se sortean en la página de práctica.
 practica:
   baja: 3
   media: 4
   alta: 3
+
+# Examen: preguntas de cada nivel del tema y de repaso de temas anteriores (el tema 1 no tiene).
+examen:
+  baja: 2
+  media: 4
+  alta: 2
+  anteriores: 0
