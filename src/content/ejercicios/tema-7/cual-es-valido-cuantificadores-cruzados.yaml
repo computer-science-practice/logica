@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificador-universal
+- cuantificador-existencial
+- razonamiento-valido
+enunciado:
+  es: ¿Cuál de estos razonamientos es válido?
+  en: Which of these arguments is valid?
+opciones:
+- texto:
+    es: '`∃y ∀x A(x, y) ∴ ∀x ∃y A(x, y)`'
+    en: '`∃y ∀x A(x, y) ∴ ∀x ∃y A(x, y)`'
+  correcta: true
+  porque:
+    es: Si todos están relacionados con el mismo `y`, cada uno tiene a alguien.
+    en: If all are related to the same `y`, each has someone.
+- texto:
+    es: '`∀x ∃y A(x, y) ∴ ∃y ∀x A(x, y)`'
+    en: '`∀x ∃y A(x, y) ∴ ∃y ∀x A(x, y)`'
+  porque:
+    es: Cada uno puede tener a uno distinto.
+    en: Each can have a different one.
+- texto:
+    es: '`∀x ∃y A(x, y) ∴ ∃x A(x, x)`'
+    en: '`∀x ∃y A(x, y) ∴ ∃x A(x, x)`'
+  porque:
+    es: 'Contraejemplo: 1 con 2 y 2 con 1.'
+    en: 'Counterexample: 1 with 2 and 2 with 1.'
+- texto:
+    es: '`∃x ∀y A(x, y) ∴ ∀x ∃y A(x, y)`'
+    en: '`∃x ∀y A(x, y) ∴ ∀x ∃y A(x, y)`'
+  porque:
+    es: Que uno esté relacionado con todos no dice nada de los demás.
+    en: One being related to all says nothing about the others.
+pistas:
+- es: Busca un contraejemplo de cada uno.
+  en: Look for a counterexample of each.
+explicacion:
+  es: El primero es válido; los otros tienen contraejemplos con dos objetos.
+  en: The first is valid; the others have two-object counterexamples.

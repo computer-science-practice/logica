@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interpretacion-en-predicados
+- dominio
+enunciado:
+  es: ¿Cuál de estas fórmulas es verdadera en todas las interpretaciones?
+  en: Which of these formulas is true in every interpretation?
+opciones:
+- texto:
+    es: '`∀x P(x) → ∃x P(x)`'
+    en: '`∀x P(x) → ∃x P(x)`'
+  correcta: true
+  porque:
+    es: Como el dominio no está vacío, si todos cumplen `P`, alguno la cumple.
+    en: As the domain is not empty, if all satisfy `P`, some do.
+- texto:
+    es: '`∃x P(x) → ∀x P(x)`'
+    en: '`∃x P(x) → ∀x P(x)`'
+  porque:
+    es: Es F con un objeto con `P` y otro sin ella.
+    en: It is F with one object with `P` and another without it.
+- texto:
+    es: '`∀x ∃y A(x, y)`'
+    en: '`∀x ∃y A(x, y)`'
+  porque:
+    es: Es F con la relación vacía.
+    en: It is F with the empty relation.
+- texto:
+    es: '`∀x (P(x) ∨ Q(x)) → ∀x P(x) ∨ ∀x Q(x)`'
+    en: '`∀x (P(x) ∨ Q(x)) → ∀x P(x) ∨ ∀x Q(x)`'
+  porque:
+    es: Es F si uno cumple solo `P` y otro solo `Q`.
+    en: It is F if one satisfies only `P` and another only `Q`.
+pistas:
+- es: Busca una interpretación que haga falsa cada una.
+  en: Look for an interpretation that makes each one false.
+explicacion:
+  es: Las otras tres tienen interpretaciones que las hacen falsas.
+  en: The other three have interpretations that make them false.

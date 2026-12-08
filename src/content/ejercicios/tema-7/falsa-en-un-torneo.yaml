@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Cuál de estas fórmulas es falsa en esta interpretación? `D = {1, 2, 3}`; `A(1, 1)`, `A(1, 2)`, `A(2, 2)`,
+    `A(2, 3)`, `A(3, 1)` y `A(3, 3)` son V y las demás parejas de `A`, F.
+  en: Which of these formulas is false in this interpretation? `D = {1, 2, 3}`; `A(1, 1)`, `A(1, 2)`, `A(2, 2)`,
+    `A(2, 3)`, `A(3, 1)` and `A(3, 3)` are T and the other pairs of `A` are F.
+opciones:
+- texto:
+    es: '`∀x ∀y (A(x, y) ∨ A(y, x))`'
+    en: '`∀x ∀y (A(x, y) ∨ A(y, x))`'
+  porque:
+    es: Cada pareja está relacionada en algún sentido.
+    en: Each pair is related one way or the other.
+- texto:
+    es: '`∀x A(x, x)`'
+    en: '`∀x A(x, x)`'
+  porque:
+    es: Todos lo están consigo mismos.
+    en: All are related to themselves.
+- texto:
+    es: '`∀x ∃y (A(x, y) ∧ ¬A(y, x))`'
+    en: '`∀x ∃y (A(x, y) ∧ ¬A(y, x))`'
+  porque:
+    es: Cada uno tiene a su siguiente en el ciclo.
+    en: Each has its next one in the cycle.
+- texto:
+    es: '`∃x ∀y A(x, y)`'
+    en: '`∃x ∀y A(x, y)`'
+  correcta: true
+  porque:
+    es: Cada objeto deja fuera a uno.
+    en: Each object leaves one out.
+pistas:
+- es: 'Piensa en un ciclo: 1 con 2, 2 con 3 y 3 con 1.'
+  en: 'Think of a cycle: 1 with 2, 2 with 3 and 3 with 1.'
+explicacion:
+  es: 'Nadie está relacionado con todos: el 1 no lo está con el 3, el 2 con el 1 ni el 3 con el 2.'
+  en: 'Nobody is related to all: 1 is not related to 3, 2 to 1, nor 3 to 2.'

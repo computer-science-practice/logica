@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: ¿Cuál de estas interpretaciones es un contraejemplo de `∀x ∃y A(x, y), ∀x ¬A(x, x) ∴ ∃x ∃y (A(x, y) ∧ A(y,
+    x))`?
+  en: Which of these interpretations is a counterexample of `∀x ∃y A(x, y), ∀x ¬A(x, x) ∴ ∃x ∃y (A(x, y) ∧ A(y,
+    x))`?
+opciones:
+- texto:
+    es: '`D = {1, 2, 3}`; `A(1, 2)`, `A(2, 3)` y `A(3, 1)` son V y las demás parejas de `A`, F'
+    en: '`D = {1, 2, 3}`; `A(1, 2)`, `A(2, 3)` and `A(3, 1)` are T and the other pairs of `A` are F'
+  correcta: true
+  porque:
+    es: Las premisas son V y no hay parejas mutuas.
+    en: The premises are T and there are no mutual pairs.
+- texto:
+    es: '`D = {1, 2}`; `A(1, 2)` y `A(2, 1)` son V y las demás parejas de `A`, F'
+    en: '`D = {1, 2}`; `A(1, 2)` and `A(2, 1)` are T and the other pairs of `A` are F'
+  porque:
+    es: El 1 y el 2 están relacionados mutuamente.
+    en: Objects 1 and 2 are mutually related.
+- texto:
+    es: '`D = {1, 2, 3}`; `A(1, 2)` y `A(2, 3)` son V y las demás parejas de `A`, F'
+    en: '`D = {1, 2, 3}`; `A(1, 2)` and `A(2, 3)` are T and the other pairs of `A` are F'
+  porque:
+    es: El 3 no está relacionado con nadie.
+    en: Object 3 is related to nobody.
+- texto:
+    es: '`D = {1, 2, 3}`; `A(1, 1)`, `A(2, 3)` y `A(3, 1)` son V y las demás parejas de `A`, F'
+    en: '`D = {1, 2, 3}`; `A(1, 1)`, `A(2, 3)` and `A(3, 1)` are T and the other pairs of `A` are F'
+  porque:
+    es: '`A(1, 1)` hace falsa la segunda premisa.'
+    en: '`A(1, 1)` makes the second premise false.'
+pistas:
+- es: Comprueba las tres fórmulas con cada opción.
+  en: Check the three formulas with each option.
+explicacion:
+  es: Solo el ciclo de tres cumple todo.
+  en: Only the three-cycle meets everything.

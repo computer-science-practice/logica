@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificadores-en-un-dominio-finito
+- negacion
+enunciado:
+  es: ¿Qué pareja de fórmulas es equivalente?
+  en: Which pair of formulas is equivalent?
+opciones:
+- texto:
+    es: '`¬∀x ∃y A(x, y)` y `∃x ∀y ¬A(x, y)`'
+    en: '`¬∀x ∃y A(x, y)` and `∃x ∀y ¬A(x, y)`'
+  correcta: true
+  porque:
+    es: La negación cambia cada cuantificador.
+    en: Negation flips each quantifier.
+- texto:
+    es: '`¬∀x ∃y A(x, y)` y `∀x ∃y ¬A(x, y)`'
+    en: '`¬∀x ∃y A(x, y)` and `∀x ∃y ¬A(x, y)`'
+  porque:
+    es: La negación no puede saltarse los cuantificadores sin cambiarlos.
+    en: Negation cannot skip the quantifiers without flipping them.
+- texto:
+    es: '`∃x ∀y A(x, y)` y `∀y ∃x A(x, y)`'
+    en: '`∃x ∀y A(x, y)` and `∀y ∃x A(x, y)`'
+  porque:
+    es: El orden importa.
+    en: The order matters.
+- texto:
+    es: '`∀x ∃y A(x, y)` y `∀y ∃x A(x, y)`'
+    en: '`∀x ∃y A(x, y)` and `∀y ∃x A(x, y)`'
+  porque:
+    es: Cambia qué hueco recorre cada uno.
+    en: It changes which slot each one ranges over.
+pistas:
+- es: Prueba a buscar una interpretación en la que tengan valores distintos.
+  en: Try to find an interpretation in which they have different values.
+explicacion:
+  es: '`¬∀x ∃y A(x, y)` = `∃x ¬∃y A(x, y)` = `∃x ∀y ¬A(x, y)`.'
+  en: '`¬∀x ∃y A(x, y)` = `∃x ¬∃y A(x, y)` = `∃x ∀y ¬A(x, y)`.'

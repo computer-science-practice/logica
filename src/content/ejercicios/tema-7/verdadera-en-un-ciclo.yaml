@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Cuál de estas fórmulas es verdadera en esta interpretación? `D = {1, 2, 3}`; `A(1, 2)`, `A(2, 3)` y `A(3,
+    1)` son V y las demás parejas de `A`, F.
+  en: Which of these formulas is true in this interpretation? `D = {1, 2, 3}`; `A(1, 2)`, `A(2, 3)` and `A(3, 1)`
+    are T and the other pairs of `A` are F.
+opciones:
+- texto:
+    es: '`∀x ∃y A(x, y)`'
+    en: '`∀x ∃y A(x, y)`'
+  correcta: true
+  porque:
+    es: Cada objeto está relacionado con el siguiente.
+    en: Each object is related to the next.
+- texto:
+    es: '`∃x ∀y A(x, y)`'
+    en: '`∃x ∀y A(x, y)`'
+  porque:
+    es: Cada uno está relacionado con uno solo.
+    en: Each is related to only one.
+- texto:
+    es: '`∃x A(x, x)`'
+    en: '`∃x A(x, x)`'
+  porque:
+    es: Nadie está relacionado consigo mismo.
+    en: Nobody is related to itself.
+- texto:
+    es: '`∀x ∀y (A(x, y) → A(y, x))`'
+    en: '`∀x ∀y (A(x, y) → A(y, x))`'
+  porque:
+    es: '`A(1, 2)` es V y `A(2, 1)` es F.'
+    en: '`A(1, 2)` is T and `A(2, 1)` is F.'
+pistas:
+- es: 'Piensa en un ciclo: 1 con 2, 2 con 3 y 3 con 1.'
+  en: 'Think of a cycle: 1 with 2, 2 with 3 and 3 with 1.'
+explicacion:
+  es: En el ciclo, todos tienen exactamente un sucesor.
+  en: In the cycle, everyone has exactly one successor.

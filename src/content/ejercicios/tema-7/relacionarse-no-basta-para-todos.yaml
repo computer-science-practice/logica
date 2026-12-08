@@ -1,0 +1,33 @@
+tipo: modelo
+dificultad: alta
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: 'Construye un contraejemplo del razonamiento: una interpretación que haga verdaderas las premisas y falsa
+    la conclusión.'
+  en: 'Build a counterexample of the argument: an interpretation that makes the premises true and the conclusion
+    false.'
+premisas:
+- ∀x (∃y A(x, y) → P(x))
+- ∃x ∃y A(x, y)
+conclusion: ∀x P(x)
+solucion:
+  dominio: 2
+  predicados:
+    A:
+    - 1,2
+    P:
+    - '1'
+  constantes: {}
+pistas:
+- es: 'Con un solo objeto no basta: prueba con dos.'
+  en: 'One object is not enough: try two.'
+explicacion:
+  es: 'Un contraejemplo: `D = {1, 2}`; `A(1, 2)` es V y las demás parejas de `A`, F; `P(1)` = V, `P(2)` = F. Solo
+    el 1 está relacionado con alguien, así que solo él tiene que cumplir `P`; `P(2)` = F. Vale cualquier otro contraejemplo.'
+  en: 'A counterexample: `D = {1, 2}`; `A(1, 2)` is T and the other pairs of `A` are F; `P(1)` = T, `P(2)` = F.
+    Only object 1 is related to someone, so only it must satisfy `P`; `P(2)` = F. Any other counterexample is also
+    accepted.'

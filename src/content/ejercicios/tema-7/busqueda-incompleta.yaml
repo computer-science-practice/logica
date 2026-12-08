@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- contraejemplo
+- dominio
+- razonamiento-valido
+enunciado:
+  es: Un razonamiento solo tiene contraejemplos con tres objetos o más. Si lo buscas en dominios de uno y de dos
+    objetos, ¿qué pasa?
+  en: An argument only has counterexamples with three or more objects. If you look in domains of one and two objects,
+    what happens?
+opciones:
+- texto:
+    es: No lo encuentras, aunque el razonamiento no es válido.
+    en: You do not find one, even though the argument is not valid.
+  correcta: true
+  porque:
+    es: Por eso no encontrar contraejemplo no demuestra la validez.
+    en: That is why not finding a counterexample does not prove validity.
+- texto:
+    es: Lo encuentras con dos objetos.
+    en: You find it with two objects.
+  porque:
+    es: Con dos no hay.
+    en: There is none with two.
+- texto:
+    es: Demuestras que es válido.
+    en: You prove it is valid.
+  porque:
+    es: No es válido.
+    en: It is not valid.
+- texto:
+    es: Encuentras uno con las premisas falsas.
+    en: You find one with false premises.
+  porque:
+    es: Eso no es un contraejemplo.
+    en: That is not a counterexample.
+pistas:
+- es: Recuerda lo que no se puede hacer con predicados.
+  en: Recall what cannot be done with predicates.
+explicacion:
+  es: Buscar en dominios pequeños puede refutar, pero nunca demostrar.
+  en: Searching small domains can refute, but never prove.

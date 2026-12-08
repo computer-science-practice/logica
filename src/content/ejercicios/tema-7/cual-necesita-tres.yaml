@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- contraejemplo
+- dominio
+enunciado:
+  es: ¿Cuál de estos razonamientos necesita al menos tres objetos para tener un contraejemplo?
+  en: Which of these arguments needs at least three objects to have a counterexample?
+opciones:
+- texto:
+    es: '`∃x P(x) ∧ ∃x Q(x) ∧ ∃x R(x) ∴ ∃x (P(x) ∧ Q(x)) ∨ ∃x (Q(x) ∧ R(x)) ∨ ∃x (P(x) ∧ R(x))`'
+    en: '`∃x P(x) ∧ ∃x Q(x) ∧ ∃x R(x) ∴ ∃x (P(x) ∧ Q(x)) ∨ ∃x (Q(x) ∧ R(x)) ∨ ∃x (P(x) ∧ R(x))`'
+  correcta: true
+  porque:
+    es: Hace falta un objeto distinto para cada predicado.
+    en: A different object is needed for each predicate.
+- texto:
+    es: '`∃x P(x), ∃x Q(x) ∴ ∃x (P(x) ∧ Q(x))`'
+    en: '`∃x P(x), ∃x Q(x) ∴ ∃x (P(x) ∧ Q(x))`'
+  porque:
+    es: Basta con dos.
+    en: Two are enough.
+- texto:
+    es: '`∃x P(x) ∴ ∀x P(x)`'
+    en: '`∃x P(x) ∴ ∀x P(x)`'
+  porque:
+    es: Basta con dos.
+    en: Two are enough.
+- texto:
+    es: '`∀x ∃y A(x, y) ∴ ∃x A(x, x)`'
+    en: '`∀x ∃y A(x, y) ∴ ∃x A(x, x)`'
+  porque:
+    es: Basta con dos.
+    en: Two are enough.
+pistas:
+- es: ¿Cuántos objetos distintos tienen que aparecer?
+  en: How many different objects must appear?
+explicacion:
+  es: Con dos objetos, dos de los tres predicados caerían en el mismo objeto.
+  en: With two objects, two of the three predicates would fall on the same object.

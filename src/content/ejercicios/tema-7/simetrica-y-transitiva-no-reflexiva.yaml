@@ -1,0 +1,30 @@
+tipo: modelo
+dificultad: alta
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-universal
+enunciado:
+  es: 'Construye un contraejemplo del razonamiento: una interpretación que haga verdaderas las premisas y falsa
+    la conclusión.'
+  en: 'Build a counterexample of the argument: an interpretation that makes the premises true and the conclusion
+    false.'
+premisas:
+- ∀x ∀y (A(x, y) → A(y, x))
+- ∀x ∀y ∀z ((A(x, y) ∧ A(y, z)) → A(x, z))
+conclusion: ∀x A(x, x)
+solucion:
+  dominio: 1
+  predicados:
+    A: []
+  constantes: {}
+pistas:
+- es: Empieza con un dominio de un solo objeto.
+  en: Start with a one-object domain.
+- es: Una relación vacía cumple muchas propiedades.
+  en: An empty relation satisfies many properties.
+explicacion:
+  es: 'Un contraejemplo: `D = {1}`; `A` es F con todas las parejas. Con la relación vacía, las dos premisas son
+    implicaciones con el antecedente falso, y `A(1, 1)` = F. Vale cualquier otro contraejemplo.'
+  en: 'A counterexample: `D = {1}`; `A` is F for every pair. With the empty relation, both premises are implications
+    with a false antecedent, and `A(1, 1)` = F. Any other counterexample is also accepted.'

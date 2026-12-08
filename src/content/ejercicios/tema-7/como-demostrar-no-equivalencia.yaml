@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interpretacion-en-predicados
+enunciado:
+  es: Para demostrar que `∀x ∃y A(x, y)` y `∀y ∃x A(x, y)` no son equivalentes, ¿qué basta?
+  en: To prove that `∀x ∃y A(x, y)` and `∀y ∃x A(x, y)` are not equivalent, what is enough?
+opciones:
+- texto:
+    es: Una interpretación en la que tengan valores distintos.
+    en: An interpretation in which they have different values.
+  correcta: true
+  porque:
+    es: Por ejemplo, `D = {1, 2}` con solo `A(1, 1)` y `A(2, 1)`.
+    en: For example, `D = {1, 2}` with only `A(1, 1)` and `A(2, 1)`.
+- texto:
+    es: Una interpretación en la que las dos sean V.
+    en: An interpretation in which both are T.
+  porque:
+    es: Eso no las distingue.
+    en: That does not tell them apart.
+- texto:
+    es: Probar todas las interpretaciones.
+    en: Try all interpretations.
+  porque:
+    es: Hay infinitas, y no hace falta.
+    en: There are infinitely many, and it is not needed.
+- texto:
+    es: Una deducción de una a partir de la otra.
+    en: A deduction of one from the other.
+  porque:
+    es: Eso iría en la otra dirección.
+    en: That would go the other way.
+pistas:
+- es: Equivalentes significa que tienen el mismo valor en todas las interpretaciones.
+  en: Equivalent means having the same value in every interpretation.
+explicacion:
+  es: Una sola interpretación con valores distintos basta.
+  en: A single interpretation with different values is enough.

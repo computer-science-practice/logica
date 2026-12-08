@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-universal
+- disyuncion
+enunciado:
+  es: ¿Cuál de estas interpretaciones es un contraejemplo de `∀x (P(x) ∨ Q(x)) ∴ ∀x P(x) ∨ ∀x Q(x)`?
+  en: Which of these interpretations is a counterexample of `∀x (P(x) ∨ Q(x)) ∴ ∀x P(x) ∨ ∀x Q(x)`?
+opciones:
+- texto:
+    es: '`D = {1, 2, 3}`; `P(1)` = V, `P(2)` = V, `P(3)` = F; `Q(1)` = F, `Q(2)` = F, `Q(3)` = V'
+    en: '`D = {1, 2, 3}`; `P(1)` = T, `P(2)` = T, `P(3)` = F; `Q(1)` = F, `Q(2)` = F, `Q(3)` = T'
+  correcta: true
+  porque:
+    es: Todos cumplen alguno, pero ni todos `P` ni todos `Q`.
+    en: All satisfy one, but neither all `P` nor all `Q`.
+- texto:
+    es: '`D = {1, 2, 3}`; `P(1)` = V, `P(2)` = V, `P(3)` = V; `Q(1)` = F, `Q(2)` = F, `Q(3)` = V'
+    en: '`D = {1, 2, 3}`; `P(1)` = T, `P(2)` = T, `P(3)` = T; `Q(1)` = F, `Q(2)` = F, `Q(3)` = T'
+  porque:
+    es: Todos cumplen `P`.
+    en: All satisfy `P`.
+- texto:
+    es: '`D = {1, 2, 3}`; `P(1)` = V, `P(2)` = F, `P(3)` = F; `Q(1)` = F, `Q(2)` = F, `Q(3)` = V'
+    en: '`D = {1, 2, 3}`; `P(1)` = T, `P(2)` = F, `P(3)` = F; `Q(1)` = F, `Q(2)` = F, `Q(3)` = T'
+  porque:
+    es: El 2 no cumple ninguno.
+    en: Object 2 satisfies neither.
+- texto:
+    es: '`D = {1, 2}`; `P(1)` = V, `P(2)` = V; `Q(1)` = V, `Q(2)` = V'
+    en: '`D = {1, 2}`; `P(1)` = T, `P(2)` = T; `Q(1)` = T, `Q(2)` = T'
+  porque:
+    es: Todos cumplen los dos.
+    en: All satisfy both.
+pistas:
+- es: La conclusión es F si hay alguien sin `P` y alguien sin `Q`.
+  en: The conclusion is F if someone lacks `P` and someone lacks `Q`.
+explicacion:
+  es: Hace falta alguien sin `P`, alguien sin `Q` y nadie sin los dos.
+  en: Someone without `P`, someone without `Q` and nobody without both are needed.

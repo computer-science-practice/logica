@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- constante
+- contraejemplo
+enunciado:
+  es: En cualquier contraejemplo de `A(a, b) ∴ A(b, a)`, ¿qué pasa con `a` y `b`?
+  en: In any counterexample of `A(a, b) ∴ A(b, a)`, what happens with `a` and `b`?
+opciones:
+- texto:
+    es: Nombran objetos distintos.
+    en: They name different objects.
+  correcta: true
+  porque:
+    es: Si nombraran el mismo, premisa y conclusión dirían lo mismo.
+    en: If they named the same one, premise and conclusion would say the same.
+- texto:
+    es: Nombran el mismo objeto.
+    en: They name the same object.
+  porque:
+    es: Entonces la conclusión sería V.
+    en: Then the conclusion would be T.
+- texto:
+    es: '`a` nombra al 1 y `b` al 2, obligatoriamente.'
+    en: '`a` names 1 and `b` 2, necessarily.'
+  porque:
+    es: Pueden nombrar cualquier pareja de objetos distintos.
+    en: They can name any pair of different objects.
+- texto:
+    es: No hay contraejemplos.
+    en: There are no counterexamples.
+  porque:
+    es: Sí los hay.
+    en: There are.
+pistas:
+- es: ¿Qué pasa si `a` y `b` nombran el mismo objeto?
+  en: What happens if `a` and `b` name the same object?
+explicacion:
+  es: Con `a` y `b` iguales, `A(a, b)` y `A(b, a)` son la misma fórmula.
+  en: With `a` and `b` equal, `A(a, b)` and `A(b, a)` are the same formula.

@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- contraejemplo
+- dominio
+enunciado:
+  es: ¿Cuántos objetos tiene, como mínimo, el dominio de un contraejemplo de `∃x P(x) ∧ ∃x Q(x) ∧ ∃x R(x) ∴ ∃x (P(x)
+    ∧ Q(x)) ∨ ∃x (Q(x) ∧ R(x)) ∨ ∃x (P(x) ∧ R(x))`? Responde con un número.
+  en: How many objects, at least, does the domain of a counterexample of `∃x P(x) ∧ ∃x Q(x) ∧ ∃x R(x) ∴ ∃x (P(x)
+    ∧ Q(x)) ∨ ∃x (Q(x) ∧ R(x)) ∨ ∃x (P(x) ∧ R(x))` have? Answer with a number.
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: Ningún objeto puede cumplir dos predicados.
+  en: No object may satisfy two predicates.
+explicacion:
+  es: 'Tres: uno para cada predicado.'
+  en: 'Three: one for each predicate.'

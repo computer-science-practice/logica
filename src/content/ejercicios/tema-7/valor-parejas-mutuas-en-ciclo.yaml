@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Qué valor tiene `∃x ∃y (A(x, y) ∧ A(y, x))` en esta interpretación? `D = {1, 2, 3}`; `A(1, 2)`, `A(2, 3)`
+    y `A(3, 1)` son V y las demás parejas de `A`, F. Responde V o F.
+  en: What is the value of `∃x ∃y (A(x, y) ∧ A(y, x))` in this interpretation? `D = {1, 2, 3}`; `A(1, 2)`, `A(2,
+    3)` and `A(3, 1)` are T and the other pairs of `A` are F. Answer T or F.
+respuestas:
+  es:
+  - F
+  - falsa
+  - falso
+  en:
+  - F
+  - 'false'
+pistas:
+- es: Busca dos objetos relacionados en los dos sentidos.
+  en: Look for two objects related both ways.
+explicacion:
+  es: 'En el ciclo cada relación va en un solo sentido: ninguna pareja cumple `A(x, y) ∧ A(y, x)`, así que es F.'
+  en: 'In the cycle each relation goes one way: no pair satisfies `A(x, y) ∧ A(y, x)`, so it is F.'

@@ -1,0 +1,37 @@
+tipo: modelo
+dificultad: alta
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-existencial
+- implicacion
+enunciado:
+  es: 'Construye un contraejemplo del razonamiento: una interpretación que haga verdaderas las premisas y falsa
+    la conclusión.'
+  en: 'Build a counterexample of the argument: an interpretation that makes the premises true and the conclusion
+    false.'
+premisas:
+- ∃x (P(x) ∧ Q(x)) → ∃x R(x)
+- ∃x P(x)
+- ∃x Q(x)
+conclusion: ∃x R(x)
+solucion:
+  dominio: 2
+  predicados:
+    P:
+    - '1'
+    Q:
+    - '2'
+    R: []
+  constantes: {}
+pistas:
+- es: 'Con un solo objeto no basta: prueba con dos.'
+  en: 'One object is not enough: try two.'
+- es: Haz falso el antecedente de la primera premisa.
+  en: Make the antecedent of the first premise false.
+explicacion:
+  es: 'Un contraejemplo: `D = {1, 2}`; `P(1)` = V, `P(2)` = F; `Q(1)` = F, `Q(2)` = V; `R(1)` = F, `R(2)` = F. Nadie
+    cumple `P` y `Q` a la vez, así que la primera premisa es V sin que nadie cumpla `R`. Vale cualquier otro contraejemplo.'
+  en: 'A counterexample: `D = {1, 2}`; `P(1)` = T, `P(2)` = F; `Q(1)` = F, `Q(2)` = T; `R(1)` = F, `R(2)` = F. Nobody
+    satisfies `P` and `Q` at once, so the first premise is T without anybody satisfying `R`. Any other counterexample
+    is also accepted.'

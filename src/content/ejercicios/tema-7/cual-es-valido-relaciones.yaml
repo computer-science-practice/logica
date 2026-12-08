@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- razonamiento-valido
+- cuantificador-universal
+enunciado:
+  es: 'Con `S`: «`A` es simétrica» y `T`: «`A` es transitiva» (escritas con cuantificadores), ¿cuál de estos razonamientos
+    es válido?'
+  en: 'With `S`: «`A` is symmetric» and `T`: «`A` is transitive» (written with quantifiers), which of these arguments
+    is valid?'
+opciones:
+- texto:
+    es: '`S`, `T`, `∃x ∃y A(x, y) ∴ ∃x A(x, x)`'
+    en: '`S`, `T`, `∃x ∃y A(x, y) ∴ ∃x A(x, x)`'
+  correcta: true
+  porque:
+    es: Si `A(x, y)`, por simetría `A(y, x)`, y por transitividad `A(x, x)`.
+    en: If `A(x, y)`, by symmetry `A(y, x)`, and by transitivity `A(x, x)`.
+- texto:
+    es: '`S`, `∃x ∃y A(x, y) ∴ ∃x A(x, x)`'
+    en: '`S`, `∃x ∃y A(x, y) ∴ ∃x A(x, x)`'
+  porque:
+    es: 'Contraejemplo: 1 con 2 y 2 con 1.'
+    en: 'Counterexample: 1 with 2 and 2 with 1.'
+- texto:
+    es: '`S`, `T ∴ ∀x A(x, x)`'
+    en: '`S`, `T ∴ ∀x A(x, x)`'
+  porque:
+    es: 'Contraejemplo: la relación vacía.'
+    en: 'Counterexample: the empty relation.'
+- texto:
+    es: '`T`, `∃x ∃y A(x, y) ∴ ∃x A(x, x)`'
+    en: '`T`, `∃x ∃y A(x, y) ∴ ∃x A(x, x)`'
+  porque:
+    es: 'Contraejemplo: solo 1 con 2.'
+    en: 'Counterexample: only 1 with 2.'
+pistas:
+- es: Intenta construir un contraejemplo de cada uno.
+  en: Try to build a counterexample of each.
+explicacion:
+  es: 'Solo el primero no tiene contraejemplo: la simetría y la transitividad juntas llevan de `A(x, y)` a `A(x,
+    x)`.'
+  en: 'Only the first has no counterexample: symmetry and transitivity together lead from `A(x, y)` to `A(x, x)`.'

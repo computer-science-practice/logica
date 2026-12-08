@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Cuál de estas fórmulas es falsa en esta interpretación? `D = {1, 2, 3}`; `A(1, 1)`, `A(1, 2)`, `A(1, 3)`,
+    `A(2, 2)` y `A(3, 3)` son V y las demás parejas de `A`, F.
+  en: Which of these formulas is false in this interpretation? `D = {1, 2, 3}`; `A(1, 1)`, `A(1, 2)`, `A(1, 3)`,
+    `A(2, 2)` and `A(3, 3)` are T and the other pairs of `A` are F.
+opciones:
+- texto:
+    es: '`∃x ∀y A(x, y)`'
+    en: '`∃x ∀y A(x, y)`'
+  porque:
+    es: El 1 está relacionado con todos.
+    en: Object 1 is related to all.
+- texto:
+    es: '`∀x A(x, x)`'
+    en: '`∀x A(x, x)`'
+  porque:
+    es: Todos lo están consigo mismos.
+    en: All are related to themselves.
+- texto:
+    es: '`∀y ∃x A(x, y)`'
+    en: '`∀y ∃x A(x, y)`'
+  porque:
+    es: El 1 lo está con todos.
+    en: Object 1 is related to all.
+- texto:
+    es: '`∀x ∃y (A(x, y) ∧ ¬A(y, x))`'
+    en: '`∀x ∃y (A(x, y) ∧ ¬A(y, x))`'
+  correcta: true
+  porque:
+    es: El 2 solo está relacionado consigo mismo.
+    en: Object 2 is only related to itself.
+pistas:
+- es: Revisa el objeto 2.
+  en: Check object 2.
+explicacion:
+  es: Para `x` = 2 el único `y` posible es el 2, y `A(2, 2) ∧ ¬A(2, 2)` es F.
+  en: For `x` = 2 the only possible `y` is 2, and `A(2, 2) ∧ ¬A(2, 2)` is F.

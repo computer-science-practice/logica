@@ -1,0 +1,42 @@
+tipo: modelo
+dificultad: alta
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: '«Todo programa usa alguna función. Toda función que usa algún programa compila. Por tanto, todo programa
+    compila.» Con `P(x)`: «x es un programa», `F(x)`: «x es una función», `U(x, y)`: «x usa y» y `C(x)`: «x compila»,
+    construye un contraejemplo.'
+  en: '«Every program uses some function. Every function used by some program compiles. Therefore, every program
+    compiles.» With `P(x)`: «x is a program», `F(x)`: «x is a function», `U(x, y)`: «x uses y» and `C(x)`: «x compiles»,
+    build a counterexample.'
+premisas:
+- ∀x (P(x) → ∃y (F(y) ∧ U(x, y)))
+- ∀y ((F(y) ∧ ∃x (P(x) ∧ U(x, y))) → C(y))
+conclusion: ∀x (P(x) → C(x))
+solucion:
+  dominio: 2
+  predicados:
+    C:
+    - '2'
+    F:
+    - '2'
+    P:
+    - '1'
+    U:
+    - 1,2
+  constantes: {}
+pistas:
+- es: 'Con un solo objeto no basta: prueba con dos.'
+  en: 'One object is not enough: try two.'
+- es: El programa y la función pueden ser objetos distintos.
+  en: The program and the function can be different objects.
+explicacion:
+  es: 'Un contraejemplo: `D = {1, 2}`; `C(1)` = F, `C(2)` = V; `F(1)` = F, `F(2)` = V; `P(1)` = V, `P(2)` = F; `U(1,
+    2)` es V y las demás parejas de `U`, F. El programa 1 usa la función 2, que compila; el programa no compila.
+    Vale cualquier otro contraejemplo.'
+  en: 'A counterexample: `D = {1, 2}`; `C(1)` = F, `C(2)` = T; `F(1)` = F, `F(2)` = T; `P(1)` = T, `P(2)` = F; `U(1,
+    2)` is T and the other pairs of `U` are F. Program 1 uses function 2, which compiles; the program does not compile.
+    Any other counterexample is also accepted.'

@@ -1,0 +1,37 @@
+tipo: modelo
+dificultad: alta
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-universal
+- cuantificador-existencial
+- constante
+enunciado:
+  es: '«Laura conoce a todos los que conocen a Pablo. Pablo conoce a alguien. Por tanto, Laura conoce a Pablo.»
+    Con `C(x, y)`: «x conoce a y», `a`: Laura y `b`: Pablo, construye un contraejemplo.'
+  en: '«Laura knows everyone who knows Pablo. Pablo knows somebody. Therefore, Laura knows Pablo.» With `C(x, y)`:
+    «x knows y», `a`: Laura and `b`: Pablo, build a counterexample.'
+premisas:
+- ∀x (C(x, b) → C(a, x))
+- ∃x C(b, x)
+conclusion: C(a, b)
+solucion:
+  dominio: 2
+  predicados:
+    C:
+    - 2,1
+  constantes:
+    a: 1
+    b: 2
+pistas:
+- es: 'Con un solo objeto no basta: prueba con dos.'
+  en: 'One object is not enough: try two.'
+- es: Haz falsa primero la conclusión y luego mira qué piden las premisas.
+  en: Make the conclusion false first and then see what the premises need.
+explicacion:
+  es: 'Un contraejemplo: `D = {1, 2}`; `C(2, 1)` es V y las demás parejas de `C`, F; `a = 1`; `b = 2`. Laura es
+    el 1 y Pablo el 2. Pablo conoce a Laura, así que conoce a alguien; nadie conoce a Pablo, así que la primera
+    premisa no exige nada; y Laura no conoce a Pablo. Vale cualquier otro contraejemplo.'
+  en: 'A counterexample: `D = {1, 2}`; `C(2, 1)` is T and the other pairs of `C` are F; `a = 1`; `b = 2`. Laura
+    is 1 and Pablo is 2. Pablo knows Laura, so he knows somebody; nobody knows Pablo, so the first premise demands
+    nothing; and Laura does not know Pablo. Any other counterexample is also accepted.'

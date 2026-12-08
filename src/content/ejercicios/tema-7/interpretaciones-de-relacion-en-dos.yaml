@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- interpretacion-en-predicados
+enunciado:
+  es: Con `D = {1, 2}`, ¿de cuántas formas distintas se puede interpretar un predicado `A(x, y)`? Responde con un
+    número.
+  en: With `D = {1, 2}`, in how many different ways can a predicate `A(x, y)` be interpreted? Answer with a number.
+respuestas:
+  es:
+  - '16'
+  - dieciséis
+  en:
+  - '16'
+  - sixteen
+pistas:
+- es: Cuatro valores, cada uno V o F.
+  en: Four values, each T or F.
+explicacion:
+  es: 'Hay 4 parejas y cada una puede ser V o F: 2⁴ = 16.'
+  en: 'There are 4 pairs and each can be T or F: 2⁴ = 16.'

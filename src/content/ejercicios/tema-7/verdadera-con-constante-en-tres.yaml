@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificadores-en-un-dominio-finito
+- constante
+enunciado:
+  es: ¿Cuál de estas fórmulas es verdadera en esta interpretación? `D = {1, 2, 3}`; `A(2, 1)` y `A(2, 3)` son V
+    y las demás parejas de `A`, F; `P(1)` = V, `P(2)` = F, `P(3)` = V; `a = 2`.
+  en: Which of these formulas is true in this interpretation? `D = {1, 2, 3}`; `A(2, 1)` and `A(2, 3)` are T and
+    the other pairs of `A` are F; `P(1)` = T, `P(2)` = F, `P(3)` = T; `a = 2`.
+opciones:
+- texto:
+    es: '`∀x (P(x) → A(a, x))`'
+    en: '`∀x (P(x) → A(a, x))`'
+  correcta: true
+  porque:
+    es: '`a` = 2 está relacionado con el 1 y el 3, que son los que cumplen `P`.'
+    en: '`a` = 2 is related to 1 and 3, which are the ones satisfying `P`.'
+- texto:
+    es: '`∃x (P(x) ∧ A(x, a))`'
+    en: '`∃x (P(x) ∧ A(x, a))`'
+  porque:
+    es: Nadie está relacionado con el 2.
+    en: Nobody is related to 2.
+- texto:
+    es: '`A(a, a)`'
+    en: '`A(a, a)`'
+  porque:
+    es: '`A(2, 2)` = F.'
+    en: '`A(2, 2)` = F.'
+- texto:
+    es: '`∀x (A(a, x) → ¬P(x))`'
+    en: '`∀x (A(a, x) → ¬P(x))`'
+  porque:
+    es: '`A(2, 1)` y `P(1)` son V.'
+    en: '`A(2, 1)` and `P(1)` are T.'
+pistas:
+- es: Sustituye `a` por 2 y expande.
+  en: Replace `a` with 2 and expand.
+explicacion:
+  es: '`P(1) → A(2, 1)`, `P(2) → A(2, 2)` y `P(3) → A(2, 3)` son las tres V.'
+  en: '`P(1) → A(2, 1)`, `P(2) → A(2, 2)` and `P(3) → A(2, 3)` are all T.'

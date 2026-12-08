@@ -1,0 +1,36 @@
+tipo: modelo
+dificultad: alta
+conceptos:
+- contraejemplo
+- interpretacion-en-predicados
+- cuantificador-existencial
+enunciado:
+  es: 'Construye un contraejemplo del razonamiento: una interpretación que haga verdaderas las premisas y falsa
+    la conclusión.'
+  en: 'Build a counterexample of the argument: an interpretation that makes the premises true and the conclusion
+    false.'
+premisas:
+- ∃x P(x) ∧ ∃x Q(x) ∧ ∃x R(x)
+conclusion: ∃x (P(x) ∧ Q(x)) ∨ ∃x (Q(x) ∧ R(x)) ∨ ∃x (P(x) ∧ R(x))
+solucion:
+  dominio: 3
+  predicados:
+    P:
+    - '1'
+    Q:
+    - '2'
+    R:
+    - '3'
+  constantes: {}
+pistas:
+- es: 'Con dos objetos no basta: prueba con tres.'
+  en: 'Two objects are not enough: try three.'
+- es: Un objeto para cada predicado.
+  en: One object for each predicate.
+explicacion:
+  es: 'Un contraejemplo: `D = {1, 2, 3}`; `P(1)` = V, `P(2)` = F, `P(3)` = F; `Q(1)` = F, `Q(2)` = V, `Q(3)` = F;
+    `R(1)` = F, `R(2)` = F, `R(3)` = V. Cada objeto cumple un solo predicado: hay de los tres, pero ninguno cumple
+    dos. Vale cualquier otro contraejemplo.'
+  en: 'A counterexample: `D = {1, 2, 3}`; `P(1)` = T, `P(2)` = F, `P(3)` = F; `Q(1)` = F, `Q(2)` = T, `Q(3)` = F;
+    `R(1)` = F, `R(2)` = F, `R(3)` = T. Each object satisfies a single predicate: there are all three, but none
+    satisfies two. Any other counterexample is also accepted.'

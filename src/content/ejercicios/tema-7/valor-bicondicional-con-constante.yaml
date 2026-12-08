@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cuantificadores-en-un-dominio-finito
+- constante
+enunciado:
+  es: ¿Qué valor tiene `∀x (P(x) ↔ A(a, x))` en esta interpretación? `D = {1, 2, 3}`; `A(2, 1)` y `A(2, 3)` son
+    V y las demás parejas de `A`, F; `P(1)` = V, `P(2)` = F, `P(3)` = V; `a = 2`. Responde V o F.
+  en: What is the value of `∀x (P(x) ↔ A(a, x))` in this interpretation? `D = {1, 2, 3}`; `A(2, 1)` and `A(2, 3)`
+    are T and the other pairs of `A` are F; `P(1)` = T, `P(2)` = F, `P(3)` = T; `a = 2`. Answer T or F.
+respuestas:
+  es:
+  - V
+  - verdadera
+  - verdadero
+  - verdad
+  en:
+  - T
+  - 'true'
+pistas:
+- es: Compara `P(x)` con `A(2, x)` objeto a objeto.
+  en: Compare `P(x)` with `A(2, x)` object by object.
+explicacion:
+  es: '`P(1) ↔ A(2, 1)` = `V ↔ V`, `P(2) ↔ A(2, 2)` = `F ↔ F` y `P(3) ↔ A(2, 3)` = `V ↔ V`: todas V.'
+  en: '`P(1) ↔ A(2, 1)` = `T ↔ T`, `P(2) ↔ A(2, 2)` = `F ↔ F` and `P(3) ↔ A(2, 3)` = `T ↔ T`: all T.'

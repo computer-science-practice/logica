@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: ¿Qué valor tiene `∀x ∀y (A(x, y) ∨ A(y, x))` en esta interpretación? `D = {1, 2, 3}`; `A(1, 1)`, `A(1, 2)`,
+    `A(2, 2)`, `A(2, 3)`, `A(3, 1)` y `A(3, 3)` son V y las demás parejas de `A`, F. Responde V o F.
+  en: What is the value of `∀x ∀y (A(x, y) ∨ A(y, x))` in this interpretation? `D = {1, 2, 3}`; `A(1, 1)`, `A(1,
+    2)`, `A(2, 2)`, `A(2, 3)`, `A(3, 1)` and `A(3, 3)` are T and the other pairs of `A` are F. Answer T or F.
+respuestas:
+  es:
+  - V
+  - verdadera
+  - verdadero
+  - verdad
+  en:
+  - T
+  - 'true'
+pistas:
+- es: Revisa cada pareja de objetos distintos.
+  en: Check each pair of different objects.
+explicacion:
+  es: 'Las parejas `1, 2`, `2, 3` y `3, 1` están relacionadas en algún sentido, y cada objeto consigo mismo: es
+    V.'
+  en: 'The pairs `1, 2`, `2, 3` and `3, 1` are related one way or the other, and each object to itself: it is T.'
