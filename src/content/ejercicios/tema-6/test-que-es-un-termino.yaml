@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- termino
+enunciado:
+  es: ¿Cuáles de estos son términos?
+  en: Which of these are terms?
+opciones:
+- texto:
+    es: '`a` y `x`'
+    en: '`a` and `x`'
+  correcta: true
+  porque:
+    es: Las constantes y las variables son términos.
+    en: Constants and variables are terms.
+- texto:
+    es: '`P(x)`'
+    en: '`P(x)`'
+  porque:
+    es: Es una fórmula atómica.
+    en: It is an atomic formula.
+- texto:
+    es: '`∀x`'
+    en: '`∀x`'
+  porque:
+    es: Es un cuantificador con su variable.
+    en: It is a quantifier with its variable.
+- texto:
+    es: '`P`'
+    en: '`P`'
+  porque:
+    es: Es el nombre de un predicado.
+    en: It is the name of a predicate.
+pistas:
+- es: Los términos van dentro de los paréntesis de un predicado.
+  en: Terms go inside the brackets of a predicate.
+explicacion:
+  es: 'Los [[termino|términos]] son lo que se pone en los huecos de un predicado: constantes y variables (y, en
+    el tema 9, funciones).'
+  en: '[[termino|Terms]] are what goes into the slots of a predicate: constants and variables (and, in topic 9,
+    functions).'

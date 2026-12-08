@@ -1,0 +1,48 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion-con-cuantificadores
+- predicado
+- constante
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conoce a y
+    en: x knows y
+- atomo: A(x, y)
+  significado:
+    es: x admira a y
+    en: x admires y
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: P(x)
+  significado:
+    es: x es profesor
+    en: x is a teacher
+- atomo: a
+  significado:
+    es: Laura
+    en: Laura
+- atomo: b
+  significado:
+    es: Pablo
+    en: Pablo
+frases:
+- texto:
+    es: Laura conoce a Pablo.
+    en: Laura knows Pablo.
+  solucion: C(a, b)
+pistas:
+- es: 'No hay ningún cuantificador: se habla de dos personas concretas.'
+  en: 'There is no quantifier: two specific people are mentioned.'
+- es: 'El orden de los argumentos importa: primero quien conoce.'
+  en: 'The order of the arguments matters: the one who knows comes first.'
+explicacion:
+  es: Se formaliza como `C(a, b)`.
+  en: It is formalised as `C(a, b)`.

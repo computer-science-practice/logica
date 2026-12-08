@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dominio
+enunciado:
+  es: ¿Qué condición tiene que cumplir el dominio?
+  en: What condition must the domain meet?
+opciones:
+- texto:
+    es: No puede estar vacío.
+    en: It cannot be empty.
+  correcta: true
+  porque:
+    es: Siempre hay al menos un objeto.
+    en: There is always at least one object.
+- texto:
+    es: Tiene que ser finito.
+    en: It must be finite.
+  porque:
+    es: Puede ser infinito, como los números naturales.
+    en: It can be infinite, like the natural numbers.
+- texto:
+    es: Tiene que tener al menos dos objetos.
+    en: It must have at least two objects.
+  porque:
+    es: Basta con uno.
+    en: One is enough.
+- texto:
+    es: Solo puede tener personas.
+    en: It can only contain people.
+  porque:
+    es: Puede tener cualquier tipo de objeto.
+    en: It can contain any kind of object.
+pistas:
+- es: Piensa en el caso más pequeño posible.
+  en: Think of the smallest possible case.
+explicacion:
+  es: El [[dominio|dominio]] es el conjunto de objetos de los que se habla, y se exige que no esté vacío.
+  en: The [[dominio|domain]] is the set of objects being talked about, and it must not be empty.

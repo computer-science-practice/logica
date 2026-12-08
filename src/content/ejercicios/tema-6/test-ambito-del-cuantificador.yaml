@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ambito
+enunciado:
+  es: ¿Cuál es el ámbito de `∀x` en `∀x (P(x) → Q(x)) ∧ R(x)`?
+  en: What is the scope of `∀x` in `∀x (P(x) → Q(x)) ∧ R(x)`?
+opciones:
+- texto:
+    es: '`P(x) → Q(x)`'
+    en: '`P(x) → Q(x)`'
+  correcta: true
+  porque:
+    es: Lo que va justo detrás, entre paréntesis.
+    en: What comes right after it, in brackets.
+- texto:
+    es: '`(P(x) → Q(x)) ∧ R(x)`'
+    en: '`(P(x) → Q(x)) ∧ R(x)`'
+  porque:
+    es: El cuantificador solo afecta a lo que tiene justo detrás.
+    en: The quantifier only affects what comes right after it.
+- texto:
+    es: '`P(x)`'
+    en: '`P(x)`'
+  porque:
+    es: El paréntesis incluye también `Q(x)`.
+    en: The bracket also includes `Q(x)`.
+- texto:
+    es: '`R(x)`'
+    en: '`R(x)`'
+  porque:
+    es: '`R(x)` está fuera del paréntesis.'
+    en: '`R(x)` is outside the bracket.'
+pistas:
+- es: Los cuantificadores funcionan como la negación.
+  en: Quantifiers behave like negation.
+explicacion:
+  es: 'El [[ambito|ámbito]] es la fórmula que va justo después: aquí, el paréntesis.'
+  en: 'The [[ambito|scope]] is the formula right after it: here, the bracket.'

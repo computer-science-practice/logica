@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuantificador-universal
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: Con el dominio `{a, b, c}`, ¿qué dice `∀x P(x)`?
+  en: With the domain `{a, b, c}`, what does `∀x P(x)` say?
+opciones:
+- texto:
+    es: '`P(a) ∧ P(b) ∧ P(c)`'
+    en: '`P(a) ∧ P(b) ∧ P(c)`'
+  correcta: true
+  porque:
+    es: El universal es una «y» gigante.
+    en: The universal is a giant «and».
+- texto:
+    es: '`P(a) ∨ P(b) ∨ P(c)`'
+    en: '`P(a) ∨ P(b) ∨ P(c)`'
+  porque:
+    es: Eso es `∃x P(x)`.
+    en: That is `∃x P(x)`.
+- texto:
+    es: '`P(a)`'
+    en: '`P(a)`'
+  porque:
+    es: Tiene que valer para todos.
+    en: It has to hold for all.
+- texto:
+    es: '`P(a) → P(b) → P(c)`'
+    en: '`P(a) → P(b) → P(c)`'
+  porque:
+    es: No hay implicaciones.
+    en: There are no implications.
+pistas:
+- es: «Para todo» = «para a, y para b, y para c».
+  en: «For all» = «for a, and for b, and for c».
+explicacion:
+  es: En un dominio finito, `∀` es una conjunción y `∃` una disyunción.
+  en: In a finite domain, `∀` is a conjunction and `∃` a disjunction.

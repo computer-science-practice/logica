@@ -1,0 +1,46 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion-con-cuantificadores
+- predicado
+- constante
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conoce a y
+    en: x knows y
+- atomo: A(x, y)
+  significado:
+    es: x admira a y
+    en: x admires y
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: P(x)
+  significado:
+    es: x es profesor
+    en: x is a teacher
+- atomo: a
+  significado:
+    es: Laura
+    en: Laura
+- atomo: b
+  significado:
+    es: Pablo
+    en: Pablo
+frases:
+- texto:
+    es: Pablo admira a Laura.
+    en: Pablo admires Laura.
+  solucion: A(b, a)
+pistas:
+- es: Primero quien admira y después a quién.
+  en: First the one who admires and then whom.
+explicacion:
+  es: 'Se formaliza como `A(b, a)`. `A(a, b)` diría lo contrario: que Laura admira a Pablo.'
+  en: 'It is formalised as `A(b, a)`. `A(a, b)` would say the opposite: that Laura admires Pablo.'

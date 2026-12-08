@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- variable-libre
+enunciado:
+  es: ¿Cuántas variables libres tiene `∃y A(x, y)`? Responde con un número.
+  en: How many free variables does `∃y A(x, y)` have? Answer with a number.
+respuestas:
+  es:
+  - '1'
+  - uno
+  en:
+  - '1'
+  - one
+pistas:
+- es: '`y` está ligada por `∃y`.'
+  en: '`y` is bound by `∃y`.'
+explicacion:
+  es: 'Una: `x`. Por eso la fórmula no es cerrada.'
+  en: 'One: `x`. That is why the formula is not closed.'

@@ -1,0 +1,45 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: T(x)
+  significado:
+    es: x trabaja
+    en: x works
+- atomo: P(x)
+  significado:
+    es: x programa
+    en: x programs
+- atomo: S(x)
+  significado:
+    es: x suspende
+    en: x fails
+- atomo: A(x)
+  significado:
+    es: x aprueba
+    en: x passes
+- atomo: I(x)
+  significado:
+    es: x estudia informática
+    en: x studies computer science
+frases:
+- texto:
+    es: Todo el mundo programa.
+    en: Everybody programs.
+  solucion: ∀x P(x)
+pistas:
+- es: 'No se dice de quién se habla: la selección es todo el dominio.'
+  en: 'It does not say who is meant: the selection is the whole domain.'
+explicacion:
+  es: Se formaliza como `∀x P(x)`. Al hablar de todo el mundo no hace falta selección.
+  en: It is formalised as `∀x P(x)`. When speaking of everybody no selection is needed.

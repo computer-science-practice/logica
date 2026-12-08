@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- formula-cerrada
+enunciado:
+  es: ¿Cuál de estas fórmulas es cerrada?
+  en: Which of these formulas is closed?
+opciones:
+- texto:
+    es: '`∀x ∃y A(x, y)`'
+    en: '`∀x ∃y A(x, y)`'
+  correcta: true
+  porque:
+    es: Las dos variables están ligadas.
+    en: Both variables are bound.
+- texto:
+    es: '`∃y A(x, y)`'
+    en: '`∃y A(x, y)`'
+  porque:
+    es: '`x` es libre.'
+    en: '`x` is free.'
+- texto:
+    es: '`A(x, a)`'
+    en: '`A(x, a)`'
+  porque:
+    es: '`x` es libre.'
+    en: '`x` is free.'
+- texto:
+    es: '`∀x P(x) ∧ Q(x)`'
+    en: '`∀x P(x) ∧ Q(x)`'
+  porque:
+    es: La `x` de `Q(x)` es libre.
+    en: The `x` in `Q(x)` is free.
+pistas:
+- es: Una fórmula cerrada no tiene variables libres.
+  en: A closed formula has no free variables.
+explicacion:
+  es: 'Solo `∀x ∃y A(x, y)` es [[formula-cerrada|cerrada]]: es la única que es V o F sin saber quién es `x`.'
+  en: 'Only `∀x ∃y A(x, y)` is [[formula-cerrada|closed]]: it is the only one that is T or F without knowing who
+    `x` is.'

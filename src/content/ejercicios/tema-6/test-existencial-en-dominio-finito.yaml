@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuantificador-existencial
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: Con el dominio `{a, b}`, ¿qué dice `∃x Q(x)`?
+  en: With the domain `{a, b}`, what does `∃x Q(x)` say?
+opciones:
+- texto:
+    es: '`Q(a) ∨ Q(b)`'
+    en: '`Q(a) ∨ Q(b)`'
+  correcta: true
+  porque:
+    es: Al menos uno de los dos.
+    en: At least one of the two.
+- texto:
+    es: '`Q(a) ∧ Q(b)`'
+    en: '`Q(a) ∧ Q(b)`'
+  porque:
+    es: Eso es `∀x Q(x)`.
+    en: That is `∀x Q(x)`.
+- texto:
+    es: '`Q(a) ↔ Q(b)`'
+    en: '`Q(a) ↔ Q(b)`'
+  porque:
+    es: No hay bicondicionales.
+    en: There are no biconditionals.
+- texto:
+    es: '`¬Q(a) ∨ ¬Q(b)`'
+    en: '`¬Q(a) ∨ ¬Q(b)`'
+  porque:
+    es: Eso es `∃x ¬Q(x)`.
+    en: That is `∃x ¬Q(x)`.
+pistas:
+- es: «Existe» = «a, o b».
+  en: «There exists» = «a, or b».
+explicacion:
+  es: 'El existencial es una «o» gigante: `Q(a) ∨ Q(b)`.'
+  en: 'The existential is a giant «or»: `Q(a) ∨ Q(b)`.'

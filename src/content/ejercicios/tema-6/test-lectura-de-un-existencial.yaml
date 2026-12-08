@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuantificador-existencial
+enunciado:
+  es: ¿Qué dice `∃x I(x)`?
+  en: What does `∃x I(x)` say?
+opciones:
+- texto:
+    es: Que hay al menos un `x` que cumple `I`.
+    en: That there is at least one `x` satisfying `I`.
+  correcta: true
+  porque:
+    es: 'No dice cuántos: uno, varios o todos.'
+    en: 'It does not say how many: one, several or all.'
+- texto:
+    es: Que hay exactamente uno.
+    en: That there is exactly one.
+  porque:
+    es: No dice cuántos.
+    en: It does not say how many.
+- texto:
+    es: Que todos cumplen `I`.
+    en: That all satisfy `I`.
+  porque:
+    es: Eso es `∀x I(x)`.
+    en: That is `∀x I(x)`.
+- texto:
+    es: Que hay varios.
+    en: That there are several.
+  porque:
+    es: Con uno basta.
+    en: One is enough.
+pistas:
+- es: «Hay algún…»
+  en: «There is some…»
+explicacion:
+  es: El [[cuantificador-existencial|existencial]] dice «al menos uno».
+  en: The [[cuantificador-existencial|existential]] says «at least one».

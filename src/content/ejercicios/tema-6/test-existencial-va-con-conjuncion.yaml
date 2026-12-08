@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- formalizacion-con-cuantificadores
+enunciado:
+  es: '¿Cuál formaliza «Algunos perros ladran», con `P(x)`: «x es un perro» y `L(x)`: «x ladra»?'
+  en: 'Which one formalises «Some dogs bark», with `P(x)`: «x is a dog» and `L(x)`: «x barks»?'
+opciones:
+- texto:
+    es: '`∃x (P(x) ∧ L(x))`'
+    en: '`∃x (P(x) ∧ L(x))`'
+  correcta: true
+  porque:
+    es: '`∃` con `∧`.'
+    en: '`∃` with `∧`.'
+- texto:
+    es: '`∃x (P(x) → L(x))`'
+    en: '`∃x (P(x) → L(x))`'
+  porque:
+    es: Es verdadera en cuanto haya algo que no sea un perro.
+    en: It is true as soon as there is something that is not a dog.
+- texto:
+    es: '`∀x (P(x) → L(x))`'
+    en: '`∀x (P(x) → L(x))`'
+  porque:
+    es: Dice que todos los perros ladran.
+    en: It says that all dogs bark.
+- texto:
+    es: '`∃x P(x) ∧ L(x)`'
+    en: '`∃x P(x) ∧ L(x)`'
+  porque:
+    es: La `x` de `L(x)` queda libre.
+    en: The `x` in `L(x)` is left free.
+pistas:
+- es: '`∃` va con `∧`.'
+  en: '`∃` goes with `∧`.'
+explicacion:
+  es: El patrón existencial es `∃x (selección(x) ∧ propiedades(x))`.
+  en: The existential pattern is `∃x (selection(x) ∧ properties(x))`.

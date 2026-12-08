@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- constante
+- variable
+enunciado:
+  es: En `A(a, x)`, ¿qué son `a` y `x`?
+  en: In `A(a, x)`, what are `a` and `x`?
+opciones:
+- texto:
+    es: '`a` es una constante y `x` una variable.'
+    en: '`a` is a constant and `x` a variable.'
+  correcta: true
+  porque:
+    es: Las constantes son del principio del alfabeto; las variables, del final.
+    en: Constants come from the start of the alphabet; variables, from the end.
+- texto:
+    es: Las dos son variables.
+    en: Both are variables.
+  porque:
+    es: '`a` nombra un objeto concreto.'
+    en: '`a` names a specific object.'
+- texto:
+    es: Las dos son constantes.
+    en: Both are constants.
+  porque:
+    es: '`x` representa un objeto cualquiera.'
+    en: '`x` stands for any object.'
+- texto:
+    es: '`a` es una variable y `x` una constante.'
+    en: '`a` is a variable and `x` a constant.'
+  porque:
+    es: Es al revés.
+    en: The other way round.
+pistas:
+- es: Fíjate en la letra.
+  en: Look at the letter.
+explicacion:
+  es: Las [[constante|constantes]] (`a`, `b`, `c`…) nombran objetos concretos; las [[variable|variables]] (`x`,
+    `y`, `z`…), objetos cualesquiera.
+  en: '[[constante|Constants]] (`a`, `b`, `c`…) name specific objects; [[variable|variables]] (`x`, `y`, `z`…),
+    arbitrary ones.'

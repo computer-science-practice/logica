@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- formula-cerrada
+- formalizacion-con-cuantificadores
+enunciado:
+  es: Formalizas una frase y te sale una fórmula con una variable libre. ¿Qué indica?
+  en: You formalise a sentence and get a formula with a free variable. What does that indicate?
+opciones:
+- texto:
+    es: 'Un error: una frase se formaliza siempre con una fórmula cerrada.'
+    en: 'A mistake: a sentence is always formalised with a closed formula.'
+  correcta: true
+  porque:
+    es: Una fórmula abierta no es V ni F.
+    en: An open formula is neither T nor F.
+- texto:
+    es: 'Nada: es normal.'
+    en: 'Nothing: it is normal.'
+  porque:
+    es: Una frase es V o F; una fórmula abierta, no.
+    en: A sentence is T or F; an open formula is not.
+- texto:
+    es: Que la frase es universal.
+    en: That the sentence is universal.
+  porque:
+    es: No tiene relación.
+    en: It has nothing to do with it.
+- texto:
+    es: Que hay que usar una constante.
+    en: That a constant must be used.
+  porque:
+    es: 'No necesariamente: falta un cuantificador o un paréntesis.'
+    en: 'Not necessarily: a quantifier or a bracket is missing.'
+pistas:
+- es: ¿Es V o F una fórmula con una variable libre?
+  en: Is a formula with a free variable T or F?
+explicacion:
+  es: 'Una variable libre en una formalización indica un error: falta un cuantificador o los paréntesis están mal.'
+  en: 'A free variable in a formalisation indicates a mistake: a quantifier is missing or the brackets are wrong.'

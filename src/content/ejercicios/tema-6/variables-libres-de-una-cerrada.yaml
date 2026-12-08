@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- variable-libre
+- formula-cerrada
+enunciado:
+  es: ¿Cuántas variables libres tiene `∀x ∃y A(x, y)`? Responde con un número.
+  en: How many free variables does `∀x ∃y A(x, y)` have? Answer with a number.
+respuestas:
+  es:
+  - '0'
+  - cero
+  en:
+  - '0'
+  - zero
+pistas:
+- es: Mira qué cuantificador liga cada variable.
+  en: Check which quantifier binds each variable.
+explicacion:
+  es: 'Ninguna: es una fórmula cerrada.'
+  en: 'None: it is a closed formula.'

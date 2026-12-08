@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- predicado
+enunciado:
+  es: '¿Cuántos argumentos tiene `E(x, y, z)`: «x está entre y y z»? Responde con un número.'
+  en: 'How many arguments does `E(x, y, z)`: «x is between y and z» have? Answer with a number.'
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: Cuenta lo que hay entre paréntesis.
+  en: Count what is inside the brackets.
+explicacion:
+  es: 'Tres: es una relación entre tres objetos.'
+  en: 'Three: it is a relation among three objects.'

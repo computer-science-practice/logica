@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- predicado
+enunciado:
+  es: '¿Qué es un predicado como `I(x)`: «x es informático»?'
+  en: 'What is a predicate such as `I(x)`: «x is a computer scientist»?'
+opciones:
+- texto:
+    es: Un enunciado con huecos, que es V o F cuando se llenan.
+    en: A statement with gaps, which is T or F once they are filled.
+  correcta: true
+  porque:
+    es: Con un objeto concreto en el hueco ya tiene valor.
+    en: With a specific object in the gap it has a value.
+- texto:
+    es: Un enunciado que ya es verdadero o falso.
+    en: A statement that is already true or false.
+  porque:
+    es: Mientras no se sepa quién es `x`, no tiene valor.
+    en: While we do not know who `x` is, it has no value.
+- texto:
+    es: Un objeto del dominio.
+    en: An object of the domain.
+  porque:
+    es: Los objetos se nombran con constantes.
+    en: Objects are named with constants.
+- texto:
+    es: Un cuantificador.
+    en: A quantifier.
+  porque:
+    es: Los cuantificadores son `∀` y `∃`.
+    en: The quantifiers are `∀` and `∃`.
+pistas:
+- es: ¿Es verdadero «x es informático»?
+  en: Is «x is a computer scientist» true?
+explicacion:
+  es: Un [[predicado|predicado]] expresa una propiedad o una relación; con los huecos llenos es un enunciado.
+  en: A [[predicado|predicate]] expresses a property or a relation; with the gaps filled it is a statement.

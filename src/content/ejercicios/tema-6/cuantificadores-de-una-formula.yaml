@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- cuantificador-universal
+- cuantificador-existencial
+enunciado:
+  es: ¿Cuántos cuantificadores tiene `∀x (P(x) → ∃y R(x, y))`? Responde con un número.
+  en: How many quantifiers does `∀x (P(x) → ∃y R(x, y))` have? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Cuenta los `∀` y los `∃`.
+  en: Count the `∀` and `∃`.
+explicacion:
+  es: 'Dos: `∀x` y `∃y`.'
+  en: 'Two: `∀x` and `∃y`.'

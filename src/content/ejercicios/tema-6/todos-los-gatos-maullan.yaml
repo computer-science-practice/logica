@@ -1,0 +1,47 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: G(x)
+  significado:
+    es: x es un gato
+    en: x is a cat
+- atomo: P(x)
+  significado:
+    es: x es un perro
+    en: x is a dog
+- atomo: N(x)
+  significado:
+    es: x es negro
+    en: x is black
+- atomo: M(x)
+  significado:
+    es: x maúlla
+    en: x meows
+- atomo: L(x)
+  significado:
+    es: x ladra
+    en: x barks
+- atomo: D(x)
+  significado:
+    es: x duerme mucho
+    en: x sleeps a lot
+frases:
+- texto:
+    es: Todos los gatos maúllan.
+    en: All cats meow.
+  solucion: ∀x (G(x) → M(x))
+pistas:
+- es: 'Es universal: `∀x (selección(x) → propiedades(x))`.'
+  en: 'It is universal: `∀x (selection(x) → properties(x))`.'
+- es: '`∀` va con `→`.'
+  en: '`∀` goes with `→`.'
+explicacion:
+  es: Se formaliza como `∀x (G(x) → M(x))`.
+  en: It is formalised as `∀x (G(x) → M(x))`.

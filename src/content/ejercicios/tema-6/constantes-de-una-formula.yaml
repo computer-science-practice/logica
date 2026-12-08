@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- constante
+enunciado:
+  es: ¿Cuántas constantes distintas hay en `∀x (A(a, x) → A(x, b)) ∧ C(a, a)`? Responde con un número.
+  en: How many different constants are there in `∀x (A(a, x) → A(x, b)) ∧ C(a, a)`? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: '`x` es una variable.'
+  en: '`x` is a variable.'
+explicacion:
+  es: 'Dos: `a` y `b`.'
+  en: 'Two: `a` and `b`.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- variable-libre
+enunciado:
+  es: En `∀x (P(x) → Q(x)) ∧ R(x)`, ¿qué aparición de `x` es libre?
+  en: In `∀x (P(x) → Q(x)) ∧ R(x)`, which occurrence of `x` is free?
+opciones:
+- texto:
+    es: La de `R(x)`.
+    en: The one in `R(x)`.
+  correcta: true
+  porque:
+    es: Está fuera del ámbito de `∀x`.
+    en: It is outside the scope of `∀x`.
+- texto:
+    es: La de `P(x)`.
+    en: The one in `P(x)`.
+  porque:
+    es: Está dentro del ámbito.
+    en: It is inside the scope.
+- texto:
+    es: Ninguna.
+    en: None.
+  porque:
+    es: La de `R(x)` no está cuantificada.
+    en: The one in `R(x)` is not quantified.
+- texto:
+    es: Todas.
+    en: All of them.
+  porque:
+    es: Las del paréntesis están ligadas.
+    en: Those in the bracket are bound.
+pistas:
+- es: Lo libre o ligado es cada aparición.
+  en: Free or bound applies to each occurrence.
+explicacion:
+  es: La `x` de `R(x)` es [[variable-libre|libre]] aunque se llame igual que las ligadas.
+  en: The `x` in `R(x)` is [[variable-libre|free]] even though it has the same name as the bound ones.

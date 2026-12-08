@@ -1,0 +1,46 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion-con-cuantificadores
+- predicado
+- constante
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: P(x)
+  significado:
+    es: x es un programa
+    en: x is a program
+- atomo: F(x)
+  significado:
+    es: x es una función
+    en: x is a function
+- atomo: E(x)
+  significado:
+    es: x tiene errores
+    en: x has bugs
+- atomo: C(x)
+  significado:
+    es: x compila
+    en: x compiles
+- atomo: U(x, y)
+  significado:
+    es: x usa y
+    en: x uses y
+- atomo: a
+  significado:
+    es: el compilador
+    en: the compiler
+frases:
+- texto:
+    es: El compilador tiene errores.
+    en: The compiler has bugs.
+  solucion: E(a)
+pistas:
+- es: Se habla de un objeto concreto, que tiene nombre en el diccionario.
+  en: It speaks of a specific object, which has a name in the dictionary.
+explicacion:
+  es: Se formaliza como `E(a)`.
+  en: It is formalised as `E(a)`.

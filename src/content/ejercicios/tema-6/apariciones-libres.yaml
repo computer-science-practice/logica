@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- variable-libre
+enunciado:
+  es: ¿Cuántas apariciones libres de `x` hay en `∀x (P(x) → Q(x)) ∧ R(x)`? Responde con un número.
+  en: How many free occurrences of `x` are there in `∀x (P(x) → Q(x)) ∧ R(x)`? Answer with a number.
+respuestas:
+  es:
+  - '1'
+  - uno
+  en:
+  - '1'
+  - one
+pistas:
+- es: Las del paréntesis están en el ámbito de `∀x`.
+  en: Those in the bracket are in the scope of `∀x`.
+explicacion:
+  es: 'Una: la de `R(x)`.'
+  en: 'One: the one in `R(x)`.'

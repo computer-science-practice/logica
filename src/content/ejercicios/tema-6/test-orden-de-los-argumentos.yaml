@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- predicado
+enunciado:
+  es: 'Con `A(x, y)`: «x admira a y», ¿qué dice `A(b, a)`?'
+  en: 'With `A(x, y)`: «x admires y», what does `A(b, a)` say?'
+opciones:
+- texto:
+    es: Que `b` admira a `a`.
+    en: That `b` admires `a`.
+  correcta: true
+  porque:
+    es: El primer argumento es quien admira.
+    en: The first argument is the admirer.
+- texto:
+    es: Que `a` admira a `b`.
+    en: That `a` admires `b`.
+  porque:
+    es: Eso es `A(a, b)`.
+    en: That is `A(a, b)`.
+- texto:
+    es: Que se admiran mutuamente.
+    en: That they admire each other.
+  porque:
+    es: Haría falta `A(a, b) ∧ A(b, a)`.
+    en: It would need `A(a, b) ∧ A(b, a)`.
+- texto:
+    es: 'Nada: el orden no importa.'
+    en: 'Nothing: the order does not matter.'
+  porque:
+    es: Sí importa.
+    en: It does matter.
+pistas:
+- es: Sustituye `x` por `b` e `y` por `a`.
+  en: Replace `x` with `b` and `y` with `a`.
+explicacion:
+  es: 'El orden de los argumentos importa: que yo te admire no significa que tú me admires.'
+  en: 'The order of the arguments matters: my admiring you does not mean you admire me.'

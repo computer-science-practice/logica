@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- predicado
+enunciado:
+  es: ¿Cuántos argumentos tiene el predicado de «x es más alto que y»?
+  en: How many arguments does the predicate «x is taller than y» have?
+opciones:
+- texto:
+    es: 'Dos: es una relación.'
+    en: 'Two: it is a relation.'
+  correcta: true
+  porque:
+    es: Relaciona dos objetos.
+    en: It relates two objects.
+- texto:
+    es: 'Uno: es una propiedad.'
+    en: 'One: it is a property.'
+  porque:
+    es: Habla de dos objetos.
+    en: It speaks of two objects.
+- texto:
+    es: Ninguno.
+    en: None.
+  porque:
+    es: Tiene huecos.
+    en: It has gaps.
+- texto:
+    es: Tres.
+    en: Three.
+  porque:
+    es: Solo hay dos huecos.
+    en: There are only two gaps.
+pistas:
+- es: Cuenta los huecos.
+  en: Count the gaps.
+explicacion:
+  es: Con un hueco, un predicado expresa una propiedad; con dos, una relación.
+  en: With one gap, a predicate expresses a property; with two, a relation.

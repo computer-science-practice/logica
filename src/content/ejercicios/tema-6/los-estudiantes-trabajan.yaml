@@ -1,0 +1,47 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: T(x)
+  significado:
+    es: x trabaja
+    en: x works
+- atomo: P(x)
+  significado:
+    es: x programa
+    en: x programs
+- atomo: S(x)
+  significado:
+    es: x suspende
+    en: x fails
+- atomo: A(x)
+  significado:
+    es: x aprueba
+    en: x passes
+- atomo: I(x)
+  significado:
+    es: x estudia informática
+    en: x studies computer science
+frases:
+- texto:
+    es: Los estudiantes trabajan.
+    en: Students work.
+  solucion: ∀x (E(x) → T(x))
+pistas:
+- es: 'Es universal: `∀x (selección(x) → propiedades(x))`.'
+  en: 'It is universal: `∀x (selection(x) → properties(x))`.'
+- es: '`∀` va con `→`.'
+  en: '`∀` goes with `→`.'
+explicacion:
+  es: Se formaliza como `∀x (E(x) → T(x))`.
+  en: It is formalised as `∀x (E(x) → T(x))`.

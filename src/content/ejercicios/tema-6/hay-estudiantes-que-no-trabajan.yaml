@@ -1,0 +1,48 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-existencial
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: T(x)
+  significado:
+    es: x trabaja
+    en: x works
+- atomo: P(x)
+  significado:
+    es: x programa
+    en: x programs
+- atomo: S(x)
+  significado:
+    es: x suspende
+    en: x fails
+- atomo: A(x)
+  significado:
+    es: x aprueba
+    en: x passes
+- atomo: I(x)
+  significado:
+    es: x estudia informática
+    en: x studies computer science
+frases:
+- texto:
+    es: Hay estudiantes que no trabajan.
+    en: There are students who do not work.
+  solucion: ∃x (E(x) ∧ ¬T(x))
+pistas:
+- es: 'Es existencial: `∃x (selección(x) ∧ propiedades(x))`.'
+  en: 'It is existential: `∃x (selection(x) ∧ properties(x))`.'
+- es: Las propiedades de la selección son «no trabajar».
+  en: The property of the selection is «not working».
+explicacion:
+  es: Se formaliza como `∃x (E(x) ∧ ¬T(x))`.
+  en: It is formalised as `∃x (E(x) ∧ ¬T(x))`.

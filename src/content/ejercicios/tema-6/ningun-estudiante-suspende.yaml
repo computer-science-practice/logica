@@ -1,0 +1,46 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion-con-cuantificadores
+- cuantificador-universal
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence with the dictionary.
+predicados: true
+diccionario:
+- atomo: E(x)
+  significado:
+    es: x es estudiante
+    en: x is a student
+- atomo: T(x)
+  significado:
+    es: x trabaja
+    en: x works
+- atomo: P(x)
+  significado:
+    es: x programa
+    en: x programs
+- atomo: S(x)
+  significado:
+    es: x suspende
+    en: x fails
+- atomo: A(x)
+  significado:
+    es: x aprueba
+    en: x passes
+- atomo: I(x)
+  significado:
+    es: x estudia informática
+    en: x studies computer science
+frases:
+- texto:
+    es: Ningún estudiante suspende.
+    en: No student fails.
+  solucion: ∀x (E(x) → ¬S(x))
+pistas:
+- es: «Ningún estudiante suspende» = «todos los estudiantes no suspenden».
+  en: «No student fails» = «every student does not fail».
+explicacion:
+  es: 'Se formaliza como `∀x (E(x) → ¬S(x))`. También vale `¬∃x (E(x) ∧ S(x))`: «no hay ningún estudiante que suspenda».'
+  en: 'It is formalised as `∀x (E(x) → ¬S(x))`. `¬∃x (E(x) ∧ S(x))` is also correct: «there is no student who fails».'
