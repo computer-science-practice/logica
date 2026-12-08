@@ -1,0 +1,29 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- leyes-de-morgan
+- doble-negacion
+- equivalencia-deductiva
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las equivalencias.
+  en: Prove the argument. You may use the basic rules and the equivalences.
+premisas:
+- ¬(P ∧ ¬Q)
+conclusion: P → Q
+reglas:
+- basicas
+- equivalencias
+solucion: |
+  (1) ¬(P ∧ ¬Q)   P
+  (2) ¬P ∨ ¬¬Q    DM 1
+  (3) ¬P ∨ Q      DN 2
+  (4) P → Q       ID 3
+pistas:
+- es: Empieza con De Morgan.
+  en: Start with De Morgan.
+- es: La doble negación se puede quitar dentro de la disyunción.
+  en: The double negation can be removed inside the disjunction.
+explicacion:
+  es: DM da `¬P ∨ ¬¬Q`, DN la simplifica a `¬P ∨ Q` (aplicada a una parte) e ID la escribe como `P → Q`.
+  en: DM gives `¬P ∨ ¬¬Q`, DN simplifies it to `¬P ∨ Q` (applied to a part) and ID writes it as `P → Q`.

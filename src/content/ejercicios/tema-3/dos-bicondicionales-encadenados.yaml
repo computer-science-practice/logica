@@ -1,0 +1,40 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- bicondicional
+- introduccion-de-la-implicacion
+- introduccion-de-la-conjuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- (P → Q) ∧ (Q → P)
+- (Q → R) ∧ (R → Q)
+conclusion: (P → R) ∧ (R → P)
+reglas:
+- basicas
+solucion: |
+  (1)  (P → Q) ∧ (Q → P)   P
+  (2)  (Q → R) ∧ (R → Q)   P
+  (3)  P → Q               E∧ 1
+  (4)  Q → R               E∧ 2
+  (5)  │ P                 H
+  (6)  │ Q                 E→ 3, 5
+  (7)  │ R                 E→ 4, 6
+  (8)  P → R               I→ 5-7
+  (9)  Q → P               E∧ 1
+  (10) R → Q               E∧ 2
+  (11) │ R                 H
+  (12) │ Q                 E→ 10, 11
+  (13) │ P                 E→ 9, 12
+  (14) R → P               I→ 11-13
+  (15) (P → R) ∧ (R → P)   I∧ 8, 14
+pistas:
+- es: Las premisas son `P ↔ Q` y `Q ↔ R`; la conclusión, `P ↔ R`.
+  en: The premises are `P ↔ Q` and `Q ↔ R`; the conclusion, `P ↔ R`.
+- es: Demuestra las dos implicaciones por separado.
+  en: Prove the two implications separately.
+explicacion:
+  es: Se demuestra `P → R` encadenando las implicaciones de ida y `R → P` con las de vuelta; I∧ las junta.
+  en: We prove `P → R` by chaining the forward implications and `R → P` with the backward ones; I∧ joins them.

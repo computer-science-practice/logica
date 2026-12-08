@@ -1,0 +1,29 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- introduccion-de-la-implicacion
+- subdeduccion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → (Q → R)
+conclusion: Q → (P → R)
+reglas:
+- basicas
+solucion: |
+  (1) P → (Q → R)   P
+  (2) │ Q           H
+  (3) │ │ P         H
+  (4) │ │ Q → R     E→ 1, 3
+  (5) │ │ Q         It 2
+  (6) │ │ R         E→ 4, 5
+  (7) │ P → R       I→ 3-6
+  (8) Q → (P → R)   I→ 2-7
+pistas:
+- es: Supón `Q` y, dentro, `P`.
+  en: Assume `Q` and, inside, `P`.
+explicacion:
+  es: Con las dos hipótesis se aplica la premisa dos veces y se llega a `R`; se cierra dos veces con I→.
+  en: With both hypotheses the premise is applied twice and `R` is reached; it is closed twice with I→.

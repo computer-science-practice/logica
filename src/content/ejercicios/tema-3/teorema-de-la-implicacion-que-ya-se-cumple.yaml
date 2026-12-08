@@ -1,0 +1,28 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- teorema
+- subdeduccion
+- iteracion
+enunciado:
+  es: Demuestra el teorema con las reglas básicas.
+  en: Prove the theorem with the basic rules.
+premisas: []
+conclusion: P → (Q → P)
+reglas:
+- basicas
+solucion: |
+  (1) │ P           H
+  (2) │ │ Q         H
+  (3) │ │ P         It 1
+  (4) │ Q → P       I→ 2-3
+  (5) P → (Q → P)   I→ 1-4
+pistas:
+- es: 'Dos implicaciones: dos subdeducciones anidadas.'
+  en: 'Two implications: two nested subproofs.'
+- es: En la interior, consigue `P` con la iteración.
+  en: In the inner one, get `P` with iteration.
+explicacion:
+  es: Se supone `P`, después `Q`; se itera `P` hacia dentro y se cierra dos veces con I→.
+  en: We assume `P`, then `Q`; we iterate `P` inwards and close twice with I→.

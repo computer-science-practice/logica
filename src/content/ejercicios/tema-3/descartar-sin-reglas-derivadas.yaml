@@ -1,0 +1,38 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- eliminacion-de-la-disyuncion
+- introduccion-de-la-negacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P ∨ Q
+- P → R
+- ¬R
+conclusion: Q
+reglas:
+- basicas
+solucion: |
+  (1)  P ∨ Q    P
+  (2)  P → R    P
+  (3)  ¬R       P
+  (4)  │ P      H
+  (5)  │ │ ¬Q   H
+  (6)  │ │ R    E→ 2, 4
+  (7)  │ │ ¬R   It 3
+  (8)  │ ¬¬Q    I¬ 5-7
+  (9)  │ Q      E¬ 8
+  (10) │ Q      H
+  (11) │ Q      It 10
+  (12) Q        E∨ 1, 4-9, 10-11
+pistas:
+- es: 'Sin MT ni SD: prueba por casos sobre `P ∨ Q`.'
+  en: 'Without MT or SD: proof by cases on `P ∨ Q`.'
+- es: El caso `P` lleva a `R`, que choca con `¬R`.
+  en: Case `P` leads to `R`, which clashes with `¬R`.
+explicacion:
+  es: En el caso `P`, suponiendo `¬Q` se llega a `R` y `¬R`, así que I¬ y E¬ dan `Q`. El caso `Q` es inmediato.
+    E∨ da `Q`.
+  en: In case `P`, assuming `¬Q` we reach `R` and `¬R`, so I¬ and E¬ give `Q`. Case `Q` is immediate. E∨ gives `Q`.

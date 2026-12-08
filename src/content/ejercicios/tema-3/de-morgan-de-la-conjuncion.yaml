@@ -1,0 +1,42 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- leyes-de-morgan
+- introduccion-de-la-negacion
+- eliminacion-de-la-negacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- ¬(P ∧ Q)
+conclusion: ¬P ∨ ¬Q
+reglas:
+- basicas
+solucion: |
+  (1)  ¬(P ∧ Q)         P
+  (2)  │ ¬(¬P ∨ ¬Q)     H
+  (3)  │ │ ¬P           H
+  (4)  │ │ ¬P ∨ ¬Q      I∨ 3
+  (5)  │ │ ¬(¬P ∨ ¬Q)   It 2
+  (6)  │ ¬¬P            I¬ 3-5
+  (7)  │ P              E¬ 6
+  (8)  │ │ ¬Q           H
+  (9)  │ │ ¬P ∨ ¬Q      I∨ 8
+  (10) │ │ ¬(¬P ∨ ¬Q)   It 2
+  (11) │ ¬¬Q            I¬ 8-10
+  (12) │ Q              E¬ 11
+  (13) │ P ∧ Q          I∧ 7, 12
+  (14) │ ¬(P ∧ Q)       It 1
+  (15) ¬¬(¬P ∨ ¬Q)      I¬ 2-14
+  (16) ¬P ∨ ¬Q          E¬ 15
+pistas:
+- es: 'No se sabe cuál de los dos falla: supón lo contrario de la conclusión.'
+  en: 'It is not known which of the two fails: assume the opposite of the conclusion.'
+- es: Bajo esa hipótesis, demuestra `P` y `Q` por reducción al absurdo.
+  en: Under that hypothesis, prove `P` and `Q` by reductio.
+explicacion:
+  es: Suponiendo `¬(¬P ∨ ¬Q)` se demuestran `P` y `Q` (cada uno por reducción al absurdo), y `P ∧ Q` choca con la
+    premisa. I¬ y E¬ dan la conclusión.
+  en: Assuming `¬(¬P ∨ ¬Q)` we prove `P` and `Q` (each by reductio), and `P ∧ Q` clashes with the premise. I¬ and
+    E¬ give the conclusion.

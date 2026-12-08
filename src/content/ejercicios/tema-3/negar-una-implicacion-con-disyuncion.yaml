@@ -1,0 +1,27 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- leyes-de-morgan
+- equivalencia-deductiva
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las equivalencias.
+  en: Prove the argument. You may use the basic rules and the equivalences.
+premisas:
+- ¬(P → (Q ∨ R))
+conclusion: ¬R
+reglas:
+- basicas
+- equivalencias
+solucion: |
+  (1) ¬(P → (Q ∨ R))   P
+  (2) P ∧ ¬(Q ∨ R)     NI 1
+  (3) ¬(Q ∨ R)         E∧ 2
+  (4) ¬Q ∧ ¬R          DM 3
+  (5) ¬R               E∧ 4
+pistas:
+- es: ¿Qué dice la negación de una implicación?
+  en: What does the negation of an implication say?
+explicacion:
+  es: NI da `P ∧ ¬(Q ∨ R)`, E∧ saca `¬(Q ∨ R)`, DM lo convierte en `¬Q ∧ ¬R` y E∧ saca `¬R`.
+  en: NI gives `P ∧ ¬(Q ∨ R)`, E∧ takes out `¬(Q ∨ R)`, DM turns it into `¬Q ∧ ¬R` and E∧ takes out `¬R`.

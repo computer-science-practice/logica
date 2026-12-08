@@ -1,0 +1,35 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- eliminacion-de-la-disyuncion
+- introduccion-de-la-disyuncion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P ∨ (Q ∨ R)
+conclusion: (P ∨ Q) ∨ R
+reglas:
+- basicas
+solucion: |
+  (1)  P ∨ (Q ∨ R)       P
+  (2)  │ P               H
+  (3)  │ P ∨ Q           I∨ 2
+  (4)  │ (P ∨ Q) ∨ R     I∨ 3
+  (5)  │ Q ∨ R           H
+  (6)  │ │ Q             H
+  (7)  │ │ P ∨ Q         I∨ 6
+  (8)  │ │ (P ∨ Q) ∨ R   I∨ 7
+  (9)  │ │ R             H
+  (10) │ │ (P ∨ Q) ∨ R   I∨ 9
+  (11) │ (P ∨ Q) ∨ R     E∨ 5, 6-8, 9-10
+  (12) (P ∨ Q) ∨ R       E∨ 1, 2-4, 5-11
+pistas:
+- es: Prueba por casos; el segundo caso es otra disyunción.
+  en: Proof by cases; the second case is another disjunction.
+- es: Haz una prueba por casos dentro de otra.
+  en: Do one proof by cases inside another.
+explicacion:
+  es: 'Una prueba por casos dentro de otra: los tres casos (`P`, `Q`, `R`) llegan a `(P ∨ Q) ∨ R` con I∨.'
+  en: 'One proof by cases inside another: the three cases (`P`, `Q`, `R`) reach `(P ∨ Q) ∨ R` with I∨.'

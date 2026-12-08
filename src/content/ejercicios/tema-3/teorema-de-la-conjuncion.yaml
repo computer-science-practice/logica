@@ -1,0 +1,26 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- teorema
+- introduccion-de-la-conjuncion
+- subdeduccion
+enunciado:
+  es: Demuestra el teorema con las reglas básicas.
+  en: Prove the theorem with the basic rules.
+premisas: []
+conclusion: P → (Q → (P ∧ Q))
+reglas:
+- basicas
+solucion: |
+  (1) │ P                 H
+  (2) │ │ Q               H
+  (3) │ │ P ∧ Q           I∧ 1, 2
+  (4) │ Q → (P ∧ Q)       I→ 2-3
+  (5) P → (Q → (P ∧ Q))   I→ 1-4
+pistas:
+- es: Supón `P` y, dentro, `Q`.
+  en: Assume `P` and, inside, `Q`.
+explicacion:
+  es: Dentro de las dos hipótesis se puede usar `P` (línea 1) para formar `P ∧ Q`. Se cierra dos veces con I→.
+  en: Inside both hypotheses `P` (line 1) can be used to form `P ∧ Q`. It is closed twice with I→.

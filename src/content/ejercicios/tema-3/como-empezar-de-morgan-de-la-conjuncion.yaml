@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leyes-de-morgan
+- introduccion-de-la-negacion
+enunciado:
+  es: Quieres demostrar `¬(P ∧ Q) ⊢ ¬P ∨ ¬Q` con reglas básicas. ¿Qué hipótesis abre la demostración?
+  en: You want to prove `¬(P ∧ Q) ⊢ ¬P ∨ ¬Q` with basic rules. Which hypothesis opens the proof?
+opciones:
+- texto:
+    es: '`¬(¬P ∨ ¬Q)`, para llegar a una contradicción'
+    en: '`¬(¬P ∨ ¬Q)`, to reach a contradiction'
+  correcta: true
+  porque:
+    es: 'No se sabe qué lado se da: se supone lo contrario.'
+    en: 'It is not known which side holds: assume the opposite.'
+- texto:
+    es: '`¬P`, para usar I∨'
+    en: '`¬P`, to use I∨'
+  porque:
+    es: Lo que se supone no se puede sacar fuera.
+    en: What is assumed cannot be taken outside.
+- texto:
+    es: '`P ∧ Q`'
+    en: '`P ∧ Q`'
+  porque:
+    es: Daría `¬(P ∧ Q)` otra vez, que ya se tiene.
+    en: It would give `¬(P ∧ Q)` again, which we already have.
+- texto:
+    es: 'Ninguna: basta con E∧'
+    en: 'None: E∧ is enough'
+  porque:
+    es: La premisa es una negación, no una conjunción.
+    en: The premise is a negation, not a conjunction.
+pistas:
+- es: Con una disyunción como conclusión y sin saber qué lado se da, se razona por reducción al absurdo.
+  en: With a disjunction as conclusion and without knowing which side holds, argue by reductio.
+explicacion:
+  es: Se supone `¬(¬P ∨ ¬Q)`, se demuestran `P` y `Q`, y `P ∧ Q` choca con la premisa.
+  en: Assume `¬(¬P ∨ ¬Q)`, prove `P` and `Q`, and `P ∧ Q` clashes with the premise.

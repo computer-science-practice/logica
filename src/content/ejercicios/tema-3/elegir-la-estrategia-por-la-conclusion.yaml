@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- demostracion
+enunciado:
+  es: La conclusión es `¬(A ∧ B)`. ¿Qué plan es el más directo con reglas básicas?
+  en: The conclusion is `¬(A ∧ B)`. Which plan is the most direct with basic rules?
+opciones:
+- texto:
+    es: Suponer `A ∧ B` y llegar a una contradicción (I¬)
+    en: Assume `A ∧ B` and reach a contradiction (I¬)
+  correcta: true
+  porque:
+    es: Para una negación, reducción al absurdo.
+    en: For a negation, reductio.
+- texto:
+    es: Demostrar `¬A` y `¬B` y usar I∧
+    en: Prove `¬A` and `¬B` and use I∧
+  porque:
+    es: Eso da `¬A ∧ ¬B`, que no es lo mismo.
+    en: That gives `¬A ∧ ¬B`, which is not the same.
+- texto:
+    es: Suponer `¬(A ∧ B)` y cerrar con I→
+    en: Assume `¬(A ∧ B)` and close with I→
+  porque:
+    es: Eso da una implicación.
+    en: That gives an implication.
+- texto:
+    es: Demostrar `A ∧ B` y negarlo
+    en: Prove `A ∧ B` and negate it
+  porque:
+    es: No hay regla que «niegue» una línea.
+    en: There is no rule that «negates» a line.
+pistas:
+- es: Mira la conectiva principal de la conclusión.
+  en: Look at the main connective of the conclusion.
+explicacion:
+  es: 'La conectiva principal es `¬`: se supone `A ∧ B`, se busca una contradicción y se cierra con I¬.'
+  en: 'The main connective is `¬`: assume `A ∧ B`, look for a contradiction and close with I¬.'

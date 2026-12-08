@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- iteracion
+- subdeduccion
+enunciado:
+  es: En (1) `P ∨ Q` P; (2) │ `P` H; (3) │ `R` …; (4) │ `Q` H; (5) │ `R` It 3; ¿es correcta la línea 5?
+  en: In (1) `P ∨ Q` P; (2) │ `P` H; (3) │ `R` …; (4) │ `Q` H; (5) │ `R` It 3; is line 5 correct?
+opciones:
+- texto:
+    es: 'No: la línea 3 es de la primera subdeducción, ya cerrada'
+    en: 'No: line 3 belongs to the first subproof, already closed'
+  correcta: true
+  porque:
+    es: Al abrir la segunda, la primera se cierra.
+    en: Opening the second one closes the first.
+- texto:
+    es: 'Sí: las dos subdeducciones están al mismo nivel'
+    en: 'Yes: both subproofs are at the same level'
+  porque:
+    es: Estar al mismo nivel no las une.
+    en: Being at the same level does not join them.
+- texto:
+    es: Sí, porque `R` es lo que se quiere demostrar
+    en: Yes, because `R` is what we want to prove
+  porque:
+    es: Hay que demostrarlo otra vez en el segundo caso.
+    en: It has to be proved again in the second case.
+- texto:
+    es: Solo si `R` es una premisa
+    en: Only if `R` is a premise
+  porque:
+    es: Si fuera premisa se citaría la premisa, no la línea 3.
+    en: If it were a premise, the premise would be cited, not line 3.
+pistas:
+- es: Cada caso depende de su propia hipótesis.
+  en: Each case depends on its own hypothesis.
+explicacion:
+  es: 'No: la línea 3 depende de la hipótesis `P`. En el caso `Q` hay que llegar a `R` por otro camino.'
+  en: 'No: line 3 depends on the hypothesis `P`. In case `Q`, `R` has to be reached another way.'

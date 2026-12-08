@@ -1,0 +1,37 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- introduccion-de-la-negacion
+- introduccion-de-la-disyuncion
+- equivalencia-deductiva
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → Q
+conclusion: ¬P ∨ Q
+reglas:
+- basicas
+solucion: |
+  (1)  P → Q           P
+  (2)  │ ¬(¬P ∨ Q)     H
+  (3)  │ │ P           H
+  (4)  │ │ Q           E→ 1, 3
+  (5)  │ │ ¬P ∨ Q      I∨ 4
+  (6)  │ │ ¬(¬P ∨ Q)   It 2
+  (7)  │ ¬P            I¬ 3-6
+  (8)  │ ¬P ∨ Q        I∨ 7
+  (9)  │ ¬(¬P ∨ Q)     It 2
+  (10) ¬¬(¬P ∨ Q)      I¬ 2-9
+  (11) ¬P ∨ Q          E¬ 10
+pistas:
+- es: 'Una disyunción sin saber qué lado se da: supón su negación.'
+  en: 'A disjunction without knowing which side holds: assume its negation.'
+- es: Bajo esa hipótesis, demuestra `¬P`.
+  en: Under that hypothesis, prove `¬P`.
+explicacion:
+  es: Suponiendo `¬(¬P ∨ Q)`, el caso `P` da `Q` y una contradicción, así que `¬P`; con I∨, otra contradicción.
+    I¬ y E¬ cierran.
+  en: Assuming `¬(¬P ∨ Q)`, case `P` gives `Q` and a contradiction, so `¬P`; with I∨, another contradiction. I¬
+    and E¬ close.

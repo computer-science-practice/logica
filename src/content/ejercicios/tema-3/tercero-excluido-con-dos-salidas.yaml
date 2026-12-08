@@ -1,0 +1,35 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- principio-del-tercero-excluido
+- eliminacion-de-la-disyuncion
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y los teoremas (TE y PNC).
+  en: Prove the argument. You may use the basic rules and the theorems (TE and PNC).
+premisas:
+- P → Q
+- ¬P → R
+conclusion: Q ∨ R
+reglas:
+- basicas
+- teoremas
+solucion: |
+  (1)  P → Q     P
+  (2)  ¬P → R    P
+  (3)  P ∨ ¬P    TE
+  (4)  │ P       H
+  (5)  │ Q       E→ 1, 4
+  (6)  │ Q ∨ R   I∨ 5
+  (7)  │ ¬P      H
+  (8)  │ R       E→ 2, 7
+  (9)  │ Q ∨ R   I∨ 8
+  (10) Q ∨ R     E∨ 3, 4-6, 7-9
+pistas:
+- es: O se da `P`, o no.
+  en: Either `P` holds, or it does not.
+- es: Cada caso lleva a un lado distinto de la conclusión.
+  en: Each case leads to a different side of the conclusion.
+explicacion:
+  es: TE da `P ∨ ¬P`; con `P` sale `Q` y con `¬P` sale `R`. En los dos casos, I∨ da `Q ∨ R`.
+  en: TE gives `P ∨ ¬P`; with `P` we get `Q` and with `¬P` we get `R`. In both cases, I∨ gives `Q ∨ R`.

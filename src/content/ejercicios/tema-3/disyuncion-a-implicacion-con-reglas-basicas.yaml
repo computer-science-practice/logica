@@ -1,0 +1,37 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- eliminacion-de-la-disyuncion
+- introduccion-de-la-implicacion
+- equivalencia-deductiva
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- ¬P ∨ Q
+conclusion: P → Q
+reglas:
+- basicas
+solucion: |
+  (1)  ¬P ∨ Q     P
+  (2)  │ P        H
+  (3)  │ │ ¬P     H
+  (4)  │ │ │ ¬Q   H
+  (5)  │ │ │ P    It 2
+  (6)  │ │ │ ¬P   It 3
+  (7)  │ │ ¬¬Q    I¬ 4-6
+  (8)  │ │ Q      E¬ 7
+  (9)  │ │ Q      H
+  (10) │ │ Q      It 9
+  (11) │ Q        E∨ 1, 3-8, 9-10
+  (12) P → Q      I→ 2-11
+pistas:
+- es: Supón `P` y haz una prueba por casos sobre la premisa.
+  en: Assume `P` and do a proof by cases on the premise.
+- es: 'El caso `¬P` choca con `P`: de ahí sale `Q` por reducción al absurdo.'
+  en: 'Case `¬P` clashes with `P`: from there `Q` follows by reductio.'
+explicacion:
+  es: Con la hipótesis `P`, el caso `¬P` es contradictorio y da `Q`; el caso `Q` ya lo es. E∨ da `Q` y I→ cierra.
+  en: With the hypothesis `P`, case `¬P` is contradictory and gives `Q`; case `Q` already is. E∨ gives `Q` and I→
+    closes.

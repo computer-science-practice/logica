@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- subdeduccion
+enunciado:
+  es: ¿Por qué lo que hay dentro de una subdeducción cerrada no se puede usar fuera?
+  en: Why can what is inside a closed subproof not be used outside?
+opciones:
+- texto:
+    es: Porque dependía de una hipótesis que no se ha demostrado
+    en: Because it depended on a hypothesis that has not been proved
+  correcta: true
+  porque:
+    es: Fuera, esa suposición ya no está.
+    en: Outside, that assumption no longer holds.
+- texto:
+    es: Porque las subdeducciones son más cortas
+    en: Because subproofs are shorter
+  porque:
+    es: La longitud no tiene nada que ver.
+    en: Length has nothing to do with it.
+- texto:
+    es: Por convenio, sin otra razón
+    en: By convention, for no other reason
+  porque:
+    es: 'Hay una razón: evita demostrar cosas falsas.'
+    en: 'There is a reason: it avoids proving false things.'
+- texto:
+    es: Porque las hipótesis siempre son falsas
+    en: Because hypotheses are always false
+  porque:
+    es: Una hipótesis puede ser verdadera o falsa.
+    en: A hypothesis may be true or false.
+pistas:
+- es: ¿Qué pasaría si la hipótesis fuera falsa?
+  en: What would happen if the hypothesis were false?
+explicacion:
+  es: Lo de dentro solo vale si la hipótesis es verdadera. Usarlo fuera permitiría «demostrar» cosas falsas.
+  en: What is inside only holds if the hypothesis is true. Using it outside would let us «prove» false things.

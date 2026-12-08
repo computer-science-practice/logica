@@ -1,0 +1,38 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- silogismo-disyuntivo
+- eliminacion-de-la-disyuncion
+- introduccion-de-la-negacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P ∨ Q
+- ¬Q
+conclusion: P
+reglas:
+- basicas
+solucion: |
+  (1)  P ∨ Q    P
+  (2)  ¬Q       P
+  (3)  │ P      H
+  (4)  │ P      It 3
+  (5)  │ Q      H
+  (6)  │ │ ¬P   H
+  (7)  │ │ Q    It 5
+  (8)  │ │ ¬Q   It 2
+  (9)  │ ¬¬P    I¬ 6-8
+  (10) │ P      E¬ 9
+  (11) P        E∨ 1, 3-4, 5-10
+pistas:
+- es: Prueba por casos sobre `P ∨ Q`.
+  en: Proof by cases on `P ∨ Q`.
+- es: 'El caso `Q` choca con `¬Q`: desde una contradicción se llega a `P` por reducción al absurdo.'
+  en: 'The case `Q` clashes with `¬Q`: from a contradiction you reach `P` by reductio.'
+explicacion:
+  es: En el caso `P` ya está. En el caso `Q`, suponiendo `¬P` se tiene `Q` y `¬Q`, así que I¬ y E¬ dan `P`. E∨ cierra
+    los dos casos.
+  en: In case `P` we are done. In case `Q`, assuming `¬P` we have `Q` and `¬Q`, so I¬ and E¬ give `P`. E∨ closes
+    both cases.

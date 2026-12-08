@@ -1,0 +1,39 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- leyes-de-morgan
+- eliminacion-de-la-disyuncion
+- introduccion-de-la-negacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- ¬P ∧ ¬Q
+conclusion: ¬(P ∨ Q)
+reglas:
+- basicas
+solucion: |
+  (1)  ¬P ∧ ¬Q    P
+  (2)  │ P ∨ Q    H
+  (3)  │ │ P      H
+  (4)  │ │ │ ¬Q   H
+  (5)  │ │ │ P    It 3
+  (6)  │ │ │ ¬P   E∧ 1
+  (7)  │ │ ¬¬Q    I¬ 4-6
+  (8)  │ │ Q      E¬ 7
+  (9)  │ │ Q      H
+  (10) │ │ Q      It 9
+  (11) │ Q        E∨ 2, 3-8, 9-10
+  (12) │ ¬Q       E∧ 1
+  (13) ¬(P ∨ Q)   I¬ 2-12
+pistas:
+- es: Supón `P ∨ Q` y busca una contradicción.
+  en: Assume `P ∨ Q` and look for a contradiction.
+- es: Con una prueba por casos llega a `Q` en los dos casos; en el caso `P`, por reducción al absurdo.
+  en: With a proof by cases reach `Q` in both cases; in case `P`, by reductio.
+explicacion:
+  es: Se supone `P ∨ Q` y por casos se llega a `Q` (en el caso `P`, porque `P` choca con `¬P`). `Q` choca con `¬Q`
+    y I¬ da `¬(P ∨ Q)`.
+  en: We assume `P ∨ Q` and by cases reach `Q` (in case `P`, because `P` clashes with `¬P`). `Q` clashes with `¬Q`
+    and I¬ gives `¬(P ∨ Q)`.

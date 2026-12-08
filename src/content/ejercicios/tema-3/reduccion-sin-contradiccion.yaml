@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- introduccion-de-la-negacion
+enunciado:
+  es: ¿Qué línea es incorrecta? (1) `P → Q` P; (2) `¬P` P; (3) │ `Q` H; (4) │ `P → Q` It 1; (5) `¬Q` I¬ 3-4.
+  en: Which line is wrong? (1) `P → Q` P; (2) `¬P` P; (3) │ `Q` H; (4) │ `P → Q` It 1; (5) `¬Q` I¬ 3-4.
+opciones:
+- texto:
+    es: 'La 5: en la subdeducción no hay ninguna contradicción'
+    en: 'Line 5: there is no contradiction in the subproof'
+  correcta: true
+  porque:
+    es: I¬ necesita un enunciado y su negación dentro.
+    en: I¬ needs a statement and its negation inside.
+- texto:
+    es: 'La 3: no se puede suponer `Q`'
+    en: 'Line 3: `Q` cannot be assumed'
+  porque:
+    es: Se puede suponer cualquier cosa.
+    en: Anything can be assumed.
+- texto:
+    es: 'La 4: no se puede iterar una premisa'
+    en: 'Line 4: a premise cannot be iterated'
+  porque:
+    es: Iterar hacia dentro está permitido.
+    en: Iterating inwards is allowed.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: 'Además, el razonamiento no es válido: es negar el antecedente.'
+    en: 'Besides, the argument is not valid: it denies the antecedent.'
+pistas:
+- es: ¿Qué hace falta dentro de una subdeducción para cerrarla con I¬?
+  en: What is needed inside a subproof to close it with I¬?
+explicacion:
+  es: 'La 5: la subdeducción solo tiene `Q` y `P → Q`, sin contradicción. De hecho, `P → Q, ¬P ⊢ ¬Q` no es válido.'
+  en: 'Line 5: the subproof only has `Q` and `P → Q`, no contradiction. In fact, `P → Q, ¬P ⊢ ¬Q` is not valid.'

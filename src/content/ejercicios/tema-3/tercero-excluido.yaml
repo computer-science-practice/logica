@@ -1,0 +1,32 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- teorema
+- principio-del-tercero-excluido
+- introduccion-de-la-negacion
+enunciado:
+  es: Demuestra el teorema con las reglas básicas.
+  en: Prove the theorem with the basic rules.
+premisas: []
+conclusion: Q ∨ ¬Q
+reglas:
+- basicas
+solucion: |
+  (1) │ ¬(Q ∨ ¬Q)     H
+  (2) │ │ Q           H
+  (3) │ │ Q ∨ ¬Q      I∨ 2
+  (4) │ │ ¬(Q ∨ ¬Q)   It 1
+  (5) │ ¬Q            I¬ 2-4
+  (6) │ Q ∨ ¬Q        I∨ 5
+  (7) │ ¬(Q ∨ ¬Q)     It 1
+  (8) ¬¬(Q ∨ ¬Q)      I¬ 1-7
+  (9) Q ∨ ¬Q          E¬ 8
+pistas:
+- es: 'Supón que no se da ninguna de las dos: `¬(Q ∨ ¬Q)`.'
+  en: 'Assume neither holds: `¬(Q ∨ ¬Q)`.'
+- es: Dentro, demuestra `¬Q` suponiendo `Q`.
+  en: Inside, prove `¬Q` by assuming `Q`.
+explicacion:
+  es: 'Suponiendo `¬(Q ∨ ¬Q)` se llega a `¬Q` y, con I∨, a `Q ∨ ¬Q`: contradicción. I¬ y E¬ dan el teorema.'
+  en: 'Assuming `¬(Q ∨ ¬Q)` we reach `¬Q` and, with I∨, `Q ∨ ¬Q`: a contradiction. I¬ and E¬ give the theorem.'

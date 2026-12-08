@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- teorema
+- tautologia
+enunciado:
+  es: ¿Cuáles de estos enunciados son teoremas? Marca todos los correctos.
+  en: Which of these statements are theorems? Mark all the correct ones.
+opciones:
+- texto:
+    es: '`P → (Q → P)`'
+    en: '`P → (Q → P)`'
+  correcta: true
+  porque:
+    es: 'Es una tautología: se demuestra con dos subdeducciones.'
+    en: 'It is a tautology: it is proved with two subproofs.'
+- texto:
+    es: '`(P → Q) ∨ (Q → P)`'
+    en: '`(P → Q) ∨ (Q → P)`'
+  correcta: true
+  porque:
+    es: 'Es una tautología: una de las dos implicaciones siempre se cumple.'
+    en: 'It is a tautology: one of the two implications always holds.'
+- texto:
+    es: '`(P → Q) → (Q → P)`'
+    en: '`(P → Q) → (Q → P)`'
+  porque:
+    es: Es falsa con `P` falsa y `Q` verdadera.
+    en: It is false with `P` false and `Q` true.
+- texto:
+    es: '`P ∨ Q`'
+    en: '`P ∨ Q`'
+  porque:
+    es: Es falsa con las dos falsas.
+    en: It is false with both false.
+pistas:
+- es: 'Un teorema es una tautología: busca una fila que lo haga falso.'
+  en: 'A theorem is a tautology: look for a row that makes it false.'
+explicacion:
+  es: 'Son teoremas los que son tautologías: `P → (Q → P)` y `(P → Q) ∨ (Q → P)`. Los otros tienen alguna fila falsa.'
+  en: 'The theorems are the tautologies: `P → (Q → P)` and `(P → Q) ∨ (Q → P)`. The others have some false row.'

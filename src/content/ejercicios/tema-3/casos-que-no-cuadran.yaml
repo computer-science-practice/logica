@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- eliminacion-de-la-disyuncion
+enunciado:
+  es: ¿Qué falla? (1) `P ∨ Q` P; (2) │ `P` H; (3) │ `P ∨ R` I∨ 2; (4) │ `R` H; (5) │ `P ∨ R` I∨ 4; (6) `P ∨ R` E∨
+    1, 2-3, 4-5.
+  en: What is wrong? (1) `P ∨ Q` P; (2) │ `P` H; (3) │ `P ∨ R` I∨ 2; (4) │ `R` H; (5) │ `P ∨ R` I∨ 4; (6) `P ∨ R`
+    E∨ 1, 2-3, 4-5.
+opciones:
+- texto:
+    es: La segunda hipótesis tendría que ser `Q`, no `R`
+    en: The second hypothesis should be `Q`, not `R`
+  correcta: true
+  porque:
+    es: Los casos son los dos lados de la disyunción.
+    en: The cases are the two sides of the disjunction.
+- texto:
+    es: No se puede usar I∨ dentro de una subdeducción
+    en: I∨ cannot be used inside a subproof
+  porque:
+    es: Se puede usar cualquier regla dentro.
+    en: Any rule can be used inside.
+- texto:
+    es: E∨ solo cita una subdeducción
+    en: E∨ only cites one subproof
+  porque:
+    es: Cita la disyunción y dos subdeducciones.
+    en: It cites the disjunction and two subproofs.
+- texto:
+    es: 'Nada: es correcta'
+    en: 'Nothing: it is correct'
+  porque:
+    es: El segundo caso no corresponde a la premisa.
+    en: The second case does not match the premise.
+pistas:
+- es: Compara las hipótesis con los lados de `P ∨ Q`.
+  en: Compare the hypotheses with the sides of `P ∨ Q`.
+explicacion:
+  es: La prueba por casos tiene que estudiar `P` y `Q`. Al suponer `R` se ha estudiado otro caso, así que E∨ no
+    se puede aplicar.
+  en: The proof by cases has to study `P` and `Q`. Assuming `R` studies another case, so E∨ cannot be applied.

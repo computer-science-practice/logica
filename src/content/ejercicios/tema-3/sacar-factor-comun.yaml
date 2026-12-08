@@ -1,0 +1,33 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- eliminacion-de-la-disyuncion
+- distributividad
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- (P ∧ Q) ∨ (P ∧ R)
+conclusion: P ∧ (Q ∨ R)
+reglas:
+- basicas
+solucion: |
+  (1)  (P ∧ Q) ∨ (P ∧ R)   P
+  (2)  │ P ∧ Q             H
+  (3)  │ P                 E∧ 2
+  (4)  │ Q                 E∧ 2
+  (5)  │ Q ∨ R             I∨ 4
+  (6)  │ P ∧ (Q ∨ R)       I∧ 3, 5
+  (7)  │ P ∧ R             H
+  (8)  │ P                 E∧ 7
+  (9)  │ R                 E∧ 7
+  (10) │ Q ∨ R             I∨ 9
+  (11) │ P ∧ (Q ∨ R)       I∧ 8, 10
+  (12) P ∧ (Q ∨ R)         E∨ 1, 2-6, 7-11
+pistas:
+- es: Prueba por casos; en cada uno, construye la conclusión entera.
+  en: Proof by cases; in each one, build the whole conclusion.
+explicacion:
+  es: En los dos casos se separa la conjunción, se forma `Q ∨ R` y se junta con `P`. E∨ da la conclusión.
+  en: In both cases the conjunction is split, `Q ∨ R` is formed and joined with `P`. E∨ gives the conclusion.

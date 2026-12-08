@@ -1,0 +1,32 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- teorema
+- quodlibet-sequitur
+- subdeduccion
+enunciado:
+  es: Demuestra el teorema con las reglas básicas.
+  en: Prove the theorem with the basic rules.
+premisas: []
+conclusion: ¬P → (P → Q)
+reglas:
+- basicas
+solucion: |
+  (1) │ ¬P           H
+  (2) │ │ P          H
+  (3) │ │ │ ¬Q       H
+  (4) │ │ │ P        It 2
+  (5) │ │ │ ¬P       It 1
+  (6) │ │ ¬¬Q        I¬ 3-5
+  (7) │ │ Q          E¬ 6
+  (8) │ P → Q        I→ 2-7
+  (9) ¬P → (P → Q)   I→ 1-8
+pistas:
+- es: 'Supón `¬P` y después `P`: ya hay contradicción.'
+  en: 'Assume `¬P` and then `P`: there is already a contradiction.'
+- es: De una contradicción sale `Q` por reducción al absurdo.
+  en: From a contradiction `Q` follows by reductio.
+explicacion:
+  es: Con `¬P` y `P` como hipótesis se demuestra `Q` como en el quodlibet. Se cierra dos veces con I→.
+  en: With `¬P` and `P` as hypotheses `Q` is proved as in quodlibet. It is closed twice with I→.

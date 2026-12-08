@@ -1,0 +1,25 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- teorema
+- introduccion-de-la-negacion
+enunciado:
+  es: Demuestra el teorema con las reglas básicas.
+  en: Prove the theorem with the basic rules.
+premisas: []
+conclusion: (P → ¬P) → ¬P
+reglas:
+- basicas
+solucion: |
+  (1) │ P → ¬P        H
+  (2) │ │ P           H
+  (3) │ │ ¬P          E→ 1, 2
+  (4) │ ¬P            I¬ 2-3
+  (5) (P → ¬P) → ¬P   I→ 1-4
+pistas:
+- es: Supón `P → ¬P` y, para llegar a `¬P`, supón `P`.
+  en: Assume `P → ¬P` and, to reach `¬P`, assume `P`.
+explicacion:
+  es: 'Si `P` implicara su propia negación, suponer `P` ya es contradictorio: I¬ da `¬P` y I→ cierra.'
+  en: 'If `P` implied its own negation, assuming `P` is already contradictory: I¬ gives `¬P` and I→ closes.'

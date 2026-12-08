@@ -1,0 +1,34 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- eliminacion-de-la-disyuncion
+- modus-tollens
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas y las derivadas.
+  en: Prove the argument. You may use the basic rules and the derived ones.
+premisas:
+- P → Q
+- R → S
+- ¬Q ∨ ¬S
+conclusion: ¬P ∨ ¬R
+reglas:
+- basicas
+- derivadas
+solucion: |
+  (1)  P → Q       P
+  (2)  R → S       P
+  (3)  ¬Q ∨ ¬S     P
+  (4)  │ ¬Q        H
+  (5)  │ ¬P        MT 1, 4
+  (6)  │ ¬P ∨ ¬R   I∨ 5
+  (7)  │ ¬S        H
+  (8)  │ ¬R        MT 2, 7
+  (9)  │ ¬P ∨ ¬R   I∨ 8
+  (10) ¬P ∨ ¬R     E∨ 3, 4-6, 7-9
+pistas:
+- es: Prueba por casos; dentro de cada caso, un atajo.
+  en: Proof by cases; inside each case, a shortcut.
+explicacion:
+  es: Igual que con reglas básicas, pero MT sustituye cada reducción al absurdo.
+  en: Same as with basic rules, but MT replaces each reductio.

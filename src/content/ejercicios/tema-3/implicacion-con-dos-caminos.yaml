@@ -1,0 +1,36 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- eliminacion-de-la-disyuncion
+- introduccion-de-la-implicacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → (Q ∨ R)
+- Q → S
+- R → S
+conclusion: P → S
+reglas:
+- basicas
+solucion: |
+  (1)  P → (Q ∨ R)   P
+  (2)  Q → S         P
+  (3)  R → S         P
+  (4)  │ P           H
+  (5)  │ Q ∨ R       E→ 1, 4
+  (6)  │ │ Q         H
+  (7)  │ │ S         E→ 2, 6
+  (8)  │ │ R         H
+  (9)  │ │ S         E→ 3, 8
+  (10) │ S           E∨ 5, 6-7, 8-9
+  (11) P → S         I→ 4-10
+pistas:
+- es: Supón `P`.
+  en: Assume `P`.
+- es: 'Lo que sale es una disyunción: prueba por casos dentro.'
+  en: 'What comes out is a disjunction: proof by cases inside.'
+explicacion:
+  es: Con la hipótesis `P` sale `Q ∨ R`; por casos se llega a `S`, y I→ cierra.
+  en: With the hypothesis `P` we get `Q ∨ R`; by cases we reach `S`, and I→ closes.

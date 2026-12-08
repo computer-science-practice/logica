@@ -1,0 +1,28 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- modus-tollens
+- doble-negacion
+enunciado:
+  es: Demuestra el razonamiento. Puedes usar las reglas básicas, las derivadas y las equivalencias.
+  en: Prove the argument. You may use the basic rules, the derived ones and the equivalences.
+premisas:
+- ¬(P ∨ Q) → R
+- ¬R
+conclusion: P ∨ Q
+reglas:
+- basicas
+- derivadas
+- equivalencias
+solucion: |
+  (1) ¬(P ∨ Q) → R   P
+  (2) ¬R             P
+  (3) ¬¬(P ∨ Q)      MT 1, 2
+  (4) P ∨ Q          DN 3
+pistas:
+- es: El antecedente de la primera premisa ya es una negación.
+  en: The antecedent of the first premise is already a negation.
+explicacion:
+  es: 'MT niega el antecedente: `¬¬(P ∨ Q)`. DN quita las dos negaciones.'
+  en: 'MT negates the antecedent: `¬¬(P ∨ Q)`. DN removes the two negations.'

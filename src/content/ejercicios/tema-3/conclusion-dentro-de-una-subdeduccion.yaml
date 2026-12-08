@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- subdeduccion
+- demostracion
+enunciado:
+  es: 'Una demostración de `P → Q ⊢ Q` termina así: (1) `P → Q` P; (2) │ `P` H; (3) │ `Q` E→ 1, 2. ¿Es correcta?'
+  en: 'A proof of `P → Q ⊢ Q` ends like this: (1) `P → Q` P; (2) │ `P` H; (3) │ `Q` E→ 1, 2. Is it correct?'
+opciones:
+- texto:
+    es: 'No: la conclusión queda dentro de una subdeducción abierta'
+    en: 'No: the conclusion is inside an open subproof'
+  correcta: true
+  porque:
+    es: Depende de la hipótesis `P`.
+    en: It depends on the hypothesis `P`.
+- texto:
+    es: 'Sí: la última línea es la conclusión'
+    en: 'Yes: the last line is the conclusion'
+  porque:
+    es: Falta que esté fuera de toda subdeducción.
+    en: It also has to be outside every subproof.
+- texto:
+    es: Sí, si se cierra con It
+    en: Yes, if closed with It
+  porque:
+    es: Iterar hacia fuera no está permitido.
+    en: Iterating outwards is not allowed.
+- texto:
+    es: 'No: E→ está mal aplicada'
+    en: 'No: E→ is misapplied'
+  porque:
+    es: 'E→ está bien: el problema es otro.'
+    en: 'E→ is fine: the problem is something else.'
+pistas:
+- es: ¿De qué depende `Q` en la línea 3?
+  en: What does `Q` on line 3 depend on?
+explicacion:
+  es: No. `Q` se ha obtenido suponiendo `P`, que no es una premisa. De hecho, `P → Q ⊢ Q` no es válido.
+  en: No. `Q` was obtained by assuming `P`, which is not a premise. In fact, `P → Q ⊢ Q` is not valid.

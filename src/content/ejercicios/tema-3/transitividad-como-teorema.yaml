@@ -1,0 +1,31 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- teorema
+- silogismo-hipotetico
+- subdeduccion
+enunciado:
+  es: Demuestra el teorema con las reglas básicas.
+  en: Prove the theorem with the basic rules.
+premisas: []
+conclusion: (P → Q) → ((Q → R) → (P → R))
+reglas:
+- basicas
+solucion: |
+  (1) │ P → Q                         H
+  (2) │ │ Q → R                       H
+  (3) │ │ │ P                         H
+  (4) │ │ │ Q                         E→ 1, 3
+  (5) │ │ │ R                         E→ 2, 4
+  (6) │ │ P → R                       I→ 3-5
+  (7) │ (Q → R) → (P → R)             I→ 2-6
+  (8) (P → Q) → ((Q → R) → (P → R))   I→ 1-7
+pistas:
+- es: 'Tres implicaciones: tres subdeducciones anidadas.'
+  en: 'Three implications: three nested subproofs.'
+explicacion:
+  es: Se suponen `P → Q`, `Q → R` y `P`, se llega a `R` y se cierran las tres subdeducciones con I→. Es el silogismo
+    hipotético como teorema.
+  en: We assume `P → Q`, `Q → R` and `P`, reach `R` and close the three subproofs with I→. It is hypothetical syllogism
+    as a theorem.

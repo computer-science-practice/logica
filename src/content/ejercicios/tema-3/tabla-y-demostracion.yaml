@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- demostracion
+- razonamiento-valido
+enunciado:
+  es: Con una tabla de verdad compruebas que un razonamiento de enunciados no tiene contraejemplo. ¿Qué sabes de
+    su demostración?
+  en: With a truth table you check that a propositional argument has no counterexample. What do you know about its
+    proof?
+opciones:
+- texto:
+    es: Que existe, aunque haya que encontrarla
+    en: That it exists, even if it has to be found
+  correcta: true
+  porque:
+    es: En enunciados, todo lo válido se puede demostrar.
+    en: In propositional logic, everything valid can be proved.
+- texto:
+    es: 'Nada: tabla y demostración no tienen relación'
+    en: 'Nothing: tables and proofs are unrelated'
+  porque:
+    es: Coinciden en la lógica de enunciados.
+    en: They coincide in propositional logic.
+- texto:
+    es: Que no existe
+    en: That it does not exist
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Que solo existe si se usan reglas derivadas
+    en: That it only exists if derived rules are used
+  porque:
+    es: 'Las derivadas son atajos: con las básicas basta.'
+    en: 'Derived rules are shortcuts: basic ones are enough.'
+pistas:
+- es: '`⊨` y `⊢` coinciden en la lógica de enunciados.'
+  en: '`⊨` and `⊢` coincide in propositional logic.'
+explicacion:
+  es: 'Que existe: en la lógica de enunciados, todo lo válido se puede demostrar, y todo lo demostrado es válido.'
+  en: 'That it exists: in propositional logic, everything valid can be proved, and everything proved is valid.'

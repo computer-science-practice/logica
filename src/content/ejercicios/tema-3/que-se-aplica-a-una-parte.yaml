@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- equivalencia-deductiva
+- regla-derivada
+enunciado:
+  es: ¿Cuáles de estos se pueden aplicar a una parte de un enunciado? Marca todos los correctos.
+  en: Which of these can be applied to a part of a statement? Mark all the correct ones.
+opciones:
+- texto:
+    es: DN (doble negación)
+    en: DN (double negation)
+  correcta: true
+  porque:
+    es: Es una equivalencia.
+    en: It is an equivalence.
+- texto:
+    es: DM (De Morgan)
+    en: DM (De Morgan)
+  correcta: true
+  porque:
+    es: Es una equivalencia.
+    en: It is an equivalence.
+- texto:
+    es: MT (modus tollens)
+    en: MT (modus tollens)
+  porque:
+    es: 'Es una regla derivada: actúa sobre líneas enteras.'
+    en: 'It is a derived rule: it acts on whole lines.'
+- texto:
+    es: SD (silogismo disyuntivo)
+    en: SD (disjunctive syllogism)
+  porque:
+    es: Es una regla derivada.
+    en: It is a derived rule.
+pistas:
+- es: Las equivalencias funcionan como en álgebra.
+  en: Equivalences work as in algebra.
+explicacion:
+  es: Solo las equivalencias (DN, DM…) se aplican a partes. Las reglas, básicas o derivadas, actúan sobre la conectiva
+    principal de líneas enteras.
+  en: Only equivalences (DN, DM…) apply to parts. Rules, basic or derived, act on the main connective of whole lines.

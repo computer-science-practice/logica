@@ -1,0 +1,29 @@
+tipo: deduccion
+dificultad: alta
+conceptos:
+- demostracion
+- contrarreciproco
+- introduccion-de-la-negacion
+- introduccion-de-la-implicacion
+enunciado:
+  es: Demuestra el razonamiento con las reglas básicas.
+  en: Prove the argument with the basic rules.
+premisas:
+- P → Q
+conclusion: ¬Q → ¬P
+reglas:
+- basicas
+solucion: |
+  (1) P → Q     P
+  (2) │ ¬Q      H
+  (3) │ │ P     H
+  (4) │ │ Q     E→ 1, 3
+  (5) │ │ ¬Q    It 2
+  (6) │ ¬P      I¬ 3-5
+  (7) ¬Q → ¬P   I→ 2-6
+pistas:
+- es: Supón `¬Q`; para llegar a `¬P`, supón `P`.
+  en: Assume `¬Q`; to reach `¬P`, assume `P`.
+explicacion:
+  es: Dentro de la hipótesis `¬Q`, una reducción al absurdo con `P` da `¬P`; I→ cierra. Es un sentido del contrarrecíproco.
+  en: Inside the hypothesis `¬Q`, a reductio with `P` gives `¬P`; I→ closes. It is one direction of the contrapositive.
