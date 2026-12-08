@@ -47,6 +47,11 @@ export function deductionProblem(exercise) {
 		const premises = exercise.premisas.map((text) => parse(text, 'estricto', { predicates }));
 		const conclusion = parse(exercise.conclusion, 'estricto', { predicates });
 		const lines = parseProof(exercise.solucion);
+		// La solución empieza con las premisas, en orden (en el ejercicio ya vienen puestas).
+		const start = lines.slice(0, exercise.premisas.length);
+		const inOrder = start.length === exercise.premisas.length && start.every((line, index) => line.rule === 'P' && line.depth === 0 && line.formula === exercise.premisas[index]);
+		if (!inOrder) return 'La solución tiene que empezar con las premisas, en el mismo orden y escritas igual.';
+		if (lines.slice(exercise.premisas.length).some((line) => line.rule === 'P')) return 'Después de las premisas no puede haber más líneas P.';
 		const result = checkDeduction(premises, conclusion, lines, { predicates, rules: allowedRules(exercise.reglas) });
 		if (!result.ok) return `La solución falla en la línea ${result.line + 1}: ${result.code} ${JSON.stringify(result.details ?? {})}`;
 		return null;
