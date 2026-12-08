@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- tautologia
+- antinomia
+- enunciado-contingente
+enunciado:
+  es: ¿Qué es ((P → Q) ∧ P) → Q?
+  en: What is ((P → Q) ∧ P) → Q?
+opciones:
+- texto:
+    es: Una tautología.
+    en: A tautology.
+  correcta: true
+  porque:
+    es: 'Si `P → Q` y `P` son V, `Q` no puede ser F: nunca falla.'
+    en: 'If `P → Q` and `P` are T, `Q` cannot be F: it never fails.'
+- texto:
+    es: Una antinomia.
+    en: A contradiction.
+  porque:
+    es: Tiene filas V.
+    en: It has T rows.
+- texto:
+    es: Un enunciado contingente.
+    en: A contingent statement.
+  porque:
+    es: Su última columna no mezcla V y F.
+    en: Its last column does not mix T and F.
+pistas:
+- es: Para que falle, `(P → Q) ∧ P` tiene que ser V y `Q` F.
+  en: For it to fail, `(P → Q) ∧ P` must be T and `Q` F.
+explicacion:
+  es: 'Si `P → Q` y `P` son V, `Q` no puede ser F: nunca falla.'
+  en: 'If `P → Q` and `P` are T, `Q` cannot be F: it never fails.'

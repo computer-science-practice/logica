@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- bicondicional
+- disyuncion
+enunciado:
+  es: Completa la tabla de verdad de (P ↔ Q) ∨ R.
+  en: Complete the truth table of (P ↔ Q) ∨ R.
+formula: (P ↔ Q) ∨ R
+columnas: final
+pistas:
+- es: Con `R` verdadera ya es V.
+  en: With `R` true it is already T.
+explicacion:
+  es: 'Solo es F cuando `R` es F y `P`, `Q` tienen valores distintos: filas 4 y 6.'
+  en: 'It is only F when `R` is F and `P`, `Q` have different values: rows 4 and 6.'

@@ -1,0 +1,20 @@
+tipo: contraejemplo
+dificultad: media
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- bicondicional
+- negacion
+enunciado:
+  es: Da un contraejemplo del razonamiento o indica que es válido.
+  en: Give a counterexample to the argument or state that it is valid.
+premisas:
+- P ↔ Q
+- ¬P
+conclusion: ¬Q
+pistas:
+- es: Si `P` es F y `P ↔ Q` es V, ¿cómo es `Q`?
+  en: If `P` is F and `P ↔ Q` is T, what is `Q`?
+explicacion:
+  es: 'Es [[razonamiento-valido|válido]]: `P ↔ Q` obliga a `Q` a tener el mismo valor que `P`, que es F.'
+  en: 'It is [[razonamiento-valido|valid]]: `P ↔ Q` forces `Q` to have the same value as `P`, which is F.'

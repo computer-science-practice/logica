@@ -1,0 +1,33 @@
+tipo: test
+dificultad: media
+conceptos:
+- razonamiento-valido
+enunciado:
+  es: ¿Cuál de estos razonamientos es válido?
+  en: Which of these arguments is valid?
+opciones:
+- texto:
+    es: '`P → Q, ¬Q ∴ ¬P`'
+    en: '`P → Q, ¬Q ∴ ¬P`'
+  correcta: true
+  porque:
+    es: No tiene contraejemplo.
+    en: It has no counterexample.
+- texto:
+    es: '`P → Q, ¬P ∴ ¬Q`'
+    en: '`P → Q, ¬P ∴ ¬Q`'
+  porque:
+    es: '{P = F, Q = V} es un contraejemplo.'
+    en: '{P = F, Q = T} is a counterexample.'
+- texto:
+    es: '`P → Q, Q ∴ P`'
+    en: '`P → Q, Q ∴ P`'
+  porque:
+    es: '{P = F, Q = V} es un contraejemplo.'
+    en: '{P = F, Q = T} is a counterexample.'
+pistas:
+- es: Busca un contraejemplo de cada uno.
+  en: Look for a counterexample to each.
+explicacion:
+  es: 'Solo el primero es [[razonamiento-valido|válido]]: si `Q` es F y `P → Q` es V, `P` tiene que ser F.'
+  en: 'Only the first one is [[razonamiento-valido|valid]]: if `Q` is F and `P → Q` is T, `P` must be F.'

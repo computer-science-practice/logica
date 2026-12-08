@@ -1,0 +1,34 @@
+tipo: test
+dificultad: media
+conceptos:
+- premisas-inconsistentes
+- razonamiento-valido
+enunciado:
+  es: En la tabla de un razonamiento no hay ninguna fila con todas las premisas verdaderas. ¿Es válido?
+  en: In the table of an argument there is no row with every premise true. Is it valid?
+opciones:
+- texto:
+    es: Sí, sea cual sea la conclusión.
+    en: Yes, whatever the conclusion.
+  correcta: true
+  porque:
+    es: Sin esas filas no puede haber contraejemplo.
+    en: Without such rows there can be no counterexample.
+- texto:
+    es: No.
+    en: No.
+  porque:
+    es: Para no ser válido necesita un contraejemplo, y no puede tenerlo.
+    en: To be invalid it needs a counterexample, and it cannot have one.
+- texto:
+    es: Depende de la conclusión.
+    en: It depends on the conclusion.
+  porque:
+    es: 'La conclusión no importa: no hay filas que mirar.'
+    en: 'The conclusion does not matter: there are no rows to look at.'
+pistas:
+- es: ¿Qué necesita un contraejemplo?
+  en: What does a counterexample need?
+explicacion:
+  es: 'Son [[premisas-inconsistentes|premisas inconsistentes]]: el razonamiento es válido.'
+  en: 'They are [[premisas-inconsistentes|inconsistent premises]]: the argument is valid.'

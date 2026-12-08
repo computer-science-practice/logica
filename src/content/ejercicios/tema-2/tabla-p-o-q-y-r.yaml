@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- disyuncion
+- conjuncion
+enunciado:
+  es: Completa la última columna de la tabla de P ∨ (Q ∧ R). Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of P ∨ (Q ∧ R). The intermediate columns are already worked out.
+formula: P ∨ (Q ∧ R)
+columnas: pasos
+pistas:
+- es: Si `P` es V, ya está.
+  en: If `P` is T, that settles it.
+explicacion:
+  es: Es V en las cuatro filas con `P` verdadera y, de las otras, solo cuando `Q` y `R` son V (quinta fila).
+  en: It is T in the four rows with `P` true and, among the others, only when `Q` and `R` are T (fifth row).

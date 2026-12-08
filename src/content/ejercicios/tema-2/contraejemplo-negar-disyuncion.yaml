@@ -1,0 +1,19 @@
+tipo: contraejemplo
+dificultad: media
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- negacion
+- disyuncion
+enunciado:
+  es: Da un contraejemplo del razonamiento o indica que es válido.
+  en: Give a counterexample to the argument or state that it is valid.
+premisas:
+- ¬(P ∨ Q)
+conclusion: ¬P
+pistas:
+- es: Si `¬(P ∨ Q)` es V, ¿puede ser `P` V?
+  en: If `¬(P ∨ Q)` is T, can `P` be T?
+explicacion:
+  es: 'Es [[razonamiento-valido|válido]]: `¬(P ∨ Q)` solo es V con `P` y `Q` falsas, y entonces `¬P` es V.'
+  en: 'It is [[razonamiento-valido|valid]]: `¬(P ∨ Q)` is only T with `P` and `Q` false, and then `¬P` is T.'

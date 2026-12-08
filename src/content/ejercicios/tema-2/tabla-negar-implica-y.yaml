@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- implicacion
+- negacion
+- conjuncion
+enunciado:
+  es: Completa la última columna de la tabla de ¬(P → (Q ∧ R)). Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of ¬(P → (Q ∧ R)). The intermediate columns are already worked out.
+formula: ¬(P → (Q ∧ R))
+columnas: pasos
+pistas:
+- es: Es V justo donde `P → (Q ∧ R)` es F.
+  en: It is T exactly where `P → (Q ∧ R)` is F.
+explicacion:
+  es: '`P → (Q ∧ R)` falla con `P` V y `Q ∧ R` F: filas 2, 3 y 4. Ahí la negación es V.'
+  en: '`P → (Q ∧ R)` fails with `P` T and `Q ∧ R` F: rows 2, 3 and 4. There the negation is T.'

@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- disyuncion-exclusiva
+- negacion
+enunciado:
+  es: Completa todas las columnas de la tabla de (P ∧ ¬Q) ∨ (¬P ∧ Q), de dentro afuera.
+  en: Complete every column of the table of (P ∧ ¬Q) ∨ (¬P ∧ Q), from the inside out.
+formula: (P ∧ ¬Q) ∨ (¬P ∧ Q)
+columnas: todas
+pistas:
+- es: Cada paréntesis describe una fila.
+  en: Each bracket describes one row.
+explicacion:
+  es: 'Es V cuando `P` y `Q` tienen valores distintos: es la [[disyuncion-exclusiva|disyunción exclusiva]].'
+  en: 'It is T when `P` and `Q` have different values: it is [[disyuncion-exclusiva|exclusive disjunction]].'

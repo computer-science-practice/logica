@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- implicacion
+- tautologia
+enunciado:
+  es: Completa todas las columnas de la tabla de P → (Q → P), de dentro afuera.
+  en: Complete every column of the table of P → (Q → P), from the inside out.
+formula: P → (Q → P)
+columnas: todas
+pistas:
+- es: Para que falle, `P` tiene que ser V y `Q → P` F.
+  en: For it to fail, `P` must be T and `Q → P` F.
+explicacion:
+  es: 'Con `P` verdadera, `Q → P` también lo es, así que nunca falla: es una [[tautologia|tautología]].'
+  en: 'With `P` true, `Q → P` is true too, so it never fails: it is a [[tautologia|tautology]].'

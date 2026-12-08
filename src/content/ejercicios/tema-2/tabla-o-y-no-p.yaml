@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- disyuncion
+- negacion
+- conjuncion
+enunciado:
+  es: Completa todas las columnas de la tabla de (P ∨ Q) ∧ ¬P, de dentro afuera.
+  en: Complete every column of the table of (P ∨ Q) ∧ ¬P, from the inside out.
+formula: (P ∨ Q) ∧ ¬P
+columnas: todas
+pistas:
+- es: Calcula `P ∨ Q` y `¬P`, y después la «y».
+  en: Work out `P ∨ Q` and `¬P`, then the «and».
+explicacion:
+  es: 'Solo es V en la tercera fila: `P` F y `Q` V. Si pasa una de las dos y no es `P`, es `Q`.'
+  en: 'It is only T in the third row: `P` F and `Q` T. If one of the two holds and it is not `P`, it is `Q`.'

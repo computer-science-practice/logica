@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- enunciados-equivalentes
+- bicondicional
+- tautologia
+enunciado:
+  es: Si `A` y `B` son equivalentes, ¿qué es `A ↔ B`?
+  en: If `A` and `B` are equivalent, what is `A ↔ B`?
+opciones:
+- texto:
+    es: Una tautología.
+    en: A tautology.
+  correcta: true
+  porque:
+    es: Tienen el mismo valor en todas las filas.
+    en: They have the same value in every row.
+- texto:
+    es: Un enunciado contingente.
+    en: A contingent statement.
+  porque:
+    es: Nunca difieren, así que nunca es F.
+    en: They never differ, so it is never F.
+- texto:
+    es: Una antinomia.
+    en: A contradiction.
+  porque:
+    es: 'Es al revés: siempre coinciden.'
+    en: 'It is the opposite: they always match.'
+pistas:
+- es: ¿Cuándo es V un bicondicional?
+  en: When is a biconditional T?
+explicacion:
+  es: Dos enunciados son [[enunciados-equivalentes|equivalentes]] justo cuando `A ↔ B` es una [[tautologia|tautología]].
+  en: Two statements are [[enunciados-equivalentes|equivalent]] exactly when `A ↔ B` is a [[tautologia|tautology]].

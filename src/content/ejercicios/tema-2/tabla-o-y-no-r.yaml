@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- disyuncion
+- conjuncion
+- negacion
+enunciado:
+  es: Completa la última columna de la tabla de (P ∨ Q) ∧ ¬R. Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of (P ∨ Q) ∧ ¬R. The intermediate columns are already worked out.
+formula: (P ∨ Q) ∧ ¬R
+columnas: pasos
+pistas:
+- es: Hacen falta las dos partes a la vez.
+  en: Both parts are needed at once.
+explicacion:
+  es: 'Es V cuando `P ∨ Q` es V y `R` es F: filas 2, 4 y 6.'
+  en: 'It is T when `P ∨ Q` is T and `R` is F: rows 2, 4 and 6.'

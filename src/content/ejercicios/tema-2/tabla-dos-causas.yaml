@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- implicacion
+- conjuncion
+enunciado:
+  es: Completa la última columna de la tabla de (P → R) ∧ (Q → R). Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of (P → R) ∧ (Q → R). The intermediate columns are already worked out.
+formula: (P → R) ∧ (Q → R)
+columnas: pasos
+pistas:
+- es: Basta con que falle una de las dos implicaciones.
+  en: It is enough for one of the two implications to fail.
+explicacion:
+  es: 'Es F cuando `R` es F y alguna de `P`, `Q` es V: filas 2, 4 y 6. Es la misma columna que `(P ∨ Q) → R`.'
+  en: 'It is F when `R` is F and one of `P`, `Q` is T: rows 2, 4 and 6. It is the same column as `(P ∨ Q) → R`.'

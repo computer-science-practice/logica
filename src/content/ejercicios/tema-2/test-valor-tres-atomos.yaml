@@ -1,0 +1,28 @@
+tipo: test
+dificultad: media
+conceptos:
+- valor-de-verdad
+- interpretacion
+enunciado:
+  es: Con `P` verdadera, `Q` falsa y `R` verdadera, ¿qué vale `(P ∨ Q) → ¬R`?
+  en: With `P` true, `Q` false and `R` true, what is the value of `(P ∨ Q) → ¬R`?
+opciones:
+- texto:
+    es: F
+    en: F
+  correcta: true
+  porque:
+    es: '`P ∨ Q` es V y `¬R` es F.'
+    en: '`P ∨ Q` is T and `¬R` is F.'
+- texto:
+    es: V
+    en: T
+  porque:
+    es: 'Revisa `¬R`: con `R` verdadera es F.'
+    en: 'Check `¬R`: with `R` true it is F.'
+pistas:
+- es: Calcula `P ∨ Q` y `¬R` por separado.
+  en: Work out `P ∨ Q` and `¬R` separately.
+explicacion:
+  es: 'Antecedente V y consecuente F: la implicación es F.'
+  en: 'T antecedent and F consequent: the implication is F.'

@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- disyuncion
+- conjuncion
+- negacion
+enunciado:
+  es: Completa la última columna de la tabla de (P ∧ Q) ∨ (¬P ∧ R). Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of (P ∧ Q) ∨ (¬P ∧ R). The intermediate columns are already worked out.
+formula: (P ∧ Q) ∨ (¬P ∧ R)
+columnas: pasos
+pistas:
+- es: Con `P` verdadera manda `Q`; con `P` falsa, `R`.
+  en: With `P` true, `Q` decides; with `P` false, `R`.
+explicacion:
+  es: 'Es V en las filas 1, 2, 5 y 7: con `P` V copia a `Q`; con `P` F copia a `R`.'
+  en: 'It is T in rows 1, 2, 5 and 7: with `P` T it copies `Q`; with `P` F it copies `R`.'

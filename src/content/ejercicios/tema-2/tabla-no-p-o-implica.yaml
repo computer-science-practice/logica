@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- disyuncion
+- implicacion
+- negacion
+enunciado:
+  es: Completa la tabla de verdad de ¬P ∨ (Q → R).
+  en: Complete the truth table of ¬P ∨ (Q → R).
+formula: ¬P ∨ (Q → R)
+columnas: final
+pistas:
+- es: Solo falla si `P` es V y `Q → R` es F.
+  en: It only fails if `P` is T and `Q → R` is F.
+explicacion:
+  es: 'Solo es F en la segunda fila: `P` V, `Q` V, `R` F. Tiene la misma tabla que `P → (Q → R)`.'
+  en: 'It is only F in the second row: `P` T, `Q` T, `R` F. It has the same table as `P → (Q → R)`.'

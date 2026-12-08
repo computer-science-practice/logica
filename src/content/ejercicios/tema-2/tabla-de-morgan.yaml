@@ -1,0 +1,21 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- bicondicional
+- tautologia
+- enunciados-equivalentes
+enunciado:
+  es: Completa la última columna de la tabla de ¬(P ∧ Q) ↔ (¬P ∨ ¬Q). Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of ¬(P ∧ Q) ↔ (¬P ∨ ¬Q). The intermediate columns are already worked
+    out.
+formula: ¬(P ∧ Q) ↔ (¬P ∨ ¬Q)
+columnas: pasos
+pistas:
+- es: Compara las dos columnas que une `↔`.
+  en: Compare the two columns joined by `↔`.
+explicacion:
+  es: 'Las dos partes tienen siempre el mismo valor, así que el bicondicional es V en todas las filas: una [[tautologia|tautología]].
+    Las dos partes son [[enunciados-equivalentes|equivalentes]].'
+  en: 'Both parts always have the same value, so the biconditional is T in every row: a [[tautologia|tautology]].
+    Both parts are [[enunciados-equivalentes|equivalent]].'

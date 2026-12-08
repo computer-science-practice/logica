@@ -1,0 +1,28 @@
+tipo: test
+dificultad: media
+conceptos:
+- razonamiento-valido
+- contraejemplo
+enunciado:
+  es: ¿Es válido «Si llueve, me mojo. Me he mojado. Por tanto, ha llovido»?
+  en: Is «If it rains, I get wet. I got wet. So it rained» valid?
+opciones:
+- texto:
+    es: 'No: puedo mojarme sin que llueva.'
+    en: 'No: I can get wet without rain.'
+  correcta: true
+  porque:
+    es: Mojarse sin lluvia es un contraejemplo.
+    en: Getting wet without rain is a counterexample.
+- texto:
+    es: 'Sí: si me mojo es que ha llovido.'
+    en: 'Yes: if I get wet it rained.'
+  porque:
+    es: Eso sería `M → L`, que no está entre las premisas.
+    en: That would be `W → R`, which is not among the premises.
+pistas:
+- es: 'Formalízalo: `L → M, M ∴ L`.'
+  en: 'Formalise it: `R → W, W ∴ R`.'
+explicacion:
+  es: '`L → M, M ∴ L` no es válido: {L = F, M = V} es un [[contraejemplo]].'
+  en: '`R → W, W ∴ R` is not valid: {R = F, W = T} is a [[contraejemplo|counterexample]].'

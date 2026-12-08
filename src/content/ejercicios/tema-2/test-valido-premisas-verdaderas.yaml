@@ -1,0 +1,33 @@
+tipo: test
+dificultad: media
+conceptos:
+- razonamiento-valido
+enunciado:
+  es: Un razonamiento es válido y todas sus premisas son verdaderas. ¿Qué pasa con la conclusión?
+  en: An argument is valid and all its premises are true. What about the conclusion?
+opciones:
+- texto:
+    es: Es verdadera.
+    en: It is true.
+  correcta: true
+  porque:
+    es: Es justo lo que garantiza la validez.
+    en: It is exactly what validity guarantees.
+- texto:
+    es: Puede ser verdadera o falsa.
+    en: It may be true or false.
+  porque:
+    es: Si pudiera ser F, habría un contraejemplo.
+    en: If it could be F, there would be a counterexample.
+- texto:
+    es: Es falsa.
+    en: It is false.
+  porque:
+    es: Sería un contraejemplo.
+    en: That would be a counterexample.
+pistas:
+- es: ¿Qué es un contraejemplo?
+  en: What is a counterexample?
+explicacion:
+  es: '[[razonamiento-valido|Válido]]: premisas verdaderas, conclusión verdadera.'
+  en: '[[razonamiento-valido|Valid]]: true premises, true conclusion.'

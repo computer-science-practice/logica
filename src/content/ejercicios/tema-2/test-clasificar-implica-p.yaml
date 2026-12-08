@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- tautologia
+- antinomia
+- enunciado-contingente
+enunciado:
+  es: ¿Qué es (P → Q) → P?
+  en: What is (P → Q) → P?
+opciones:
+- texto:
+    es: Una tautología.
+    en: A tautology.
+  porque:
+    es: Tiene filas F.
+    en: It has F rows.
+- texto:
+    es: Una antinomia.
+    en: A contradiction.
+  porque:
+    es: Tiene filas V.
+    en: It has T rows.
+- texto:
+    es: Un enunciado contingente.
+    en: A contingent statement.
+  correcta: true
+  porque:
+    es: 'Con `P` V es V; con `P` F es F: mezcla V y F.'
+    en: 'With `P` T it is T; with `P` F it is F: it mixes T and F.'
+pistas:
+- es: Prueba con `P` V y con `P` F.
+  en: Try with `P` T and with `P` F.
+explicacion:
+  es: 'Con `P` V es V; con `P` F es F: mezcla V y F.'
+  en: 'With `P` T it is T; with `P` F it is F: it mixes T and F.'

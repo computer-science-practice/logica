@@ -1,0 +1,16 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- implicacion
+enunciado:
+  es: Completa todas las columnas de la tabla de (P → Q) → P, de dentro afuera.
+  en: Complete every column of the table of (P → Q) → P, from the inside out.
+formula: (P → Q) → P
+columnas: todas
+pistas:
+- es: El antecedente es `P → Q`.
+  en: The antecedent is `P → Q`.
+explicacion:
+  es: 'Solo es F cuando `P → Q` es V y `P` es F: las dos últimas filas. Es contingente.'
+  en: 'It is only F when `P → Q` is T and `P` is F: the last two rows. It is contingent.'

@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- conjuncion
+- disyuncion
+- negacion
+enunciado:
+  es: Completa la última columna de la tabla de P ∧ (Q ∨ ¬R). Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of P ∧ (Q ∨ ¬R). The intermediate columns are already worked out.
+formula: P ∧ (Q ∨ ¬R)
+columnas: pasos
+pistas:
+- es: Con `P` falsa, ya es F.
+  en: With `P` false, it is already F.
+explicacion:
+  es: Solo puede ser V en las cuatro primeras filas; de ellas, falla la tercera (`Q` F y `R` V).
+  en: It can only be T in the first four rows; of those, the third fails (`Q` F and `R` T).

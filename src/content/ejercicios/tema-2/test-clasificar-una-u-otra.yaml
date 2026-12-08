@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- tautologia
+- antinomia
+- enunciado-contingente
+enunciado:
+  es: ¿Qué es (P → Q) ∨ (Q → P)?
+  en: What is (P → Q) ∨ (Q → P)?
+opciones:
+- texto:
+    es: Una tautología.
+    en: A tautology.
+  correcta: true
+  porque:
+    es: 'Las dos implicaciones nunca fallan a la vez: es V en todas las filas.'
+    en: 'The two implications never fail at once: it is T in every row.'
+- texto:
+    es: Una antinomia.
+    en: A contradiction.
+  porque:
+    es: Tiene filas V.
+    en: It has T rows.
+- texto:
+    es: Un enunciado contingente.
+    en: A contingent statement.
+  porque:
+    es: Su última columna no mezcla V y F.
+    en: Its last column does not mix T and F.
+pistas:
+- es: ¿Pueden fallar las dos implicaciones en la misma fila?
+  en: Can both implications fail in the same row?
+explicacion:
+  es: 'Las dos implicaciones nunca fallan a la vez: es V en todas las filas.'
+  en: 'The two implications never fail at once: it is T in every row.'

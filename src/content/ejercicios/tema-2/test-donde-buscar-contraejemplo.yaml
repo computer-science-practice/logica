@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- contraejemplo
+enunciado:
+  es: Para buscar un contraejemplo de `P → Q, Q → R ∴ R` sin hacer toda la tabla, ¿qué filas basta con mirar?
+  en: To look for a counterexample to `P → Q, Q → R ∴ R` without the whole table, which rows is it enough to check?
+opciones:
+- texto:
+    es: Las que tienen `R` falsa.
+    en: Those with `R` false.
+  correcta: true
+  porque:
+    es: Un contraejemplo necesita la conclusión falsa.
+    en: A counterexample needs the conclusion false.
+- texto:
+    es: Las que tienen `P` verdadera.
+    en: Those with `P` true.
+  porque:
+    es: Un contraejemplo puede tener `P` falsa.
+    en: A counterexample may have `P` false.
+- texto:
+    es: 'Todas: no hay atajo.'
+    en: 'All of them: there is no shortcut.'
+  porque:
+    es: Las filas con la conclusión V nunca son contraejemplos.
+    en: Rows with the conclusion T are never counterexamples.
+pistas:
+- es: ¿Qué valor tiene la conclusión en un contraejemplo?
+  en: What value does the conclusion have in a counterexample?
+explicacion:
+  es: Se miran solo las filas con la conclusión F y se busca una con todas las premisas V. Aquí, {P = F, Q = F,
+    R = F} lo es.
+  en: Only rows with the conclusion F are checked, looking for one with every premise T. Here, {P = F, Q = F, R
+    = F} is one.

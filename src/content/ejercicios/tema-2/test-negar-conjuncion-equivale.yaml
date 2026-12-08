@@ -1,0 +1,28 @@
+tipo: test
+dificultad: media
+conceptos:
+- enunciados-equivalentes
+- negacion
+enunciado:
+  es: ¿Qué enunciado es equivalente a `¬(P ∧ Q)`?
+  en: Which statement is equivalent to `¬(P ∧ Q)`?
+opciones:
+- texto:
+    es: '`¬P ∨ ¬Q`'
+    en: '`¬P ∨ ¬Q`'
+  correcta: true
+  porque:
+    es: Las dos son F solo cuando `P` y `Q` son V.
+    en: Both are F only when `P` and `Q` are T.
+- texto:
+    es: '`¬P ∧ ¬Q`'
+    en: '`¬P ∧ ¬Q`'
+  porque:
+    es: Esa solo es V con las dos F; `¬(P ∧ Q)` es V en tres filas.
+    en: That one is only T with both F; `¬(P ∧ Q)` is T in three rows.
+pistas:
+- es: 'Compara las tablas: ¿en cuántas filas es V cada una?'
+  en: 'Compare the tables: in how many rows is each T?'
+explicacion:
+  es: '`¬(P ∧ Q)` y `¬P ∨ ¬Q` tienen la misma tabla: son [[enunciados-equivalentes|equivalentes]].'
+  en: '`¬(P ∧ Q)` and `¬P ∨ ¬Q` have the same table: they are [[enunciados-equivalentes|equivalent]].'

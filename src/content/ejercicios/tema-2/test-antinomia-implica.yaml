@@ -1,0 +1,37 @@
+tipo: test
+dificultad: media
+conceptos:
+- antinomia
+- tautologia
+- implicacion
+enunciado:
+  es: Si `A` es una antinomia, ¿qué es `A → B`, sea cual sea `B`?
+  en: If `A` is a contradiction, what is `A → B`, whatever `B` is?
+opciones:
+- texto:
+    es: Una tautología.
+    en: A tautology.
+  correcta: true
+  porque:
+    es: El antecedente es siempre F.
+    en: The antecedent is always F.
+- texto:
+    es: Una antinomia.
+    en: A contradiction.
+  porque:
+    es: Una implicación con antecedente F es V.
+    en: An implication with an F antecedent is T.
+- texto:
+    es: Depende de `B`.
+    en: It depends on `B`.
+  porque:
+    es: Con el antecedente siempre F, `B` no importa.
+    en: With the antecedent always F, `B` does not matter.
+pistas:
+- es: ¿Cuánto vale `A` en cada fila?
+  en: What is the value of `A` in each row?
+explicacion:
+  es: 'Con antecedente siempre F, la implicación es V en todas las filas: [[tautologia|tautología]]. Es la misma
+    idea que las premisas inconsistentes.'
+  en: 'With an antecedent that is always F, the implication is T in every row: [[tautologia|tautology]]. It is the
+    same idea as inconsistent premises.'

@@ -1,0 +1,28 @@
+tipo: test
+dificultad: media
+conceptos:
+- enunciados-equivalentes
+- negacion
+enunciado:
+  es: ¿Qué enunciado es equivalente a `¬(P ∨ Q)`?
+  en: Which statement is equivalent to `¬(P ∨ Q)`?
+opciones:
+- texto:
+    es: '`¬P ∧ ¬Q`'
+    en: '`¬P ∧ ¬Q`'
+  correcta: true
+  porque:
+    es: Las dos son V solo con `P` y `Q` falsas.
+    en: Both are T only with `P` and `Q` false.
+- texto:
+    es: '`¬P ∨ ¬Q`'
+    en: '`¬P ∨ ¬Q`'
+  porque:
+    es: Esa es V en tres filas.
+    en: That one is T in three rows.
+pistas:
+- es: ¿En qué filas es V `¬(P ∨ Q)`?
+  en: In which rows is `¬(P ∨ Q)` T?
+explicacion:
+  es: 'Negar una «o» es negar las dos partes: `¬P ∧ ¬Q`.'
+  en: 'Negating an «or» is negating both parts: `¬P ∧ ¬Q`.'

@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- implicacion
+- negacion
+- conjuncion
+enunciado:
+  es: Completa la última columna de la tabla de ¬P → (Q ∧ R). Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of ¬P → (Q ∧ R). The intermediate columns are already worked out.
+formula: ¬P → (Q ∧ R)
+columnas: pasos
+pistas:
+- es: Con `P` verdadera, el antecedente `¬P` es F.
+  en: With `P` true, the antecedent `¬P` is F.
+explicacion:
+  es: Las cuatro primeras filas son V (antecedente F). De las otras, solo la quinta es V.
+  en: The first four rows are T (F antecedent). Of the others, only the fifth is T.

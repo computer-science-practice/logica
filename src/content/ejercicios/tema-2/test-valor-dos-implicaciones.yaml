@@ -1,0 +1,28 @@
+tipo: test
+dificultad: media
+conceptos:
+- valor-de-verdad
+- interpretacion
+enunciado:
+  es: Con `P` falsa, `Q` verdadera y `R` falsa, ¿qué vale `(P → Q) ∧ (Q → R)`?
+  en: With `P` false, `Q` true and `R` false, what is the value of `(P → Q) ∧ (Q → R)`?
+opciones:
+- texto:
+    es: F
+    en: F
+  correcta: true
+  porque:
+    es: '`Q → R` es F.'
+    en: '`Q → R` is F.'
+- texto:
+    es: V
+    en: T
+  porque:
+    es: '`P → Q` es V, pero `Q → R` no.'
+    en: '`P → Q` is T, but `Q → R` is not.'
+pistas:
+- es: Calcula las dos implicaciones.
+  en: Work out both implications.
+explicacion:
+  es: '`P → Q` = V y `Q → R` = F, así que la «y» es F.'
+  en: '`P → Q` = T and `Q → R` = F, so the «and» is F.'

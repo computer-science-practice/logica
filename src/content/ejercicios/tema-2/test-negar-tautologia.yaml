@@ -1,0 +1,34 @@
+tipo: test
+dificultad: media
+conceptos:
+- tautologia
+- antinomia
+enunciado:
+  es: Si `A` es una tautología, ¿qué es `¬A`?
+  en: If `A` is a tautology, what is `¬A`?
+opciones:
+- texto:
+    es: Una antinomia.
+    en: A contradiction.
+  correcta: true
+  porque:
+    es: Donde `A` es V, `¬A` es F, y `A` es V en todas.
+    en: Where `A` is T, `¬A` is F, and `A` is T everywhere.
+- texto:
+    es: Una tautología.
+    en: A tautology.
+  porque:
+    es: La negación cambia todos los valores.
+    en: Negation flips every value.
+- texto:
+    es: Un enunciado contingente.
+    en: A contingent statement.
+  porque:
+    es: Su columna es toda F.
+    en: Its column is all F.
+pistas:
+- es: ¿Qué hace la negación con la columna?
+  en: What does negation do to the column?
+explicacion:
+  es: Negar una [[tautologia|tautología]] da una [[antinomia]], y al revés.
+  en: Negating a [[tautologia|tautology]] gives a [[antinomia|contradiction]], and vice versa.

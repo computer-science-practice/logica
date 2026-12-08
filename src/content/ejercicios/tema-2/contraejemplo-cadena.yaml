@@ -1,0 +1,21 @@
+tipo: contraejemplo
+dificultad: media
+conceptos:
+- contraejemplo
+- razonamiento-valido
+- implicacion
+enunciado:
+  es: Da un contraejemplo del razonamiento o indica que es válido.
+  en: Give a counterexample to the argument or state that it is valid.
+premisas:
+- P → Q
+- Q → R
+conclusion: P → R
+pistas:
+- es: 'Para que la conclusión sea F: `P` V y `R` F. ¿Qué valor puede tener `Q`?'
+  en: 'For the conclusion to be F: `P` T and `R` F. What value can `Q` take?'
+explicacion:
+  es: 'Es [[razonamiento-valido|válido]]: con `P` V y `R` F, si `Q` es V falla la segunda premisa y si es F falla
+    la primera.'
+  en: 'It is [[razonamiento-valido|valid]]: with `P` T and `R` F, if `Q` is T the second premise fails and if it
+    is F the first one fails.'

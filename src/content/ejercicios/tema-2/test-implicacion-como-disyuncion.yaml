@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- enunciados-equivalentes
+- implicacion
+- disyuncion
+enunciado:
+  es: ¿Qué enunciado es equivalente a `P → Q`?
+  en: Which statement is equivalent to `P → Q`?
+opciones:
+- texto:
+    es: '`¬P ∨ Q`'
+    en: '`¬P ∨ Q`'
+  correcta: true
+  porque:
+    es: Los dos son F solo con `P` V y `Q` F.
+    en: Both are F only with `P` T and `Q` F.
+- texto:
+    es: '`P ∨ ¬Q`'
+    en: '`P ∨ ¬Q`'
+  porque:
+    es: Esa es F con `P` F y `Q` V; `P → Q` no.
+    en: That one is F with `P` F and `Q` T; `P → Q` is not.
+- texto:
+    es: '`¬P ∧ Q`'
+    en: '`¬P ∧ Q`'
+  porque:
+    es: Esa solo es V en una fila.
+    en: That one is only T in one row.
+pistas:
+- es: ¿En qué única fila es F `P → Q`?
+  en: In which single row is `P → Q` F?
+explicacion:
+  es: '`P → Q` y `¬P ∨ Q` solo fallan con `P` V y `Q` F: son [[enunciados-equivalentes|equivalentes]].'
+  en: '`P → Q` and `¬P ∨ Q` only fail with `P` T and `Q` F: they are [[enunciados-equivalentes|equivalent]].'

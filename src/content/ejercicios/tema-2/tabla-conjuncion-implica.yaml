@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- implicacion
+- conjuncion
+enunciado:
+  es: Completa la tabla de verdad de (P ∧ Q) → R.
+  en: Complete the truth table of (P ∧ Q) → R.
+formula: (P ∧ Q) → R
+columnas: final
+pistas:
+- es: Solo falla cuando el antecedente es V y el consecuente F.
+  en: It only fails when the antecedent is T and the consequent F.
+explicacion:
+  es: 'Solo es F cuando `P ∧ Q` es V y `R` es F: la segunda fila.'
+  en: 'It is only F when `P ∧ Q` is T and `R` is F: the second row.'

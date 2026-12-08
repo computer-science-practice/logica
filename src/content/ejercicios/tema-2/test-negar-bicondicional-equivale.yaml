@@ -1,0 +1,36 @@
+tipo: test
+dificultad: media
+conceptos:
+- enunciados-equivalentes
+- bicondicional
+- negacion
+enunciado:
+  es: ¿Qué enunciados son equivalentes a `¬(P ↔ Q)`? Puede haber más de uno.
+  en: Which statements are equivalent to `¬(P ↔ Q)`? There may be more than one.
+opciones:
+- texto:
+    es: '`P ↔ ¬Q`'
+    en: '`P ↔ ¬Q`'
+  correcta: true
+  porque:
+    es: Es V cuando `P` y `Q` son distintas.
+    en: It is T when `P` and `Q` differ.
+- texto:
+    es: '`(P ∧ ¬Q) ∨ (¬P ∧ Q)`'
+    en: '`(P ∧ ¬Q) ∨ (¬P ∧ Q)`'
+  correcta: true
+  porque:
+    es: 'Una V y la otra F: valores distintos.'
+    en: 'One T and the other F: different values.'
+- texto:
+    es: '`¬P ↔ ¬Q`'
+    en: '`¬P ↔ ¬Q`'
+  porque:
+    es: Esa equivale a `P ↔ Q`, no a su negación.
+    en: That one is equivalent to `P ↔ Q`, not to its negation.
+pistas:
+- es: '`¬(P ↔ Q)` es V cuando `P` y `Q` tienen valores distintos.'
+  en: '`¬(P ↔ Q)` is T when `P` and `Q` have different values.'
+explicacion:
+  es: Las dos primeras son V justo cuando `P` y `Q` difieren, como `¬(P ↔ Q)`.
+  en: The first two are T exactly when `P` and `Q` differ, like `¬(P ↔ Q)`.

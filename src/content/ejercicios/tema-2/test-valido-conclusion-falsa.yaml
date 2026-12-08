@@ -1,0 +1,33 @@
+tipo: test
+dificultad: media
+conceptos:
+- razonamiento-valido
+enunciado:
+  es: Un razonamiento es válido y su conclusión es falsa. ¿Qué se puede asegurar?
+  en: An argument is valid and its conclusion is false. What can be guaranteed?
+opciones:
+- texto:
+    es: Que alguna premisa es falsa.
+    en: That some premise is false.
+  correcta: true
+  porque:
+    es: Si todas fueran V, la conclusión tendría que serlo.
+    en: If all were T, the conclusion would have to be T.
+- texto:
+    es: Que todas las premisas son falsas.
+    en: That every premise is false.
+  porque:
+    es: Basta con que falle una.
+    en: It is enough for one to fail.
+- texto:
+    es: 'Nada: puede pasar cualquier cosa.'
+    en: 'Nothing: anything can happen.'
+  porque:
+    es: Con todas las premisas V tendríamos un contraejemplo, y es válido.
+    en: With all premises T we would have a counterexample, and it is valid.
+pistas:
+- es: ¿Qué pasaría si todas las premisas fueran verdaderas?
+  en: What would happen if every premise were true?
+explicacion:
+  es: En un razonamiento [[razonamiento-valido|válido]], conclusión falsa obliga a que falle al menos una premisa.
+  en: In a [[razonamiento-valido|valid]] argument, a false conclusion forces at least one premise to fail.

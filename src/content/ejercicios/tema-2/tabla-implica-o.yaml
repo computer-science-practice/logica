@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- implicacion
+- disyuncion
+enunciado:
+  es: Completa la tabla de verdad de P → (Q ∨ R).
+  en: Complete the truth table of P → (Q ∨ R).
+formula: P → (Q ∨ R)
+columnas: final
+pistas:
+- es: Solo falla con `P` verdadera y `Q ∨ R` falsa.
+  en: It only fails with `P` true and `Q ∨ R` false.
+explicacion:
+  es: 'Solo es F en la cuarta fila: `P` V, `Q` y `R` F.'
+  en: 'It is only F in the fourth row: `P` T, `Q` and `R` F.'

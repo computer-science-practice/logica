@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- enunciados-equivalentes
+- implicacion
+- negacion
+enunciado:
+  es: ¿Qué enunciado es equivalente a `¬(P → Q)`?
+  en: Which statement is equivalent to `¬(P → Q)`?
+opciones:
+- texto:
+    es: '`P ∧ ¬Q`'
+    en: '`P ∧ ¬Q`'
+  correcta: true
+  porque:
+    es: Los dos son V solo con `P` V y `Q` F.
+    en: Both are T only with `P` T and `Q` F.
+- texto:
+    es: '`¬P → ¬Q`'
+    en: '`¬P → ¬Q`'
+  porque:
+    es: Esa es V en tres filas.
+    en: That one is T in three rows.
+- texto:
+    es: '`P → ¬Q`'
+    en: '`P → ¬Q`'
+  porque:
+    es: Esa es V en tres filas.
+    en: That one is T in three rows.
+pistas:
+- es: '`¬(P → Q)` es V justo donde `P → Q` es F.'
+  en: '`¬(P → Q)` is T exactly where `P → Q` is F.'
+explicacion:
+  es: 'Negar una implicación es decir que se da el antecedente sin el consecuente: `P ∧ ¬Q`.'
+  en: 'Negating an implication is saying the antecedent holds without the consequent: `P ∧ ¬Q`.'

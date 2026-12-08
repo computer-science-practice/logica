@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-verdad
+- implicacion
+- conjuncion
+- bicondicional
+enunciado:
+  es: Completa todas las columnas de la tabla de (P → Q) ∧ (Q → P), de dentro afuera.
+  en: Complete every column of the table of (P → Q) ∧ (Q → P), from the inside out.
+formula: (P → Q) ∧ (Q → P)
+columnas: todas
+pistas:
+- es: Calcula las dos implicaciones y después la «y».
+  en: Work out both implications and then the «and».
+explicacion:
+  es: 'Sale V en la primera y la última fila: es la misma columna que `P ↔ Q`.'
+  en: 'It comes out T in the first and last rows: it is the same column as `P ↔ Q`.'
