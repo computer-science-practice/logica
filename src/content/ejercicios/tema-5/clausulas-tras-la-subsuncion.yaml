@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- regla-de-subsuncion
+enunciado:
+  es: ¿Cuántas cláusulas quedan en \{P, P ∨ Q, P ∨ ¬R, Q ∨ R, Q ∨ R ∨ S\} después de aplicar la regla de subsunción?
+    Responde con un número.
+  en: How many clauses remain in \{P, P ∨ Q, P ∨ ¬R, Q ∨ R, Q ∨ R ∨ S\} after applying the subsumption rule? Answer
+    with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: '`P` subsume a todas las que contienen `P`.'
+  en: '`P` subsumes every clause containing `P`.'
+explicacion:
+  es: '`P` subsume a `P ∨ Q` y `P ∨ ¬R`, y `Q ∨ R` a `Q ∨ R ∨ S`. Quedan `P` y `Q ∨ R`.'
+  en: '`P` subsumes `P ∨ Q` and `P ∨ ¬R`, and `Q ∨ R` subsumes `Q ∨ R ∨ S`. `P` and `Q ∨ R` remain.'

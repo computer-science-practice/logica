@@ -1,0 +1,21 @@
+tipo: contraejemplo
+dificultad: alta
+conceptos:
+- resolucion-lineal
+- contraejemplo
+- metodo-de-resolucion
+enunciado:
+  es: Da un contraejemplo del razonamiento o indica que es válido.
+  en: Give a counterexample to the argument or state that it is valid.
+premisas:
+- P ↔ Q
+- Q ↔ R
+conclusion: P
+pistas:
+- es: No hay literales puros. ¿Qué pasa si todos los átomos son falsos?
+  en: There are no pure literals. What happens if every atom is false?
+explicacion:
+  es: 'No es válido. Desde `¬P` solo salen `¬Q`, `¬R` y tautologías, sin llegar a ■. Contraejemplo: `P`, `Q` y `R`
+    F.'
+  en: 'It is not valid. From `¬P` only `¬Q`, `¬R` and tautologies come out, without reaching ■. Counterexample:
+    `P`, `Q` and `R` F.'

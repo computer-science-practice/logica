@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- clausula
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuántas cláusulas salen de `(P ↔ Q) → R`, sin contar las tautologías? Responde con un número.
+  en: How many clauses come from `(P ↔ Q) → R`, not counting tautologies? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: '`¬(P ↔ Q) ∨ R`, con la FND `(P ∧ ¬Q) ∨ (¬P ∧ Q)`, y distribuye.'
+  en: '`¬(P ↔ Q) ∨ R`, with the DNF `(P ∧ ¬Q) ∨ (¬P ∧ Q)`, then distribute.'
+explicacion:
+  es: Al distribuir salen cuatro; dos son tautologías (`P ∨ ¬P ∨ R` y `¬Q ∨ Q ∨ R`). Quedan `P ∨ Q ∨ R` y `¬P ∨
+    ¬Q ∨ R`.
+  en: Distributing gives four; two are tautologies (`P ∨ ¬P ∨ R` and `¬Q ∨ Q ∨ R`). `P ∨ Q ∨ R` and `¬P ∨ ¬Q ∨ R`
+    remain.

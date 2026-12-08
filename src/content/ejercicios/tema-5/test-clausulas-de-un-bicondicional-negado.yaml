@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clausula
+- bicondicional
+enunciado:
+  es: ¿Qué cláusulas salen de `¬(P ↔ Q)`?
+  en: Which clauses come from `¬(P ↔ Q)`?
+opciones:
+- texto:
+    es: '`P ∨ Q` y `¬P ∨ ¬Q`'
+    en: '`P ∨ Q` and `¬P ∨ ¬Q`'
+  correcta: true
+  porque:
+    es: «Al menos uno, pero no los dos».
+    en: «At least one, but not both».
+- texto:
+    es: '`¬P ∨ Q` y `P ∨ ¬Q`'
+    en: '`¬P ∨ Q` and `P ∨ ¬Q`'
+  porque:
+    es: Esas son las de `P ↔ Q`.
+    en: Those are the ones for `P ↔ Q`.
+- texto:
+    es: '`¬P` y `¬Q`'
+    en: '`¬P` and `¬Q`'
+  porque:
+    es: Eso es `¬(P ∨ Q)`.
+    en: That is `¬(P ∨ Q)`.
+- texto:
+    es: '`P ∧ ¬Q` y `¬P ∧ Q`'
+    en: '`P ∧ ¬Q` and `¬P ∧ Q`'
+  porque:
+    es: No son cláusulas.
+    en: They are not clauses.
+pistas:
+- es: Usa la FNC del tema 4.
+  en: Use the CNF from topic 4.
+explicacion:
+  es: La FNC de `¬(P ↔ Q)` es `(P ∨ Q) ∧ (¬P ∨ ¬Q)`.
+  en: The CNF of `¬(P ↔ Q)` is `(P ∨ Q) ∧ (¬P ∨ ¬Q)`.

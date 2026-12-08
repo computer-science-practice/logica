@@ -1,0 +1,21 @@
+tipo: contraejemplo
+dificultad: alta
+conceptos:
+- regla-del-literal-puro
+- contraejemplo
+- metodo-de-resolucion
+enunciado:
+  es: Da un contraejemplo del razonamiento o indica que es válido.
+  en: Give a counterexample to the argument or state that it is valid.
+premisas:
+- (P ∨ Q) → R
+- R
+conclusion: P
+pistas:
+- es: Las cláusulas son `¬P ∨ R`, `¬Q ∨ R`, `R` y `¬P`. ¿Aparece `¬R`?
+  en: The clauses are `¬P ∨ R`, `¬Q ∨ R`, `R` and `¬P`. Does `¬R` appear?
+explicacion:
+  es: 'No es válido. `R` es puro: fuera las tres cláusulas que lo tienen. Queda `¬P`. Contraejemplo: `P` F, `Q`
+    cualquiera y `R` V.'
+  en: 'It is not valid. `R` is pure: the three clauses containing it are removed. `¬P` remains. Counterexample:
+    `P` F, any `Q` and `R` T.'

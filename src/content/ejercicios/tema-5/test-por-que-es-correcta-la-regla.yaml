@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-de-resolucion
+enunciado:
+  es: ¿Por qué de `A ∨ B` y `¬A ∨ C` se sigue `B ∨ C`?
+  en: Why does `B ∨ C` follow from `A ∨ B` and `¬A ∨ C`?
+opciones:
+- texto:
+    es: Si `A` es verdadero, la segunda da `C`; si es falso, la primera da `B`.
+    en: If `A` is true, the second gives `C`; if false, the first gives `B`.
+  correcta: true
+  porque:
+    es: En los dos casos se cumple `B ∨ C`.
+    en: In both cases `B ∨ C` holds.
+- texto:
+    es: Porque `A` y `¬A` se anulan como en una suma.
+    en: Because `A` and `¬A` cancel out like in a sum.
+  porque:
+    es: Es una imagen, no una justificación.
+    en: It is an image, not a justification.
+- texto:
+    es: Porque `B` y `C` son verdaderos.
+    en: Because `B` and `C` are true.
+  porque:
+    es: Solo se sabe que lo es al menos uno.
+    en: We only know at least one is.
+- texto:
+    es: Porque es una definición, sin justificación.
+    en: Because it is a definition, with no justification.
+  porque:
+    es: Se justifica por casos.
+    en: It is justified by cases.
+pistas:
+- es: Distingue dos casos según el valor de `A`.
+  en: Distinguish two cases by the value of `A`.
+explicacion:
+  es: 'Es un razonamiento por casos sobre `A`: en los dos sale `B` o `C`.'
+  en: 'It is reasoning by cases on `A`: both give `B` or `C`.'

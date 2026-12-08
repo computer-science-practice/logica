@@ -1,0 +1,50 @@
+tipo: resolucion
+dificultad: alta
+conceptos:
+- metodo-de-resolucion
+- resolucion-lineal
+enunciado:
+  es: 'Demuestra por resolución lineal que el razonamiento es válido. Las cláusulas ya están calculadas: son las
+    de las premisas y las de la conclusión negada.'
+  en: 'Prove by linear resolution that the argument is valid. The clauses are already worked out: they are those
+    of the premises and of the negated conclusion.'
+premisas:
+- P ∨ Q ∨ R
+- P → S
+- Q → S
+- R → S
+conclusion: S
+clausulas:
+- P ∨ Q ∨ R
+- ¬P ∨ S
+- ¬Q ∨ S
+- ¬R ∨ S
+- ¬S
+solucion:
+- - ¬S
+  - ¬P ∨ S
+  - ¬P
+- - ¬P
+  - P ∨ Q ∨ R
+  - Q ∨ R
+- - Q ∨ R
+  - ¬Q ∨ S
+  - R ∨ S
+- - R ∨ S
+  - ¬R ∨ S
+  - S
+- - S
+  - ¬S
+  - ■
+pistas:
+- es: Empieza por una cláusula de la conclusión negada.
+  en: Start with a clause of the negated conclusion.
+- es: Tendrás que usar `¬S` dos veces.
+  en: You will need `¬S` twice.
+explicacion:
+  es: 'Se empieza por `¬S`, que sale de negar la conclusión: `¬S` con `¬P ∨ S` da `¬P`; `¬P` con `P ∨ Q ∨ R` da
+    `Q ∨ R`; `Q ∨ R` con `¬Q ∨ S` da `R ∨ S`; `R ∨ S` con `¬R ∨ S` da `S`; `S` con `¬S` da ■. Se llega a ■, así
+    que el razonamiento es válido.'
+  en: 'Start with `¬S`, which comes from negating the conclusion: `¬S` with `¬P ∨ S` gives `¬P`; `¬P` with `P ∨
+    Q ∨ R` gives `Q ∨ R`; `Q ∨ R` with `¬Q ∨ S` gives `R ∨ S`; `R ∨ S` with `¬R ∨ S` gives `S`; `S` with `¬S` gives
+    ■. We reach ■, so the argument is valid.'

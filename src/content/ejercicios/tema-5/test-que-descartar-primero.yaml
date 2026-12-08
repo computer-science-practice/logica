@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-de-subsuncion
+- regla-del-literal-puro
+enunciado:
+  es: En \{P ∨ Q, P ∨ Q ∨ R, ¬Q ∨ S, ¬P, ¬S\}, ¿qué cláusula se puede descartar antes de empezar a resolver?
+  en: In \{P ∨ Q, P ∨ Q ∨ R, ¬Q ∨ S, ¬P, ¬S\}, which clause can be discarded before resolving?
+opciones:
+- texto:
+    es: '`P ∨ Q ∨ R`'
+    en: '`P ∨ Q ∨ R`'
+  correcta: true
+  porque:
+    es: Contiene a `P ∨ Q` (subsunción), y además `R` es puro.
+    en: It contains `P ∨ Q` (subsumption), and `R` is pure as well.
+- texto:
+    es: '`P ∨ Q`'
+    en: '`P ∨ Q`'
+  porque:
+    es: Se descarta la larga, no la corta.
+    en: The long one is discarded, not the short one.
+- texto:
+    es: '`¬S`'
+    en: '`¬S`'
+  porque:
+    es: '`S` aparece en `¬Q ∨ S`: hace falta.'
+    en: '`S` appears in `¬Q ∨ S`: it is needed.'
+- texto:
+    es: '`¬P`'
+    en: '`¬P`'
+  porque:
+    es: '`P` aparece: hace falta.'
+    en: '`P` appears: it is needed.'
+pistas:
+- es: Busca una cláusula que contenga a otra, o un literal puro.
+  en: Look for a clause containing another, or a pure literal.
+explicacion:
+  es: '`P ∨ Q ∨ R` sobra por dos motivos. Sin ella: `¬S` con `¬Q ∨ S` da `¬Q`, con `P ∨ Q` da `P`, y con `¬P` da
+    ■.'
+  en: '`P ∨ Q ∨ R` is redundant for two reasons. Without it: `¬S` with `¬Q ∨ S` gives `¬Q`, with `P ∨ Q` gives `P`,
+    and with `¬P` gives ■.'

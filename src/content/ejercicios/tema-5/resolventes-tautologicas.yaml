@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- regla-de-resolucion
+- tautologia
+enunciado:
+  es: ¿Cuántas de las resolventes de `P ∨ Q ∨ ¬R` y `R ∨ ¬Q` son tautologías? Responde con un número.
+  en: How many of the resolvents of `P ∨ Q ∨ ¬R` and `R ∨ ¬Q` are tautologies? Answer with a number.
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Hay dos parejas de contrarios.
+  en: There are two complementary pairs.
+explicacion:
+  es: Eliminando `R` queda `P ∨ Q ∨ ¬Q`; eliminando `Q`, `P ∨ ¬R ∨ R`. Las dos son tautologías.
+  en: Removing `R` leaves `P ∨ Q ∨ ¬Q`; removing `Q`, `P ∨ ¬R ∨ R`. Both are tautologies.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-de-subsuncion
+enunciado:
+  es: ¿Puede la regla de subsunción hacer que un razonamiento válido parezca no válido?
+  en: Can the subsumption rule make a valid argument look invalid?
+opciones:
+- texto:
+    es: 'No: el conjunto que queda es equivalente al de partida.'
+    en: 'No: the remaining set is equivalent to the original one.'
+  correcta: true
+  porque:
+    es: Es la absorción.
+    en: It is absorption.
+- texto:
+    es: Sí, si se descarta la cláusula de la conclusión.
+    en: Yes, if the conclusion clause is discarded.
+  porque:
+    es: Aunque se descarte, la que queda dice al menos lo mismo.
+    en: Even if discarded, the remaining one says at least as much.
+- texto:
+    es: Sí, siempre que las cláusulas sean largas.
+    en: Yes, whenever clauses are long.
+  porque:
+    es: La longitud no importa.
+    en: Length does not matter.
+- texto:
+    es: No, pero solo si se aplica una vez.
+    en: No, but only if applied once.
+  porque:
+    es: Se puede aplicar las veces que haga falta.
+    en: It can be applied as often as needed.
+pistas:
+- es: ¿A qué ley del tema 4 corresponde?
+  en: Which topic 4 law does it correspond to?
+explicacion:
+  es: '`(A) ∧ (A ∨ B) ≡ A`: quitar la cláusula larga no cambia el conjunto, así que no cambia si se llega o no a
+    ■.'
+  en: '`(A) ∧ (A ∨ B) ≡ A`: removing the long clause does not change the set, so it does not change whether ■ is
+    reached.'

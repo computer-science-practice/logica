@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- resolucion-lineal
+- razonamiento-valido
+enunciado:
+  es: Una resolución lineal se bloquea. ¿Puedes concluir ya que el razonamiento no es válido?
+  en: A linear resolution gets stuck. Can you already conclude that the argument is not valid?
+opciones:
+- texto:
+    es: 'No: antes hay que probar todas las alternativas.'
+    en: 'No: all the alternatives must be tried first.'
+  correcta: true
+  porque:
+    es: Otra elección de lateral (o de troncal inicial) puede llegar a ■.
+    en: Another choice of side clause (or of starting trunk) may reach ■.
+- texto:
+    es: 'Sí: el método es mecánico.'
+    en: 'Yes: the method is mechanical.'
+  porque:
+    es: Es mecánico, pero hay que agotar las posibilidades.
+    en: It is mechanical, but the possibilities must be exhausted.
+- texto:
+    es: Sí, si se había empezado por el conjunto de apoyo.
+    en: Yes, if it started from the set of support.
+  porque:
+    es: Una sola rama no basta, ni siquiera desde el conjunto de apoyo.
+    en: A single branch is not enough, even from the set of support.
+- texto:
+    es: 'No: hay que hacer la tabla de verdad.'
+    en: 'No: the truth table must be built.'
+  porque:
+    es: 'No hace falta: basta con probar las alternativas.'
+    en: 'Not needed: trying the alternatives is enough.'
+pistas:
+- es: Piensa en el ejemplo del temario con `¬T ∨ Q`.
+  en: Think of the syllabus example with `¬T ∨ Q`.
+explicacion:
+  es: Un bloqueo solo obliga a replantear la última decisión. Solo si todas las alternativas fallan, no es válido.
+  en: A dead end only forces you to reconsider the last choice. Only if every alternative fails is it not valid.

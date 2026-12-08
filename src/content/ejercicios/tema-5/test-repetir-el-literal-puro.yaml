@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-del-literal-puro
+enunciado:
+  es: ¿Por qué la regla del literal puro se repite hasta que no quedan literales puros?
+  en: Why is the pure literal rule repeated until no pure literals remain?
+opciones:
+- texto:
+    es: Porque al descartar cláusulas pueden aparecer literales puros nuevos.
+    en: Because discarding clauses can create new pure literals.
+  correcta: true
+  porque:
+    es: Si se quita la única cláusula con `P`, `¬P` pasa a ser puro.
+    en: If the only clause with `P` is removed, `¬P` becomes pure.
+- texto:
+    es: Porque cada vez se descarta un solo literal.
+    en: Because only one literal is discarded each time.
+  porque:
+    es: Se descartan cláusulas enteras.
+    en: Whole clauses are discarded.
+- texto:
+    es: No hace falta repetirla.
+    en: It does not need to be repeated.
+  porque:
+    es: 'Sí: puede haber literales puros nuevos.'
+    en: 'It does: new pure literals can appear.'
+- texto:
+    es: Porque la regla de resolución lo exige.
+    en: Because the resolution rule requires it.
+  porque:
+    es: Son reglas independientes.
+    en: They are independent rules.
+pistas:
+- es: ¿Qué pasa con el contrario de un literal que desaparece?
+  en: What happens to the complement of a literal that disappears?
+explicacion:
+  es: Al descartar una cláusula, los contrarios de sus literales pueden quedarse sin pareja y volverse puros.
+  en: When a clause is discarded, the complements of its literals may be left without a partner and become pure.

@@ -1,0 +1,36 @@
+tipo: resolucion
+dificultad: alta
+conceptos:
+- metodo-de-resolucion
+- resolucion-lineal
+- teorema
+enunciado:
+  es: Demuestra por resolución lineal que el enunciado es un teorema. Las cláusulas son las de su negación.
+  en: Prove by linear resolution that the statement is a theorem. The clauses are those of its negation.
+premisas: []
+conclusion: (P → (Q → R)) → ((P → Q) → (P → R))
+clausulas:
+- ¬P ∨ ¬Q ∨ R
+- ¬P ∨ Q
+- P
+- ¬R
+solucion:
+- - ¬P ∨ ¬Q ∨ R
+  - ¬P ∨ Q
+  - ¬P ∨ R
+- - ¬P ∨ R
+  - P
+  - R
+- - R
+  - ¬R
+  - ■
+pistas:
+- es: Al negar la implicación principal quedan su antecedente y la negación del consecuente, y así sucesivamente.
+  en: Negating the main implication leaves its antecedent and the negation of its consequent, and so on.
+- es: Puedes empezar por la cláusula de tres literales.
+  en: You can start with the three-literal clause.
+explicacion:
+  es: 'Se empieza por `¬P ∨ ¬Q ∨ R`, que sale de negar la conclusión: `¬P ∨ ¬Q ∨ R` con `¬P ∨ Q` da `¬P ∨ R`; `¬P
+    ∨ R` con `P` da `R`; `R` con `¬R` da ■. Se llega a ■, así que el razonamiento es válido.'
+  en: 'Start with `¬P ∨ ¬Q ∨ R`, which comes from negating the conclusion: `¬P ∨ ¬Q ∨ R` with `¬P ∨ Q` gives `¬P
+    ∨ R`; `¬P ∨ R` with `P` gives `R`; `R` with `¬R` gives ■. We reach ■, so the argument is valid.'

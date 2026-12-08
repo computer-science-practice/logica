@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-de-resolucion
+enunciado:
+  es: ¿Qué relación hay entre una resolvente y las dos cláusulas de las que sale?
+  en: What is the relation between a resolvent and the two clauses it comes from?
+opciones:
+- texto:
+    es: Es consecuencia lógica de las dos juntas.
+    en: It is a logical consequence of the two together.
+  correcta: true
+  porque:
+    es: Si las dos son verdaderas, la resolvente también.
+    en: If both are true, so is the resolvent.
+- texto:
+    es: Es equivalente a las dos juntas.
+    en: It is equivalent to the two together.
+  porque:
+    es: '`Q ∨ R` no implica `(P ∨ Q) ∧ (¬P ∨ R)`.'
+    en: '`Q ∨ R` does not imply `(P ∨ Q) ∧ (¬P ∨ R)`.'
+- texto:
+    es: Es la negación de una de ellas.
+    en: It is the negation of one of them.
+  porque:
+    es: No.
+    en: No.
+- texto:
+    es: No tiene relación lógica.
+    en: It has no logical relation.
+  porque:
+    es: Se sigue de ellas.
+    en: It follows from them.
+pistas:
+- es: ¿Puede ser falsa la resolvente si las dos cláusulas son verdaderas?
+  en: Can the resolvent be false if both clauses are true?
+explicacion:
+  es: La resolvente se sigue de las dos cláusulas, pero no al revés. Por eso añadirla no cambia si el conjunto es
+    inconsistente.
+  en: The resolvent follows from the two clauses, but not the other way round. That is why adding it does not change
+    whether the set is inconsistent.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-de-resolucion
+- tautologia
+enunciado:
+  es: ¿Por qué se descartan las cláusulas que contienen un literal y su contrario?
+  en: Why are clauses containing a literal and its complement discarded?
+opciones:
+- texto:
+    es: Porque son siempre verdaderas y no ayudan a encontrar una contradicción.
+    en: Because they are always true and do not help find a contradiction.
+  correcta: true
+  porque:
+    es: Una tautología no restringe nada.
+    en: A tautology restricts nothing.
+- texto:
+    es: Porque son siempre falsas.
+    en: Because they are always false.
+  porque:
+    es: Son siempre verdaderas.
+    en: They are always true.
+- texto:
+    es: Porque no son cláusulas.
+    en: Because they are not clauses.
+  porque:
+    es: Son disyunciones de literales.
+    en: They are disjunctions of literals.
+- texto:
+    es: Porque hacen el razonamiento no válido.
+    en: Because they make the argument invalid.
+  porque:
+    es: No cambian la validez.
+    en: They do not change validity.
+pistas:
+- es: ¿Qué valor tiene `P ∨ ¬P ∨ Q`?
+  en: What value does `P ∨ ¬P ∨ Q` have?
+explicacion:
+  es: 'Una tautología es `⊤`, y `⊤ ∧ A ≡ A`: quitarla no cambia el conjunto.'
+  en: 'A tautology is `⊤`, and `⊤ ∧ A ≡ A`: removing it does not change the set.'

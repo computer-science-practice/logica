@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- resolucion-lineal
+enunciado:
+  es: ¿Cuántos pasos tiene, como mínimo, una resolución lineal que llegue a ■ desde \{P ∨ Q, ¬P ∨ Q, P ∨ ¬Q, ¬P
+    ∨ ¬Q\}? Responde con un número.
+  en: At least how many steps does a linear resolution reaching ■ from \{P ∨ Q, ¬P ∨ Q, P ∨ ¬Q, ¬P ∨ ¬Q\} have?
+    Answer with a number.
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: 'Ninguna cláusula tiene un solo literal: hay que crearlas.'
+  en: 'No clause has a single literal: they have to be created.'
+explicacion:
+  es: 'Por ejemplo: `P ∨ Q` con `¬P ∨ Q` da `Q`; con `P ∨ ¬Q` da `P`; con `¬P ∨ ¬Q` da `¬Q`; y `¬Q` con la troncal
+    anterior `Q` da ■.'
+  en: 'For example: `P ∨ Q` with `¬P ∨ Q` gives `Q`; with `P ∨ ¬Q` gives `P`; with `¬P ∨ ¬Q` gives `¬Q`; and `¬Q`
+    with the earlier trunk `Q` gives ■.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-del-literal-puro
+- conjunto-de-apoyo
+- premisas-inconsistentes
+enunciado:
+  es: La conclusión negada da una sola cláusula, y tiene un literal puro. ¿Qué tendría que pasar para que el razonamiento
+    fuera válido?
+  en: The negated conclusion gives a single clause, and it has a pure literal. What would have to happen for the
+    argument to be valid?
+opciones:
+- texto:
+    es: Que las premisas fueran inconsistentes.
+    en: That the premises were inconsistent.
+  correcta: true
+  porque:
+    es: Sin esa cláusula, ■ solo puede salir de las premisas.
+    en: Without that clause, ■ can only come from the premises.
+- texto:
+    es: 'Nada: es válido seguro.'
+    en: 'Nothing: it is certainly valid.'
+  porque:
+    es: 'Al revés: la conclusión no puede intervenir.'
+    en: 'The other way round: the conclusion cannot take part.'
+- texto:
+    es: Que la conclusión fuera una tautología.
+    en: That the conclusion were a tautology.
+  porque:
+    es: Entonces su negación sería `⊥`, sin literales puros que importen.
+    en: Then its negation would be `⊥`.
+- texto:
+    es: Que el literal puro estuviera negado.
+    en: That the pure literal were negated.
+  porque:
+    es: Da igual si está negado o no.
+    en: It does not matter whether it is negated.
+pistas:
+- es: La cláusula de la conclusión se puede descartar.
+  en: The conclusion clause can be discarded.
+explicacion:
+  es: 'Si la cláusula de la conclusión negada se descarta, solo quedan las premisas: hay ■ solo si son [[premisas-inconsistentes|inconsistentes]].'
+  en: 'If the negated conclusion clause is discarded, only the premises remain: there is ■ only if they are [[premisas-inconsistentes|inconsistent]].'

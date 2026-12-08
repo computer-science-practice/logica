@@ -1,0 +1,41 @@
+tipo: resolucion
+dificultad: alta
+conceptos:
+- metodo-de-resolucion
+- resolucion-lineal
+- premisas-inconsistentes
+- conjunto-de-apoyo
+enunciado:
+  es: 'Demuestra por resolución lineal que el razonamiento es válido. Las cláusulas ya están calculadas: son las
+    de las premisas y las de la conclusión negada.'
+  en: 'Prove by linear resolution that the argument is valid. The clauses are already worked out: they are those
+    of the premises and of the negated conclusion.'
+premisas:
+- P → Q
+- P
+- ¬Q
+conclusion: R
+clausulas:
+- ¬P ∨ Q
+- P
+- ¬Q
+- ¬R
+solucion:
+- - ¬P ∨ Q
+  - P
+  - Q
+- - Q
+  - ¬Q
+  - ■
+pistas:
+- es: 'Desde `¬R` no se llega a nada: `R` no aparece en ninguna otra cláusula.'
+  en: 'From `¬R` you get nowhere: `R` appears in no other clause.'
+- es: Empieza por una premisa.
+  en: Start with a premise.
+explicacion:
+  es: 'Empezando por `¬P ∨ Q`: `¬P ∨ Q` con `P` da `Q`; `Q` con `¬Q` da ■. Se llega a ■, así que el razonamiento
+    es válido. La conclusión negada no interviene: las premisas son inconsistentes, y de ellas se sigue cualquier
+    conclusión.'
+  en: 'Starting with `¬P ∨ Q`: `¬P ∨ Q` with `P` gives `Q`; `Q` with `¬Q` gives ■. We reach ■, so the argument is
+    valid. The negated conclusion plays no part: the premises are inconsistent, and any conclusion follows from
+    them.'
