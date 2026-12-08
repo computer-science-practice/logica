@@ -1,20 +1,20 @@
 tipo: test
 dificultad: media
-conceptos: [prioridad-de-las-conectivas, negacion]
+conceptos: [negacion, prioridad-de-las-conectivas]
 enunciado:
   es: "¿Cómo se lee la fórmula `¬P ∧ Q`?"
   en: "How is the formula `¬P ∧ Q` read?"
 opciones:
   - texto: { es: "`(¬P) ∧ Q`", en: "`(¬P) ∧ Q`" }
     correcta: true
-    porque: { es: "`¬` tiene la máxima prioridad: solo afecta a lo que tiene justo al lado.", en: "`¬` has the highest precedence: it only affects what is right next to it." }
+    porque: { es: "`¬` solo afecta a lo que tiene justo al lado: niega P, y después se une con Q.", en: "`¬` only affects what is right next to it: it negates P, which is then joined with Q." }
   - texto: { es: "`¬(P ∧ Q)`", en: "`¬(P ∧ Q)`" }
-    porque: { es: "Para negar la conjunción entera hacen falta paréntesis.", en: "Negating the whole conjunction needs parentheses." }
-  - texto: { es: "Depende del convenio.", en: "It depends on the convention." }
-    porque: { es: "En la prioridad de `¬` coinciden todos los convenios.", en: "All conventions agree on the precedence of `¬`." }
+    porque: { es: "Para negar la conjunción entera hacen falta paréntesis: `¬(P ∧ Q)`.", en: "Negating the whole conjunction needs parentheses: `¬(P ∧ Q)`." }
+  - texto: { es: "`¬P ∧ ¬Q`", en: "`¬P ∧ ¬Q`" }
+    porque: { es: "La negación no se reparte: Q no está negado.", en: "Negation is not shared out: Q is not negated." }
 pistas:
-  - es: "¿Qué conectiva tiene más prioridad en todos los convenios?"
-    en: "Which connective has the highest precedence in every convention?"
+  - es: "¿Hasta dónde llega el `¬`? Mira qué tiene justo a su derecha."
+    en: "How far does the `¬` reach? Look at what is immediately to its right."
 explicacion:
-  es: "En todos los convenios `¬` va primero, así que `¬P ∧ Q` es `(¬P) ∧ Q`. Para negar todo hay que escribir `¬(P ∧ Q)`. Ver [[prioridad-de-las-conectivas|prioridad de las conectivas]]."
-  en: "In every convention `¬` comes first, so `¬P ∧ Q` is `(¬P) ∧ Q`. To negate everything, write `¬(P ∧ Q)`. See [[prioridad-de-las-conectivas|connective precedence]]."
+  es: "La [[negacion|negación]] es la conectiva que más se pega: solo afecta a lo que tiene justo al lado. Por eso `¬P ∧ Q` es `(¬P) ∧ Q`, y para negar todo hay que escribir `¬(P ∧ Q)`."
+  en: "[[negacion|Negation]] is the connective that binds tightest: it only affects what is right next to it. So `¬P ∧ Q` is `(¬P) ∧ Q`, and to negate everything you write `¬(P ∧ Q)`."
