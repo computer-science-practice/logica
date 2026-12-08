@@ -1,0 +1,231 @@
+---
+title: 'Tema 8. Deducción natural con cuantificadores'
+description: Las cuatro reglas de los cuantificadores, sus restricciones, ejemplos de demostraciones y las equivalencias más útiles, entre ellas De Morgan para cuantificadores.
+sidebar:
+  label: '8. Deducción con cuantificadores'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En el tema 7 vimos que con predicados no se pueden revisar todas las interpretaciones, así que
+para demostrar que un razonamiento es válido hace falta otro camino. El primero es la
+[[deduccion-natural|deducción natural]] del tema 3, ampliada.
+
+Todo lo del tema 3 sigue valiendo: las nueve reglas, las subdeducciones, las reglas derivadas y
+las equivalencias. Solo hacen falta **cuatro reglas nuevas**, una introducción y una eliminación
+para cada cuantificador. La idea de todas es la misma: **quitar los cuantificadores** para trabajar
+con las reglas de siempre y **volver a ponerlos** al final.
+
+## Eliminar e introducir el universal
+
+<Explica concepto="eliminacion-del-cuantificador-universal">
+
+**Eliminación del cuantificador universal (E∀).** Si algo vale para todos, vale para cualquiera.
+De `∀x A(x)` se puede escribir `A(t)` con cualquier término `t`:
+
+- una **constante**, si interesa hablar de un objeto concreto (`A(a)`);
+- una **variable**, si interesa hablar de un objeto cualquiera sin decir cuál (`A(u)`).
+
+Todas las `x` ligadas por ese cuantificador se cambian por el mismo término.
+
+El razonamiento del tema 6, «Todos los informáticos saben programar. Laura es informática. Por
+tanto, Laura sabe programar», se demuestra así:
+
+```text
+(1) ∀x (I(x) → P(x))   P
+(2) I(a)               P
+(3) I(a) → P(a)        E∀ 1
+(4) P(a)               E→ 3, 2
+```
+
+En la línea 3 se elige la constante `a` porque es la que permite usar la línea 2.
+
+</Explica>
+
+<Explica concepto="introduccion-del-cuantificador-universal">
+
+**Introducción del cuantificador universal (I∀).** Si hemos demostrado algo de un objeto `u` sin
+suponer nada especial de él, vale para todos: de `A(u)` se puede escribir `∀x A(x)`. Es lo que
+hacemos en matemáticas al decir «sea `n` un número cualquiera…» y, al acabar, «como `n` era
+cualquiera, vale para todos».
+
+La clave es que `u` sea de verdad **arbitraria**. Por eso la regla tiene condiciones:
+
+1. `u` **no puede aparecer en la hipótesis** de una subdeducción abierta. Si hemos supuesto algo
+   de `u`, ya no es un objeto cualquiera.
+2. **Todas** las apariciones de `u` se cambian por `x`.
+3. La `x` elegida no puede quedar «capturada»: no puede aparecer ya libre en la fórmula.
+4. `u` no puede venir de un `∀` dentro de cuyo ámbito había un `∃` que se haya eliminado (lo
+   vemos más abajo, en las restricciones).
+
+**Ejemplo correcto.** `∀x (P(x) → Q(x)), ∀x P(x) ⊢ ∀x Q(x)`:
+
+```text
+(1) ∀x (P(x) → Q(x))   P
+(2) ∀x P(x)            P
+(3) P(u) → Q(u)        E∀ 1
+(4) P(u)               E∀ 2
+(5) Q(u)               E→ 3, 4
+(6) ∀x Q(x)            I∀ 5
+```
+
+`u` sale de eliminar universales y no aparece en ninguna hipótesis: es arbitraria.
+
+**Ejemplo incorrecto.** Aquí `u` está en la hipótesis de la subdeducción donde se aplica I∀:
+
+```text
+(1) │ P(u)           H
+(2) │ ∀x P(x)        I∀ 1   ✗
+(3) P(u) → ∀x P(x)   I→ 1-2
+```
+
+Esto «demostraría» que, si un número es par, todos lo son.
+
+</Explica>
+
+## Eliminar e introducir el existencial
+
+<Explica concepto="introduccion-del-cuantificador-existencial">
+
+**Introducción del cuantificador existencial (I∃).** Si un objeto concreto cumple algo, entonces
+alguno lo cumple. De `A(t)` se puede escribir `∃x A(x)`, con `t` una constante o una variable
+libre. Por ejemplo, de «Laura sabe programar», `P(a)`, sale «alguien sabe programar»,
+`∃x P(x)`.
+
+Como el dominio nunca está vacío, de un universal se puede llegar a un existencial:
+
+```text
+(1) ∀x P(x)   P
+(2) P(a)      E∀ 1
+(3) ∃x P(x)   I∃ 2
+```
+
+</Explica>
+
+<Explica concepto="eliminacion-del-cuantificador-existencial">
+
+**Eliminación del cuantificador existencial (E∃).** Si sabemos que algún objeto cumple `A`, le
+podemos poner nombre: de `∃x A(x)` se escribe `A(a)`. La condición es que la constante `a` sea
+**nueva**: no puede haber aparecido antes en la deducción. Si ya nombraba a alguien, estaríamos
+suponiendo que el objeto que cumple `A` es justo ese, y no lo sabemos.
+
+**Ejemplo.** «Todos los que estudian aprueban. Alguien ha estudiado. Por tanto, alguien ha
+aprobado»: `∀x (E(x) → A(x)), ∃x E(x) ⊢ ∃x A(x)`.
+
+```text
+(1) ∀x (E(x) → A(x))   P
+(2) ∃x E(x)            P
+(3) E(a)               E∃ 2
+(4) E(a) → A(a)        E∀ 1
+(5) A(a)               E→ 4, 3
+(6) ∃x A(x)            I∃ 5
+```
+
+El **orden** importa: primero se elimina el existencial, con una constante nueva, y después el
+universal, con esa misma constante. Al revés no se podría: si la línea 3 fuera
+`E(a) → A(a)`, la constante `a` ya no sería nueva al eliminar el existencial.
+
+</Explica>
+
+## Restricciones adicionales
+
+Hay dos errores más que las reglas tienen que evitar.
+
+**Dependencias entre cuantificadores.** «Todo el mundo conoce a alguien» no implica «hay alguien
+a quien todo el mundo conoce». Esta deducción lo «demostraría»:
+
+```text
+(1) ∀x ∃y C(x, y)   P
+(2) ∃y C(u, y)      E∀ 1
+(3) C(u, a)         E∃ 2
+(4) ∀x C(x, a)      I∀ 3   ✗
+(5) ∃y ∀x C(x, y)   I∃ 4
+```
+
+El fallo está en la línea 4. La constante `a` nombra a la persona que conoce `u`, que depende de
+quién sea `u`: el `∃y` estaba dentro del ámbito del `∀x`. Por eso, cuando una fórmula contiene una
+variable `u` que viene de eliminar un `∀` y una constante que viene de eliminar un `∃` que estaba
+dentro de su ámbito, **no se puede aplicar I∀ sobre `u`**.
+
+Si el existencial no está dentro del ámbito del universal, no hay problema: de
+`∃y Q(y) ∧ ∀x P(x)` sí se puede sacar `∃y ∀x (P(x) ∧ Q(y))`.
+
+**Constantes locales.** Una constante introducida con E∃ dentro de una subdeducción solo se puede
+usar en ese nivel o en niveles más internos, **nunca fuera**:
+
+```text
+(1) │ ∃x P(x)        H
+(2) │ P(a)           E∃ 1
+(3) ∃x P(x) → P(a)   I→ 1-2   ✗
+```
+
+La línea 3 diría que, si alguien cumple `P`, el objeto `a` en concreto lo cumple.
+
+## Reglas derivadas y equivalencias
+
+Con cuantificadores es fácil equivocarse, así que conviene usar atajos ya demostrados. Los más
+útiles son estos.
+
+<Explica concepto="de-morgan-cuantificadores">
+
+**De Morgan para cuantificadores.** Negar un cuantificador equivale a cambiarlo por el otro y
+negar lo que hay detrás:
+
+- `¬∀x A(x) ⊣⊢ ∃x ¬A(x)`: «no todos aprueban» es «alguien no aprueba».
+- `¬∃x A(x) ⊣⊢ ∀x ¬A(x)`: «nadie aprueba» es «todos suspenden» (todos cumplen «no aprobar»).
+
+Son la versión con cuantificadores de las [[leyes-de-morgan|leyes de De Morgan]], y se entienden
+igual: el universal es una «y» gigante y el existencial, una «o» gigante. Una dirección de la
+segunda se demuestra así (`¬∃x P(x) ⊢ ∀x ¬P(x)`):
+
+```text
+(1) ¬∃x P(x)     P
+(2) │ P(u)       H
+(3) │ ∃x P(x)    I∃ 2
+(4) │ ¬∃x P(x)   It 1
+(5) ¬P(u)        I¬ 2-4
+(6) ∀x ¬P(x)     I∀ 5
+```
+
+La I∀ de la línea 6 es correcta: se aplica fuera de la subdeducción, cuando la hipótesis `P(u)` ya
+está cerrada.
+
+Con De Morgan se ve por qué en el tema 6 «ningún estudiante suspende» se podía escribir de dos
+formas:
+
+```text
+¬∃x (E(x) ∧ S(x))  ⊣⊢  ∀x ¬(E(x) ∧ S(x))  ⊣⊢  ∀x (¬E(x) ∨ ¬S(x))  ⊣⊢  ∀x (E(x) → ¬S(x))
+```
+
+</Explica>
+
+<Explica concepto="conmutatividad-de-los-cuantificadores">
+
+**Conmutatividad.** Dos cuantificadores seguidos **del mismo tipo** se pueden cambiar de orden:
+`∀x ∀y A(x, y) ⊣⊢ ∀y ∀x A(x, y)` y `∃x ∃y A(x, y) ⊣⊢ ∃y ∃x A(x, y)`. Si son de tipos distintos,
+no: como acabamos de ver, de `∀x ∃y` no sale `∃y ∀x`. En sentido contrario sí: de
+`∃y ∀x A(x, y)` se deduce `∀x ∃y A(x, y)`.
+
+</Explica>
+
+Otras que conviene conocer:
+
+| Regla o equivalencia | Comentario |
+|---|---|
+| `∀x A(x) ⊣⊢ ∀y A(y)` y `∃x A(x) ⊣⊢ ∃y A(y)` | El nombre de la variable ligada no importa. |
+| `∀x A(x) ⊢ ∃x A(x)` | Porque el dominio no está vacío. |
+| `∀x A(x) ∧ ∀y B(y) ⊣⊢ ∀z (A(z) ∧ B(z))` | El universal se reparte sobre `∧`. |
+| `∃x A(x) ∨ ∃y B(y) ⊣⊢ ∃z (A(z) ∨ B(z))` | El existencial se reparte sobre `∨`. |
+| `∃z (A(z) ∧ B(z)) ⊢ ∃x A(x) ∧ ∃y B(y)` | Solo en este sentido. |
+| `∀x A(x) ∨ ∀y B(y) ⊢ ∀z (A(z) ∨ B(z))` | Solo en este sentido. |
+
+Los dos últimos no son equivalencias. Que haya alguien que estudia y alguien que trabaja no
+significa que haya alguien que haga las dos cosas (el contraejemplo del tema 7). Y que todo
+número sea par o impar no significa que todos sean pares o todos impares.
+
+## Para practicar
+
+- Demuestra `∀x (P(x) ∧ Q(x)) ⊢ ∀x P(x) ∧ ∀x Q(x)`.
+- Demuestra `∃x (P(x) ∧ Q(x)) ⊢ ∃x P(x) ∧ ∃x Q(x)`. ¿Por qué no se puede demostrar al revés?
+- Demuestra `¬∀x P(x) ⊢ ∃x ¬P(x)`. Pista: reducción al absurdo dos veces.

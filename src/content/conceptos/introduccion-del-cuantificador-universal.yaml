@@ -1,0 +1,15 @@
+nombre: { es: "Introducción del cuantificador universal (I∀)", en: "Universal quantifier introduction (I∀)" }
+tipo: regla
+definicion:
+  es: "De A(u) se puede escribir ∀x A(x) si u es arbitraria: podría ser cualquier objeto. No puede aparecer en la hipótesis de una subdeducción abierta ni depender de una constante obtenida con E∃."
+  en: "From A(u) you can write ∀x A(x) if u is arbitrary: it could be any object. It must not appear in the hypothesis of an open subdeduction or depend on a constant obtained with E∃."
+formula: "A(u) ⊢ ∀x A(x)"
+alias: { es: ["I∀", "generalización", "variable arbitraria"], en: ["I∀", "∀I", "universal generalisation", "arbitrary variable"] }
+relacionados: [eliminacion-del-cuantificador-universal, cuantificador-universal, subdeduccion]
+errores:
+  - es: "Generalizar una variable que aparece en una hipótesis abierta: de la hipótesis P(u) no se puede sacar ∀x P(x)."
+    en: "Generalising a variable that appears in an open hypothesis: ∀x P(x) cannot be obtained from the hypothesis P(u)."
+  - es: "Cambiar solo algunas apariciones de u por x. Hay que cambiarlas todas."
+    en: "Replacing only some occurrences of u with x. All of them must be replaced."
+  - es: "Generalizar u cuando una constante sacada con E∃ depende de ella, como al pasar de ∀x ∃y C(x, y) a ∃y ∀x C(x, y)."
+    en: "Generalising u when a constant obtained with E∃ depends on it, as when going from ∀x ∃y C(x, y) to ∃y ∀x C(x, y)."

@@ -1,0 +1,10 @@
+nombre: { es: "Conmutatividad de los cuantificadores", en: "Commutativity of quantifiers" }
+tipo: ley
+definicion:
+  es: "Dos cuantificadores seguidos del mismo tipo se pueden cambiar de orden. Si son de tipos distintos, no."
+  en: "Two consecutive quantifiers of the same kind can swap places. If they are of different kinds, they cannot."
+formula: "∀x ∀y A(x, y) ⊣⊢ ∀y ∀x A(x, y)   ∃x ∃y A(x, y) ⊣⊢ ∃y ∃x A(x, y)"
+relacionados: [cuantificador-universal, cuantificador-existencial]
+errores:
+  - es: "Cambiar el orden de ∀ y ∃: de ∀x ∃y A(x, y) no sale ∃y ∀x A(x, y). Al revés sí."
+    en: "Swapping ∀ and ∃: ∃y ∀x A(x, y) does not follow from ∀x ∃y A(x, y). The other way round it does."

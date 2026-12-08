@@ -1,0 +1,8 @@
+nombre: { es: "Introducción del cuantificador existencial (I∃)", en: "Existential quantifier introduction (I∃)" }
+tipo: regla
+definicion:
+  es: "De A(t), con t una constante o una variable libre, se puede escribir ∃x A(x): si un objeto concreto cumple A, alguno la cumple."
+  en: "From A(t), with t a constant or a free variable, you can write ∃x A(x): if a specific object satisfies A, some object does."
+formula: "A(t) ⊢ ∃x A(x)"
+alias: { es: ["I∃", "generalización existencial"], en: ["I∃", "∃I", "existential generalisation"] }
+relacionados: [eliminacion-del-cuantificador-existencial, cuantificador-existencial]

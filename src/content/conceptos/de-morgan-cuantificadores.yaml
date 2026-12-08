@@ -1,0 +1,11 @@
+nombre: { es: "De Morgan para cuantificadores", en: "De Morgan for quantifiers" }
+tipo: ley
+definicion:
+  es: "Negar un cuantificador equivale a cambiarlo por el otro y negar lo que sigue: «no todos cumplen A» es «alguno no cumple A», y «ninguno cumple A» es «todos cumplen no A»."
+  en: "Negating a quantifier is equivalent to switching it for the other one and negating what follows: «not all satisfy A» is «some do not satisfy A», and «none satisfies A» is «all satisfy not A»."
+formula: "¬∀x A(x) ⊣⊢ ∃x ¬A(x)   ¬∃x A(x) ⊣⊢ ∀x ¬A(x)"
+alias: { es: ["leyes de De Morgan con cuantificadores"], en: ["quantifier negation"] }
+relacionados: [leyes-de-morgan, cuantificador-universal, cuantificador-existencial]
+errores:
+  - es: "Negar sin cambiar el cuantificador: ¬∀x A(x) no equivale a ∀x ¬A(x). «No todos aprueban» no es «nadie aprueba»."
+    en: "Negating without switching the quantifier: ¬∀x A(x) is not equivalent to ∀x ¬A(x). «Not everyone passes» is not «nobody passes»."

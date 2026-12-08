@@ -20,3 +20,4 @@ A full explanation of each topic of the course.
 
 6. [Language and formalisation](tema-6/)
 7. [Interpretations and counterexamples](tema-7/)
+8. [Natural deduction with quantifiers](tema-8/)

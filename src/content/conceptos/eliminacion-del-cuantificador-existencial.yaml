@@ -1,0 +1,13 @@
+nombre: { es: "Eliminación del cuantificador existencial (E∃)", en: "Existential quantifier elimination (E∃)" }
+tipo: regla
+definicion:
+  es: "De ∃x A(x) se puede escribir A(a) con una constante a nueva, que no haya aparecido antes: se pone nombre al objeto que cumple A sin suponer nada más de él."
+  en: "From ∃x A(x) you can write A(a) with a new constant a, one that has not appeared before: the object satisfying A is given a name without assuming anything else about it."
+formula: "∃x A(x) ⊢ A(a), con a nueva"
+alias: { es: ["E∃", "instanciación existencial"], en: ["E∃", "∃E", "existential instantiation"] }
+relacionados: [introduccion-del-cuantificador-existencial, cuantificador-existencial]
+errores:
+  - es: "Usar una constante que ya había salido. Si a ya nombra a alguien, no sabemos si es el mismo objeto que cumple A."
+    en: "Using a constant that already appeared. If a already names someone, we do not know whether it is the same object that satisfies A."
+  - es: "Sacar la constante a un nivel más externo que el de la subdeducción donde se introdujo."
+    en: "Taking the constant out to a level further out than the subdeduction where it was introduced."

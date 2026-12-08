@@ -1,0 +1,8 @@
+nombre: { es: "Eliminación del cuantificador universal (E∀)", en: "Universal quantifier elimination (E∀)" }
+tipo: regla
+definicion:
+  es: "De ∀x A(x) se puede escribir A(t), cambiando todas las x por un mismo término t cualquiera: una constante o una variable."
+  en: "From ∀x A(x) you can write A(t), replacing every x with the same arbitrary term t: a constant or a variable."
+formula: "∀x A(x) ⊢ A(t)"
+alias: { es: ["E∀", "particularización", "instanciación universal"], en: ["E∀", "∀E", "universal instantiation"] }
+relacionados: [introduccion-del-cuantificador-universal, cuantificador-universal]

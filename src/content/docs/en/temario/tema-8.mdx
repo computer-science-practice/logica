@@ -1,0 +1,229 @@
+---
+title: 'Topic 8. Natural deduction with quantifiers'
+description: The four quantifier rules, their restrictions, example proofs and the most useful equivalences, including De Morgan for quantifiers.
+sidebar:
+  label: '8. Deduction with quantifiers'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+In topic 7 we saw that with predicates we cannot check every interpretation, so proving that an
+argument is valid needs another route. The first one is the
+[[deduccion-natural|natural deduction]] of topic 3, extended.
+
+Everything from topic 3 still holds: the nine rules, subdeductions, derived rules and
+equivalences. Only **four new rules** are needed, an introduction and an elimination for each
+quantifier. The idea behind all of them is the same: **remove the quantifiers** to work with the
+usual rules and **put them back** at the end.
+
+## Eliminating and introducing the universal
+
+<Explica concepto="eliminacion-del-cuantificador-universal">
+
+**Universal quantifier elimination (E∀).** If something holds for everyone, it holds for anyone.
+From `∀x A(x)` you can write `A(t)` with any term `t`:
+
+- a **constant**, if you want to talk about a specific object (`A(a)`);
+- a **variable**, if you want to talk about any object without saying which (`A(u)`).
+
+Every `x` bound by that quantifier is replaced with the same term.
+
+The argument from topic 6, «All computer scientists can program. Laura is a computer scientist.
+So Laura can program», is proved like this:
+
+```text
+(1) ∀x (I(x) → P(x))   P
+(2) I(a)               P
+(3) I(a) → P(a)        E∀ 1
+(4) P(a)               E→ 3, 2
+```
+
+Line 3 picks the constant `a` because it is the one that lets us use line 2.
+
+</Explica>
+
+<Explica concepto="introduccion-del-cuantificador-universal">
+
+**Universal quantifier introduction (I∀).** If we have proved something about an object `u`
+without assuming anything special about it, it holds for all: from `A(u)` you can write
+`∀x A(x)`. It is what we do in mathematics when we say «let `n` be any number…» and, at the end,
+«since `n` was arbitrary, it holds for all».
+
+The key is that `u` really is **arbitrary**. That is why the rule has conditions:
+
+1. `u` **must not appear in the hypothesis** of an open subdeduction. If we have assumed
+   something about `u`, it is no longer just any object.
+2. **Every** occurrence of `u` is replaced with `x`.
+3. The chosen `x` must not be «captured»: it cannot already appear free in the formula.
+4. `u` cannot come from a `∀` whose scope contained an `∃` that has been eliminated (we see this
+   below, under restrictions).
+
+**Correct example.** `∀x (P(x) → Q(x)), ∀x P(x) ⊢ ∀x Q(x)`:
+
+```text
+(1) ∀x (P(x) → Q(x))   P
+(2) ∀x P(x)            P
+(3) P(u) → Q(u)        E∀ 1
+(4) P(u)               E∀ 2
+(5) Q(u)               E→ 3, 4
+(6) ∀x Q(x)            I∀ 5
+```
+
+`u` comes from eliminating universals and appears in no hypothesis: it is arbitrary.
+
+**Incorrect example.** Here `u` is in the hypothesis of the subdeduction where I∀ is applied:
+
+```text
+(1) │ P(u)           H
+(2) │ ∀x P(x)        I∀ 1   ✗
+(3) P(u) → ∀x P(x)   I→ 1-2
+```
+
+This would «prove» that, if one number is even, they all are.
+
+</Explica>
+
+## Eliminating and introducing the existential
+
+<Explica concepto="introduccion-del-cuantificador-existencial">
+
+**Existential quantifier introduction (I∃).** If a specific object satisfies something, then some
+object does. From `A(t)` you can write `∃x A(x)`, with `t` a constant or a free variable. For
+example, from «Laura can program», `P(a)`, follows «someone can program», `∃x P(x)`.
+
+Since the domain is never empty, you can get from a universal to an existential:
+
+```text
+(1) ∀x P(x)   P
+(2) P(a)      E∀ 1
+(3) ∃x P(x)   I∃ 2
+```
+
+</Explica>
+
+<Explica concepto="eliminacion-del-cuantificador-existencial">
+
+**Existential quantifier elimination (E∃).** If we know that some object satisfies `A`, we can give
+it a name: from `∃x A(x)` we write `A(a)`. The condition is that the constant `a` must be **new**:
+it cannot have appeared earlier in the deduction. If it already named someone, we would be
+assuming that the object satisfying `A` is precisely that one, and we do not know that.
+
+**Example.** «Everyone who studies passes. Someone has studied. So someone has passed»:
+`∀x (E(x) → A(x)), ∃x E(x) ⊢ ∃x A(x)`.
+
+```text
+(1) ∀x (E(x) → A(x))   P
+(2) ∃x E(x)            P
+(3) E(a)               E∃ 2
+(4) E(a) → A(a)        E∀ 1
+(5) A(a)               E→ 4, 3
+(6) ∃x A(x)            I∃ 5
+```
+
+The **order** matters: first eliminate the existential, with a new constant, and then the
+universal, with that same constant. The other way round would not work: if line 3 were
+`E(a) → A(a)`, the constant `a` would no longer be new when eliminating the existential.
+
+</Explica>
+
+## Additional restrictions
+
+There are two more errors the rules must avoid.
+
+**Dependencies between quantifiers.** «Everyone knows someone» does not imply «there is someone
+everyone knows». This deduction would «prove» it:
+
+```text
+(1) ∀x ∃y C(x, y)   P
+(2) ∃y C(u, y)      E∀ 1
+(3) C(u, a)         E∃ 2
+(4) ∀x C(x, a)      I∀ 3   ✗
+(5) ∃y ∀x C(x, y)   I∃ 4
+```
+
+The fault is in line 4. The constant `a` names the person `u` knows, which depends on who `u` is:
+the `∃y` was inside the scope of the `∀x`. That is why, when a formula contains a variable `u` that
+comes from eliminating a `∀` and a constant that comes from eliminating an `∃` that was inside its
+scope, **I∀ cannot be applied to `u`**.
+
+If the existential is not inside the scope of the universal, there is no problem: from
+`∃y Q(y) ∧ ∀x P(x)` you can get `∃y ∀x (P(x) ∧ Q(y))`.
+
+**Local constants.** A constant introduced with E∃ inside a subdeduction can only be used at that
+level or at more deeply nested levels, **never outside**:
+
+```text
+(1) │ ∃x P(x)        H
+(2) │ P(a)           E∃ 1
+(3) ∃x P(x) → P(a)   I→ 1-2   ✗
+```
+
+Line 3 would say that, if someone satisfies `P`, the object `a` in particular does.
+
+## Derived rules and equivalences
+
+With quantifiers it is easy to go wrong, so it pays to use shortcuts that have already been
+proved. The most useful are these.
+
+<Explica concepto="de-morgan-cuantificadores">
+
+**De Morgan for quantifiers.** Negating a quantifier is equivalent to switching it for the other
+one and negating what follows:
+
+- `¬∀x A(x) ⊣⊢ ∃x ¬A(x)`: «not everyone passes» is «someone does not pass».
+- `¬∃x A(x) ⊣⊢ ∀x ¬A(x)`: «nobody passes» is «everyone fails» (everyone satisfies «not passing»).
+
+They are the quantifier version of [[leyes-de-morgan|De Morgan's laws]], and they make sense in
+the same way: the universal is a giant «and» and the existential, a giant «or». One direction of
+the second is proved like this (`¬∃x P(x) ⊢ ∀x ¬P(x)`):
+
+```text
+(1) ¬∃x P(x)     P
+(2) │ P(u)       H
+(3) │ ∃x P(x)    I∃ 2
+(4) │ ¬∃x P(x)   It 1
+(5) ¬P(u)        I¬ 2-4
+(6) ∀x ¬P(x)     I∀ 5
+```
+
+The I∀ in line 6 is correct: it is applied outside the subdeduction, once the hypothesis `P(u)` is
+closed.
+
+With De Morgan we can see why, in topic 6, «no student fails» could be written in two ways:
+
+```text
+¬∃x (E(x) ∧ S(x))  ⊣⊢  ∀x ¬(E(x) ∧ S(x))  ⊣⊢  ∀x (¬E(x) ∨ ¬S(x))  ⊣⊢  ∀x (E(x) → ¬S(x))
+```
+
+</Explica>
+
+<Explica concepto="conmutatividad-de-los-cuantificadores">
+
+**Commutativity.** Two consecutive quantifiers **of the same kind** can swap places:
+`∀x ∀y A(x, y) ⊣⊢ ∀y ∀x A(x, y)` and `∃x ∃y A(x, y) ⊣⊢ ∃y ∃x A(x, y)`. If they are of different
+kinds, they cannot: as we have just seen, `∃y ∀x` does not follow from `∀x ∃y`. The other way
+round it does: `∀x ∃y A(x, y)` follows from `∃y ∀x A(x, y)`.
+
+</Explica>
+
+Others worth knowing:
+
+| Rule or equivalence | Comment |
+|---|---|
+| `∀x A(x) ⊣⊢ ∀y A(y)` and `∃x A(x) ⊣⊢ ∃y A(y)` | The name of the bound variable does not matter. |
+| `∀x A(x) ⊢ ∃x A(x)` | Because the domain is not empty. |
+| `∀x A(x) ∧ ∀y B(y) ⊣⊢ ∀z (A(z) ∧ B(z))` | The universal distributes over `∧`. |
+| `∃x A(x) ∨ ∃y B(y) ⊣⊢ ∃z (A(z) ∨ B(z))` | The existential distributes over `∨`. |
+| `∃z (A(z) ∧ B(z)) ⊢ ∃x A(x) ∧ ∃y B(y)` | Only in this direction. |
+| `∀x A(x) ∨ ∀y B(y) ⊢ ∀z (A(z) ∨ B(z))` | Only in this direction. |
+
+The last two are not equivalences. That someone studies and someone works does not mean someone
+does both (the counterexample from topic 7). And that every number is even or odd does not mean
+they are all even or all odd.
+
+## Practice
+
+- Prove `∀x (P(x) ∧ Q(x)) ⊢ ∀x P(x) ∧ ∀x Q(x)`.
+- Prove `∃x (P(x) ∧ Q(x)) ⊢ ∃x P(x) ∧ ∃x Q(x)`. Why can it not be proved the other way round?
+- Prove `¬∀x P(x) ⊢ ∃x ¬P(x)`. Hint: reductio twice.
