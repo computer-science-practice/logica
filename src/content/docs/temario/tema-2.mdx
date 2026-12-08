@@ -1,0 +1,295 @@
+---
+title: 'Tema 2. Tablas de verdad'
+description: Valores de verdad, tablas de verdad, interpretaciones, tautologías y antinomias, validez de razonamientos, contraejemplos y enunciados equivalentes.
+sidebar:
+  label: '2. Tablas de verdad'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En el tema 1 aprendimos a escribir frases y razonamientos en el lenguaje de enunciados. Ahora
+toca la pregunta que dejamos abierta: **¿cuándo es válido un razonamiento?** Este tema la
+responde de la forma más directa posible, probando todas las combinaciones de verdadero y falso.
+Es un método mecánico (siempre funciona), aunque con muchos átomos se vuelve largo. En el tema 3
+veremos otro camino, la deducción natural.
+
+## Verdadero o falso
+
+<Explica concepto="valor-de-verdad">
+
+A la lógica no le interesa si «llueve» es verdad hoy en tu ciudad: eso lo dice la ventana, no la
+lógica. Lo que hace es **considerar todas las posibilidades**. Parte de una única suposición:
+cada átomo puede ser **verdadero (V)** o **falso (F)**, pero no las dos cosas a la vez. A eso se
+le llama su **valor de verdad**.
+
+La lógica que trabaja así se llama **clásica**. Hay otras lógicas que admiten más valores (por
+ejemplo, «desconocido»), pero quedan fuera de este curso.
+
+</Explica>
+
+## Las tablas de las conectivas
+
+Cada conectiva calcula el valor de verdad de un enunciado a partir del valor de sus partes. Todo
+lo que hace cabe en esta tabla:
+
+| P | Q | `¬P` | `P ∧ Q` | `P ∨ Q` | `P → Q` | `P ↔ Q` |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| V | V | F | V | V | V | V |
+| V | F | F | F | V | F | F |
+| F | V | V | F | V | V | F |
+| F | F | V | F | F | V | V |
+
+Leída por columnas:
+
+- `¬P` es lo contrario de `P`.
+- `P ∧ Q` solo es V cuando las dos son V.
+- `P ∨ Q` es V cuando alguna es V (también cuando lo son las dos: la «o» es inclusiva).
+- `P ↔ Q` es V cuando las dos tienen el mismo valor.
+- `P → Q` solo es **F** en un caso: cuando `P` es V y `Q` es F.
+
+La implicación es la que más sorprende. Piensa en una promesa: «Si apruebas, te invito a
+cenar». La promesa solo se rompe si apruebas y no hay cena. Si no apruebas, cumplo tanto si te
+invito como si no: no he dicho nada de ese caso. Por eso `P → Q` es V siempre que `P` es F.
+Encaja con lo que vimos en el tema 1: `P → Q` solo dice que no se da `P` sin `Q`.
+
+## Interpretaciones
+
+<Explica concepto="interpretacion">
+
+Una **interpretación** es una forma de repartir valores de verdad entre los átomos: por ejemplo,
+\{P = V, Q = F\}. Cada interpretación decide el valor de cualquier enunciado que use esos
+átomos.
+
+Con un átomo hay 2 interpretaciones; cada átomo nuevo duplica el número, porque puede ser V o F
+en cada una de las anteriores. Con *n* átomos hay **2ⁿ**: 4 con dos átomos, 8 con tres, 16 con
+cuatro.
+
+Para no olvidarse ninguna, conviene escribirlas siempre en el mismo orden. El que usamos aquí:
+en la primera columna, la mitad de filas con V y la otra mitad con F; en la siguiente, se
+alternan en bloques de la mitad de tamaño; y así hasta la última, que alterna V y F fila a fila.
+La primera fila es todo V y la última, todo F.
+
+</Explica>
+
+## Construir la tabla de un enunciado
+
+<Explica concepto="tabla-de-verdad">
+
+La **tabla de verdad** de un enunciado tiene una fila por interpretación y muestra qué valor
+toma el enunciado en cada una. Se construye en tres pasos:
+
+1. Una columna por átomo, con todas las interpretaciones en el orden de arriba.
+2. Una columna por cada parte del enunciado, **de dentro afuera**: primero las más pequeñas.
+3. La última columna es el enunciado entero, calculado con su conectiva principal.
+
+**Ejemplo.** La tabla de `(P ∨ Q) → ¬R`. Tiene tres átomos, así que tiene 8 filas. Las partes
+son `P ∨ Q` y `¬R`, y la conectiva principal es `→`.
+
+| P | Q | R | `P ∨ Q` | `¬R` | `(P ∨ Q) → ¬R` |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| V | V | V | V | F | F |
+| V | V | F | V | V | V |
+| V | F | V | V | F | F |
+| V | F | F | V | V | V |
+| F | V | V | V | F | F |
+| F | V | F | V | V | V |
+| F | F | V | F | F | V |
+| F | F | F | F | V | V |
+
+La última columna se calcula mirando solo las dos anteriores: es F justo en las filas en las
+que `P ∨ Q` es V y `¬R` es F. Por ejemplo, la interpretación \{P = V, Q = F, R = V\} hace falso
+el enunciado y \{P = F, Q = F, R = V\} lo hace verdadero.
+
+Las columnas intermedias no son obligatorias, pero ayudan a no equivocarse.
+
+</Explica>
+
+## Tautologías, antinomias y enunciados contingentes
+
+Mirando solo la última columna, cada enunciado cae en uno de tres grupos.
+
+<Explica concepto="tautologia">
+
+### Tautología
+
+Una **tautología** es verdadera en **todas** las interpretaciones. Es verdad por su forma, pase
+lo que pase con los átomos. El ejemplo más sencillo es `P ∨ ¬P`. Otro: `(P ∧ Q) → P`.
+
+| P | Q | `P ∧ Q` | `(P ∧ Q) → P` |
+|:-:|:-:|:-:|:-:|
+| V | V | V | V |
+| V | F | F | V |
+| F | V | F | V |
+| F | F | F | V |
+
+</Explica>
+
+<Explica concepto="antinomia">
+
+### Antinomia
+
+Una **antinomia** (o contradicción) es falsa en **todas** las interpretaciones. El ejemplo más
+sencillo es `P ∧ ¬P`. Otro: `¬(P → Q) ∧ Q`. `¬(P → Q)` solo es V cuando `Q` es F, así que
+nunca puede ir junto a `Q`.
+
+| P | Q | `P → Q` | `¬(P → Q)` | `¬(P → Q) ∧ Q` |
+|:-:|:-:|:-:|:-:|:-:|
+| V | V | V | F | F |
+| V | F | F | V | F |
+| F | V | V | F | F |
+| F | F | V | F | F |
+
+Negar una antinomia da una tautología, y negar una tautología da una antinomia.
+
+</Explica>
+
+<Explica concepto="enunciado-contingente">
+
+### Enunciado contingente
+
+Un enunciado **contingente** es verdadero en unas interpretaciones y falso en otras. La mayoría
+de enunciados lo son; por ejemplo, `P → Q`, que es F en una fila y V en las otras tres. Si es
+verdad o no depende de lo que pase con sus átomos.
+
+</Explica>
+
+## Razonamientos válidos
+
+<Explica concepto="razonamiento-valido">
+
+Un [[razonamiento|razonamiento]] es **válido** cuando no hay forma de que las [[premisa|premisas]] sean
+verdaderas y la [[conclusion|conclusión]] falsa. Con tablas de verdad:
+
+> Un razonamiento es válido si **todas las interpretaciones que hacen verdaderas a la vez todas
+> las premisas** hacen verdadera también la conclusión.
+
+Para comprobarlo se hace una tabla con una columna por premisa y otra para la conclusión, se
+buscan las filas en las que todas las premisas son V y se mira la conclusión en esas filas. El
+resto de filas no importa.
+
+**Ejemplo.** El razonamiento del tema 1: «Si llueve, el partido se suspende. Si el partido se
+suspende, se devuelven las entradas. No se han devuelto las entradas. Por tanto, no ha
+llovido.», formalizado `L → S, S → D, ¬D ∴ ¬L`.
+
+| L | S | D | `L → S` | `S → D` | `¬D` | `¬L` |  |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| V | V | V | V | V | F | F |  |
+| V | V | F | V | F | V | F |  |
+| V | F | V | F | V | F | F |  |
+| V | F | F | F | V | V | F |  |
+| F | V | V | V | V | F | V |  |
+| F | V | F | V | F | V | V |  |
+| F | F | V | V | V | F | V |  |
+| F | F | F | V | V | V | V | ← premisas V, conclusión V |
+
+Solo hay una fila con las tres premisas verdaderas, la última, y en ella la conclusión también
+es V. El razonamiento es válido. Para indicarlo se escribe `L → S, S → D, ¬D ⊨ ¬L`.
+
+Que un razonamiento sea válido **no** quiere decir que su conclusión sea verdad. Quiere decir
+que **si** las premisas son verdad, la conclusión también lo es. Premisas falsas no dicen nada
+de la conclusión; y una conclusión falsa en un razonamiento válido obliga a que alguna premisa
+sea falsa.
+
+</Explica>
+
+## Contraejemplos
+
+<Explica concepto="contraejemplo">
+
+Un **contraejemplo** es una interpretación que hace verdaderas todas las premisas y falsa la
+conclusión. Es justo lo que un razonamiento válido no puede tener, así que:
+
+- Si hay **algún** contraejemplo, el razonamiento **no** es válido. Basta con uno.
+- Si **no** hay ninguno, es válido.
+
+**Ejemplo.** «Si llueve, el suelo se moja. El suelo está mojado. Por tanto, ha llovido.»
+Formalizado: `L → M, M ∴ L`.
+
+| L | M | `L → M` | `M` | `L` |  |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| V | V | V | V | V | ← premisas V, conclusión V |
+| V | F | F | F | V |  |
+| F | V | V | V | F | ← **contraejemplo** |
+| F | F | V | F | F |  |
+
+La tercera fila hace verdaderas las dos premisas y falsa la conclusión: \{L = F, M = V\} es un
+contraejemplo. Que el suelo esté mojado sin que haya llovido es perfectamente posible (alguien
+ha regado), y eso basta para que el razonamiento no sea válido.
+
+**Truco.** Para buscar contraejemplos no hace falta toda la tabla: basta con mirar las filas en
+las que la conclusión es F y comprobar si en alguna son V todas las premisas.
+
+</Explica>
+
+## Premisas inconsistentes
+
+<Explica concepto="premisas-inconsistentes">
+
+A veces ninguna interpretación hace verdaderas todas las premisas a la vez. Se dice entonces que
+las premisas son **inconsistentes**. Por ejemplo, `P → Q`, `P` y `¬Q`: si `P` es V, la primera
+obliga a que `Q` sea V, y eso choca con `¬Q`.
+
+| P | Q | R | `P → Q` | `P` | `¬Q` | `R` |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| V | V | V | V | V | F | V |
+| V | V | F | V | V | F | F |
+| V | F | V | F | V | V | V |
+| V | F | F | F | V | V | F |
+| F | V | V | V | F | F | V |
+| F | V | F | V | F | F | F |
+| F | F | V | V | F | V | V |
+| F | F | F | V | F | V | F |
+
+En ninguna fila son V las tres premisas. Como un contraejemplo necesita todas las premisas
+verdaderas, **no puede haber contraejemplo**, y el razonamiento es válido sea cual sea la
+conclusión: `P → Q, P, ¬Q ∴ R` es válido, aunque `R` no tenga nada que ver con lo demás.
+
+Parece una trampa, pero tiene sentido: si se aceptan a la vez cosas que se contradicen, ya se ha
+aceptado algo imposible, y de ahí se puede sacar cualquier cosa.
+
+</Explica>
+
+## Enunciados equivalentes
+
+<Explica concepto="enunciados-equivalentes">
+
+Dos enunciados son **equivalentes** si toman el mismo valor en todas las interpretaciones, es
+decir, si sus tablas de verdad tienen la última columna igual. Dicen lo mismo, aunque lo escriban
+de forma distinta. Se escribe `A ≡ B`.
+
+**Ejemplo 1.** En el tema 1 vimos que una condición necesaria se puede escribir de dos formas.
+La tabla lo confirma: `P → Q` y `¬Q → ¬P` son equivalentes; `Q → P`, no.
+
+| P | Q | `P → Q` | `¬Q → ¬P` | `Q → P` |
+|:-:|:-:|:-:|:-:|:-:|
+| V | V | V | V | V |
+| V | F | F | F | V |
+| F | V | V | V | F |
+| F | F | V | V | V |
+
+En la segunda fila, `Q → P` vale V y `P → Q` vale F: una sola fila distinta basta para que no
+sean equivalentes.
+
+**Ejemplo 2.** En las frases con una condición al final, como «si estudio, apruebo, cuando el
+examen es fácil», decíamos que valen dos formas. Aquí se ve por qué: `(P ∧ Q) → R` y
+`P → (Q → R)` son equivalentes. En cambio, `(P → Q) → R` es otra cosa: difiere en dos filas.
+
+| P | Q | R | `(P ∧ Q) → R` | `P → (Q → R)` | `(P → Q) → R` |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| V | V | V | V | V | V |
+| V | V | F | F | F | F |
+| V | F | V | V | V | V |
+| V | F | F | V | V | V |
+| F | V | V | V | V | V |
+| F | V | F | V | V | F |
+| F | F | V | V | V | V |
+| F | F | F | V | V | F |
+
+</Explica>
+
+## Para practicar
+
+- Construye la tabla de `P ↔ ¬Q` y compárala con la de `P ↔ Q`.
+- ¿Es `(P → Q) ∨ (Q → P)` una tautología? Haz su tabla.
+- ¿Es válido `P ∨ Q, ¬P ∴ Q`? ¿Y `P ∨ Q, P ∴ ¬Q`? Si no lo es, da un contraejemplo.

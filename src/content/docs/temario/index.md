@@ -10,3 +10,4 @@ Explicación completa de cada tema de la asignatura.
 ## Lógica de enunciados
 
 1. [Lenguaje y formalización](tema-1/)
+2. [Tablas de verdad](tema-2/)

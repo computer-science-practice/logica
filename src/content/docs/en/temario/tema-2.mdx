@@ -1,0 +1,294 @@
+---
+title: 'Topic 2. Truth tables'
+description: Truth values, truth tables, interpretations, tautologies and contradictions, validity of arguments, counterexamples and equivalent statements.
+sidebar:
+  label: '2. Truth tables'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+In topic 1 we learnt to write sentences and arguments in the language of propositional logic.
+Now comes the question we left open: **when is an argument valid?** This topic answers it in the
+most direct way possible, by trying every combination of true and false. It is a mechanical
+method (it always works), although with many atoms it gets long. In topic 3 we will see another
+route, natural deduction.
+
+## True or false
+
+<Explica concepto="valor-de-verdad">
+
+Logic does not care whether «it is raining» is true today in your city: the window tells you
+that, not logic. What it does is **consider every possibility**. It starts from a single
+assumption: each atom can be **true (T)** or **false (F)**, but not both at once. That is its
+**truth value**.
+
+Logic that works like this is called **classical**. Other logics allow more values (for example,
+«unknown»), but they are outside this course.
+
+</Explica>
+
+## The tables of the connectives
+
+Each connective computes the truth value of a statement from the values of its parts. Everything
+they do fits in this table:
+
+| P | Q | `¬P` | `P ∧ Q` | `P ∨ Q` | `P → Q` | `P ↔ Q` |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| T | T | F | T | T | T | T |
+| T | F | F | F | T | F | F |
+| F | T | T | F | T | T | F |
+| F | F | T | F | F | T | T |
+
+Read by columns:
+
+- `¬P` is the opposite of `P`.
+- `P ∧ Q` is only T when both are T.
+- `P ∨ Q` is T when at least one is T (also when both are: the «or» is inclusive).
+- `P ↔ Q` is T when both have the same value.
+- `P → Q` is only **F** in one case: when `P` is T and `Q` is F.
+
+Implication is the one that surprises people most. Think of a promise: «If you pass, I will take
+you out to dinner». The promise is only broken if you pass and there is no dinner. If you do not
+pass, I keep my word whether I take you out or not: I said nothing about that case. That is why
+`P → Q` is T whenever `P` is F. It fits what we saw in topic 1: `P → Q` only says that `P` does
+not happen without `Q`.
+
+## Interpretations
+
+<Explica concepto="interpretacion">
+
+An **interpretation** is a way of handing out truth values to the atoms: for example,
+\{P = T, Q = F\}. Each interpretation settles the value of any statement built from those atoms.
+
+With one atom there are 2 interpretations; each new atom doubles the number, because it can be T
+or F in each of the previous ones. With *n* atoms there are **2ⁿ**: 4 with two atoms, 8 with
+three, 16 with four.
+
+To avoid missing any, it helps to always write them in the same order. The one used here: in the
+first column, half the rows are T and the other half F; in the next one they alternate in blocks
+half that size; and so on until the last, which alternates T and F row by row. The first row is
+all T and the last, all F.
+
+</Explica>
+
+## Building the table of a statement
+
+<Explica concepto="tabla-de-verdad">
+
+The **truth table** of a statement has one row per interpretation and shows the value the
+statement takes in each. It is built in three steps:
+
+1. One column per atom, with all the interpretations in the order above.
+2. One column for each part of the statement, **from the inside out**: smallest parts first.
+3. The last column is the whole statement, computed with its main connective.
+
+**Example.** The table of `(P ∨ Q) → ¬R`. It has three atoms, so it has 8 rows. The parts are
+`P ∨ Q` and `¬R`, and the main connective is `→`.
+
+| P | Q | R | `P ∨ Q` | `¬R` | `(P ∨ Q) → ¬R` |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| T | T | T | T | F | F |
+| T | T | F | T | T | T |
+| T | F | T | T | F | F |
+| T | F | F | T | T | T |
+| F | T | T | T | F | F |
+| F | T | F | T | T | T |
+| F | F | T | F | F | T |
+| F | F | F | F | T | T |
+
+The last column is computed by looking only at the two before it: it is F exactly in the rows
+where `P ∨ Q` is T and `¬R` is F. For example, the interpretation \{P = T, Q = F, R = T\} makes
+the statement false and \{P = F, Q = F, R = T\} makes it true.
+
+The intermediate columns are not compulsory, but they help avoid mistakes.
+
+</Explica>
+
+## Tautologies, contradictions and contingent statements
+
+Looking only at the last column, every statement falls into one of three groups.
+
+<Explica concepto="tautologia">
+
+### Tautology
+
+A **tautology** is true in **every** interpretation. It is true because of its form, whatever
+happens to the atoms. The simplest example is `P ∨ ¬P`. Another: `(P ∧ Q) → P`.
+
+| P | Q | `P ∧ Q` | `(P ∧ Q) → P` |
+|:-:|:-:|:-:|:-:|
+| T | T | T | T |
+| T | F | F | T |
+| F | T | F | T |
+| F | F | F | T |
+
+</Explica>
+
+<Explica concepto="antinomia">
+
+### Contradiction
+
+A **contradiction** (or antinomy) is false in **every** interpretation. The simplest example is
+`P ∧ ¬P`. Another: `¬(P → Q) ∧ Q`. `¬(P → Q)` is only T when `Q` is F, so it can never go
+together with `Q`.
+
+| P | Q | `P → Q` | `¬(P → Q)` | `¬(P → Q) ∧ Q` |
+|:-:|:-:|:-:|:-:|:-:|
+| T | T | T | F | F |
+| T | F | F | T | F |
+| F | T | T | F | F |
+| F | F | T | F | F |
+
+Negating a contradiction gives a tautology, and negating a tautology gives a contradiction.
+
+</Explica>
+
+<Explica concepto="enunciado-contingente">
+
+### Contingent statement
+
+A **contingent** statement is true in some interpretations and false in others. Most statements
+are; for example, `P → Q`, which is F in one row and T in the other three. Whether it is true
+depends on what happens to its atoms.
+
+</Explica>
+
+## Valid arguments
+
+<Explica concepto="razonamiento-valido">
+
+An [[razonamiento|argument]] is **valid** when there is no way for the [[premisa|premises]] to
+be true and the [[conclusion|conclusion]] false. With truth tables:
+
+> An argument is valid if **every interpretation that makes all the premises true at once** also
+> makes the conclusion true.
+
+To check it, build a table with one column per premise and another for the conclusion, find the
+rows where every premise is T and look at the conclusion in those rows. The other rows do not
+matter.
+
+**Example.** The argument from topic 1: «If it rains, the match is called off. If the match is
+called off, the tickets are refunded. The tickets have not been refunded. So it has not rained.»,
+formalised `L → S, S → D, ¬D ∴ ¬L`.
+
+| L | S | D | `L → S` | `S → D` | `¬D` | `¬L` |  |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| T | T | T | T | T | F | F |  |
+| T | T | F | T | F | T | F |  |
+| T | F | T | F | T | F | F |  |
+| T | F | F | F | T | T | F |  |
+| F | T | T | T | T | F | T |  |
+| F | T | F | T | F | T | T |  |
+| F | F | T | T | T | F | T |  |
+| F | F | F | T | T | T | T | ← premises T, conclusion T |
+
+There is only one row with all three premises true, the last one, and in it the conclusion is T
+as well. The argument is valid. This is written `L → S, S → D, ¬D ⊨ ¬L`.
+
+An argument being valid does **not** mean its conclusion is true. It means that **if** the
+premises are true, so is the conclusion. False premises say nothing about the conclusion; and a
+false conclusion in a valid argument forces some premise to be false.
+
+</Explica>
+
+## Counterexamples
+
+<Explica concepto="contraejemplo">
+
+A **counterexample** is an interpretation that makes every premise true and the conclusion false.
+It is exactly what a valid argument cannot have, so:
+
+- If there is **any** counterexample, the argument is **not** valid. One is enough.
+- If there is **none**, it is valid.
+
+**Example.** «If it rains, the ground gets wet. The ground is wet. So it has rained.»
+Formalised: `L → M, M ∴ L`.
+
+| L | M | `L → M` | `M` | `L` |  |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| T | T | T | T | T | ← premises T, conclusion T |
+| T | F | F | F | T |  |
+| F | T | T | T | F | ← **counterexample** |
+| F | F | T | F | F |  |
+
+The third row makes both premises true and the conclusion false: \{L = F, M = T\} is a
+counterexample. The ground being wet without rain is perfectly possible (someone watered it),
+and that is enough for the argument not to be valid.
+
+**Tip.** To look for counterexamples you do not need the whole table: it is enough to look at the
+rows where the conclusion is F and check whether in any of them every premise is T.
+
+</Explica>
+
+## Inconsistent premises
+
+<Explica concepto="premisas-inconsistentes">
+
+Sometimes no interpretation makes all the premises true at once. The premises are then said to be
+**inconsistent**. For example, `P → Q`, `P` and `¬Q`: if `P` is T, the first forces `Q` to be T,
+which clashes with `¬Q`.
+
+| P | Q | R | `P → Q` | `P` | `¬Q` | `R` |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| T | T | T | T | T | F | T |
+| T | T | F | T | T | F | F |
+| T | F | T | F | T | T | T |
+| T | F | F | F | T | T | F |
+| F | T | T | T | F | F | T |
+| F | T | F | T | F | F | F |
+| F | F | T | T | F | T | T |
+| F | F | F | T | F | T | F |
+
+In no row are all three premises T. Since a counterexample needs every premise true, **there can
+be no counterexample**, and the argument is valid whatever the conclusion: `P → Q, P, ¬Q ∴ R` is
+valid, even though `R` has nothing to do with the rest.
+
+It looks like a trick, but it makes sense: if you accept things that contradict each other, you
+have already accepted something impossible, and anything can be drawn from that.
+
+</Explica>
+
+## Equivalent statements
+
+<Explica concepto="enunciados-equivalentes">
+
+Two statements are **equivalent** if they take the same value in every interpretation, that is,
+if the last columns of their truth tables are identical. They say the same thing, even though
+they write it differently. This is written `A ≡ B`.
+
+**Example 1.** In topic 1 we saw that a necessary condition can be written in two ways. The table
+confirms it: `P → Q` and `¬Q → ¬P` are equivalent; `Q → P` is not.
+
+| P | Q | `P → Q` | `¬Q → ¬P` | `Q → P` |
+|:-:|:-:|:-:|:-:|:-:|
+| T | T | T | T | T |
+| T | F | F | F | T |
+| F | T | T | T | F |
+| F | F | T | T | T |
+
+In the second row, `Q → P` is T and `P → Q` is F: a single different row is enough for them not
+to be equivalent.
+
+**Example 2.** For sentences with a condition at the end, such as «if I study, I pass, when the
+exam is easy», we said two forms were right. Here is why: `(P ∧ Q) → R` and `P → (Q → R)` are
+equivalent. On the other hand, `(P → Q) → R` is something else: it differs in two rows.
+
+| P | Q | R | `(P ∧ Q) → R` | `P → (Q → R)` | `(P → Q) → R` |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| T | T | T | T | T | T |
+| T | T | F | F | F | F |
+| T | F | T | T | T | T |
+| T | F | F | T | T | T |
+| F | T | T | T | T | T |
+| F | T | F | T | T | F |
+| F | F | T | T | T | T |
+| F | F | F | T | T | F |
+
+</Explica>
+
+## Practice
+
+- Build the table of `P ↔ ¬Q` and compare it with that of `P ↔ Q`.
+- Is `(P → Q) ∨ (Q → P)` a tautology? Build its table.
+- Is `P ∨ Q, ¬P ∴ Q` valid? And `P ∨ Q, P ∴ ¬Q`? If not, give a counterexample.

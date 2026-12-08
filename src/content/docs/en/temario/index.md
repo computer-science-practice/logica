@@ -10,3 +10,4 @@ A full explanation of each topic of the course.
 ## Propositional logic
 
 1. [Language and formalisation](tema-1/)
+2. [Truth tables](tema-2/)
