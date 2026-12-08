@@ -1,0 +1,18 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-disyuntiva
+- implicacion
+- leyes-de-morgan
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: (P → Q) → (R → S)
+forma: fnd
+solucion: (P ∧ ¬Q) ∨ ¬R ∨ S
+pistas:
+- es: 'Empieza por quitar las flechas: `A → B ≡ ¬A ∨ B`, y el bicondicional como dos implicaciones.'
+  en: 'Start by removing the arrows: `A → B ≡ ¬A ∨ B`, and the biconditional as two implications.'
+explicacion:
+  es: '`(P → Q) → (R → S) ≡ ¬(¬P ∨ Q) ∨ (¬R ∨ S) ≡ (P ∧ ¬Q) ∨ ¬R ∨ S`.'
+  en: '`(P → Q) → (R → S) ≡ ¬(¬P ∨ Q) ∨ (¬R ∨ S) ≡ (P ∧ ¬Q) ∨ ¬R ∨ S`.'

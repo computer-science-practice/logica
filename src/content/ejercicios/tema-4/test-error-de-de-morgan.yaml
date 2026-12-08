@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leyes-de-morgan
+enunciado:
+  es: Alguien pasa `¬(P ∧ Q) ∨ R` a `(¬P ∧ ¬Q) ∨ R`. ¿Qué ha hecho mal?
+  en: Someone turns `¬(P ∧ Q) ∨ R` into `(¬P ∧ ¬Q) ∨ R`. What went wrong?
+opciones:
+- texto:
+    es: 'Ha aplicado mal De Morgan: tenía que cambiar `∧` por `∨`.'
+    en: 'De Morgan was applied wrongly: `∧` should have become `∨`.'
+  correcta: true
+  porque:
+    es: '`¬(P ∧ Q) ≡ ¬P ∨ ¬Q`.'
+    en: '`¬(P ∧ Q) ≡ ¬P ∨ ¬Q`.'
+- texto:
+    es: 'Nada: es correcto.'
+    en: 'Nothing: it is correct.'
+  porque:
+    es: Con `P` verdadero y `Q`, `R` falsos, el original es verdadero y el resultado falso.
+    en: With `P` true and `Q`, `R` false, the original is true and the result false.
+- texto:
+    es: Tenía que negar también `R`.
+    en: '`R` should also have been negated.'
+  porque:
+    es: La negación solo afecta al paréntesis.
+    en: The negation only affects the bracket.
+- texto:
+    es: Tenía que distribuir antes.
+    en: It should have distributed first.
+  porque:
+    es: Primero se llevan las negaciones a los átomos.
+    en: Negations are pushed to the atoms first.
+pistas:
+- es: ¿Qué cambia De Morgan, además de negar cada parte?
+  en: What does De Morgan change, besides negating each part?
+explicacion:
+  es: La FNC correcta es `¬P ∨ ¬Q ∨ R`. Negar cada parte sin cambiar la conectiva es el error más común con De Morgan.
+  en: The correct CNF is `¬P ∨ ¬Q ∨ R`. Negating each part without changing the connective is the most common mistake
+    with De Morgan.

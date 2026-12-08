@@ -1,0 +1,23 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-conjuntiva
+- implicacion
+- leyes-de-morgan
+- absorcion
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: (P → Q) → (Q → P)
+forma: fnc
+solucion: P ∨ ¬Q
+pistas:
+- es: 'Empieza por quitar las flechas: `A → B ≡ ¬A ∨ B`, y el bicondicional como dos implicaciones.'
+  en: 'Start by removing the arrows: `A → B ≡ ¬A ∨ B`, and the biconditional as two implications.'
+- es: Después de De Morgan, busca una absorción.
+  en: After De Morgan, look for an absorption.
+explicacion:
+  es: '`¬(¬P ∨ Q) ∨ (¬Q ∨ P) ≡ (P ∧ ¬Q) ∨ ¬Q ∨ P`. Por absorción, `(P ∧ ¬Q) ∨ P ≡ P`, y queda `P ∨ ¬Q`, que es `Q
+    → P`.'
+  en: '`¬(¬P ∨ Q) ∨ (¬Q ∨ P) ≡ (P ∧ ¬Q) ∨ ¬Q ∨ P`. By absorption, `(P ∧ ¬Q) ∨ P ≡ P`, leaving `P ∨ ¬Q`, which is
+    `Q → P`.'

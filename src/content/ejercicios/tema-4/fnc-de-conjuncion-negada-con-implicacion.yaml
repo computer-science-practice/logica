@@ -1,0 +1,23 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-conjuntiva
+- implicacion
+- leyes-de-morgan
+- distributividad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: ¬(P ∧ (Q → R))
+forma: fnc
+solucion: (¬P ∨ Q) ∧ (¬P ∨ ¬R)
+pistas:
+- es: 'Empieza por quitar las flechas: `A → B ≡ ¬A ∨ B`, y el bicondicional como dos implicaciones.'
+  en: 'Start by removing the arrows: `A → B ≡ ¬A ∨ B`, and the biconditional as two implications.'
+- es: Aplica De Morgan dos veces.
+  en: Apply De Morgan twice.
+- es: Para la FNC, reparte `∨` sobre `∧`.
+  en: For the CNF, distribute `∨` over `∧`.
+explicacion:
+  es: '`¬(P ∧ (¬Q ∨ R)) ≡ ¬P ∨ (Q ∧ ¬R) ≡ (¬P ∨ Q) ∧ (¬P ∨ ¬R)`.'
+  en: '`¬(P ∧ (¬Q ∨ R)) ≡ ¬P ∨ (Q ∧ ¬R) ≡ (¬P ∨ Q) ∧ (¬P ∨ ¬R)`.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuál de estos enunciados **no** tiene FNC?
+  en: Which of these statements has **no** CNF?
+opciones:
+- texto:
+    es: Todos tienen una FNC.
+    en: All of them have a CNF.
+  correcta: true
+  porque:
+    es: Los pasos del temario funcionan con cualquier enunciado.
+    en: The steps in the syllabus work for any statement.
+- texto:
+    es: '`P ∧ ¬P`'
+    en: '`P ∧ ¬P`'
+  porque:
+    es: 'Ya es una FNC: dos disyunciones de un literal.'
+    en: 'It is already a CNF: two one-literal disjunctions.'
+- texto:
+    es: '`P ∨ ¬P`'
+    en: '`P ∨ ¬P`'
+  porque:
+    es: Ya es una FNC con una sola disyunción.
+    en: It is already a CNF with a single disjunction.
+- texto:
+    es: '`(P ↔ Q) ↔ R`'
+    en: '`(P ↔ Q) ↔ R`'
+  porque:
+    es: Es largo, pero se puede pasar a FNC con los mismos pasos.
+    en: It is long, but it can be turned into CNF with the same steps.
+pistas:
+- es: Repasa qué dice el temario sobre la existencia de la FNC.
+  en: Recall what the syllabus says about the existence of the CNF.
+explicacion:
+  es: Todo enunciado tiene una FNC (y una FND) equivalente, también las tautologías y las antinomias.
+  en: Every statement has an equivalent CNF (and DNF), tautologies and antinomies included.

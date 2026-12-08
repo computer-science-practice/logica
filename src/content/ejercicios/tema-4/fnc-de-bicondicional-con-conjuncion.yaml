@@ -1,0 +1,23 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-conjuntiva
+- bicondicional
+- leyes-de-morgan
+- distributividad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: P ↔ (Q ∧ R)
+forma: fnc
+solucion: (¬P ∨ Q) ∧ (¬P ∨ R) ∧ (¬Q ∨ ¬R ∨ P)
+pistas:
+- es: 'Empieza por quitar las flechas: `A → B ≡ ¬A ∨ B`, y el bicondicional como dos implicaciones.'
+  en: 'Start by removing the arrows: `A → B ≡ ¬A ∨ B`, and the biconditional as two implications.'
+- es: Trata cada implicación por separado.
+  en: Handle each implication separately.
+explicacion:
+  es: '`P → (Q ∧ R)` da `(¬P ∨ Q) ∧ (¬P ∨ R)`, y `(Q ∧ R) → P` da `¬Q ∨ ¬R ∨ P`. La FNC es la conjunción de las
+    tres.'
+  en: '`P → (Q ∧ R)` gives `(¬P ∨ Q) ∧ (¬P ∨ R)`, and `(Q ∧ R) → P` gives `¬Q ∨ ¬R ∨ P`. The CNF is the conjunction
+    of the three.'

@@ -1,0 +1,22 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-conjuntiva
+- implicacion
+- leyes-de-morgan
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: ¬((P → Q) ∧ (Q → R))
+forma: fnc
+solucion: (P ∨ Q) ∧ (P ∨ ¬R) ∧ (¬Q ∨ ¬R)
+pistas:
+- es: Llega a la FND `(P ∧ ¬Q) ∨ (Q ∧ ¬R)` y distribuye.
+  en: Reach the DNF `(P ∧ ¬Q) ∨ (Q ∧ ¬R)` and distribute.
+- es: Quita lo que sea `⊤` o `⊥` y lo que quede absorbido.
+  en: Drop whatever is `⊤` or `⊥` and whatever is absorbed.
+explicacion:
+  es: Al distribuir salen `(P ∨ Q) ∧ (P ∨ ¬R) ∧ (¬Q ∨ Q) ∧ (¬Q ∨ ¬R)`, y `¬Q ∨ Q` es `⊤`.
+  en: Distributing gives `(P ∨ Q) ∧ (P ∨ ¬R) ∧ (¬Q ∨ Q) ∧ (¬Q ∨ ¬R)`, and `¬Q ∨ Q` is `⊤`.

@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- distributividad
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuántas disyunciones salen al pasar `(P ∧ Q) ∨ (R ∧ S) ∨ (T ∧ U)` a FNC, sin simplificar? Responde con un
+    número.
+  en: How many disjunctions come out when turning `(P ∧ Q) ∨ (R ∧ S) ∨ (T ∧ U)` into CNF, without simplifying? Answer
+    with a number.
+respuestas:
+  es:
+  - '8'
+  - ocho
+  en:
+  - '8'
+  - eight
+pistas:
+- es: Cada disyunción toma un literal de cada conjunción.
+  en: Each disjunction takes one literal from each conjunction.
+explicacion:
+  es: 'Se elige un literal de cada una de las tres conjunciones: 2 × 2 × 2 = 8 disyunciones de tres literales. Por
+    eso la FNC puede crecer mucho al distribuir.'
+  en: 'One literal is chosen from each of the three conjunctions: 2 × 2 × 2 = 8 three-literal disjunctions. That
+    is why the CNF can grow a lot when distributing.'

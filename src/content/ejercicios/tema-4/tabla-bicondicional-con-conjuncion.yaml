@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- bicondicional
+enunciado:
+  es: Completa la tabla de verdad de `P ↔ (Q ∧ R)`.
+  en: Complete the truth table of `P ↔ (Q ∧ R)`.
+formula: P ↔ (Q ∧ R)
+columnas: todas
+pistas:
+- es: Calcula `Q ∧ R` y compáralo con `P`.
+  en: Work out `Q ∧ R` and compare it with `P`.
+explicacion:
+  es: 'Es verdadero en 4 filas: `P`, `Q`, `R` verdaderos, y las tres con `P` falso y `Q ∧ R` falso. Cada una da
+    una conjunción de la FND de tabla.'
+  en: 'It is true in 4 rows: `P`, `Q`, `R` true, and the three with `P` false and `Q ∧ R` false. Each one gives
+    a conjunction of the table DNF.'

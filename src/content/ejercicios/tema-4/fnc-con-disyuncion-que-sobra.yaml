@@ -1,0 +1,27 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-conjuntiva
+- leyes-de-morgan
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: ¬(P ∨ Q) ∨ (P ∧ R)
+forma: fnc
+solucion: (¬P ∨ R) ∧ (P ∨ ¬Q)
+pistas:
+- es: Para la FNC, reparte `∨` sobre `∧`.
+  en: For the CNF, distribute `∨` over `∧`.
+- es: Quita lo que sea `⊤` o `⊥` y lo que quede absorbido.
+  en: Drop whatever is `⊤` or `⊥` and whatever is absorbed.
+- es: Una de las disyunciones que quedan es consecuencia de las otras dos.
+  en: One of the remaining disjunctions follows from the other two.
+explicacion:
+  es: '`(¬P ∧ ¬Q) ∨ (P ∧ R)` da `(¬P ∨ P) ∧ (¬P ∨ R) ∧ (¬Q ∨ P) ∧ (¬Q ∨ R)`. Quitando la `⊤` quedan tres; `¬Q ∨
+    R` se deduce de las otras dos (si `Q`, entonces `P` y, por tanto, `R`), así que también sobra. Las dos versiones
+    son correctas.'
+  en: '`(¬P ∧ ¬Q) ∨ (P ∧ R)` gives `(¬P ∨ P) ∧ (¬P ∨ R) ∧ (¬Q ∨ P) ∧ (¬Q ∨ R)`. Dropping the `⊤` leaves three; `¬Q
+    ∨ R` follows from the other two (if `Q`, then `P` and therefore `R`), so it is redundant too. Both versions
+    are correct.'

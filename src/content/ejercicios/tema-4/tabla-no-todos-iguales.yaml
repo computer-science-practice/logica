@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- forma-normal-disyuntiva
+enunciado:
+  es: Completa la tabla de verdad de `(P ∧ ¬Q) ∨ (Q ∧ ¬R) ∨ (R ∧ ¬P)`.
+  en: Complete the truth table of `(P ∧ ¬Q) ∨ (Q ∧ ¬R) ∨ (R ∧ ¬P)`.
+formula: (P ∧ ¬Q) ∨ (Q ∧ ¬R) ∨ (R ∧ ¬P)
+columnas: todas
+pistas:
+- es: Cada conjunción es verdadera en dos filas.
+  en: Each conjunction is true in two rows.
+explicacion:
+  es: Es falso solo en las filas con los tres átomos iguales (VVV y FFF), así que su FNC es `(P ∨ Q ∨ R) ∧ (¬P ∨
+    ¬Q ∨ ¬R)`.
+  en: It is false only in the rows where all three atoms are equal (TTT and FFF), so its CNF is `(P ∨ Q ∨ R) ∧ (¬P
+    ∨ ¬Q ∨ ¬R)`.

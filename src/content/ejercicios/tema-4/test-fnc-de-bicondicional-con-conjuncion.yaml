@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- bicondicional
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuál de estas es una FNC de `P ↔ (Q ∧ R)`?
+  en: Which of these is a CNF of `P ↔ (Q ∧ R)`?
+opciones:
+- texto:
+    es: '`(¬P ∨ Q) ∧ (¬P ∨ R) ∧ (P ∨ ¬Q ∨ ¬R)`'
+    en: '`(¬P ∨ Q) ∧ (¬P ∨ R) ∧ (P ∨ ¬Q ∨ ¬R)`'
+  correcta: true
+  porque:
+    es: Une las FNC de las dos implicaciones.
+    en: It joins the CNFs of the two implications.
+- texto:
+    es: '`(¬P ∨ Q ∨ R) ∧ (P ∨ ¬Q ∨ ¬R)`'
+    en: '`(¬P ∨ Q ∨ R) ∧ (P ∨ ¬Q ∨ ¬R)`'
+  porque:
+    es: La primera disyunción es la de `P → (Q ∨ R)`.
+    en: The first disjunction is that of `P → (Q ∨ R)`.
+- texto:
+    es: '`(¬P ∨ Q) ∧ (¬P ∨ R)`'
+    en: '`(¬P ∨ Q) ∧ (¬P ∨ R)`'
+  porque:
+    es: Solo es `P → (Q ∧ R)`; falta la otra implicación.
+    en: It is only `P → (Q ∧ R)`; the other implication is missing.
+- texto:
+    es: '`(P ∧ Q ∧ R) ∨ (¬P ∧ ¬Q) ∨ (¬P ∧ ¬R)`'
+    en: '`(P ∧ Q ∧ R) ∨ (¬P ∧ ¬Q) ∨ (¬P ∧ ¬R)`'
+  porque:
+    es: Es equivalente, pero es una FND.
+    en: It is equivalent, but it is a DNF.
+pistas:
+- es: Escribe el bicondicional como dos implicaciones y pasa cada una a FNC.
+  en: Write the biconditional as two implications and turn each into CNF.
+explicacion:
+  es: '`P → (Q ∧ R) ≡ (¬P ∨ Q) ∧ (¬P ∨ R)` y `(Q ∧ R) → P ≡ ¬Q ∨ ¬R ∨ P`.'
+  en: '`P → (Q ∧ R) ≡ (¬P ∨ Q) ∧ (¬P ∨ R)` and `(Q ∧ R) → P ≡ ¬Q ∨ ¬R ∨ P`.'

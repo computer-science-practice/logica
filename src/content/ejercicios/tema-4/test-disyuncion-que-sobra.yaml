@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-conjuntiva
+- enunciados-equivalentes
+enunciado:
+  es: ¿Qué disyunción se puede quitar de `(¬P ∨ R) ∧ (P ∨ ¬Q) ∧ (¬Q ∨ R)` sin cambiar el enunciado?
+  en: Which disjunction can be removed from `(¬P ∨ R) ∧ (P ∨ ¬Q) ∧ (¬Q ∨ R)` without changing the statement?
+opciones:
+- texto:
+    es: '`¬Q ∨ R`'
+    en: '`¬Q ∨ R`'
+  correcta: true
+  porque:
+    es: 'Se deduce de las otras dos: si `Q`, entonces `P`, y entonces `R`.'
+    en: 'It follows from the other two: if `Q`, then `P`, and then `R`.'
+- texto:
+    es: '`¬P ∨ R`'
+    en: '`¬P ∨ R`'
+  porque:
+    es: Sin ella, con `P` verdadero y `Q`, `R` falsos, el enunciado cambia de valor.
+    en: Without it, with `P` true and `Q`, `R` false, the statement changes value.
+- texto:
+    es: '`P ∨ ¬Q`'
+    en: '`P ∨ ¬Q`'
+  porque:
+    es: Sin ella, con `Q` y `R` verdaderos y `P` falso, el enunciado cambia de valor.
+    en: Without it, with `Q` and `R` true and `P` false, the statement changes value.
+- texto:
+    es: Ninguna.
+    en: None.
+  porque:
+    es: Una de las tres es consecuencia de las otras dos.
+    en: One of the three follows from the other two.
+pistas:
+- es: 'Lee las disyunciones como implicaciones: `Q → P`, `P → R`…'
+  en: 'Read the disjunctions as implications: `Q → P`, `P → R`…'
+explicacion:
+  es: '`P ∨ ¬Q` es `Q → P` y `¬P ∨ R` es `P → R`; juntas dan `Q → R`, que es `¬Q ∨ R`. Por eso sobra.'
+  en: '`P ∨ ¬Q` is `Q → P` and `¬P ∨ R` is `P → R`; together they give `Q → R`, which is `¬Q ∨ R`. That is why it
+    is redundant.'

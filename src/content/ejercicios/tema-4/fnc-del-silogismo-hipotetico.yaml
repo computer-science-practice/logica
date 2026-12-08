@@ -1,0 +1,24 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-conjuntiva
+- implicacion
+- tautologia
+- silogismo-hipotetico
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: ((P → Q) ∧ (Q → R)) → (P → R)
+forma: fnc
+solucion: P ∨ ¬P
+pistas:
+- es: 'Empieza por quitar las flechas: `A → B ≡ ¬A ∨ B`, y el bicondicional como dos implicaciones.'
+  en: 'Start by removing the arrows: `A → B ≡ ¬A ∨ B`, and the biconditional as two implications.'
+- es: Al distribuir, mira si cada disyunción contiene un literal y su negación.
+  en: After distributing, check whether every disjunction contains a literal and its negation.
+explicacion:
+  es: 'Queda `(P ∧ ¬Q) ∨ (Q ∧ ¬R) ∨ ¬P ∨ R`. Al distribuir, cada disyunción contiene `P` y `¬P`, o `Q` y `¬Q`, o
+    `R` y `¬R`: es una tautología, y cualquier FNC tautológica como `P ∨ ¬P` vale. Es el silogismo hipotético.'
+  en: 'We get `(P ∧ ¬Q) ∨ (Q ∧ ¬R) ∨ ¬P ∨ R`. After distributing, every disjunction contains `P` and `¬P`, or `Q`
+    and `¬Q`, or `R` and `¬R`: it is a tautology, and any tautological CNF such as `P ∨ ¬P` is accepted. It is hypothetical
+    syllogism.'

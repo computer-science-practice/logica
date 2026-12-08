@@ -1,0 +1,19 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-disyuntiva
+- implicacion
+- leyes-de-morgan
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: ¬((P → Q) ∧ (Q → R))
+forma: fnd
+solucion: (P ∧ ¬Q) ∨ (Q ∧ ¬R)
+pistas:
+- es: De Morgan primero en la conjunción de fuera, después en cada implicación ya sin flecha.
+  en: De Morgan first on the outer conjunction, then on each implication once the arrow is gone.
+explicacion:
+  es: '`¬((¬P ∨ Q) ∧ (¬Q ∨ R)) ≡ ¬(¬P ∨ Q) ∨ ¬(¬Q ∨ R) ≡ (P ∧ ¬Q) ∨ (Q ∧ ¬R)`: falla el primer paso o falla el segundo.'
+  en: '`¬((¬P ∨ Q) ∧ (¬Q ∨ R)) ≡ ¬(¬P ∨ Q) ∨ ¬(¬Q ∨ R) ≡ (P ∧ ¬Q) ∨ (Q ∧ ¬R)`: either the first step or the second
+    one fails.'

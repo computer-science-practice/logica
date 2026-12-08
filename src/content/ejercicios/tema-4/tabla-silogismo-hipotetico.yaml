@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- implicacion
+- tautologia
+enunciado:
+  es: Completa la tabla de verdad de `((P → Q) ∧ (Q → R)) → (P → R)`.
+  en: Complete the truth table of `((P → Q) ∧ (Q → R)) → (P → R)`.
+formula: ((P → Q) ∧ (Q → R)) → (P → R)
+columnas: todas
+pistas:
+- es: La implicación de fuera solo es falsa si el antecedente es V y `P → R` es F.
+  en: The outer implication is only false if the antecedent is T and `P → R` is F.
+explicacion:
+  es: 'Todas las filas valen V: es una tautología, como se ve también en su FNC.'
+  en: 'Every row is T: it is a tautology, as its CNF also shows.'

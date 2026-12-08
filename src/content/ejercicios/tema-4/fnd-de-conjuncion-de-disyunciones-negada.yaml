@@ -1,0 +1,18 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-disyuntiva
+- leyes-de-morgan
+- doble-negacion
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: ¬((P ∨ Q) ∧ (¬P ∨ R))
+forma: fnd
+solucion: (¬P ∧ ¬Q) ∨ (P ∧ ¬R)
+pistas:
+- es: Aplica De Morgan de fuera hacia dentro.
+  en: Apply De Morgan from the outside in.
+explicacion:
+  es: '`¬(P ∨ Q) ∨ ¬(¬P ∨ R) ≡ (¬P ∧ ¬Q) ∨ (¬¬P ∧ ¬R) ≡ (¬P ∧ ¬Q) ∨ (P ∧ ¬R)`.'
+  en: '`¬(P ∨ Q) ∨ ¬(¬P ∨ R) ≡ (¬P ∧ ¬Q) ∨ (¬¬P ∧ ¬R) ≡ (¬P ∧ ¬Q) ∨ (P ∧ ¬R)`.'

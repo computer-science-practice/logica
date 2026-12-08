@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- forma-normal-disyuntiva
+- tabla-de-verdad
+- bicondicional
+enunciado:
+  es: ¿Cuántas conjunciones tiene la FND de `P ↔ (Q ∧ R)` sacada de su tabla de verdad? Responde con un número.
+  en: How many conjunctions does the DNF of `P ↔ (Q ∧ R)` read off its truth table have? Answer with a number.
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: Cuenta las filas verdaderas.
+  en: Count the true rows.
+explicacion:
+  es: 'Es verdadero en 4 filas: VVV, y las tres con `P` falso y `Q ∧ R` falso (FVF, FFV, FFF). Simplificando, se
+    queda en `(P ∧ Q ∧ R) ∨ (¬P ∧ ¬Q) ∨ (¬P ∧ ¬R)`.'
+  en: 'It is true in 4 rows: TTT, and the three with `P` false and `Q ∧ R` false (FTF, FFT, FFF). Simplified, it
+    becomes `(P ∧ Q ∧ R) ∨ (¬P ∧ ¬Q) ∨ (¬P ∧ ¬R)`.'

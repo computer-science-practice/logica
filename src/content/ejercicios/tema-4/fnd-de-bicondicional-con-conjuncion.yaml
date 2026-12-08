@@ -1,0 +1,19 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-disyuntiva
+- bicondicional
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: P ↔ (Q ∧ R)
+forma: fnd
+solucion: (P ∧ Q ∧ R) ∨ (¬P ∧ ¬Q) ∨ (¬P ∧ ¬R)
+pistas:
+- es: Un bicondicional es «los dos lados verdaderos o los dos falsos».
+  en: A biconditional means «both sides true or both false».
+explicacion:
+  es: '`P ↔ (Q ∧ R) ≡ (P ∧ Q ∧ R) ∨ (¬P ∧ ¬(Q ∧ R))`, y `¬P ∧ (¬Q ∨ ¬R) ≡ (¬P ∧ ¬Q) ∨ (¬P ∧ ¬R)`.'
+  en: '`P ↔ (Q ∧ R) ≡ (P ∧ Q ∧ R) ∨ (¬P ∧ ¬(Q ∧ R))`, and `¬P ∧ (¬Q ∨ ¬R) ≡ (¬P ∧ ¬Q) ∨ (¬P ∧ ¬R)`.'

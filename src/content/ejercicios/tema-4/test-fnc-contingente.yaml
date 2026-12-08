@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-conjuntiva
+- tautologia
+- enunciado-contingente
+enunciado:
+  es: ¿Qué se puede decir de `(P ∨ ¬Q ∨ Q) ∧ (R ∨ ¬P)`?
+  en: What can be said about `(P ∨ ¬Q ∨ Q) ∧ (R ∨ ¬P)`?
+opciones:
+- texto:
+    es: Es contingente.
+    en: It is contingent.
+  correcta: true
+  porque:
+    es: La primera disyunción es `⊤`, pero la segunda puede ser falsa.
+    en: The first disjunction is `⊤`, but the second one can be false.
+- texto:
+    es: Es una tautología.
+    en: It is a tautology.
+  porque:
+    es: Haría falta que **todas** las disyunciones tuvieran un literal y su negación.
+    en: '**Every** disjunction would need a literal and its negation.'
+- texto:
+    es: Es una antinomia.
+    en: It is an antinomy.
+  porque:
+    es: Con `R` verdadero es verdadero.
+    en: With `R` true it is true.
+- texto:
+    es: No está en FNC.
+    en: It is not in CNF.
+  porque:
+    es: Es una conjunción de disyunciones de literales.
+    en: It is a conjunction of disjunctions of literals.
+pistas:
+- es: Simplifica la primera disyunción.
+  en: Simplify the first disjunction.
+explicacion:
+  es: '`(P ∨ ¬Q ∨ Q) ∧ (R ∨ ¬P) ≡ ⊤ ∧ (R ∨ ¬P) ≡ ¬P ∨ R`, que es [[enunciado-contingente|contingente]].'
+  en: '`(P ∨ ¬Q ∨ Q) ∧ (R ∨ ¬P) ≡ ⊤ ∧ (R ∨ ¬P) ≡ ¬P ∨ R`, which is [[enunciado-contingente|contingent]].'

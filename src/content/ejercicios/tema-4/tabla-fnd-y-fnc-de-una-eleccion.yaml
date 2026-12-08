@@ -1,0 +1,19 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- forma-normal-conjuntiva
+- forma-normal-disyuntiva
+enunciado:
+  es: Completa la última columna de la tabla de `((P ∧ Q) ∨ (¬P ∧ R)) ↔ ((P ∨ R) ∧ (¬P ∨ Q))`. Las columnas intermedias
+    ya están calculadas.
+  en: Complete the last column of the table of `((P ∧ Q) ∨ (¬P ∧ R)) ↔ ((P ∨ R) ∧ (¬P ∨ Q))`. The intermediate columns
+    are already worked out.
+formula: ((P ∧ Q) ∨ (¬P ∧ R)) ↔ ((P ∨ R) ∧ (¬P ∨ Q))
+columnas: pasos
+pistas:
+- es: Un bicondicional vale V cuando sus dos lados coinciden.
+  en: A biconditional is T when its two sides match.
+explicacion:
+  es: 'Todas las filas valen V: la FND `(P ∧ Q) ∨ (¬P ∧ R)` y la FNC `(P ∨ R) ∧ (¬P ∨ Q)` son el mismo enunciado.'
+  en: 'Every row is T: the DNF `(P ∧ Q) ∨ (¬P ∧ R)` and the CNF `(P ∨ R) ∧ (¬P ∨ Q)` are the same statement.'

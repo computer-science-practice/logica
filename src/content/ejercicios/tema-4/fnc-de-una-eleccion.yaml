@@ -1,0 +1,24 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-conjuntiva
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal conjuntiva (FNC).
+  en: Write a statement equivalent to this one in conjunctive normal form (CNF).
+formula: (P ∧ Q) ∨ (¬P ∧ R)
+forma: fnc
+solucion: (P ∨ R) ∧ (¬P ∨ Q)
+pistas:
+- es: Para la FNC, reparte `∨` sobre `∧`.
+  en: For the CNF, distribute `∨` over `∧`.
+- es: Quita lo que sea `⊤` o `⊥` y lo que quede absorbido.
+  en: Drop whatever is `⊤` or `⊥` and whatever is absorbed.
+- es: '`Q ∨ R` se deduce de las otras dos.'
+  en: '`Q ∨ R` follows from the other two.'
+explicacion:
+  es: 'Al distribuir: `(P ∨ ¬P) ∧ (P ∨ R) ∧ (Q ∨ ¬P) ∧ (Q ∨ R)`. La primera es `⊤` y la última sobra (si `P`, `Q`;
+    si no, `R`). También valía dejar `Q ∨ R`.'
+  en: 'Distributing: `(P ∨ ¬P) ∧ (P ∨ R) ∧ (Q ∨ ¬P) ∧ (Q ∨ R)`. The first is `⊤` and the last is redundant (if `P`,
+    `Q`; otherwise `R`). Keeping `Q ∨ R` was also accepted.'

@@ -1,0 +1,25 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-disyuntiva
+- implicacion
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: (P → Q) ∧ (¬P → R)
+forma: fnd
+solucion: (P ∧ Q) ∨ (¬P ∧ R)
+pistas:
+- es: 'Empieza por quitar las flechas: `A → B ≡ ¬A ∨ B`, y el bicondicional como dos implicaciones.'
+  en: 'Start by removing the arrows: `A → B ≡ ¬A ∨ B`, and the biconditional as two implications.'
+- es: Para la FND, reparte `∧` sobre `∨`.
+  en: For the DNF, distribute `∧` over `∨`.
+- es: Una de las conjunciones que quedan sobra.
+  en: One of the remaining conjunctions is redundant.
+explicacion:
+  es: '`(¬P ∨ Q) ∧ (P ∨ R)` da `(¬P ∧ P) ∨ (¬P ∧ R) ∨ (Q ∧ P) ∨ (Q ∧ R)`. La primera es `⊥`, y `Q ∧ R` sobra: si
+    `Q` y `R` son verdaderos, alguna de las otras dos también lo es. «Si `P`, `Q`; si no, `R`.»'
+  en: '`(¬P ∨ Q) ∧ (P ∨ R)` gives `(¬P ∧ P) ∨ (¬P ∧ R) ∨ (Q ∧ P) ∨ (Q ∧ R)`. The first is `⊥`, and `Q ∧ R` is redundant:
+    if `Q` and `R` are true, one of the other two is too. «If `P`, `Q`; otherwise `R`.»'

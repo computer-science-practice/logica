@@ -1,0 +1,23 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-disyuntiva
+- implicacion
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: (P → Q) ∧ (Q → R) ∧ (R → P)
+forma: fnd
+solucion: (P ∧ Q ∧ R) ∨ (¬P ∧ ¬Q ∧ ¬R)
+pistas:
+- es: Piensa qué pasa si uno de los tres es verdadero.
+  en: Think about what happens if one of the three is true.
+- es: Para la FND, reparte `∧` sobre `∨`.
+  en: For the DNF, distribute `∧` over `∨`.
+explicacion:
+  es: Si un átomo es verdadero, la cadena obliga a que lo sean los tres; si es falso, a que lo sean los tres también.
+    Distribuyendo y quitando las conjunciones `⊥` y las absorbidas queda `(P ∧ Q ∧ R) ∨ (¬P ∧ ¬Q ∧ ¬R)`.
+  en: If one atom is true, the chain forces all three to be true; if one is false, all three are false. Distributing
+    and dropping the `⊥` and absorbed conjunctions leaves `(P ∧ Q ∧ R) ∨ (¬P ∧ ¬Q ∧ ¬R)`.

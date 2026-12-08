@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-disyuntiva
+- distributividad
+enunciado:
+  es: ¿Cuál de estas FND es equivalente a `(P ∨ Q) ∧ (P ∨ R)`?
+  en: Which of these DNFs is equivalent to `(P ∨ Q) ∧ (P ∨ R)`?
+opciones:
+- texto:
+    es: '`P ∨ (Q ∧ R)`'
+    en: '`P ∨ (Q ∧ R)`'
+  correcta: true
+  porque:
+    es: Es la distributividad leída al revés.
+    en: It is distributivity read backwards.
+- texto:
+    es: '`(P ∧ Q) ∨ R`'
+    en: '`(P ∧ Q) ∨ R`'
+  porque:
+    es: Con `R` verdadero y `P`, `Q` falsos, esta es verdadera y la otra falsa.
+    en: With `R` true and `P`, `Q` false, this one is true and the other false.
+- texto:
+    es: '`(P ∧ Q) ∨ (P ∧ R)`'
+    en: '`(P ∧ Q) ∨ (P ∧ R)`'
+  porque:
+    es: 'Es `P ∧ (Q ∨ R)`: con `P` falso es falsa, y la otra puede ser verdadera.'
+    en: 'It is `P ∧ (Q ∨ R)`: with `P` false it is false, while the other can be true.'
+- texto:
+    es: '`P ∨ Q ∨ R`'
+    en: '`P ∨ Q ∨ R`'
+  porque:
+    es: Con `Q` verdadero y `P`, `R` falsos, esta es verdadera y la otra falsa.
+    en: With `Q` true and `P`, `R` false, this one is true and the other false.
+pistas:
+- es: Saca `P` factor común.
+  en: Take `P` out as a common factor.
+explicacion:
+  es: '`(P ∨ Q) ∧ (P ∨ R) ≡ P ∨ (Q ∧ R)`, que es una FND: `P` y `Q ∧ R` unidos con `∨`.'
+  en: '`(P ∨ Q) ∧ (P ∨ R) ≡ P ∨ (Q ∧ R)`, which is a DNF: `P` and `Q ∧ R` joined with `∨`.'

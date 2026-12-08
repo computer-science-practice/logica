@@ -1,0 +1,22 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-disyuntiva
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: (P ∨ Q ∨ R) ∧ ¬P ∧ ¬Q
+forma: fnd
+solucion: ¬P ∧ ¬Q ∧ R
+pistas:
+- es: Para la FND, reparte `∧` sobre `∨`.
+  en: For the DNF, distribute `∧` over `∨`.
+- es: Las conjunciones con `P ∧ ¬P` o `Q ∧ ¬Q` son `⊥`.
+  en: Conjunctions with `P ∧ ¬P` or `Q ∧ ¬Q` are `⊥`.
+explicacion:
+  es: 'Al distribuir salen `(P ∧ ¬P ∧ ¬Q) ∨ (Q ∧ ¬P ∧ ¬Q) ∨ (R ∧ ¬P ∧ ¬Q)`. Las dos primeras son `⊥`: queda `¬P
+    ∧ ¬Q ∧ R`.'
+  en: 'Distributing gives `(P ∧ ¬P ∧ ¬Q) ∨ (Q ∧ ¬P ∧ ¬Q) ∨ (R ∧ ¬P ∧ ¬Q)`. The first two are `⊥`: `¬P ∧ ¬Q ∧ R`
+    remains.'

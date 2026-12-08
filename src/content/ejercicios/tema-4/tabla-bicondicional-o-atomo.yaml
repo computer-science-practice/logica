@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-verdad
+- bicondicional
+enunciado:
+  es: Completa la tabla de verdad de `(P ↔ Q) ∨ R`.
+  en: Complete the truth table of `(P ↔ Q) ∨ R`.
+formula: (P ↔ Q) ∨ R
+columnas: todas
+pistas:
+- es: Las filas con `R` verdadero ya son verdaderas.
+  en: Rows with `R` true are already true.
+explicacion:
+  es: 'Es falso solo en las dos filas con `R` falso y `P`, `Q` distintos: justo las que niegan las dos disyunciones
+    de su FNC, `(¬P ∨ Q ∨ R) ∧ (¬Q ∨ P ∨ R)`.'
+  en: 'It is false only in the two rows with `R` false and `P`, `Q` different: exactly the ones that falsify the
+    two disjunctions of its CNF, `(¬P ∨ Q ∨ R) ∧ (¬Q ∨ P ∨ R)`.'

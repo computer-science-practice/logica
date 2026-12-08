@@ -1,0 +1,19 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-disyuntiva
+- bicondicional
+- distributividad
+- complementariedad
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: (P ↔ Q) ∨ R
+forma: fnd
+solucion: (P ∧ Q) ∨ (¬P ∧ ¬Q) ∨ R
+pistas:
+- es: Escribe primero la FND de `P ↔ Q`.
+  en: First write the DNF of `P ↔ Q`.
+explicacion:
+  es: La FND de `P ↔ Q` es `(P ∧ Q) ∨ (¬P ∧ ¬Q)`; basta con añadir `∨ R`.
+  en: The DNF of `P ↔ Q` is `(P ∧ Q) ∨ (¬P ∧ ¬Q)`; it is enough to add `∨ R`.

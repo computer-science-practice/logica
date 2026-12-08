@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- distributividad
+enunciado:
+  es: Alguien pasa `P ∨ (Q ∧ R)` a `(P ∨ Q) ∧ R`. ¿Qué ha hecho mal?
+  en: Someone turns `P ∨ (Q ∧ R)` into `(P ∨ Q) ∧ R`. What went wrong?
+opciones:
+- texto:
+    es: Solo ha repartido `P` sobre `Q`, y no sobre `R`.
+    en: '`P` was only distributed over `Q`, not over `R`.'
+  correcta: true
+  porque:
+    es: Lo correcto es `(P ∨ Q) ∧ (P ∨ R)`.
+    en: The correct result is `(P ∨ Q) ∧ (P ∨ R)`.
+- texto:
+    es: 'Nada: es correcto.'
+    en: 'Nothing: it is correct.'
+  porque:
+    es: Con `P` verdadero y `R` falso, el original es verdadero y el resultado falso.
+    en: With `P` true and `R` false, the original is true and the result false.
+- texto:
+    es: Tenía que usar De Morgan.
+    en: It should have used De Morgan.
+  porque:
+    es: No hay ninguna negación.
+    en: There is no negation.
+- texto:
+    es: La FNC tiene que tener `∨` por fuera.
+    en: The CNF must have `∨` outside.
+  porque:
+    es: 'Al revés: en la FNC, `∧` va por fuera.'
+    en: 'The other way round: in a CNF, `∧` goes outside.'
+pistas:
+- es: '`P ∨` tiene que llegar a cada lado de la conjunción.'
+  en: '`P ∨` has to reach each side of the conjunction.'
+explicacion:
+  es: '`P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R)`. Cada parte de la conjunción recibe su copia de `P`.'
+  en: '`P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R)`. Each part of the conjunction gets its own copy of `P`.'

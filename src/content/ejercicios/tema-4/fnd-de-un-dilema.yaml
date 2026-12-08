@@ -1,0 +1,26 @@
+tipo: forma
+dificultad: alta
+conceptos:
+- forma-normal-disyuntiva
+- implicacion
+- distributividad
+- complementariedad
+- absorcion
+enunciado:
+  es: Escribe un enunciado equivalente a este en forma normal disyuntiva (FND).
+  en: Write a statement equivalent to this one in disjunctive normal form (DNF).
+formula: (P ∨ Q) ∧ (P → R) ∧ (Q → R)
+forma: fnd
+solucion: (P ∧ R) ∨ (Q ∧ R)
+pistas:
+- es: 'Empieza por quitar las flechas: `A → B ≡ ¬A ∨ B`, y el bicondicional como dos implicaciones.'
+  en: 'Start by removing the arrows: `A → B ≡ ¬A ∨ B`, and the biconditional as two implications.'
+- es: '`(¬P ∨ R) ∧ (¬Q ∨ R)` es `(¬P ∧ ¬Q) ∨ R`.'
+  en: '`(¬P ∨ R) ∧ (¬Q ∨ R)` is `(¬P ∧ ¬Q) ∨ R`.'
+- es: Para la FND, reparte `∧` sobre `∨`.
+  en: For the DNF, distribute `∧` over `∨`.
+explicacion:
+  es: '`(P ∨ Q) ∧ ((¬P ∧ ¬Q) ∨ R)`. Al distribuir, `(P ∨ Q) ∧ ¬P ∧ ¬Q` es `⊥`, y queda `(P ∨ Q) ∧ R ≡ (P ∧ R) ∨
+    (Q ∧ R)`. Es el dilema constructivo: `R` se cumple seguro.'
+  en: '`(P ∨ Q) ∧ ((¬P ∧ ¬Q) ∨ R)`. On distributing, `(P ∨ Q) ∧ ¬P ∧ ¬Q` is `⊥`, leaving `(P ∨ Q) ∧ R ≡ (P ∧ R)
+    ∨ (Q ∧ R)`. It is the constructive dilemma: `R` certainly holds.'

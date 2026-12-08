@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-conjuntiva
+- antinomia
+enunciado:
+  es: ¿Qué se puede decir de `(¬P ∨ Q) ∧ P ∧ ¬Q`?
+  en: What can be said about `(¬P ∨ Q) ∧ P ∧ ¬Q`?
+opciones:
+- texto:
+    es: Es una antinomia.
+    en: It is an antinomy.
+  correcta: true
+  porque:
+    es: Con `P` verdadero y `Q` falso, `¬P ∨ Q` es falsa.
+    en: With `P` true and `Q` false, `¬P ∨ Q` is false.
+- texto:
+    es: Es contingente.
+    en: It is contingent.
+  porque:
+    es: No hay ninguna fila en la que sea verdadera.
+    en: There is no row where it is true.
+- texto:
+    es: Es una tautología.
+    en: It is a tautology.
+  porque:
+    es: Ninguna disyunción contiene un literal y su negación.
+    en: No disjunction contains a literal and its negation.
+- texto:
+    es: No está en FNC.
+    en: It is not in CNF.
+  porque:
+    es: Es una conjunción de tres disyunciones de literales.
+    en: It is a conjunction of three disjunctions of literals.
+pistas:
+- es: '`P` y `¬Q` obligan a dar unos valores concretos.'
+  en: '`P` and `¬Q` force specific values.'
+explicacion:
+  es: 'Es `P → Q` junto con `P` y `¬Q`: el modus ponens daría `Q`, que choca con `¬Q`. En el tema 5, el método de
+    resolución detecta este tipo de FNC sin hacer la tabla.'
+  en: 'It is `P → Q` together with `P` and `¬Q`: modus ponens would give `Q`, which clashes with `¬Q`. In topic
+    5, the resolution method detects this kind of CNF without building the table.'
