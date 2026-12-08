@@ -1,0 +1,241 @@
+---
+// Respuesta de un ejercicio de formalización: el diccionario de átomos y, por cada frase, su
+// texto y un editor de fórmulas. Cada frase se corrige por equivalencia y dice por qué falla;
+// la nota es la parte de frases bien formalizadas. La tarjeta común (toolkit) pone el resto.
+import FormulaEditor from '../FormulaEditor.astro';
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	inline: (text: string) => string;
+	id: string;
+}
+
+const { exercise, lang, inline } = Astro.props;
+const t = (key: string) => Astro.locals.t(key as any) as string;
+
+const dictionary: string[] = exercise.diccionario.map((entry: any) => entry.atomo);
+const sentences = exercise.frases as { texto: { es: string; en: string }; rol?: string; solucion: string }[];
+let premise = 0;
+const labels = sentences.map((sentence, index) => {
+	if (sentence.rol === 'conclusion') return t('logica.formalization.conclusion');
+	if (sentence.rol === 'premisa') return t('logica.formalization.premise').replace('{n}', String(++premise));
+	return sentences.length > 1 ? t('logica.formalization.sentence').replace('{n}', String(index + 1)) : '';
+});
+
+const messageKeys = ['correct', 'empty', 'invalid', 'unknown', 'different', 'value', 'and', 'true', 'false'];
+const messages = Object.fromEntries(messageKeys.map((key) => [key, t(`logica.formalization.${key}`)]));
+---
+
+<logica-formalization-answer
+	class="logica-formalization not-content"
+	data-csp-answer
+	data-dictionary={JSON.stringify(dictionary)}
+	data-solutions={JSON.stringify(sentences.map((sentence) => sentence.solucion))}
+	data-messages={JSON.stringify(messages)}
+>
+	<section class="logica-dictionary">
+		<p class="logica-dictionary-title">{t('logica.formalization.dictionary')}</p>
+		<dl>
+			{
+				exercise.diccionario.map((entry: any) => (
+					<div>
+						<dt>{entry.atomo}</dt>
+						<dd set:html={inline(entry.significado[lang])} />
+					</div>
+				))
+			}
+		</dl>
+	</section>
+
+	<ol class="logica-sentences">
+		{
+			sentences.map((sentence, index) => (
+				<li class="logica-sentence">
+					{labels[index] && <p class="logica-sentence-label">{labels[index]}</p>}
+					<p class="logica-sentence-text" set:html={inline(sentence.texto[lang])} />
+					<FormulaEditor
+						label={t('logica.formalization.formula')}
+						atoms={dictionary}
+						keyboardHint={index === 0}
+					/>
+					<p class="logica-sentence-result" aria-live="polite" />
+				</li>
+			))
+		}
+	</ol>
+</logica-formalization-answer>
+
+<script>
+	import { format, parse, type Formula } from '../../logic/formula.js';
+	import { checkSentence } from '../../logic/formalization.js';
+	import { loadConvention } from '../../scripts/convention.js';
+
+	type Editor = HTMLElement & { formula: Formula | null; text: string };
+
+	class FormalizationAnswer extends HTMLElement {
+		dictionary: string[] = JSON.parse(this.dataset.dictionary ?? '[]');
+		solutions: Formula[] = JSON.parse(this.dataset.solutions ?? '[]').map((text: string) => parse(text, 'estricto'));
+		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
+		sentences = [...this.querySelectorAll<HTMLElement>('.logica-sentence')];
+
+		connectedCallback() {
+			// Al cambiar una fórmula, su corrección anterior ya no vale.
+			this.addEventListener('csp:formula', (event) => {
+				const sentence = (event.target as HTMLElement).closest('.logica-sentence');
+				if (sentence) this.show(sentence as HTMLElement, '', '');
+			});
+		}
+
+		editor(sentence: HTMLElement) {
+			return sentence.querySelector('logica-formula-editor') as Editor;
+		}
+
+		check() {
+			if (this.sentences.every((sentence) => !this.editor(sentence).text.trim())) return null;
+			let right = 0;
+			this.sentences.forEach((sentence, index) => {
+				const editor = this.editor(sentence);
+				if (!editor.text.trim()) return this.show(sentence, this.messages.empty, 'incorrect');
+				if (!editor.formula) return this.show(sentence, this.messages.invalid, 'incorrect');
+				const result = checkSentence(editor.formula, this.solutions[index], this.dictionary);
+				if (result.result === 'correct') {
+					right += 1;
+					return this.show(sentence, this.messages.correct, 'correct');
+				}
+				if (result.result === 'unknown-atoms') {
+					return this.show(sentence, this.messages.unknown.replace('{atoms}', result.unknown.join(', ')), 'incorrect');
+				}
+				const message = this.messages.different
+					.replace('{interpretation}', this.describe(result.interpretation))
+					.replace('{answer}', this.value(result.answer))
+					.replace('{solution}', this.value(result.solution));
+				this.show(sentence, message, 'incorrect');
+			});
+			return { correct: right === this.sentences.length, score: right / this.sentences.length };
+		}
+
+		reveal() {
+			const convention = loadConvention();
+			this.sentences.forEach((sentence, index) => {
+				const input = this.editor(sentence).querySelector('input') as HTMLInputElement;
+				input.value = format(this.solutions[index], convention);
+				input.dispatchEvent(new Event('input', { bubbles: true }));
+				this.show(sentence, '', 'correct');
+			});
+		}
+
+		value(truth: boolean) {
+			return truth ? this.messages.true : this.messages.false;
+		}
+
+		/** «L es verdadera y C es falsa». */
+		describe(interpretation: Record<string, boolean>) {
+			const parts = Object.entries(interpretation).map(([atom, truth]) =>
+				this.messages.value.replace('{atom}', atom).replace('{value}', this.value(truth)),
+			);
+			return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} ${this.messages.and} ${parts.at(-1)}` : parts[0];
+		}
+
+		show(sentence: HTMLElement, message: string, result: string) {
+			const element = sentence.querySelector('.logica-sentence-result') as HTMLElement;
+			element.textContent = message;
+			sentence.dataset.result = result;
+		}
+	}
+
+	customElements.define('logica-formalization-answer', FormalizationAnswer);
+</script>
+
+<style>
+	.logica-formalization {
+		display: block;
+		margin-top: 1rem;
+	}
+
+	.logica-dictionary {
+		padding: 0.75rem 1rem;
+		background: var(--sl-color-gray-6);
+		border-radius: 0.5rem;
+	}
+
+	.logica-dictionary-title {
+		margin: 0 0 0.5rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+	}
+
+	.logica-dictionary dl {
+		display: grid;
+		gap: 0.25rem;
+		margin: 0;
+	}
+
+	.logica-dictionary dl > div {
+		display: flex;
+		gap: 0.75rem;
+	}
+
+	.logica-dictionary dt {
+		min-width: 1.5rem;
+		font-weight: 700;
+		color: var(--sl-color-white);
+	}
+
+	.logica-dictionary dd {
+		margin: 0;
+	}
+
+	.logica-sentences {
+		margin: 1rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.logica-sentence {
+		margin-top: 1rem;
+		padding-inline-start: 0.75rem;
+		border-inline-start: 4px solid var(--sl-color-gray-5);
+		transition: border-color var(--csp-duration, 150ms) var(--csp-ease, ease);
+	}
+
+	.logica-sentence[data-result='correct'] {
+		border-color: var(--sl-color-green);
+	}
+
+	.logica-sentence[data-result='incorrect'] {
+		border-color: var(--sl-color-red);
+	}
+
+	.logica-sentence-label {
+		margin: 0;
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--sl-color-gray-3);
+	}
+
+	.logica-sentence-text {
+		margin: 0.25rem 0 0;
+		color: var(--sl-color-white);
+	}
+
+	.logica-sentence-result {
+		margin: 0;
+		font-size: var(--sl-text-sm);
+	}
+
+	.logica-sentence-result:empty {
+		display: none;
+	}
+
+	.logica-sentence[data-result='correct'] .logica-sentence-result {
+		color: var(--sl-color-green);
+	}
+
+	.logica-sentence[data-result='incorrect'] .logica-sentence-result {
+		color: var(--sl-color-red-high);
+	}
+</style>

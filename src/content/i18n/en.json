@@ -22,5 +22,19 @@
   "logica.formula.error.unexpected-end": "The formula is incomplete: something is missing at the end.",
   "logica.formula.error.unclosed-paren": "This bracket is never closed.",
   "logica.formula.error.ambiguous-mix": "Mixing {a} and {b} without brackets is read differently depending on the convention. Add brackets or choose your convention in the header.",
-  "logica.formula.error.ambiguous-chain": "Chaining {op} without brackets is read differently depending on the convention. Add brackets or choose your convention in the header."
+  "logica.formula.error.ambiguous-chain": "Chaining {op} without brackets is read differently depending on the convention. Add brackets or choose your convention in the header.",
+  "logica.formalization.dictionary": "Dictionary",
+  "logica.formalization.premise": "Premise {n}",
+  "logica.formalization.conclusion": "Conclusion",
+  "logica.formalization.sentence": "Sentence {n}",
+  "logica.formalization.formula": "Your formula",
+  "logica.formalization.correct": "Correct.",
+  "logica.formalization.empty": "This sentence's formula is missing.",
+  "logica.formalization.invalid": "Fix the error in the formula.",
+  "logica.formalization.unknown": "{atoms} is not in the dictionary: use its atoms exactly as they appear.",
+  "logica.formalization.different": "It does not say the same as the sentence: if {interpretation}, your formula is {answer}, but it should be {solution}.",
+  "logica.formalization.value": "{atom} is {value}",
+  "logica.formalization.and": "and",
+  "logica.formalization.true": "true",
+  "logica.formalization.false": "false"
 }

@@ -22,5 +22,19 @@
   "logica.formula.error.unexpected-end": "La fórmula está incompleta: falta algo al final.",
   "logica.formula.error.unclosed-paren": "Falta cerrar este paréntesis.",
   "logica.formula.error.ambiguous-mix": "Mezclar {a} y {b} sin paréntesis se lee distinto según el convenio. Añade paréntesis o elige tu convenio en el encabezado.",
-  "logica.formula.error.ambiguous-chain": "Encadenar {op} sin paréntesis se lee distinto según el convenio. Añade paréntesis o elige tu convenio en el encabezado."
+  "logica.formula.error.ambiguous-chain": "Encadenar {op} sin paréntesis se lee distinto según el convenio. Añade paréntesis o elige tu convenio en el encabezado.",
+  "logica.formalization.dictionary": "Diccionario",
+  "logica.formalization.premise": "Premisa {n}",
+  "logica.formalization.conclusion": "Conclusión",
+  "logica.formalization.sentence": "Frase {n}",
+  "logica.formalization.formula": "Tu fórmula",
+  "logica.formalization.correct": "Correcta.",
+  "logica.formalization.empty": "Falta la fórmula de esta frase.",
+  "logica.formalization.invalid": "Corrige el error de la fórmula.",
+  "logica.formalization.unknown": "{atoms} no está en el diccionario: usa sus átomos tal como aparecen.",
+  "logica.formalization.different": "No dice lo mismo que la frase: si {interpretation}, tu fórmula es {answer}, y debería ser {solution}.",
+  "logica.formalization.value": "{atom} es {value}",
+  "logica.formalization.and": "y",
+  "logica.formalization.true": "verdadera",
+  "logica.formalization.false": "falsa"
 }

@@ -13,9 +13,11 @@ interface Props {
 	atoms?: string[];
 	/** Texto inicial. */
 	value?: string;
+	/** Si muestra la línea de ayuda del teclado (con varios editores seguidos, basta en el primero). */
+	keyboardHint?: boolean;
 }
 
-const { label, atoms = [], value = '' } = Astro.props;
+const { label, atoms = [], value = '', keyboardHint = true } = Astro.props;
 const t = Astro.locals.t;
 
 const id = `logica-formula-${Math.random().toString(36).slice(2, 9)}`;
@@ -49,7 +51,7 @@ const messages = Object.fromEntries(messageKeys.map((key) => [key, t(key as any)
 		autocomplete="off"
 		autocapitalize="off"
 		spellcheck="false"
-		aria-describedby={`${id}-feedback ${id}-keyboard`}
+		aria-describedby={keyboardHint ? `${id}-feedback ${id}-keyboard` : `${id}-feedback`}
 	/>
 
 	<div class="logica-formula-toolbar" role="group" aria-label={t('logica.formula.symbols' as any)}>
@@ -73,7 +75,7 @@ const messages = Object.fromEntries(messageKeys.map((key) => [key, t(key as any)
 		}
 	</div>
 
-	<p class="logica-formula-keyboard" id={`${id}-keyboard`}>{t('logica.formula.keyboard' as any)}</p>
+	{keyboardHint && <p class="logica-formula-keyboard" id={`${id}-keyboard`}>{t('logica.formula.keyboard' as any)}</p>}
 	<p class="logica-formula-feedback" id={`${id}-feedback`} aria-live="polite"></p>
 </logica-formula-editor>
 
