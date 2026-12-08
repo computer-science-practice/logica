@@ -5,4 +5,6 @@ description: Logic lessons, topic by topic.
 
 A full explanation of each topic of the course.
 
-Coming soon.
+## Propositional logic
+
+1. [Language and formalisation](tema-1/)

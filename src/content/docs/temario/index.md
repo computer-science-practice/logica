@@ -5,4 +5,6 @@ description: Temario de Lógica, tema a tema.
 
 Explicación completa de cada tema de la asignatura.
 
-En preparación.
+## Lógica de enunciados
+
+1. [Lenguaje y formalización](tema-1/)

@@ -1,0 +1,414 @@
+---
+title: 'Topic 1. Language and formalisation'
+description: What logic studies, the language of propositional logic (atoms, connectives and statements) and how to translate sentences and arguments into it.
+sidebar:
+  label: '1. Language and formalisation'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import FormulaEditor from '../../../../components/FormulaEditor.astro';
+
+This topic lays the foundations for the whole course: what an argument is, which language logic
+uses to write it, and how to turn a sentence of everyday language into that language.
+Formalising well is a skill used in every later topic, so it is worth practising it calmly.
+
+## What logic studies
+
+<Explica concepto="razonamiento">
+
+Logic studies **arguments**: texts in which, starting from some sentences that are accepted, we
+reach another one that, supposedly, must also be accepted.
+
+> If the train is late, I miss the connection. I have not missed the connection. So the train
+> was not late.
+
+Logic is not interested in whether each sentence is true in the real world, but in whether the
+step from the first sentences to the last one is **legitimate**: whether whoever accepts the
+first ones is forced to accept the last one. That depends only on the form of the argument, not
+on trains or connections.
+
+</Explica>
+
+<Explica concepto="premisa">
+
+The starting sentences are the **premises**. There can be one or many, and they are accepted
+without discussion: the question is not whether they are true, but what follows from them.
+
+</Explica>
+
+<Explica concepto="conclusion">
+
+The sentence we want to reach is the **conclusion**. In everyday language it is usually
+announced by expressions such as «therefore», «so», «consequently» or «hence», although
+sometimes there is none and it is left implicit. Those expressions are not part of the
+conclusion: they only mark where it begins.
+
+When formalising, the premises are separated by commas and the conclusion is written after the
+symbol `∴` («therefore»):
+
+`A₁, A₂, …, Aₙ ∴ B`
+
+Until something is proved, the conclusion is only **putative**: it is proposed, but we do not
+yet know whether it really follows from the premises. Checking that is the job of the
+following topics.
+
+</Explica>
+
+## Why a formal language is needed
+
+<Explica concepto="lenguaje-formal">
+
+Everyday language is good for almost everything but, precisely because it is so rich, it is a
+poor tool for analysing arguments. Some examples:
+
+- «Dessert is fruit **or** yoghurt»: can you have both? It depends on the restaurant.
+- «They got married **and** had children» does not say the same as «They had children and got
+  married», even though the «and» is the same.
+- «I saw your brother with binoculars»: who had the binoculars?
+
+Logic uses a **formal language**: an artificial language with a few symbols and fixed rules for
+combining them, in which every expression has **only one reading**. The simplest one is the
+**language of propositional logic**, and the part of logic that studies arguments written in it
+is **propositional logic** (in Spanish curricula, *lógica de enunciados*). Its pieces are atoms
+and connectives.
+
+</Explica>
+
+## Atoms
+
+<Explica concepto="frase-declarativa">
+
+Not everything can be formalised. Propositional language only works with **declarative
+sentences**: those about which it makes sense to ask whether they are true or false.
+
+- «The museum closes on Mondays» is declarative (it may or may not be true).
+- «Does the museum close on Mondays?» is a question: it is neither true nor false.
+- «Close the museum!» is an order, and «I wish the museum would close!» a wish: they are not
+  declarative either.
+
+</Explica>
+
+<Explica concepto="atomo">
+
+An **atom** formalises a declarative sentence that is not broken down into simpler ones. It is
+written with a capital letter. The custom is to use P, Q, R, S…, but any letter that recalls
+the sentence is also fine, because it makes formulas easier to read:
+
+- R: «It is raining».
+- H: «I stay at home».
+
+The capital letters A, B, C… are kept for talking about **any statement**, not necessarily
+atomic, as in the formulas of the concept cards (`A ∧ B`). The context makes clear in each case
+what is meant.
+
+Three tips for choosing atoms:
+
+1. **No connectives inside.** The atom is the sentence without «not», «and», «or», «if»…: for
+   «If it rains, I do not go out», the atoms are R: «It is raining» and O: «I go out», not «if
+   it rains» or «I do not go out».
+2. **Positive.** The negative sense is added by [[negacion|negation]]: «I do not go out» is `¬O`.
+3. **Same meaning, same atom.** «I go to the gym» and «I do exercise at the gym» can be
+   formalised with the same atom if they mean the same in the text.
+
+Also, a sentence that is not grammatically simple can be treated as an atom if there is no need
+to split it. If «studies and practises» always goes together throughout the text, it can be a
+single atom.
+
+</Explica>
+
+## Connectives
+
+<Explica concepto="conectiva">
+
+**Connectives** build more complex sentences from simpler ones. They are the formal versions of
+«not», «and», «or», «if… then…» and «if and only if»:
+
+| Symbol | Name | Read as | Some forms in English |
+|:-:|---|---|---|
+| `¬` | [[negacion\|Negation]] | not | not, never, nor, it is not true that |
+| `∧` | [[conjuncion\|Conjunction]] | and | and, but, although, moreover, sometimes a comma |
+| `∨` | [[disyuncion\|Disjunction]] | or | or (possibly both) |
+| `→` | [[implicacion\|Implication]] | if… then… | if, when, whenever, only if… |
+| `↔` | [[bicondicional\|Biconditional]] | if and only if | if and only if, exactly when |
+
+The match with everyday language is approximate: some nuances are lost when translating, and
+that is exactly the point.
+
+</Explica>
+
+<Explica concepto="negacion">
+
+### Negation
+
+`¬A` says that A **does not hold**. It is the only connective that acts on a single statement.
+«It is not true that it is cold» and «It is not cold» are formalised the same way: `¬C`.
+
+</Explica>
+
+<Explica concepto="conjuncion">
+
+### Conjunction
+
+`A ∧ B` says that **both hold**. Besides «and», it is expressed by «but», «although»,
+«however», «moreover» or just a comma. «It is expensive, but I buy it» is formalised `E ∧ B`,
+with E: «It is expensive» and B: «I buy it»: the contrast added by «but» is lost when
+formalising.
+
+</Explica>
+
+<Explica concepto="disyuncion">
+
+### Disjunction
+
+`A ∨ B` says that **at least one** of the two holds, and does not rule out both holding. It is
+the inclusive «or». Unless the text says otherwise, every «or» is formalised this way.
+
+</Explica>
+
+<Explica concepto="disyuncion-exclusiva">
+
+### Exclusive disjunction
+
+Sometimes «or» does exclude both happening: «one or the other, but not both». This course has
+no connective of its own for that; it is written with the ones we already have: «at least one
+holds ([[disyuncion|disjunction]]) and not both hold»:
+
+`(A ∨ B) ∧ ¬(A ∧ B)`
+
+It is only used when the text says so clearly («but not both», «either… or…, not both»).
+
+</Explica>
+
+<Explica concepto="implicacion">
+
+### Implication
+
+`A → B` expresses a **condition**: whenever A holds, B will hold. A is the **antecedent** and
+B the **consequent**. It is the trickiest connective when formalising; it is covered in depth
+below, in [sufficient and necessary conditions](#sufficient-and-necessary-conditions).
+
+</Explica>
+
+<Explica concepto="bicondicional">
+
+### Biconditional
+
+`A ↔ B` says that A and B **always go together**: «A if and only if B». It is equivalent to two
+implications, one in each direction:
+
+`(A → B) ∧ (B → A)`
+
+Some books and courses (the UOC, for example) do not use `↔` and always write the version with
+two implications. Both forms say the same thing.
+
+</Explica>
+
+## Statements
+
+<Explica concepto="enunciado">
+
+Atoms and connectives are used to build **statements** (also called formulas). The rules are
+few and fixed:
+
+1. Every atom is a statement.
+2. If A is a statement, `¬A` is also one.
+3. If A and B are statements, `(A ∧ B)`, `(A ∨ B)`, `(A → B)` and `(A ↔ B)` are also
+   statements.
+4. There are no statements other than those obtained with these three rules.
+
+So `((P ∧ ¬Q) → R)` is a statement: P and Q are atoms (rule 1), `¬Q` is also a statement
+(rule 2), so is `(P ∧ ¬Q)` (rule 3), and so is the whole (rule 3 again). On the other hand,
+`P ∧ → Q` is not a statement: no rule allows `→` right after `∧`.
+
+</Explica>
+
+## Connective precedence
+
+<Explica concepto="prioridad-de-las-conectivas">
+
+If the rules are applied to the letter, parentheses pile up quickly. To write less, two things
+are agreed: drop the outer parentheses and give each connective a **precedence**, just as in
+arithmetic multiplication comes before addition.
+
+On the basics, all conventions agree:
+
+1. `¬` has the highest precedence: it only affects what is right next to it. `¬P ∧ Q` is
+   `(¬P) ∧ Q`, not `¬(P ∧ Q)`.
+2. Then come `∧` and `∨`.
+3. Then `→`.
+4. And last, `↔`.
+
+That is why `¬P ∧ Q → R` reads the same everywhere: `((¬P) ∧ Q) → R`.
+
+The conventions do **not** agree in two cases:
+
+| Convention | Does `∧` come before `∨`? | How is `P → Q → R` grouped? |
+|---|---|---|
+| Usual (most textbooks) | Yes: `P ∧ Q ∨ R` is `(P ∧ Q) ∨ R` | From the right: `P → (Q → R)` |
+| UOC | No, they have the same precedence and are read left to right: `P ∨ Q ∧ R` is `(P ∨ Q) ∧ R` | From the left: `(P → Q) → R` |
+| Strict | Parentheses are required | Parentheses are required |
+
+The **strict** convention keeps only what they all share and requires parentheses exactly where
+they differ. It is the one used on this site to write formulas, so everyone reads them correctly
+whatever their convention. You can choose yours in the header: the formula editor will tell you
+how what you type is read. Try it with `P ∧ Q ∨ R` and change the convention.
+
+<FormulaEditor value="P ∧ Q ∨ R" />
+
+Even when the convention allows dropping parentheses, you can always keep those that make the
+formula easier to read.
+
+</Explica>
+
+## Formalising
+
+<Explica concepto="formalizacion">
+
+**Formalising** means translating a text from everyday language into the language of logic. As
+in any translation, some nuances are lost; what matters is keeping the structure. There are
+three steps:
+
+1. **Choose the atoms.** Read the whole text, find the simple declarative sentences and give
+   each one a letter (following the tips on [[atomo|atoms]]).
+2. **Find the connectives**, including the ones you cannot see: a comma can be an «and» or a
+   «then».
+3. **Write the formula**, replacing each everyday connective with its symbol and placing the
+   parentheses according to the structure of the sentence.
+
+**Example.** «If it is sunny and I am not working, I go to the beach.»
+
+1. Atoms: S: «It is sunny»; W: «I am working»; B: «I go to the beach».
+2. Connectives: «if… (then)…», «and», «not».
+3. Formula: `(S ∧ ¬W) → B`.
+
+Some things to watch:
+
+- **Punctuation matters.** «I study and revise, if I have time» is `T → (S ∧ R)`; «I study, and
+  revise if I have time» is `S ∧ (T → R)`. The comma decides what the condition covers.
+- **Formalise what the text says, not what you know.** In «If petrol goes up, I travel less; if
+  it goes down, I travel more», «goes down» can be taken as a new atom or as «does not go up»
+  (`¬U`). Both options can be defended, but the second adds something the text does not say
+  (that the price cannot stay the same). If you interpret, do it on purpose.
+- **Be careful with implication.** It causes most mistakes, which is why it has its own
+  section.
+
+</Explica>
+
+## Sufficient and necessary conditions
+
+[[implicacion|Implication]] is used to formalise conditions, and everyday language has two very
+different kinds that should not be confused.
+
+<Explica concepto="condicion-suficiente">
+
+### Sufficient condition
+
+A is **sufficient** for B when A happening is **enough** for B to happen. It is formalised:
+
+`A → B`
+
+It usually appears like this:
+
+- «**If** A, (then) B» — «If I pass, I celebrate».
+- «B **if** A» — «I celebrate if I pass».
+- «**When** A, B» — «When it is cold, I turn on the heating».
+- «**Whenever** A, B» — «Whenever I travel, I lose something».
+- «A **is enough for** B».
+
+They all say that, if A holds, B certainly holds. They do **not** say that B needs A: I can
+celebrate something even if I do not pass.
+
+</Explica>
+
+<Explica concepto="condicion-necesaria">
+
+### Necessary condition
+
+A is **necessary** for B when **without A there is no B**. Note that it does not say that A is
+enough: it says that A must be there. That is why it is **not** formalised `A → B`, but in
+either of these two equivalent ways:
+
+- `B → A`: if B holds, then what was needed, A, held too.
+- `¬A → ¬B`: if A is missing, there is no B.
+
+It usually appears like this:
+
+- «B **only if** A» — «I get into the concert only if I have a ticket».
+- «**Only** A…», «**Only when** A, B» — «Only when there is a full moon does the wolf come
+  out».
+- «B **requires** (needs, depends on) A» — «Passing requires studying».
+
+**Example.** «Passing requires studying», with P: «I pass» and S: «I study»: studying is
+necessary for passing, so it is formalised `P → S` (or `¬S → ¬P`). Writing `S → P` would say
+that studying guarantees a pass, which is not what the sentence says.
+
+When a condition is **both necessary and sufficient** («A if and only if B»), the two are
+combined: that is the [[bicondicional|biconditional]].
+
+</Explica>
+
+### What implication does not say
+
+`A → B` only says that A does not happen without B. In particular:
+
+- **It says nothing about causes.** «When I take out my umbrella, it is raining» is formalised
+  `U → R` (taking out the umbrella is enough to know it is raining), even though the cause runs
+  the other way.
+- **It says nothing about time.** The antecedent does not have to happen before the consequent.
+
+Thinking in terms of causes or time order makes it easy to write the arrow the wrong way round.
+
+## Complex sentences
+
+Long sentences, with several conditions, are tackled **piece by piece**: find the main
+connective, formalise each piece separately and put them together at the end. It is the same
+idea as solving a big problem by splitting it into small ones.
+
+**Example 1.** «If the project has a budget and the team is not overloaded, we finish it on
+time provided the client answers quickly.»
+
+Atoms: B: «The project has a budget»; O: «The team is overloaded»; T: «We finish the project on
+time»; C: «The client answers quickly».
+
+- Main connective: «if X, Y», a [[condicion-suficiente|sufficient condition]]: `X → Y`.
+- X: «the project has a budget and the team is not overloaded»: `B ∧ ¬O`.
+- Y: «we finish it on time provided the client answers quickly», another sufficient condition:
+  `C → T`.
+- Putting it together: `(B ∧ ¬O) → (C → T)`.
+
+**Example 2.** «For the team to win the league it is necessary that, if the captain is
+injured, the substitute is fit.»
+
+Atoms: W: «The team wins the league»; I: «The captain is injured»; F: «The substitute is fit».
+
+- Main connective: «for Y it is necessary that X», a
+  [[condicion-necesaria|necessary condition]]: `Y → X`.
+- Y: «the team wins the league»: `W`.
+- X: «if the captain is injured, the substitute is fit»: `I → F`.
+- Putting it together: `W → (I → F)`.
+
+**Example 3.** «You do not need a car to live in the village, if there is a bus.»
+
+Atoms: C: «I have a car»; V: «I live in the village»; B: «There is a bus».
+
+- Main connective: «X, if Y», a sufficient condition: `Y → X`, with Y: `B`.
+- X is the **negation** of a necessary condition: «not (living in the village requires a
+  car)». The necessary condition is formalised `V → C`, so X is `¬(V → C)`.
+- Putting it together: `B → ¬(V → C)`.
+
+## Formalising an argument
+
+To formalise a whole [[razonamiento|argument]], do the same with each sentence, using **the
+same atoms throughout the text**, and write the result with commas between the premises and
+`∴` before the conclusion.
+
+**Example.** «If it rains, the match is called off. If the match is called off, the tickets are
+refunded. The tickets have not been refunded. Therefore, it has not rained.»
+
+Atoms: R: «It rains»; O: «The match is called off»; T: «The tickets are refunded».
+
+`R → O, O → T, ¬T ∴ ¬R`
+
+«Therefore» is not part of any atom: it only marks where the [[conclusion|conclusion]] begins. Whether
+this argument is valid is another question, and it is the one the following topics answer.
