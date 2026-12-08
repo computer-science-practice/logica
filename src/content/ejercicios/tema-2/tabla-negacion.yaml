@@ -1,0 +1,16 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- negacion
+enunciado:
+  es: Completa la tabla de verdad de `¬P`.
+  en: Complete the truth table of `¬P`.
+formula: ¬P
+columnas: final
+pistas:
+- es: Con un solo átomo, la tabla tiene dos filas.
+  en: With a single atom, the table has two rows.
+explicacion:
+  es: '`¬P` es lo contrario de `P`: F en la primera fila y V en la segunda.'
+  en: '`¬P` is the opposite of `P`: F in the first row and T in the second.'

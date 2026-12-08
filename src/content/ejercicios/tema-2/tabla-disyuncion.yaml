@@ -1,0 +1,16 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- disyuncion
+enunciado:
+  es: Completa la tabla de verdad de `P ∨ Q`.
+  en: Complete the truth table of `P ∨ Q`.
+formula: P ∨ Q
+columnas: final
+pistas:
+- es: La «o» de la lógica es inclusiva.
+  en: The «or» of logic is inclusive.
+explicacion:
+  es: '`P ∨ Q` solo es F en la última fila, cuando las dos son F. Con las dos V también es V.'
+  en: '`P ∨ Q` is only F in the last row, when both are F. With both T it is T as well.'

@@ -1,0 +1,35 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tautologia
+- antinomia
+- enunciado-contingente
+enunciado:
+  es: ¿Qué es `P ∧ ¬P`?
+  en: What is `P ∧ ¬P`?
+opciones:
+- texto:
+    es: Una antinomia.
+    en: A contradiction.
+  correcta: true
+  porque:
+    es: Nunca son V las dos partes a la vez.
+    en: The two parts are never T at once.
+- texto:
+    es: Una tautología.
+    en: A tautology.
+  porque:
+    es: Nunca es V.
+    en: It is never T.
+- texto:
+    es: Un enunciado contingente.
+    en: A contingent statement.
+  porque:
+    es: No tiene ninguna fila V.
+    en: It has no T row.
+pistas:
+- es: ¿Pueden ser V a la vez `P` y `¬P`?
+  en: Can `P` and `¬P` be T at once?
+explicacion:
+  es: '`P ∧ ¬P` es F en las dos filas: [[antinomia]].'
+  en: '`P ∧ ¬P` is F in both rows: [[antinomia|contradiction]].'

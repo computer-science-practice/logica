@@ -1,0 +1,19 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- bicondicional
+- negacion
+enunciado:
+  es: Completa la última columna de la tabla de `P ↔ ¬Q`. Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of `P ↔ ¬Q`. The intermediate columns are already worked out.
+formula: P ↔ ¬Q
+columnas: pasos
+pistas:
+- es: Compara `P` con `¬Q`, no con `Q`.
+  en: Compare `P` with `¬Q`, not with `Q`.
+explicacion:
+  es: '`P ↔ ¬Q` es V cuando `P` y `¬Q` coinciden, es decir, cuando `P` y `Q` tienen valores distintos: segunda y
+    tercera fila.'
+  en: '`P ↔ ¬Q` is T when `P` and `¬Q` match, that is, when `P` and `Q` have different values: second and third
+    rows.'

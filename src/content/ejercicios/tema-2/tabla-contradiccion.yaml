@@ -1,0 +1,18 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- conjuncion
+- negacion
+- antinomia
+enunciado:
+  es: Completa todas las columnas de la tabla de `P ∧ ¬P`, de dentro afuera.
+  en: Complete every column of the table of `P ∧ ¬P`, from the inside out.
+formula: P ∧ ¬P
+columnas: todas
+pistas:
+- es: ¿Pueden ser V a la vez `P` y `¬P`?
+  en: Can `P` and `¬P` be T at once?
+explicacion:
+  es: '`P` y `¬P` nunca son V a la vez, así que `P ∧ ¬P` es F en las dos filas. Es una [[antinomia]].'
+  en: '`P` and `¬P` are never T at once, so `P ∧ ¬P` is F in both rows. It is a [[antinomia|contradiction]].'

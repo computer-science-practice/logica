@@ -1,0 +1,35 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tautologia
+- antinomia
+- enunciado-contingente
+enunciado:
+  es: ¿Qué es `P ∧ Q`?
+  en: What is `P ∧ Q`?
+opciones:
+- texto:
+    es: Un enunciado contingente.
+    en: A contingent statement.
+  correcta: true
+  porque:
+    es: Es V en una fila y F en las otras tres.
+    en: It is T in one row and F in the other three.
+- texto:
+    es: Una tautología.
+    en: A tautology.
+  porque:
+    es: Tiene filas F.
+    en: It has F rows.
+- texto:
+    es: Una antinomia.
+    en: A contradiction.
+  porque:
+    es: Tiene una fila V.
+    en: It has a T row.
+pistas:
+- es: ¿Su última columna tiene V y F?
+  en: Does its last column have both T and F?
+explicacion:
+  es: Con V y F en la última columna, es [[enunciado-contingente|contingente]].
+  en: With T and F in the last column, it is [[enunciado-contingente|contingent]].

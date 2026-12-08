@@ -1,0 +1,19 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- disyuncion
+- negacion
+- tautologia
+enunciado:
+  es: Completa todas las columnas de la tabla de `P ∨ ¬P`, de dentro afuera.
+  en: Complete every column of the table of `P ∨ ¬P`, from the inside out.
+formula: P ∨ ¬P
+columnas: todas
+pistas:
+- es: En cada fila, una de las dos partes es V.
+  en: In each row, one of the two parts is T.
+explicacion:
+  es: '`P` y `¬P` tienen siempre valores contrarios, así que una de las dos es V: `P ∨ ¬P` es V en las dos filas.
+    Es una [[tautologia|tautología]].'
+  en: '`P` and `¬P` always have opposite values, so one of them is T: `P ∨ ¬P` is T in both rows. It is a [[tautologia|tautology]].'

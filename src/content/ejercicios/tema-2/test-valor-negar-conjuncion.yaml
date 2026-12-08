@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- valor-de-verdad
+- interpretacion
+enunciado:
+  es: Con `P` y `Q` verdaderas, ¿qué vale `¬(P ∧ Q)`?
+  en: With `P` and `Q` both true, what is the value of `¬(P ∧ Q)`?
+opciones:
+- texto:
+    es: F
+    en: F
+  correcta: true
+  porque:
+    es: '`P ∧ Q` es V, y su negación, F.'
+    en: '`P ∧ Q` is T, and its negation F.'
+- texto:
+    es: V
+    en: T
+  porque:
+    es: 'Primero el paréntesis: `P ∧ Q` es V.'
+    en: 'First the brackets: `P ∧ Q` is T.'
+pistas:
+- es: Calcula primero lo de dentro del paréntesis.
+  en: Work out what is inside the brackets first.
+explicacion:
+  es: '`P ∧ Q` = V, así que `¬(P ∧ Q)` = F.'
+  en: '`P ∧ Q` = T, so `¬(P ∧ Q)` = F.'

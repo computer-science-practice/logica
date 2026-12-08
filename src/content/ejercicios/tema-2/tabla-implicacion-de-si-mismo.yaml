@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- implicacion
+- tautologia
+enunciado:
+  es: Completa la tabla de verdad de `P → P`.
+  en: Complete the truth table of `P → P`.
+formula: P → P
+columnas: final
+pistas:
+- es: ¿Puede ser `P` V y F a la vez?
+  en: Can `P` be T and F at once?
+explicacion:
+  es: 'Para que `P → P` fuera F, `P` tendría que ser V y F a la vez. Es V en las dos filas: una [[tautologia|tautología]].'
+  en: 'For `P → P` to be F, `P` would have to be T and F at once. It is T in both rows: a [[tautologia|tautology]].'

@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- valor-de-verdad
+- interpretacion
+enunciado:
+  es: Con `P` y `Q` falsas, ¿qué vale `P → ¬Q`?
+  en: With `P` and `Q` both false, what is the value of `P → ¬Q`?
+opciones:
+- texto:
+    es: V
+    en: T
+  correcta: true
+  porque:
+    es: El antecedente `P` es F.
+    en: The antecedent `P` is F.
+- texto:
+    es: F
+    en: F
+  porque:
+    es: Con el antecedente falso, la implicación es V.
+    en: With a false antecedent, the implication is T.
+pistas:
+- es: ¿Qué vale el antecedente?
+  en: What is the value of the antecedent?
+explicacion:
+  es: '`P` es F, así que `P → ¬Q` es V sin mirar el consecuente.'
+  en: '`P` is F, so `P → ¬Q` is T without looking at the consequent.'

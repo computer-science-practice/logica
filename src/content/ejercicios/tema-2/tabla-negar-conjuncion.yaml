@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- negacion
+- conjuncion
+enunciado:
+  es: Completa todas las columnas de la tabla de `¬(P ∧ Q)`, de dentro afuera.
+  en: Complete every column of the table of `¬(P ∧ Q)`, from the inside out.
+formula: ¬(P ∧ Q)
+columnas: todas
+pistas:
+- es: Primero `P ∧ Q`; después, al revés.
+  en: First `P ∧ Q`; then, the opposite.
+explicacion:
+  es: '`P ∧ Q` solo es V en la primera fila, así que `¬(P ∧ Q)` es F ahí y V en las demás.'
+  en: '`P ∧ Q` is only T in the first row, so `¬(P ∧ Q)` is F there and T elsewhere.'

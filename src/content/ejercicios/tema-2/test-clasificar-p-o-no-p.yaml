@@ -1,0 +1,35 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tautologia
+- antinomia
+- enunciado-contingente
+enunciado:
+  es: ¿Qué es `P ∨ ¬P`?
+  en: What is `P ∨ ¬P`?
+opciones:
+- texto:
+    es: Una tautología.
+    en: A tautology.
+  correcta: true
+  porque:
+    es: Siempre es V una de las dos partes.
+    en: One of the two parts is always T.
+- texto:
+    es: Una antinomia.
+    en: A contradiction.
+  porque:
+    es: Nunca es F.
+    en: It is never F.
+- texto:
+    es: Un enunciado contingente.
+    en: A contingent statement.
+  porque:
+    es: No tiene ninguna fila F.
+    en: It has no F row.
+pistas:
+- es: 'Haz su tabla: solo tiene dos filas.'
+  en: 'Build its table: it only has two rows.'
+explicacion:
+  es: '`P ∨ ¬P` es V en las dos filas: [[tautologia|tautología]].'
+  en: '`P ∨ ¬P` is T in both rows: [[tautologia|tautology]].'

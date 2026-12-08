@@ -1,0 +1,33 @@
+tipo: test
+dificultad: baja
+conceptos:
+- razonamiento-valido
+enunciado:
+  es: Un razonamiento es válido si…
+  en: An argument is valid if…
+opciones:
+- texto:
+    es: …en todas las filas con todas las premisas V, la conclusión también es V.
+    en: …in every row with all premises T, the conclusion is T as well.
+  correcta: true
+  porque:
+    es: Es la definición.
+    en: It is the definition.
+- texto:
+    es: …su conclusión es verdadera.
+    en: …its conclusion is true.
+  porque:
+    es: Un razonamiento válido puede tener la conclusión falsa si alguna premisa lo es.
+    en: A valid argument can have a false conclusion if some premise is false.
+- texto:
+    es: …sus premisas son verdaderas.
+    en: …its premises are true.
+  porque:
+    es: La validez no depende de que las premisas sean verdad.
+    en: Validity does not depend on the premises being true.
+pistas:
+- es: La validez habla de lo que pasa **si** las premisas son verdaderas.
+  en: Validity is about what happens **if** the premises are true.
+explicacion:
+  es: '[[razonamiento-valido|Válido]] quiere decir que, si las premisas son V, la conclusión también lo es.'
+  en: '[[razonamiento-valido|Valid]] means that, if the premises are T, so is the conclusion.'

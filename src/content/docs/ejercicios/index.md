@@ -10,3 +10,4 @@ Ejercicios interactivos, cada uno ligado a los conceptos que practica.
 ## Lógica de enunciados
 
 1. [Lenguaje y formalización](tema-1/) · [examen](tema-1/examen/)
+2. [Tablas de verdad](tema-2/)

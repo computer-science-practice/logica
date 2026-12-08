@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- interpretacion
+enunciado:
+  es: ¿Cuántas filas tiene la tabla de verdad de un enunciado con cuatro átomos?
+  en: How many rows does the truth table of a statement with four atoms have?
+opciones:
+- texto:
+    es: '16'
+    en: '16'
+  correcta: true
+  porque:
+    es: 2⁴ = 16.
+    en: 2⁴ = 16.
+- texto:
+    es: '8'
+    en: '8'
+  porque:
+    es: Eso es con tres átomos.
+    en: That is with three atoms.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: Eso es con dos átomos.
+    en: That is with two atoms.
+pistas:
+- es: 2, 4, 8… ¿y luego?
+  en: 2, 4, 8… and then?
+explicacion:
+  es: 'Cada átomo duplica las filas: 2ⁿ, así que con cuatro átomos son 16.'
+  en: 'Each atom doubles the rows: 2ⁿ, so with four atoms there are 16.'

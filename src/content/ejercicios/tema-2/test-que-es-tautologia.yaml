@@ -1,0 +1,33 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tautologia
+enunciado:
+  es: ¿Qué es una tautología?
+  en: What is a tautology?
+opciones:
+- texto:
+    es: Un enunciado verdadero en todas las interpretaciones.
+    en: A statement true in every interpretation.
+  correcta: true
+  porque:
+    es: La última columna es toda V.
+    en: The last column is all T.
+- texto:
+    es: Un enunciado verdadero en alguna interpretación.
+    en: A statement true in some interpretation.
+  porque:
+    es: Eso lo cumplen también los contingentes.
+    en: Contingent statements meet that too.
+- texto:
+    es: Un enunciado falso en todas las interpretaciones.
+    en: A statement false in every interpretation.
+  porque:
+    es: Eso es una antinomia.
+    en: That is a contradiction.
+pistas:
+- es: Piensa en la última columna de su tabla.
+  en: Think of the last column of its table.
+explicacion:
+  es: Una [[tautologia|tautología]] es V en todas las filas, pase lo que pase con los átomos.
+  en: A [[tautologia|tautology]] is T in every row, whatever happens to the atoms.

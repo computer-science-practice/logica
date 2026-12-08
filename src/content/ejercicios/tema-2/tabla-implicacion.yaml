@@ -1,0 +1,16 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- implicacion
+enunciado:
+  es: Completa la tabla de verdad de `P → Q`.
+  en: Complete the truth table of `P → Q`.
+formula: P → Q
+columnas: final
+pistas:
+- es: Una implicación solo falla en un caso.
+  en: An implication only fails in one case.
+explicacion:
+  es: '`P → Q` solo es F cuando `P` es V y `Q` es F (segunda fila). Con `P` falsa es siempre V.'
+  en: '`P → Q` is only F when `P` is T and `Q` is F (second row). With `P` false it is always T.'

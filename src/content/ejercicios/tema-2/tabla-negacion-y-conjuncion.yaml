@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- negacion
+- conjuncion
+enunciado:
+  es: Completa la última columna de la tabla de `¬P ∧ Q`. Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of `¬P ∧ Q`. The intermediate columns are already worked out.
+formula: ¬P ∧ Q
+columnas: pasos
+pistas:
+- es: Mira la columna de `¬P`, no la de `P`.
+  en: Look at the column of `¬P`, not that of `P`.
+explicacion:
+  es: '`¬P ∧ Q` es V solo cuando `¬P` y `Q` son V, es decir, con `P` falsa y `Q` verdadera: la tercera fila.'
+  en: '`¬P ∧ Q` is T only when `¬P` and `Q` are T, that is, with `P` false and `Q` true: the third row.'

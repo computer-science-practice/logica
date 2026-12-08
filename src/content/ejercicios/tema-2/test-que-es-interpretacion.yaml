@@ -1,0 +1,33 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interpretacion
+enunciado:
+  es: ¿Qué es una interpretación?
+  en: What is an interpretation?
+opciones:
+- texto:
+    es: Un valor de verdad para cada átomo.
+    en: A truth value for each atom.
+  correcta: true
+  porque:
+    es: Es una fila de la tabla.
+    en: It is a row of the table.
+- texto:
+    es: El significado en castellano de cada átomo.
+    en: The everyday meaning of each atom.
+  porque:
+    es: 'Eso es el diccionario: a la lógica no le importa.'
+    en: 'That is the dictionary: logic does not care about it.'
+- texto:
+    es: La última columna de la tabla.
+    en: The last column of the table.
+  porque:
+    es: Eso son los valores del enunciado, no una interpretación.
+    en: Those are the values of the statement, not an interpretation.
+pistas:
+- es: Piensa en las filas de una tabla.
+  en: Think of the rows of a table.
+explicacion:
+  es: Una [[interpretacion|interpretación]] reparte V y F entre los átomos; cada fila de la tabla es una.
+  en: An [[interpretacion|interpretation]] hands out T and F to the atoms; each row of the table is one.

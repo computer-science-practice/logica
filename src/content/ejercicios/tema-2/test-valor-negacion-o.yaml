@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- valor-de-verdad
+- interpretacion
+enunciado:
+  es: Con `P` verdadera y `Q` falsa, ¿qué vale `¬P ∨ Q`?
+  en: With `P` true and `Q` false, what is the value of `¬P ∨ Q`?
+opciones:
+- texto:
+    es: F
+    en: F
+  correcta: true
+  porque:
+    es: '`¬P` es F y `Q` es F: ninguna es V.'
+    en: '`¬P` is F and `Q` is F: neither is T.'
+- texto:
+    es: V
+    en: T
+  porque:
+    es: 'Revisa `¬P`: si `P` es V, `¬P` es F.'
+    en: 'Check `¬P`: if `P` is T, `¬P` is F.'
+pistas:
+- es: Calcula primero `¬P`.
+  en: Work out `¬P` first.
+explicacion:
+  es: '`¬P` = F, `Q` = F, así que `¬P ∨ Q` = F.'
+  en: '`¬P` = F, `Q` = F, so `¬P ∨ Q` = F.'

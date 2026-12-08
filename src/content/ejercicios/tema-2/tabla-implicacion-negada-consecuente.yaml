@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- implicacion
+- negacion
+enunciado:
+  es: Completa todas las columnas de la tabla de `P → ¬Q`, de dentro afuera.
+  en: Complete every column of the table of `P → ¬Q`, from the inside out.
+formula: P → ¬Q
+columnas: todas
+pistas:
+- es: Primero `¬Q`; después la implicación con `P` como antecedente.
+  en: First `¬Q`; then the implication with `P` as antecedent.
+explicacion:
+  es: '`P → ¬Q` solo es F cuando `P` es V y `¬Q` es F, es decir, cuando las dos son V: la primera fila.'
+  en: '`P → ¬Q` is only F when `P` is T and `¬Q` is F, that is, when both are T: the first row.'

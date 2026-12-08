@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bicondicional
+- valor-de-verdad
+enunciado:
+  es: ¿Cuándo es verdadera `P ↔ Q`?
+  en: When is `P ↔ Q` true?
+opciones:
+- texto:
+    es: Cuando `P` y `Q` tienen el mismo valor.
+    en: When `P` and `Q` have the same value.
+  correcta: true
+  porque:
+    es: Las dos V o las dos F.
+    en: Both T or both F.
+- texto:
+    es: Solo cuando las dos son verdaderas.
+    en: Only when both are true.
+  porque:
+    es: También con las dos falsas.
+    en: Also with both false.
+- texto:
+    es: Cuando tienen valores distintos.
+    en: When they have different values.
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+pistas:
+- es: '`↔` dice que van siempre juntas.'
+  en: '`↔` says they always go together.'
+explicacion:
+  es: El [[bicondicional]] es V cuando las dos partes coinciden.
+  en: The [[bicondicional|biconditional]] is T when both parts match.

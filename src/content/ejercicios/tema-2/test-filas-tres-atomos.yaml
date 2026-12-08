@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- interpretacion
+enunciado:
+  es: ¿Cuántas filas tiene la tabla de verdad de `(P ∧ Q) → R`?
+  en: How many rows does the truth table of `(P ∧ Q) → R` have?
+opciones:
+- texto:
+    es: '8'
+    en: '8'
+  correcta: true
+  porque:
+    es: 'Tres átomos: 2 × 2 × 2.'
+    en: 'Three atoms: 2 × 2 × 2.'
+- texto:
+    es: '6'
+    en: '6'
+  porque:
+    es: 'No se suman dos por átomo: cada átomo duplica las filas.'
+    en: 'You do not add two per atom: each atom doubles the rows.'
+- texto:
+    es: '3'
+    en: '3'
+  porque:
+    es: Eso es el número de átomos, no de filas.
+    en: That is the number of atoms, not rows.
+pistas:
+- es: Cada átomo nuevo duplica el número de filas.
+  en: Each new atom doubles the number of rows.
+explicacion:
+  es: 'Con *n* átomos hay 2ⁿ [[interpretacion|interpretaciones]]: con tres, 8.'
+  en: 'With *n* atoms there are 2ⁿ [[interpretacion|interpretations]]: with three, 8.'

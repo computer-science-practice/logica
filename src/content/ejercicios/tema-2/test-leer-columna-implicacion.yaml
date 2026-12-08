@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- implicacion
+enunciado:
+  es: Un enunciado con los átomos `P` y `Q` es falso solo cuando `P` es V y `Q` es F. ¿Cuál es?
+  en: A statement with atoms `P` and `Q` is false only when `P` is T and `Q` is F. Which is it?
+opciones:
+- texto:
+    es: '`P → Q`'
+    en: '`P → Q`'
+  correcta: true
+  porque:
+    es: Es justo el único caso en que falla.
+    en: It is exactly the only case in which it fails.
+- texto:
+    es: '`Q → P`'
+    en: '`Q → P`'
+  porque:
+    es: Esa falla cuando `Q` es V y `P` es F.
+    en: That one fails when `Q` is T and `P` is F.
+- texto:
+    es: '`P ∧ ¬Q`'
+    en: '`P ∧ ¬Q`'
+  porque:
+    es: Esa es V justo en ese caso, y F en los demás.
+    en: That one is T exactly in that case, and F otherwise.
+pistas:
+- es: ¿Qué conectiva tiene una sola F?
+  en: Which connective has a single F?
+explicacion:
+  es: '`P → Q` solo es F con `P` V y `Q` F.'
+  en: '`P → Q` is only F with `P` T and `Q` F.'

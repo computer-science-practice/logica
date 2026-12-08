@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- negacion
+- disyuncion
+enunciado:
+  es: Completa la última columna de la tabla de `P ∨ ¬Q`. Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of `P ∨ ¬Q`. The intermediate columns are already worked out.
+formula: P ∨ ¬Q
+columnas: pasos
+pistas:
+- es: Basta con que una de las dos partes sea V.
+  en: It is enough for one of the two parts to be T.
+explicacion:
+  es: '`P ∨ ¬Q` solo es F cuando `P` es F y `¬Q` también, es decir, con `Q` verdadera: la tercera fila.'
+  en: '`P ∨ ¬Q` is only F when `P` is F and `¬Q` too, that is, with `Q` true: the third row.'

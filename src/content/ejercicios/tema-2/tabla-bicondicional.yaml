@@ -1,0 +1,16 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- bicondicional
+enunciado:
+  es: Completa la tabla de verdad de `P ↔ Q`.
+  en: Complete the truth table of `P ↔ Q`.
+formula: P ↔ Q
+columnas: final
+pistas:
+- es: '`↔` compara los valores de las dos partes.'
+  en: '`↔` compares the values of both parts.'
+explicacion:
+  es: '`P ↔ Q` es V cuando las dos tienen el mismo valor: primera y última fila.'
+  en: '`P ↔ Q` is T when both have the same value: first and last rows.'

@@ -1,0 +1,35 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contraejemplo
+enunciado:
+  es: ¿Qué es un contraejemplo de un razonamiento?
+  en: What is a counterexample to an argument?
+opciones:
+- texto:
+    es: Una interpretación con todas las premisas verdaderas y la conclusión falsa.
+    en: An interpretation with every premise true and the conclusion false.
+  correcta: true
+  porque:
+    es: Es lo que un razonamiento válido no puede tener.
+    en: It is what a valid argument cannot have.
+- texto:
+    es: Una interpretación con la conclusión falsa.
+    en: An interpretation with the conclusion false.
+  porque:
+    es: Además, las premisas tienen que ser todas verdaderas.
+    en: Besides, every premise has to be true.
+- texto:
+    es: Una interpretación con alguna premisa falsa.
+    en: An interpretation with some premise false.
+  porque:
+    es: Esas filas no cuentan para la validez.
+    en: Those rows do not count for validity.
+pistas:
+- es: ¿Qué tendría que pasar para que las premisas no garanticen la conclusión?
+  en: What would have to happen for the premises not to guarantee the conclusion?
+explicacion:
+  es: Un [[contraejemplo]] hace verdaderas todas las premisas y falsa la conclusión. Basta uno para que el razonamiento
+    no sea válido.
+  en: A [[contraejemplo|counterexample]] makes every premise true and the conclusion false. One is enough for the
+    argument not to be valid.

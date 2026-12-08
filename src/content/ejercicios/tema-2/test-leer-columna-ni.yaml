@@ -1,0 +1,35 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- negacion
+- conjuncion
+enunciado:
+  es: Un enunciado con los átomos `P` y `Q` es verdadero solo cuando las dos son F. ¿Cuál es?
+  en: A statement with atoms `P` and `Q` is true only when both are F. Which is it?
+opciones:
+- texto:
+    es: '`¬P ∧ ¬Q`'
+    en: '`¬P ∧ ¬Q`'
+  correcta: true
+  porque:
+    es: Las dos negaciones son V solo en esa fila.
+    en: Both negations are T only in that row.
+- texto:
+    es: '`¬(P ∧ Q)`'
+    en: '`¬(P ∧ Q)`'
+  porque:
+    es: Esa es V en tres filas.
+    en: That one is T in three rows.
+- texto:
+    es: '`¬P ∨ ¬Q`'
+    en: '`¬P ∨ ¬Q`'
+  porque:
+    es: Esa es V en tres filas.
+    en: That one is T in three rows.
+pistas:
+- es: «Ni `P` ni `Q`».
+  en: «Neither `P` nor `Q`».
+explicacion:
+  es: '`¬P ∧ ¬Q` solo es V en la última fila.'
+  en: '`¬P ∧ ¬Q` is only T in the last row.'

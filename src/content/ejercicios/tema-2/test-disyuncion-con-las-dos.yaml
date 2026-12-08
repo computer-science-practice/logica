@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- disyuncion
+- valor-de-verdad
+enunciado:
+  es: Si `P` y `Q` son verdaderas, ¿qué vale `P ∨ Q`?
+  en: If `P` and `Q` are both true, what is the value of `P ∨ Q`?
+opciones:
+- texto:
+    es: V
+    en: T
+  correcta: true
+  porque:
+    es: 'La «o» de la lógica es inclusiva: admite las dos.'
+    en: 'The «or» of logic is inclusive: it allows both.'
+- texto:
+    es: F
+    en: F
+  porque:
+    es: Eso sería una «o» exclusiva.
+    en: That would be an exclusive «or».
+pistas:
+- es: ¿Es inclusiva o exclusiva la `∨`?
+  en: Is `∨` inclusive or exclusive?
+explicacion:
+  es: '`P ∨ Q` es V siempre que alguna lo sea, también cuando lo son las dos ([[disyuncion|disyunción]]).'
+  en: '`P ∨ Q` is T whenever at least one is, also when both are ([[disyuncion|disjunction]]).'

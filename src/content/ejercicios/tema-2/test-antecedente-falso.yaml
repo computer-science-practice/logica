@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- implicacion
+- valor-de-verdad
+enunciado:
+  es: Si `P` es falsa, ¿qué vale `P → Q`?
+  en: If `P` is false, what is the value of `P → Q`?
+opciones:
+- texto:
+    es: V, valga lo que valga `Q`.
+    en: T, whatever the value of `Q`.
+  correcta: true
+  porque:
+    es: Con el antecedente falso no se incumple nada.
+    en: With a false antecedent nothing is broken.
+- texto:
+    es: Depende de `Q`.
+    en: It depends on `Q`.
+  porque:
+    es: Con `P` falsa, `Q` no importa.
+    en: With `P` false, `Q` does not matter.
+- texto:
+    es: F
+    en: F
+  porque:
+    es: Solo es F con `P` verdadera y `Q` falsa.
+    en: It is only F with `P` true and `Q` false.
+pistas:
+- es: Mira las dos últimas filas de la tabla de `→`.
+  en: Look at the last two rows of the table of `→`.
+explicacion:
+  es: Una [[implicacion|implicación]] con antecedente falso siempre es V.
+  en: An [[implicacion|implication]] with a false antecedent is always T.

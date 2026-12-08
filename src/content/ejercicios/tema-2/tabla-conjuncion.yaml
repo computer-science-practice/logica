@@ -1,0 +1,16 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- conjuncion
+enunciado:
+  es: Completa la tabla de verdad de `P ∧ Q`.
+  en: Complete the truth table of `P ∧ Q`.
+formula: P ∧ Q
+columnas: final
+pistas:
+- es: ¿Cuántas cosas tienen que ser verdad para que lo sea una «y»?
+  en: How many things must be true for an «and» to be true?
+explicacion:
+  es: '`P ∧ Q` solo es V en la primera fila, cuando las dos son V.'
+  en: '`P ∧ Q` is only T in the first row, when both are T.'

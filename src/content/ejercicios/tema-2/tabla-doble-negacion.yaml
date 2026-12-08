@@ -1,0 +1,16 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- negacion
+enunciado:
+  es: Completa todas las columnas de la tabla de `¬¬P`, de dentro afuera.
+  en: Complete every column of the table of `¬¬P`, from the inside out.
+formula: ¬¬P
+columnas: todas
+pistas:
+- es: Primero `¬P`, después su negación.
+  en: First `¬P`, then its negation.
+explicacion:
+  es: 'Negar dos veces deja el valor como estaba: `¬¬P` tiene la misma columna que `P`.'
+  en: 'Negating twice leaves the value as it was: `¬¬P` has the same column as `P`.'

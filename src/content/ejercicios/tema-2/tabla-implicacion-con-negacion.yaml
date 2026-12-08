@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- negacion
+- implicacion
+enunciado:
+  es: Completa la última columna de la tabla de `¬P → Q`. Las columnas intermedias ya están calculadas.
+  en: Complete the last column of the table of `¬P → Q`. The intermediate columns are already worked out.
+formula: ¬P → Q
+columnas: pasos
+pistas:
+- es: El antecedente es `¬P`.
+  en: The antecedent is `¬P`.
+explicacion:
+  es: '`¬P → Q` solo es F cuando `¬P` es V y `Q` es F: la última fila, con las dos falsas.'
+  en: '`¬P → Q` is only F when `¬P` is T and `Q` is F: the last row, with both false.'

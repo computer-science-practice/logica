@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- implicacion
+enunciado:
+  es: Completa la tabla de verdad de `Q → P`.
+  en: Complete the truth table of `Q → P`.
+formula: Q → P
+columnas: final
+pistas:
+- es: Ahora el antecedente es `Q`.
+  en: Now the antecedent is `Q`.
+explicacion:
+  es: '`Q → P` solo es F cuando `Q` es V y `P` es F: la tercera fila. Compárala con la de `P → Q`: no es la misma.'
+  en: '`Q → P` is only F when `Q` is T and `P` is F: the third row. Compare it with that of `P → Q`: it is not the
+    same.'

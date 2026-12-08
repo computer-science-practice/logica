@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- implicacion
+- valor-de-verdad
+enunciado:
+  es: ¿En qué caso es falsa `P → Q`?
+  en: In which case is `P → Q` false?
+opciones:
+- texto:
+    es: '`P` verdadera y `Q` falsa.'
+    en: '`P` true and `Q` false.'
+  correcta: true
+  porque:
+    es: Es el único caso.
+    en: It is the only case.
+- texto:
+    es: '`P` falsa y `Q` verdadera.'
+    en: '`P` false and `Q` true.'
+  porque:
+    es: Con el antecedente falso la implicación es V.
+    en: With a false antecedent the implication is T.
+- texto:
+    es: Las dos falsas.
+    en: Both false.
+  porque:
+    es: Con el antecedente falso la implicación es V.
+    en: With a false antecedent the implication is T.
+pistas:
+- es: 'Piensa en una promesa: ¿cuándo se incumple?'
+  en: 'Think of a promise: when is it broken?'
+explicacion:
+  es: Una [[implicacion|implicación]] solo es F con antecedente V y consecuente F.
+  en: An [[implicacion|implication]] is only F with a T antecedent and an F consequent.

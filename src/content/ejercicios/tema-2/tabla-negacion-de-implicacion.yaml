@@ -1,0 +1,17 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-verdad
+- implicacion
+- negacion
+enunciado:
+  es: Completa todas las columnas de la tabla de `¬(P → Q)`, de dentro afuera.
+  en: Complete every column of the table of `¬(P → Q)`, from the inside out.
+formula: ¬(P → Q)
+columnas: todas
+pistas:
+- es: Primero `P → Q`; después, al revés.
+  en: First `P → Q`; then, the opposite.
+explicacion:
+  es: '`P → Q` solo es F en la segunda fila, así que `¬(P → Q)` solo es V ahí: con `P` verdadera y `Q` falsa.'
+  en: '`P → Q` is only F in the second row, so `¬(P → Q)` is only T there: with `P` true and `Q` false.'

@@ -1,0 +1,30 @@
+tipo: test
+dificultad: baja
+conceptos:
+- implicacion
+- valor-de-verdad
+enunciado:
+  es: 'Prometo: «Si apruebas, te invito a cenar». No apruebas, pero te invito igual. ¿He incumplido la promesa?'
+  en: 'I promise: «If you pass, I will take you out to dinner». You do not pass, but I take you out anyway. Have
+    I broken the promise?'
+opciones:
+- texto:
+    es: No.
+    en: No.
+  correcta: true
+  porque:
+    es: La promesa no decía nada del caso en que no apruebas.
+    en: The promise said nothing about the case where you do not pass.
+- texto:
+    es: Sí.
+    en: Yes.
+  porque:
+    es: Solo se incumple si apruebas y no hay cena.
+    en: It is only broken if you pass and there is no dinner.
+pistas:
+- es: 'Formalízala: `A → C`. ¿Qué vale con `A` falsa?'
+  en: 'Formalise it: `P → D`. What is its value with `P` false?'
+explicacion:
+  es: 'Con el antecedente falso, la [[implicacion|implicación]] es V: la promesa se cumple haya cena o no.'
+  en: 'With a false antecedent, the [[implicacion|implication]] is T: the promise is kept whether or not there is
+    dinner.'
