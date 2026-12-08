@@ -16,7 +16,10 @@ const { exercise } = Astro.props;
 const t = (key: string) => Astro.locals.t(key as any) as string;
 
 const layout = tableLayout(exercise.formula, exercise.columnas);
-const labels = layout.columns.map((column) => format(column.formula, 'estricto'));
+// La última columna, tal como está escrita; las intermedias, con el convenio estricto.
+const labels = layout.columns.map((column, c) =>
+	c === layout.columns.length - 1 ? exercise.formula : format(column.formula, 'estricto'),
+);
 const truth = (value: boolean) => t(value ? 'logica.truthTable.true' : 'logica.truthTable.false');
 const solutions = layout.columns.filter((column) => column.fill).map((column) => column.values);
 let fillIndex = -1;
