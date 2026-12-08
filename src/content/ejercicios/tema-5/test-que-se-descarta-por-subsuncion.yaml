@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-de-subsuncion
+enunciado:
+  es: ¿Qué cláusulas de \{P, P ∨ Q, ¬Q ∨ R, ¬Q ∨ R ∨ S\} se descartan por subsunción?
+  en: Which clauses of \{P, P ∨ Q, ¬Q ∨ R, ¬Q ∨ R ∨ S\} are discarded by subsumption?
+opciones:
+- texto:
+    es: '`P ∨ Q` y `¬Q ∨ R ∨ S`'
+    en: '`P ∨ Q` and `¬Q ∨ R ∨ S`'
+  correcta: true
+  porque:
+    es: Cada una contiene todos los literales de otra más corta.
+    en: Each contains all the literals of a shorter one.
+- texto:
+    es: Solo `¬Q ∨ R ∨ S`
+    en: Only `¬Q ∨ R ∨ S`
+  porque:
+    es: '`P ∨ Q` también contiene a `P`.'
+    en: '`P ∨ Q` also contains `P`.'
+- texto:
+    es: '`P` y `¬Q ∨ R`'
+    en: '`P` and `¬Q ∨ R`'
+  porque:
+    es: Se descartan las largas, no las cortas.
+    en: The long ones are discarded, not the short ones.
+- texto:
+    es: Ninguna.
+    en: None.
+  porque:
+    es: Hay dos parejas en las que una contiene a la otra.
+    en: There are two pairs where one contains the other.
+pistas:
+- es: Una cláusula sobra si contiene todos los literales de otra.
+  en: A clause is redundant if it contains all the literals of another.
+explicacion:
+  es: '`P ∨ Q` contiene a `P` y `¬Q ∨ R ∨ S` contiene a `¬Q ∨ R`: las dos largas sobran.'
+  en: '`P ∨ Q` contains `P` and `¬Q ∨ R ∨ S` contains `¬Q ∨ R`: both long ones are redundant.'

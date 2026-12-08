@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- clausula
+- metodo-de-resolucion
+enunciado:
+  es: La conclusión es `P ∧ Q`. ¿Qué cláusulas salen de negarla?
+  en: The conclusion is `P ∧ Q`. Which clauses come from negating it?
+opciones:
+- texto:
+    es: 'Una: `¬P ∨ ¬Q`'
+    en: 'One: `¬P ∨ ¬Q`'
+  correcta: true
+  porque:
+    es: Por De Morgan.
+    en: By De Morgan.
+- texto:
+    es: 'Dos: `¬P` y `¬Q`'
+    en: 'Two: `¬P` and `¬Q`'
+  porque:
+    es: Eso sería negar `P ∨ Q`.
+    en: That would be negating `P ∨ Q`.
+- texto:
+    es: 'Dos: `P` y `Q`'
+    en: 'Two: `P` and `Q`'
+  porque:
+    es: Falta negar.
+    en: It has not been negated.
+- texto:
+    es: 'Una: `¬P ∧ ¬Q`'
+    en: 'One: `¬P ∧ ¬Q`'
+  porque:
+    es: No es una cláusula y no es la negación.
+    en: It is not a clause and it is not the negation.
+pistas:
+- es: '`¬(A ∧ B) ≡ ¬A ∨ ¬B`.'
+  en: '`¬(A ∧ B) ≡ ¬A ∨ ¬B`.'
+explicacion:
+  es: '`¬(P ∧ Q) ≡ ¬P ∨ ¬Q`, una sola cláusula.'
+  en: '`¬(P ∧ Q) ≡ ¬P ∨ ¬Q`, a single clause.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- conjunto-de-apoyo
+enunciado:
+  es: ¿Por qué conviene empezar por las cláusulas de la conclusión negada?
+  en: Why is it better to start with the clauses of the negated conclusion?
+opciones:
+- texto:
+    es: Porque, si las premisas son consistentes, la contradicción tiene que usarlas.
+    en: Because, if the premises are consistent, the contradiction must use them.
+  correcta: true
+  porque:
+    es: Así se evitan caminos inútiles.
+    en: That avoids useless paths.
+- texto:
+    es: Porque son siempre las más cortas.
+    en: Because they are always the shortest.
+  porque:
+    es: No tienen por qué.
+    en: Not necessarily.
+- texto:
+    es: Porque si no, el método no es correcto.
+    en: Because otherwise the method is not correct.
+  porque:
+    es: Se puede empezar por cualquiera; solo es una estrategia.
+    en: You can start anywhere; it is only a strategy.
+- texto:
+    es: Porque las premisas no se pueden usar de troncal.
+    en: Because premises cannot be used as trunks.
+  porque:
+    es: Sí se pueden.
+    en: They can.
+pistas:
+- es: ¿Pueden salir contradicciones solo de las premisas?
+  en: Can contradictions come from the premises alone?
+explicacion:
+  es: 'Si las premisas son consistentes, solas no dan ■: la negación de la conclusión tiene que intervenir. Por
+    eso se empieza por el [[conjunto-de-apoyo|conjunto de apoyo]].'
+  en: 'If the premises are consistent, alone they do not give ■: the negated conclusion must take part. That is
+    why we start with the [[conjunto-de-apoyo|set of support]].'

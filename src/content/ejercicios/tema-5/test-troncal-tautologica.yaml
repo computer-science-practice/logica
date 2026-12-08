@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-lineal
+enunciado:
+  es: Una resolvente sale `P ∨ ¬P ∨ Q`. ¿Qué haces?
+  en: A resolvent comes out as `P ∨ ¬P ∨ Q`. What do you do?
+opciones:
+- texto:
+    es: Replantear la última decisión.
+    en: Reconsider the last choice.
+  correcta: true
+  porque:
+    es: Una tautología nunca lleva a ■.
+    en: A tautology never leads to ■.
+- texto:
+    es: 'Seguir: ya casi está.'
+    en: 'Carry on: it is almost done.'
+  porque:
+    es: Por mucho que se siga, `P ∨ ¬P` no se puede eliminar del todo.
+    en: However far you go, `P ∨ ¬P` cannot be fully removed.
+- texto:
+    es: Eliminar `P` y `¬P` a la vez.
+    en: Remove `P` and `¬P` at once.
+  porque:
+    es: Eso no es la regla de resolución.
+    en: That is not the resolution rule.
+- texto:
+    es: Concluir que no es válido.
+    en: Conclude that it is not valid.
+  porque:
+    es: Aún pueden quedar alternativas.
+    en: There may still be alternatives.
+pistas:
+- es: ¿Puede una tautología llevar a una contradicción?
+  en: Can a tautology lead to a contradiction?
+explicacion:
+  es: Si la troncal es una tautología, hay que replantearse la última decisión.
+  en: If the trunk is a tautology, the last choice must be reconsidered.

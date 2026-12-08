@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- regla-de-resolucion
+enunciado:
+  es: ¿Cuántas resolventes distintas salen de `P ∨ ¬Q ∨ R` y `¬P ∨ Q ∨ ¬R`? Responde con un número.
+  en: How many different resolvents come from `P ∨ ¬Q ∨ R` and `¬P ∨ Q ∨ ¬R`? Answer with a number.
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: Hay una por cada pareja de contrarios.
+  en: There is one per complementary pair.
+explicacion:
+  es: Hay tres parejas (`P`, `Q` y `R`), y cada una da una resolvente distinta, todas tautologías.
+  en: There are three pairs (`P`, `Q` and `R`), each giving a different resolvent, all tautologies.

@@ -1,0 +1,39 @@
+tipo: resolucion
+dificultad: media
+conceptos:
+- metodo-de-resolucion
+- resolucion-lineal
+enunciado:
+  es: 'Demuestra por resolución lineal que el razonamiento es válido. Las cláusulas ya están calculadas: son las
+    de las premisas y las de la conclusión negada.'
+  en: 'Prove by linear resolution that the argument is valid. The clauses are already worked out: they are those
+    of the premises and of the negated conclusion.'
+premisas:
+- P → Q
+- Q → R
+conclusion: P → R
+clausulas:
+- ¬P ∨ Q
+- ¬Q ∨ R
+- P
+- ¬R
+solucion:
+- - P
+  - ¬P ∨ Q
+  - Q
+- - Q
+  - ¬Q ∨ R
+  - R
+- - R
+  - ¬R
+  - ■
+pistas:
+- es: Empieza por una cláusula de la conclusión negada.
+  en: Start with a clause of the negated conclusion.
+- es: '`¬(P → R)` da dos cláusulas: `P` y `¬R`.'
+  en: '`¬(P → R)` gives two clauses: `P` and `¬R`.'
+explicacion:
+  es: 'Se empieza por `P`, que sale de negar la conclusión: `P` con `¬P ∨ Q` da `Q`; `Q` con `¬Q ∨ R` da `R`; `R`
+    con `¬R` da ■. Se llega a ■, así que el razonamiento es válido. Es el silogismo hipotético.'
+  en: 'Start with `P`, which comes from negating the conclusion: `P` with `¬P ∨ Q` gives `Q`; `Q` with `¬Q ∨ R`
+    gives `R`; `R` with `¬R` gives ■. We reach ■, so the argument is valid. It is hypothetical syllogism.'

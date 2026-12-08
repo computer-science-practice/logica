@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-lineal
+enunciado:
+  es: En la resolución lineal, ¿qué cláusulas se pueden usar como lateral?
+  en: In linear resolution, which clauses can be used as a side clause?
+opciones:
+- texto:
+    es: Las del conjunto de partida y las troncales anteriores.
+    en: Those of the starting set and the earlier trunks.
+  correcta: true
+  porque:
+    es: Es la regla de la resolución lineal.
+    en: It is the linear resolution rule.
+- texto:
+    es: Solo las del conjunto de partida.
+    en: Only those of the starting set.
+  porque:
+    es: A veces hace falta una troncal anterior.
+    en: Sometimes an earlier trunk is needed.
+- texto:
+    es: Solo las troncales anteriores.
+    en: Only the earlier trunks.
+  porque:
+    es: Las del conjunto son las más usadas.
+    en: Clauses of the set are the most used.
+- texto:
+    es: Cualquier cláusula que se te ocurra.
+    en: Any clause you can think of.
+  porque:
+    es: Tiene que estar en el conjunto o haber salido antes como troncal.
+    en: It must be in the set or have appeared earlier as a trunk.
+pistas:
+- es: Piensa en el ejemplo del temario con `P ∨ Q`, `¬P ∨ Q`…
+  en: Think of examples like `P ∨ Q`, `¬P ∨ Q`…
+explicacion:
+  es: La lateral puede ser cualquier cláusula del conjunto o cualquier troncal anterior.
+  en: The side clause may be any clause of the set or any earlier trunk.

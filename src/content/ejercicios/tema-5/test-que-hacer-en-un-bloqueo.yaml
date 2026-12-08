@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-lineal
+enunciado:
+  es: La troncal es `¬T` y ninguna cláusula contiene `T`. ¿Qué haces?
+  en: The trunk is `¬T` and no clause contains `T`. What do you do?
+opciones:
+- texto:
+    es: Replantear la última decisión y probar otra lateral.
+    en: Reconsider the last choice and try another side clause.
+  correcta: true
+  porque:
+    es: 'Es un bloqueo: hay que volver atrás.'
+    en: 'It is a dead end: you must go back.'
+- texto:
+    es: Concluir que el razonamiento no es válido.
+    en: Conclude that the argument is not valid.
+  porque:
+    es: Solo se puede concluir eso tras probar todas las alternativas.
+    en: That can only be concluded after trying every alternative.
+- texto:
+    es: Concluir que el razonamiento es válido.
+    en: Conclude that the argument is valid.
+  porque:
+    es: No se ha llegado a ■.
+    en: ■ has not been reached.
+- texto:
+    es: Resolver `¬T` consigo misma.
+    en: Resolve `¬T` with itself.
+  porque:
+    es: No hay literales contrarios.
+    en: There are no complementary literals.
+pistas:
+- es: Piensa en buscar la salida de un laberinto.
+  en: Think of looking for the way out of a maze.
+explicacion:
+  es: Como al salir de un laberinto, se vuelve a la última elección y se prueba otra. De paso, `¬T` era un literal
+    puro.
+  en: As when leaving a maze, you go back to the last choice and try another. Incidentally, `¬T` was a pure literal.

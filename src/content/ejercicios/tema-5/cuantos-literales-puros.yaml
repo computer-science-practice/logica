@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- regla-del-literal-puro
+enunciado:
+  es: ¿Cuántos literales puros hay en \{P ∨ Q, ¬P ∨ R, ¬R ∨ S, ¬S\}? Responde con un número.
+  en: How many pure literals are there in \{P ∨ Q, ¬P ∨ R, ¬R ∨ S, ¬S\}? Answer with a number.
+respuestas:
+  es:
+  - '1'
+  - una
+  - uno
+  en:
+  - '1'
+  - one
+pistas:
+- es: Mira, para cada literal, si su contrario aparece.
+  en: For each literal, check whether its complement appears.
+explicacion:
+  es: 'Solo `Q`: `¬Q` no aparece. `P`, `R` y `S` aparecen con sus contrarios.'
+  en: 'Only `Q`: `¬Q` does not appear. `P`, `R` and `S` appear with their complements.'

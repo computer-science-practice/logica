@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-de-resolucion
+enunciado:
+  es: ¿Qué resolvente sale de `P ∨ Q ∨ R` y `¬Q ∨ S`?
+  en: Which resolvent comes from `P ∨ Q ∨ R` and `¬Q ∨ S`?
+opciones:
+- texto:
+    es: '`P ∨ R ∨ S`'
+    en: '`P ∨ R ∨ S`'
+  correcta: true
+  porque:
+    es: Se elimina `Q` con `¬Q`.
+    en: '`Q` is removed with `¬Q`.'
+- texto:
+    es: '`P ∨ R`'
+    en: '`P ∨ R`'
+  porque:
+    es: Falta lo que queda de la segunda cláusula, `S`.
+    en: What is left of the second clause, `S`, is missing.
+- texto:
+    es: '`P ∨ Q ∨ R ∨ S`'
+    en: '`P ∨ Q ∨ R ∨ S`'
+  porque:
+    es: Hay que eliminar `Q`.
+    en: '`Q` must be removed.'
+- texto:
+    es: '`(P ∨ R) ∧ S`'
+    en: '`(P ∨ R) ∧ S`'
+  porque:
+    es: La resolvente es una sola cláusula.
+    en: The resolvent is a single clause.
+pistas:
+- es: Lo que queda de la primera, seguido de lo que queda de la segunda.
+  en: What is left of the first, followed by what is left of the second.
+explicacion:
+  es: 'De `P ∨ Q ∨ R` queda `P ∨ R`, y de `¬Q ∨ S` queda `S`: `P ∨ R ∨ S`.'
+  en: 'From `P ∨ Q ∨ R` we keep `P ∨ R`, and from `¬Q ∨ S` we keep `S`: `P ∨ R ∨ S`.'

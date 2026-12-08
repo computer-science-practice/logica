@@ -1,0 +1,35 @@
+tipo: resolucion
+dificultad: media
+conceptos:
+- regla-de-resolucion
+- resolucion-lineal
+enunciado:
+  es: Llega a ■ con una resolución lineal a partir de este conjunto de cláusulas.
+  en: Reach ■ with a linear resolution from this set of clauses.
+clausulas:
+- P ∨ S
+- ¬S
+- ¬P ∨ Q
+- ¬Q ∨ R
+- ¬R
+solucion:
+- - ¬R
+  - ¬Q ∨ R
+  - ¬Q
+- - ¬Q
+  - ¬P ∨ Q
+  - ¬P
+- - ¬P
+  - P ∨ S
+  - S
+- - S
+  - ¬S
+  - ■
+pistas:
+- es: Empieza por `¬R` y sube por la cadena.
+  en: Start with `¬R` and climb up the chain.
+explicacion:
+  es: 'Empezando por `¬R`: `¬R` con `¬Q ∨ R` da `¬Q`; `¬Q` con `¬P ∨ Q` da `¬P`; `¬P` con `P ∨ S` da `S`; `S` con
+    `¬S` da ■. Se llega a ■, así que el conjunto es inconsistente.'
+  en: 'Starting with `¬R`: `¬R` with `¬Q ∨ R` gives `¬Q`; `¬Q` with `¬P ∨ Q` gives `¬P`; `¬P` with `P ∨ S` gives
+    `S`; `S` with `¬S` gives ■. We reach ■, so the set is inconsistent.'

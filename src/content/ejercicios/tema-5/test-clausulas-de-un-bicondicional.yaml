@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- clausula
+- bicondicional
+enunciado:
+  es: ¿Qué cláusulas salen de `P ↔ Q`?
+  en: Which clauses come from `P ↔ Q`?
+opciones:
+- texto:
+    es: '`¬P ∨ Q` y `P ∨ ¬Q`'
+    en: '`¬P ∨ Q` and `P ∨ ¬Q`'
+  correcta: true
+  porque:
+    es: Una por cada implicación.
+    en: One per implication.
+- texto:
+    es: '`P ∨ Q` y `¬P ∨ ¬Q`'
+    en: '`P ∨ Q` and `¬P ∨ ¬Q`'
+  porque:
+    es: Esas son las de `¬(P ↔ Q)`.
+    en: Those are the ones for `¬(P ↔ Q)`.
+- texto:
+    es: Solo `¬P ∨ Q`
+    en: Only `¬P ∨ Q`
+  porque:
+    es: Falta la implicación de vuelta.
+    en: The converse implication is missing.
+- texto:
+    es: '`P ∧ Q` y `¬P ∧ ¬Q`'
+    en: '`P ∧ Q` and `¬P ∧ ¬Q`'
+  porque:
+    es: No son cláusulas.
+    en: They are not clauses.
+pistas:
+- es: El bicondicional son dos implicaciones.
+  en: The biconditional is two implications.
+explicacion:
+  es: '`P ↔ Q ≡ (¬P ∨ Q) ∧ (P ∨ ¬Q)`: dos cláusulas.'
+  en: '`P ↔ Q ≡ (¬P ∨ Q) ∧ (P ∨ ¬Q)`: two clauses.'

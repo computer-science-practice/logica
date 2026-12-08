@@ -1,0 +1,38 @@
+tipo: resolucion
+dificultad: media
+conceptos:
+- regla-de-resolucion
+- resolucion-lineal
+enunciado:
+  es: Llega a ■ con una resolución lineal a partir de este conjunto de cláusulas.
+  en: Reach ■ with a linear resolution from this set of clauses.
+clausulas:
+- P ∨ Q
+- ¬P ∨ Q
+- P ∨ ¬Q
+- ¬P ∨ ¬Q
+solucion:
+- - P ∨ Q
+  - ¬P ∨ Q
+  - Q
+- - Q
+  - P ∨ ¬Q
+  - P
+- - P
+  - ¬P ∨ ¬Q
+  - ¬Q
+- - ¬Q
+  - Q
+  - ■
+pistas:
+- es: Empieza por `P ∨ Q`.
+  en: Start with `P ∨ Q`.
+- es: Al final hará falta una troncal anterior como lateral.
+  en: At the end you will need an earlier trunk as a side clause.
+explicacion:
+  es: 'Empezando por `P ∨ Q`: `P ∨ Q` con `¬P ∨ Q` da `Q`; `Q` con `P ∨ ¬Q` da `P`; `P` con `¬P ∨ ¬Q` da `¬Q`; `¬Q`
+    con `Q` da ■. Se llega a ■, así que el conjunto es inconsistente. En el último paso, la lateral `Q` es una troncal
+    anterior.'
+  en: 'Starting with `P ∨ Q`: `P ∨ Q` with `¬P ∨ Q` gives `Q`; `Q` with `P ∨ ¬Q` gives `P`; `P` with `¬P ∨ ¬Q` gives
+    `¬Q`; `¬Q` with `Q` gives ■. We reach ■, so the set is inconsistent. In the last step, the side clause `Q` is
+    an earlier trunk.'

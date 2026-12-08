@@ -1,0 +1,32 @@
+tipo: resolucion
+dificultad: media
+conceptos:
+- metodo-de-resolucion
+- resolucion-lineal
+- teorema
+enunciado:
+  es: Demuestra por resolución lineal que el enunciado es un teorema. Las cláusulas son las de su negación.
+  en: Prove by linear resolution that the statement is a theorem. The clauses are those of its negation.
+premisas: []
+conclusion: (P ∧ (P → Q)) → Q
+clausulas:
+- P
+- ¬P ∨ Q
+- ¬Q
+solucion:
+- - P
+  - ¬P ∨ Q
+  - Q
+- - Q
+  - ¬Q
+  - ■
+pistas:
+- es: Empieza por una cláusula de la conclusión negada.
+  en: Start with a clause of the negated conclusion.
+- es: Al negar la implicación, el antecedente se queda y el consecuente se niega.
+  en: Negating the implication keeps the antecedent and negates the consequent.
+explicacion:
+  es: 'Se empieza por `P`, que sale de negar la conclusión: `P` con `¬P ∨ Q` da `Q`; `Q` con `¬Q` da ■. Se llega
+    a ■, así que el razonamiento es válido.'
+  en: 'Start with `P`, which comes from negating the conclusion: `P` with `¬P ∨ Q` gives `Q`; `Q` with `¬Q` gives
+    ■. We reach ■, so the argument is valid.'

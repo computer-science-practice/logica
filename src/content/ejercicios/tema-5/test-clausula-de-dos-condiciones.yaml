@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- clausula
+- implicacion
+enunciado:
+  es: ¿Qué cláusulas salen de `(P ∧ Q) → R`?
+  en: Which clauses come from `(P ∧ Q) → R`?
+opciones:
+- texto:
+    es: 'Una: `¬P ∨ ¬Q ∨ R`'
+    en: 'One: `¬P ∨ ¬Q ∨ R`'
+  correcta: true
+  porque:
+    es: '`¬(P ∧ Q) ∨ R ≡ ¬P ∨ ¬Q ∨ R`.'
+    en: '`¬(P ∧ Q) ∨ R ≡ ¬P ∨ ¬Q ∨ R`.'
+- texto:
+    es: '`¬P ∨ R` y `¬Q ∨ R`'
+    en: '`¬P ∨ R` and `¬Q ∨ R`'
+  porque:
+    es: Esas son las de `(P ∨ Q) → R`.
+    en: Those are the ones for `(P ∨ Q) → R`.
+- texto:
+    es: '`¬P`, `¬Q` y `R`'
+    en: '`¬P`, `¬Q` and `R`'
+  porque:
+    es: Separarlas cambia el significado.
+    en: Separating them changes the meaning.
+- texto:
+    es: '`P ∨ Q ∨ R`'
+    en: '`P ∨ Q ∨ R`'
+  porque:
+    es: Falta negar el antecedente.
+    en: The antecedent has not been negated.
+pistas:
+- es: Quita la flecha y aplica De Morgan.
+  en: Remove the arrow and apply De Morgan.
+explicacion:
+  es: '`(P ∧ Q) → R ≡ ¬P ∨ ¬Q ∨ R`: una sola cláusula.'
+  en: '`(P ∧ Q) → R ≡ ¬P ∨ ¬Q ∨ R`: a single clause.'

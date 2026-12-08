@@ -1,0 +1,21 @@
+tipo: contraejemplo
+dificultad: media
+conceptos:
+- resolucion-lineal
+- contraejemplo
+- metodo-de-resolucion
+enunciado:
+  es: Da un contraejemplo del razonamiento o indica que es válido.
+  en: Give a counterexample to the argument or state that it is valid.
+premisas:
+- ¬(P ∧ Q)
+- P ∨ Q
+conclusion: ¬P
+pistas:
+- es: Las cláusulas son `¬P ∨ ¬Q`, `P ∨ Q` y `P`. Prueba a resolver desde `P`.
+  en: The clauses are `¬P ∨ ¬Q`, `P ∨ Q` and `P`. Try resolving from `P`.
+explicacion:
+  es: 'No es válido. Desde `P` sale `¬Q`, y de ahí `P` otra vez; el resto da tautologías. Contraejemplo: `P` V y
+    `Q` F.'
+  en: 'It is not valid. From `P` we get `¬Q`, and from there `P` again; the rest gives tautologies. Counterexample:
+    `P` T and `Q` F.'

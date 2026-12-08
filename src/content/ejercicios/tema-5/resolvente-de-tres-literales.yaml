@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- regla-de-resolucion
+enunciado:
+  es: ¿Qué resolvente sale de `¬P ∨ Q ∨ R` y `¬R`? Escribe la cláusula.
+  en: Which resolvent comes from `¬P ∨ Q ∨ R` and `¬R`? Write the clause.
+respuestas:
+  es:
+  - ¬P ∨ Q
+  - Q ∨ ¬P
+  en:
+  - ¬P ∨ Q
+  - Q ∨ ¬P
+pistas:
+- es: Elimina `R` con `¬R`.
+  en: Remove `R` with `¬R`.
+explicacion:
+  es: Queda `¬P ∨ Q`.
+  en: It leaves `¬P ∨ Q`.

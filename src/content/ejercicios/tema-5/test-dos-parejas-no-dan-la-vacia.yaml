@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-de-resolucion
+- clausula-vacia
+enunciado:
+  es: ¿Se puede resolver `P ∨ Q` con `¬P ∨ ¬Q` y escribir ■?
+  en: Can you resolve `P ∨ Q` with `¬P ∨ ¬Q` and write ■?
+opciones:
+- texto:
+    es: 'No: cada paso elimina una sola pareja.'
+    en: 'No: each step removes a single pair.'
+  correcta: true
+  porque:
+    es: Sale `Q ∨ ¬Q` o `P ∨ ¬P`.
+    en: It gives `Q ∨ ¬Q` or `P ∨ ¬P`.
+- texto:
+    es: 'Sí: las dos parejas se eliminan a la vez.'
+    en: 'Yes: both pairs are removed at once.'
+  porque:
+    es: Eso no es la regla.
+    en: That is not the rule.
+- texto:
+    es: Sí, si se hace en dos pasos con la misma lateral.
+    en: Yes, if it is done in two steps with the same side clause.
+  porque:
+    es: El primer paso da una tautología, y con ella no se sigue.
+    en: The first step gives a tautology, which is a dead end.
+- texto:
+    es: 'No: no tienen literales contrarios.'
+    en: 'No: they have no complementary literals.'
+  porque:
+    es: 'Sí tienen: dos parejas.'
+    en: 'They do: two pairs.'
+pistas:
+- es: ¿Las dos cláusulas son contradictorias?
+  en: Are the two clauses contradictory?
+explicacion:
+  es: '`P ∨ Q` y `¬P ∨ ¬Q` pueden ser verdaderas a la vez (con `P` V y `Q` F), así que no pueden dar ■.'
+  en: '`P ∨ Q` and `¬P ∨ ¬Q` can both be true (with `P` T and `Q` F), so they cannot give ■.'

@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- clausula
+- metodo-de-resolucion
+enunciado:
+  es: ¿Cuántas cláusulas salen del razonamiento `P ↔ Q, P ∨ R ∴ Q ∧ R`, contando la conclusión negada? Responde
+    con un número.
+  en: How many clauses come from the argument `P ↔ Q, P ∨ R ∴ Q ∧ R`, counting the negated conclusion? Answer with
+    a number.
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: '`P ↔ Q` da dos; `¬(Q ∧ R)`, una.'
+  en: '`P ↔ Q` gives two; `¬(Q ∧ R)`, one.'
+explicacion:
+  es: Son `¬P ∨ Q`, `P ∨ ¬Q`, `P ∨ R` y `¬Q ∨ ¬R`.
+  en: They are `¬P ∨ Q`, `P ∨ ¬Q`, `P ∨ R` and `¬Q ∨ ¬R`.

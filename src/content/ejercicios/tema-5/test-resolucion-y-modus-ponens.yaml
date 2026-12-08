@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-de-resolucion
+- eliminacion-de-la-implicacion
+enunciado:
+  es: Resolver `¬P ∨ Q` con `P` para obtener `Q` equivale a una regla de la deducción natural. ¿A cuál?
+  en: Resolving `¬P ∨ Q` with `P` to get `Q` is equivalent to a natural deduction rule. Which one?
+opciones:
+- texto:
+    es: La eliminación de la implicación (modus ponens).
+    en: Implication elimination (modus ponens).
+  correcta: true
+  porque:
+    es: '`¬P ∨ Q` es `P → Q`.'
+    en: '`¬P ∨ Q` is `P → Q`.'
+- texto:
+    es: El modus tollens.
+    en: Modus tollens.
+  porque:
+    es: El modus tollens parte de `¬Q`.
+    en: Modus tollens starts from `¬Q`.
+- texto:
+    es: La introducción de la disyunción.
+    en: Disjunction introduction.
+  porque:
+    es: Aquí se elimina un literal, no se añade.
+    en: Here a literal is removed, not added.
+- texto:
+    es: El silogismo hipotético.
+    en: Hypothetical syllogism.
+  porque:
+    es: El silogismo hipotético junta dos implicaciones.
+    en: Hypothetical syllogism joins two implications.
+pistas:
+- es: Lee `¬P ∨ Q` como una implicación.
+  en: Read `¬P ∨ Q` as an implication.
+explicacion:
+  es: '`¬P ∨ Q` es `P → Q`; con `P` se obtiene `Q`: es el modus ponens.'
+  en: '`¬P ∨ Q` is `P → Q`; with `P` we get `Q`: it is modus ponens.'

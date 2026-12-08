@@ -1,0 +1,19 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-conjuntiva
+- clausula
+enunciado:
+  es: 'Escribe la FNC de la conclusión negada `¬(P → (Q ∨ R))`: sus disyunciones son las cláusulas que aporta al
+    método de resolución.'
+  en: 'Write the CNF of the negated conclusion `¬(P → (Q ∨ R))`: its disjunctions are the clauses it contributes
+    to the resolution method.'
+formula: ¬(P → (Q ∨ R))
+forma: fnc
+solucion: P ∧ ¬Q ∧ ¬R
+pistas:
+- es: '`¬(A → B) ≡ A ∧ ¬B`.'
+  en: '`¬(A → B) ≡ A ∧ ¬B`.'
+explicacion:
+  es: '`¬(P → (Q ∨ R)) ≡ P ∧ ¬(Q ∨ R) ≡ P ∧ ¬Q ∧ ¬R`: tres cláusulas de un literal.'
+  en: '`¬(P → (Q ∨ R)) ≡ P ∧ ¬(Q ∨ R) ≡ P ∧ ¬Q ∧ ¬R`: three one-literal clauses.'

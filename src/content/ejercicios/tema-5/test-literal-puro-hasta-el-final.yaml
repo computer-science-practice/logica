@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-del-literal-puro
+- metodo-de-resolucion
+enunciado:
+  es: Aplicas la regla del literal puro a \{P ∨ R, ¬P ∨ Q, ¬Q\}, que sale de un razonamiento, hasta que no quedan
+    literales puros. ¿Qué concluyes?
+  en: You apply the pure literal rule to \{P ∨ R, ¬P ∨ Q, ¬Q\}, which comes from an argument, until no pure literals
+    remain. What do you conclude?
+opciones:
+- texto:
+    es: Que el razonamiento no es válido.
+    en: That the argument is not valid.
+  correcta: true
+  porque:
+    es: '`R` es puro; al quitar `P ∨ R`, `¬P` es puro; queda `¬Q` sola.'
+    en: '`R` is pure; after removing `P ∨ R`, `¬P` is pure; only `¬Q` remains.'
+- texto:
+    es: Que el razonamiento es válido.
+    en: That the argument is valid.
+  porque:
+    es: No se puede llegar a ■ con una sola cláusula.
+    en: ■ cannot be reached with a single clause.
+- texto:
+    es: 'Nada: hay que aplicar la regla de resolución.'
+    en: 'Nothing: the resolution rule must be applied.'
+  porque:
+    es: Con una sola cláusula ya no se puede resolver nada.
+    en: With a single clause nothing can be resolved anymore.
+- texto:
+    es: Que las premisas son inconsistentes.
+    en: That the premises are inconsistent.
+  porque:
+    es: No se ha encontrado ninguna contradicción.
+    en: No contradiction was found.
+pistas:
+- es: Busca un literal cuyo contrario no aparezca, y repite.
+  en: Look for a literal whose complement does not appear, and repeat.
+explicacion:
+  es: 'La regla del literal puro deja solo `¬Q`, y con ella no se llega a ■: el razonamiento no es válido.'
+  en: 'The pure literal rule leaves only `¬Q`, and ■ cannot be reached with it: the argument is not valid.'

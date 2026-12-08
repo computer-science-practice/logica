@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-de-resolucion
+- deduccion-natural
+enunciado:
+  es: ¿Qué ventaja tiene el método de resolución frente a la deducción natural?
+  en: What advantage does the resolution method have over natural deduction?
+opciones:
+- texto:
+    es: Si no se llega a ■ tras probarlo todo, el razonamiento no es válido.
+    en: If ■ is not reached after trying everything, the argument is not valid.
+  correcta: true
+  porque:
+    es: En deducción natural, no encontrar la demostración no prueba nada.
+    en: In natural deduction, failing to find a proof proves nothing.
+- texto:
+    es: Siempre es más corto que una tabla de verdad.
+    en: It is always shorter than a truth table.
+  porque:
+    es: Suele serlo, pero no siempre.
+    en: Usually, but not always.
+- texto:
+    es: No necesita negar la conclusión.
+    en: It does not need to negate the conclusion.
+  porque:
+    es: Sí la necesita.
+    en: It does need it.
+- texto:
+    es: Sirve para enunciados que no tienen FNC.
+    en: It works for statements with no CNF.
+  porque:
+    es: Todo enunciado tiene FNC.
+    en: Every statement has a CNF.
+pistas:
+- es: Piensa en qué pasa cuando no encuentras la solución.
+  en: Think of what happens when you do not find the solution.
+explicacion:
+  es: 'El método es mecánico: o se llega a ■ (válido) o se agotan las posibilidades (no válido).'
+  en: 'The method is mechanical: either ■ is reached (valid) or the possibilities run out (not valid).'

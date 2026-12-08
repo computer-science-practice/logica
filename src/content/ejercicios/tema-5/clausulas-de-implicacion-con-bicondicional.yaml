@@ -1,0 +1,18 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-conjuntiva
+- clausula
+enunciado:
+  es: 'Escribe la FNC de la premisa `P → (Q ↔ R)`: sus disyunciones son las cláusulas que aporta al método de resolución.'
+  en: 'Write the CNF of the premise `P → (Q ↔ R)`: its disjunctions are the clauses it contributes to the resolution
+    method.'
+formula: P → (Q ↔ R)
+forma: fnc
+solucion: (¬P ∨ ¬Q ∨ R) ∧ (¬P ∨ ¬R ∨ Q)
+pistas:
+- es: Escribe el bicondicional como dos implicaciones y distribuye `¬P ∨`.
+  en: Write the biconditional as two implications and distribute `¬P ∨`.
+explicacion:
+  es: '`¬P ∨ ((¬Q ∨ R) ∧ (¬R ∨ Q)) ≡ (¬P ∨ ¬Q ∨ R) ∧ (¬P ∨ ¬R ∨ Q)`: dos cláusulas.'
+  en: '`¬P ∨ ((¬Q ∨ R) ∧ (¬R ∨ Q)) ≡ (¬P ∨ ¬Q ∨ R) ∧ (¬P ∨ ¬R ∨ Q)`: two clauses.'

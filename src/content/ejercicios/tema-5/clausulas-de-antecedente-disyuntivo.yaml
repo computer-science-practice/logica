@@ -1,0 +1,18 @@
+tipo: forma
+dificultad: media
+conceptos:
+- forma-normal-conjuntiva
+- clausula
+enunciado:
+  es: 'Escribe la FNC de la premisa `(P ∨ Q) → R`: sus disyunciones son las cláusulas que aporta al método de resolución.'
+  en: 'Write the CNF of the premise `(P ∨ Q) → R`: its disjunctions are the clauses it contributes to the resolution
+    method.'
+formula: (P ∨ Q) → R
+forma: fnc
+solucion: (¬P ∨ R) ∧ (¬Q ∨ R)
+pistas:
+- es: Quita la flecha, aplica De Morgan y distribuye.
+  en: Remove the arrow, apply De Morgan and distribute.
+explicacion:
+  es: '`(¬P ∧ ¬Q) ∨ R ≡ (¬P ∨ R) ∧ (¬Q ∨ R)`: dos cláusulas.'
+  en: '`(¬P ∧ ¬Q) ∨ R ≡ (¬P ∨ R) ∧ (¬Q ∨ R)`: two clauses.'

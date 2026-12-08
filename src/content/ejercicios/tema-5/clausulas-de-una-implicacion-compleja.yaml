@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- clausula
+- forma-normal-conjuntiva
+enunciado:
+  es: ¿Cuántas cláusulas salen de `(P ∨ Q) → (R ∧ S)`? Responde con un número.
+  en: How many clauses come from `(P ∨ Q) → (R ∧ S)`? Answer with a number.
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: 'Pasa a FNC: `(¬P ∧ ¬Q) ∨ (R ∧ S)` y distribuye.'
+  en: 'Turn it into CNF: `(¬P ∧ ¬Q) ∨ (R ∧ S)` and distribute.'
+explicacion:
+  es: Salen `¬P ∨ R`, `¬P ∨ S`, `¬Q ∨ R` y `¬Q ∨ S`.
+  en: They are `¬P ∨ R`, `¬P ∨ S`, `¬Q ∨ R` and `¬Q ∨ S`.

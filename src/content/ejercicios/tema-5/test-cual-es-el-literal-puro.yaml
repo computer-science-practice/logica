@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-del-literal-puro
+enunciado:
+  es: ¿Qué literal es puro en \{P ∨ ¬Q, ¬P ∨ S, Q, ¬P\}?
+  en: Which literal is pure in \{P ∨ ¬Q, ¬P ∨ S, Q, ¬P\}?
+opciones:
+- texto:
+    es: '`S`'
+    en: '`S`'
+  correcta: true
+  porque:
+    es: '`¬S` no aparece en ninguna cláusula.'
+    en: '`¬S` appears in no clause.'
+- texto:
+    es: '`P`'
+    en: '`P`'
+  porque:
+    es: '`¬P` sí aparece.'
+    en: '`¬P` does appear.'
+- texto:
+    es: '`Q`'
+    en: '`Q`'
+  porque:
+    es: '`¬Q` sí aparece.'
+    en: '`¬Q` does appear.'
+- texto:
+    es: '`¬P`'
+    en: '`¬P`'
+  porque:
+    es: '`P` sí aparece, en `P ∨ ¬Q`.'
+    en: '`P` does appear, in `P ∨ ¬Q`.'
+pistas:
+- es: Busca un literal cuyo contrario no esté.
+  en: Look for a literal whose complement is missing.
+explicacion:
+  es: '`S` es puro, así que la cláusula `¬P ∨ S` se puede descartar.'
+  en: '`S` is pure, so the clause `¬P ∨ S` can be discarded.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-de-resolucion
+- razonamiento-valido
+enunciado:
+  es: Has probado todas las alternativas y no llegas a ■. ¿Qué concluyes?
+  en: You have tried every alternative and do not reach ■. What do you conclude?
+opciones:
+- texto:
+    es: Que el razonamiento no es válido.
+    en: That the argument is not valid.
+  correcta: true
+  porque:
+    es: En este método, no llegar a ■ tras probarlo todo sí lo demuestra.
+    en: In this method, not reaching ■ after trying everything does prove it.
+- texto:
+    es: 'Nada: puede que no hayas tenido la idea.'
+    en: 'Nothing: you may not have had the right idea.'
+  porque:
+    es: Eso pasa en la deducción natural, no aquí.
+    en: That happens in natural deduction, not here.
+- texto:
+    es: Que el razonamiento es válido.
+    en: That the argument is valid.
+  porque:
+    es: Es al revés.
+    en: The other way round.
+- texto:
+    es: Que las premisas son inconsistentes.
+    en: That the premises are inconsistent.
+  porque:
+    es: 'Al contrario: ni siquiera con la conclusión negada hay contradicción.'
+    en: 'On the contrary: not even with the negated conclusion is there a contradiction.'
+pistas:
+- es: ¿En qué se diferencia de la deducción natural?
+  en: How does it differ from natural deduction?
+explicacion:
+  es: 'Es la gran diferencia con la deducción natural: si se han probado todas las posibilidades sin llegar a ■,
+    el razonamiento no es válido.'
+  en: 'It is the big difference with natural deduction: if every possibility has been tried without reaching ■,
+    the argument is not valid.'

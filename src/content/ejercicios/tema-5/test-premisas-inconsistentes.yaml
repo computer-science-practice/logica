@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- conjunto-de-apoyo
+- premisas-inconsistentes
+enunciado:
+  es: Empezando por la conclusión negada no llegas a ■, pero empezando por una premisa sí. ¿Qué pasa?
+  en: Starting with the negated conclusion you do not reach ■, but starting with a premise you do. What is going
+    on?
+opciones:
+- texto:
+    es: Las premisas son inconsistentes, y el razonamiento es válido por eso.
+    en: The premises are inconsistent, and that is why the argument is valid.
+  correcta: true
+  porque:
+    es: La contradicción sale solo de las premisas.
+    en: The contradiction comes from the premises alone.
+- texto:
+    es: El razonamiento no es válido.
+    en: The argument is not valid.
+  porque:
+    es: Se ha llegado a ■, así que es válido.
+    en: ■ was reached, so it is valid.
+- texto:
+    es: Te has equivocado en algún paso.
+    en: You made a mistake somewhere.
+  porque:
+    es: Es una situación posible.
+    en: It is a possible situation.
+- texto:
+    es: La conclusión es una tautología.
+    en: The conclusion is a tautology.
+  porque:
+    es: La conclusión ni siquiera interviene.
+    en: The conclusion does not even take part.
+pistas:
+- es: ¿De dónde sale la contradicción?
+  en: Where does the contradiction come from?
+explicacion:
+  es: Si ■ sale sin la conclusión, las [[premisas-inconsistentes|premisas son inconsistentes]], y de ellas se sigue
+    cualquier conclusión.
+  en: If ■ comes out without the conclusion, the [[premisas-inconsistentes|premises are inconsistent]], and any
+    conclusion follows from them.
