@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- implicacion
+- conjuncion
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: L
+  significado:
+    es: Hay leche
+    en: There is milk
+- atomo: B
+  significado:
+    es: Hago bizcocho
+    en: I bake a sponge cake
+- atomo: N
+  significado:
+    es: Preparo natillas
+    en: I make custard
+frases:
+- texto:
+    es: «Si no hay leche, no hago bizcocho ni preparo natillas».
+    en: «If there is no milk, I neither bake a sponge cake nor make custard».
+  solucion: ¬L → (¬B ∧ ¬N)
+pistas:
+- es: 'Después de la coma hay un «ni»: niega las dos cosas.'
+  en: 'After the comma there is a «neither… nor»: it denies both.'
+explicacion:
+  es: 'La condición es `¬L` y lo que provoca es no hacer ninguna de las dos cosas: `¬L → (¬B ∧ ¬N)`.'
+  en: 'The condition is `¬L` and what it brings about is doing neither: `¬L → (¬B ∧ ¬N)`.'

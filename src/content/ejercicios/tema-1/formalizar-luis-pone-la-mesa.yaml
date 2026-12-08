@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- conjuncion
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: C
+  significado:
+    es: Luis cocina
+    en: Luis cooks
+- atomo: F
+  significado:
+    es: Luis friega
+    en: Luis does the dishes
+- atomo: M
+  significado:
+    es: Luis pone la mesa
+    en: Luis sets the table
+frases:
+- texto:
+    es: «Luis no cocina ni friega, pero pone la mesa».
+    en: «Luis neither cooks nor does the dishes, but he sets the table».
+  solucion: (¬C ∧ ¬F) ∧ M
+pistas:
+- es: «Ni» niega las dos primeras cosas; «pero» añade la tercera.
+  en: «Neither… nor» denies the first two; «but» adds the third.
+explicacion:
+  es: 'Todo son [[conjuncion|conjunciones]]: no cocina, no friega y pone la mesa, `(¬C ∧ ¬F) ∧ M`.'
+  en: 'They are all [[conjuncion|conjunctions]]: he does not cook, does not do the dishes and sets the table, `(¬C
+    ∧ ¬F) ∧ M`.'

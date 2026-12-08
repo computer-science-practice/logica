@@ -1,0 +1,39 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- implicacion
+- disyuncion
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: M
+  significado:
+    es: Me llama Marta
+    en: Marta calls me
+- atomo: P
+  significado:
+    es: Me escribe Pablo
+    en: Pablo texts me
+- atomo: S
+  significado:
+    es: Salgo esta tarde
+    en: I go out this afternoon
+- atomo: L
+  significado:
+    es: Llueve
+    en: It is raining
+frases:
+- texto:
+    es: «Si me llama Marta o me escribe Pablo, salgo esta tarde, cuando no llueve».
+    en: «If Marta calls me or Pablo texts me, I go out this afternoon, when it is not raining».
+  solucion: ¬L → ((M ∨ P) → S)
+pistas:
+- es: La condición del final, «cuando no llueve», afecta a toda la frase.
+  en: The final condition, «when it is not raining», applies to the whole sentence.
+explicacion:
+  es: 'La condición del final abarca el resto: `¬L → ((M ∨ P) → S)`. También vale `(¬L ∧ (M ∨ P)) → S`, que es equivalente.'
+  en: 'The final condition covers the rest: `¬L → ((M ∨ P) → S)`. `(¬L ∧ (M ∨ P)) → S`, which is equivalent, is
+    also right.'

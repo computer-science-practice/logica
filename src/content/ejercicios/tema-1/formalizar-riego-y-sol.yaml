@@ -1,0 +1,34 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- implicacion
+- conjuncion
+- condicion-suficiente
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: R
+  significado:
+    es: Riego la planta
+    en: I water the plant
+- atomo: S
+  significado:
+    es: A la planta le da el sol
+    en: The plant gets sun
+- atomo: C
+  significado:
+    es: La planta crece
+    en: The plant grows
+frases:
+- texto:
+    es: «Si riego la planta y le da el sol, crece».
+    en: «If I water the plant and it gets sun, it grows».
+  solucion: (R ∧ S) → C
+pistas:
+- es: Las dos cosas juntas son la condición.
+  en: The two things together are the condition.
+explicacion:
+  es: 'Regar y que le dé el sol, a la vez, es [[condicion-suficiente|suficiente]] para que crezca: `(R ∧ S) → C`.'
+  en: 'Watering and sun, together, are [[condicion-suficiente|sufficient]] for it to grow: `(R ∧ S) → C`.'

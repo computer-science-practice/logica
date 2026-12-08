@@ -1,0 +1,29 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- conjuncion
+- negacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: S
+  significado:
+    es: La tienda abre los sábados
+    en: The shop opens on Saturdays
+- atomo: D
+  significado:
+    es: La tienda abre los domingos
+    en: The shop opens on Sundays
+frases:
+- texto:
+    es: «La tienda abre los sábados, pero no los domingos».
+    en: «The shop opens on Saturdays, but not on Sundays».
+  solucion: S ∧ ¬D
+pistas:
+- es: 'La segunda parte repite el verbo aunque no lo escriba: «no abre los domingos».'
+  en: 'The second part repeats the verb even though it is not written: «it does not open on Sundays».'
+explicacion:
+  es: '«Pero» es una [[conjuncion|conjunción]] y la segunda parte está negada: `S ∧ ¬D`.'
+  en: '«But» is a [[conjuncion|conjunction]] and the second part is negated: `S ∧ ¬D`.'

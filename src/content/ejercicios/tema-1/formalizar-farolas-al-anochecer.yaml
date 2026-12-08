@@ -1,0 +1,28 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- formalizacion
+- implicacion
+enunciado:
+  es: Formaliza la frase con el diccionario.
+  en: Formalise the sentence using the dictionary.
+diccionario:
+- atomo: A
+  significado:
+    es: Anochece
+    en: It gets dark
+- atomo: F
+  significado:
+    es: Se encienden las farolas
+    en: The streetlights come on
+frases:
+- texto:
+    es: «Cuando anochece, se encienden las farolas».
+    en: «When it gets dark, the streetlights come on».
+  solucion: A → F
+pistas:
+- es: «Cuando» funciona como «si».
+  en: «When» works like «if».
+explicacion:
+  es: 'Que anochezca basta para que se enciendan: es una [[implicacion|implicación]], `A → F`.'
+  en: 'Getting dark is enough for them to come on: it is an [[implicacion|implication]], `A → F`.'
