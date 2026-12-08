@@ -1,0 +1,15 @@
+nombre: { es: "Eskolemización", en: "Skolemisation" }
+tipo: metodo
+definicion:
+  es: "Eliminación de los cuantificadores existenciales: cada variable existencial se cambia por una constante nueva si no está en el ámbito de ningún ∀, o por una función nueva de las variables de los ∀ en cuyo ámbito está."
+  en: "Removing existential quantifiers: each existential variable is replaced by a new constant if it is not in the scope of any ∀, or by a new function of the variables of the ∀ whose scope it is in."
+ejemplo:
+  es: "∃x ∀y ∃z P(x, y, z) pasa a ∀y P(a, y, f(y))."
+  en: "∃x ∀y ∃z P(x, y, z) becomes ∀y P(a, y, f(y))."
+alias: { es: ["skolemización", "eliminar existenciales"], en: ["skolemization", "removing existentials"] }
+relacionados: [funcion-de-skolem, forma-normal-de-skolem, eliminacion-del-cuantificador-existencial]
+errores:
+  - es: "Eskolemizar antes de llevar las negaciones hasta los predicados: en ¬∃x P(x) el ∃ es en realidad un ∀ (∀x ¬P(x)) y no se puede cambiar por una constante."
+    en: "Skolemising before pushing negations down to the predicates: in ¬∃x P(x) the ∃ is really a ∀ (∀x ¬P(x)) and cannot be replaced by a constant."
+  - es: "Hacer depender la función de todos los ∀ de la fórmula. Solo cuentan aquellos en cuyo ámbito está el ∃."
+    en: "Making the function depend on every ∀ in the formula. Only those whose scope contains the ∃ count."

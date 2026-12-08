@@ -1,0 +1,120 @@
+---
+title: 'Tema 9. Forma normal de Skolem'
+description: Forma normal prenexa, eliminación de los cuantificadores existenciales con constantes y funciones de Skolem, y los pasos para obtener la forma normal de Skolem de una fórmula.
+sidebar:
+  label: '9. Forma normal de Skolem'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En la lógica de enunciados, la resolución necesitaba la forma normal conjuntiva (temas 4 y 5). Con
+predicados pasa lo mismo, pero hay un obstáculo: los cuantificadores. La **forma normal de Skolem**
+los ordena y elimina los existenciales, de modo que queden fórmulas que se pueden partir en
+cláusulas, como en el tema 5.
+
+## Forma normal prenexa
+
+<Explica concepto="forma-normal-prenexa">
+
+Una fórmula está en **forma normal prenexa** cuando todos sus cuantificadores van al principio,
+uno detrás de otro, y lo que sigue ya no tiene ninguno. La lista de cuantificadores es el
+**prefijo** y la fórmula sin cuantificadores, la **matriz**. En `∀x ∃y (¬P(x) ∨ Q(x, y))`, el
+prefijo es `∀x ∃y` y la matriz, `¬P(x) ∨ Q(x, y)`.
+
+Para sacar un cuantificador hacia fuera, la variable tiene que ser distinta de las demás. Por
+ejemplo, `∀x P(x) ∨ ∀x Q(x)` no equivale a `∀x (P(x) ∨ Q(x))` (ya lo vimos en el tema 8: que todo
+número sea par o impar no significa que todos sean pares o todos impares). Primero se renombra
+una de las variables: `∀x P(x) ∨ ∀y Q(y)`, y entonces sí, `∀x ∀y (P(x) ∨ Q(y))`.
+
+</Explica>
+
+## Eliminar los existenciales
+
+<Explica concepto="eskolemizacion">
+
+La **eskolemización** quita los cuantificadores existenciales. La idea es la misma que en la regla
+E∃ del tema 8: si algo existe, se le pone nombre. Pero hay que tener en cuenta de qué depende:
+
+1. Si el `∃` **no está en el ámbito de ningún `∀`**, su variable se cambia por una **constante
+   nueva**. En `∃x P(x)` hay un objeto que cumple `P`; lo llamamos `a`: `P(a)`.
+2. Si está en el ámbito de **un `∀`**, se cambia por una **función nueva** de la variable de ese
+   `∀`. En `∀x ∃y M(x, y)` («cada persona tiene una madre»), la madre depende de la persona: `y`
+   se cambia por `f(x)`, «la madre de x», y queda `∀x M(x, f(x))`.
+3. Si está en el ámbito de **varios `∀`**, la función depende de todas sus variables: en
+   `∀x ∀y ∃z S(x, y, z)`, `z` se cambia por `g(x, y)`.
+
+Solo cuentan los `∀` **en cuyo ámbito** está el `∃`. En `∃x ∀y ∃z P(x, y, z)`, `x` no depende de
+nada (constante `a`) y `z` depende solo de `y` (función `f(y)`): queda `∀y P(a, y, f(y))`. Y en
+`∀x P(x) ∧ ∃y Q(y)`, el `∃y` no está dentro del ámbito de `∀x`, así que `y` se cambia por una
+constante: `∀x P(x) ∧ Q(a)`.
+
+</Explica>
+
+<Explica concepto="funcion-de-skolem">
+
+Las constantes y funciones que aparecen así se llaman **de Skolem**. Una **función de Skolem**
+`f(x₁, …, xₙ)` es un término nuevo: para cada valor de `x₁, …, xₙ`, nombra el objeto que el
+existencial aseguraba. Una constante de Skolem es el caso sin variables.
+
+Cada existencial necesita su propia función o constante, **nueva**: no puede haber salido antes ni
+volver a usarse después.
+
+</Explica>
+
+## La forma normal de Skolem
+
+<Explica concepto="forma-normal-de-skolem">
+
+La **forma normal de Skolem (FNS)** es una forma prenexa con dos condiciones más: el prefijo solo
+tiene cuantificadores **universales**, y la matriz está en [[forma-normal-conjuntiva|FNC]]. Se
+obtiene con estos pasos, **en este orden**:
+
+1. **Comprobar que no hay variables libres.** Si las hay, suele ser un error de formalización.
+   Si la fórmula viene dada así, se cuantifican existencialmente al principio.
+2. **Renombrar variables** si dos cuantificadores usan la misma (opcional, pero evita errores).
+3. **Quitar `→` y `↔`**, como en el tema 4.
+4. **Llevar las negaciones hasta los predicados**, con las [[leyes-de-morgan|leyes de De Morgan]]
+   y las de los [[de-morgan-cuantificadores|cuantificadores]].
+5. **Eskolemizar**: quitar los existenciales.
+6. **Llevar los cuantificadores (ya todos universales) al principio.**
+7. **Pasar la matriz a FNC.**
+
+El orden importa. Si se eskolemiza antes del paso 4, en `¬∃x P(x)` se cambiaría `x` por una
+constante y quedaría `¬P(a)` («a no es P»). Pero la fórmula decía que **nadie** es `P`:
+`∀x ¬P(x)`. El `∃` negado era, en realidad, un `∀`.
+
+**Ejemplo 1.** `∀x (P(x) → ∃y Q(x, y))`:
+
+| Paso | Fórmula |
+|---|---|
+| 3. Quitar `→` | `∀x (¬P(x) ∨ ∃y Q(x, y))` |
+| 5. Eskolemizar (`y` depende de `x`) | `∀x (¬P(x) ∨ Q(x, f(x)))` |
+
+Ya está en FNS: el prefijo es `∀x` y la matriz es una cláusula.
+
+**Ejemplo 2.** `¬∀x (P(x) → ∃y R(x, y))`, como si fuera la negación de una conclusión:
+
+| Paso | Fórmula |
+|---|---|
+| 3. Quitar `→` | `¬∀x (¬P(x) ∨ ∃y R(x, y))` |
+| 4. De Morgan para `∀` | `∃x ¬(¬P(x) ∨ ∃y R(x, y))` |
+| 4. De Morgan para `∨` | `∃x (P(x) ∧ ¬∃y R(x, y))` |
+| 4. De Morgan para `∃` | `∃x (P(x) ∧ ∀y ¬R(x, y))` |
+| 5. Eskolemizar (`x` no depende de nada) | `P(a) ∧ ∀y ¬R(a, y)` |
+| 6. Cuantificadores al principio | `∀y (P(a) ∧ ¬R(a, y))` |
+
+La matriz ya está en FNC: dos cláusulas, `P(a)` y `¬R(a, y)`.
+
+**Una advertencia.** La FNS **no es equivalente** a la fórmula original: `∃x P(x)` y `P(a)` no
+dicen lo mismo (la segunda habla de un objeto concreto). Lo que sí se conserva es lo que necesita
+la resolución: un conjunto de fórmulas es **inconsistente** (no hay ninguna interpretación que las
+haga verdaderas a la vez) si y solo si lo son sus formas de Skolem.
+
+</Explica>
+
+## Para practicar
+
+- Calcula la FNS de `∀x ∃y ∀z ∃w P(x, y, z, w)`.
+- Calcula la FNS de `∃x P(x) → ∀y Q(y)`. Pista: al quitar `→`, el `∃x` queda negado.
+- Calcula la FNS de `¬∃x (P(x) ∧ ∀y (Q(y) → R(x, y)))`.

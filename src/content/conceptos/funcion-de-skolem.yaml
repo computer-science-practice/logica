@@ -1,0 +1,13 @@
+nombre: { es: "Función de Skolem", en: "Skolem function" }
+tipo: definicion
+definicion:
+  es: "Término f(x₁, …, xₙ) que sustituye a una variable existencial que dependía de los universales x₁, …, xₙ: para cada valor de ellos, nombra el objeto que existe. Sin dependencias se reduce a una constante, la constante de Skolem."
+  en: "A term f(x₁, …, xₙ) that replaces an existential variable depending on the universals x₁, …, xₙ: for each value of them, it names the object that exists. With no dependencies it reduces to a constant, the Skolem constant."
+ejemplo:
+  es: "En ∀x ∃y M(x, y), «cada persona tiene una madre», y se cambia por f(x): «la madre de x»."
+  en: "In ∀x ∃y M(x, y), «every person has a mother», y is replaced with f(x): «the mother of x»."
+alias: { es: ["constante de Skolem"], en: ["Skolem constant"] }
+relacionados: [eskolemizacion, termino]
+errores:
+  - es: "Reutilizar una función o constante que ya estaba en la fórmula. Cada existencial necesita una nueva."
+    en: "Reusing a function or constant already in the formula. Each existential needs a new one."

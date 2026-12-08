@@ -21,3 +21,4 @@ Versión condensada de cada tema, pensada para repasar.
 6. [Lenguaje y formalización](tema-6/)
 7. [Interpretaciones y contraejemplos](tema-7/)
 8. [Deducción natural con cuantificadores](tema-8/)
+9. [Forma normal de Skolem](tema-9/)

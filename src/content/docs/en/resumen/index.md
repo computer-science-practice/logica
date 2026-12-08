@@ -21,3 +21,4 @@ A condensed version of each topic, meant for review.
 6. [Language and formalisation](tema-6/)
 7. [Interpretations and counterexamples](tema-7/)
 8. [Natural deduction with quantifiers](tema-8/)
+9. [Skolem normal form](tema-9/)

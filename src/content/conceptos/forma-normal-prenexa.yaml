@@ -1,0 +1,14 @@
+nombre: { es: "Forma normal prenexa", en: "Prenex normal form" }
+tipo: definicion
+definicion:
+  es: "Una fórmula está en forma normal prenexa si todos sus cuantificadores van al principio (el prefijo) y detrás queda una fórmula sin cuantificadores (la matriz)."
+  en: "A formula is in prenex normal form if all its quantifiers come first (the prefix) followed by a quantifier-free formula (the matrix)."
+formula: "Q₁x₁ … Qₙxₙ M"
+ejemplo:
+  es: "∀x ∃y (¬P(x) ∨ Q(x, y)): el prefijo es ∀x ∃y y la matriz, ¬P(x) ∨ Q(x, y)."
+  en: "∀x ∃y (¬P(x) ∨ Q(x, y)): the prefix is ∀x ∃y and the matrix, ¬P(x) ∨ Q(x, y)."
+alias: { es: ["prefijo", "matriz", "forma prenexa"], en: ["prefix", "matrix", "prenex form"] }
+relacionados: [forma-normal-de-skolem, forma-normal-conjuntiva]
+errores:
+  - es: "Sacar dos cuantificadores con la misma variable sin renombrar: ∀x P(x) ∨ ∀x Q(x) no equivale a ∀x (P(x) ∨ Q(x)), sino a ∀x ∀y (P(x) ∨ Q(y))."
+    en: "Pulling out two quantifiers on the same variable without renaming: ∀x P(x) ∨ ∀x Q(x) is not equivalent to ∀x (P(x) ∨ Q(x)), but to ∀x ∀y (P(x) ∨ Q(y))."

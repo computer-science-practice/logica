@@ -1,0 +1,10 @@
+nombre: { es: "Forma normal de Skolem (FNS)", en: "Skolem normal form (SNF)" }
+tipo: definicion
+definicion:
+  es: "Forma normal prenexa en la que el prefijo solo tiene cuantificadores universales y la matriz está en FNC. No es equivalente a la fórmula original, pero conserva la inconsistencia, que es lo que necesita la resolución."
+  en: "A prenex normal form whose prefix has only universal quantifiers and whose matrix is in CNF. It is not equivalent to the original formula, but it preserves inconsistency, which is what resolution needs."
+ejemplo:
+  es: "FNS de ∀x (P(x) → ∃y Q(x, y)): ∀x (¬P(x) ∨ Q(x, f(x)))."
+  en: "SNF of ∀x (P(x) → ∃y Q(x, y)): ∀x (¬P(x) ∨ Q(x, f(x)))."
+alias: { es: ["FNS", "forma de Skolem"], en: ["SNF", "Skolem form"] }
+relacionados: [forma-normal-prenexa, eskolemizacion, forma-normal-conjuntiva, clausula]

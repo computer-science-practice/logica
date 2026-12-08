@@ -1,0 +1,120 @@
+---
+title: 'Topic 9. Skolem normal form'
+description: Prenex normal form, removing existential quantifiers with Skolem constants and functions, and the steps for getting the Skolem normal form of a formula.
+sidebar:
+  label: '9. Skolem normal form'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+In propositional logic, resolution needed the conjunctive normal form (topics 4 and 5). With
+predicates the same happens, but there is an obstacle: quantifiers. The **Skolem normal form**
+puts them in order and removes the existential ones, leaving formulas that can be split into
+clauses, as in topic 5.
+
+## Prenex normal form
+
+<Explica concepto="forma-normal-prenexa">
+
+A formula is in **prenex normal form** when all its quantifiers come first, one after another, and
+what follows has none. The list of quantifiers is the **prefix** and the quantifier-free formula,
+the **matrix**. In `∀x ∃y (¬P(x) ∨ Q(x, y))`, the prefix is `∀x ∃y` and the matrix,
+`¬P(x) ∨ Q(x, y)`.
+
+To move a quantifier outwards, its variable must be different from the others. For example,
+`∀x P(x) ∨ ∀x Q(x)` is not equivalent to `∀x (P(x) ∨ Q(x))` (we saw it in topic 8: that every
+number is even or odd does not mean they are all even or all odd). First one of the variables is
+renamed, `∀x P(x) ∨ ∀y Q(y)`, and then it works: `∀x ∀y (P(x) ∨ Q(y))`.
+
+</Explica>
+
+## Removing the existentials
+
+<Explica concepto="eskolemizacion">
+
+**Skolemisation** removes the existential quantifiers. The idea is the same as in the E∃ rule of
+topic 8: if something exists, give it a name. But we must take into account what it depends on:
+
+1. If the `∃` is **not in the scope of any `∀`**, its variable is replaced by a **new constant**.
+   In `∃x P(x)` there is an object satisfying `P`; we call it `a`: `P(a)`.
+2. If it is in the scope of **one `∀`**, it is replaced by a **new function** of that `∀`'s
+   variable. In `∀x ∃y M(x, y)` («every person has a mother»), the mother depends on the person:
+   `y` is replaced with `f(x)`, «the mother of x», giving `∀x M(x, f(x))`.
+3. If it is in the scope of **several `∀`**, the function depends on all their variables: in
+   `∀x ∀y ∃z S(x, y, z)`, `z` is replaced with `g(x, y)`.
+
+Only the `∀` **whose scope contains** the `∃` count. In `∃x ∀y ∃z P(x, y, z)`, `x` depends on
+nothing (constant `a`) and `z` depends only on `y` (function `f(y)`): it becomes
+`∀y P(a, y, f(y))`. And in `∀x P(x) ∧ ∃y Q(y)`, the `∃y` is not inside the scope of `∀x`, so `y` is
+replaced with a constant: `∀x P(x) ∧ Q(a)`.
+
+</Explica>
+
+<Explica concepto="funcion-de-skolem">
+
+The constants and functions that appear this way are called **Skolem** constants and functions. A
+**Skolem function** `f(x₁, …, xₙ)` is a new term: for each value of `x₁, …, xₙ`, it names the
+object the existential guaranteed. A Skolem constant is the case with no variables.
+
+Each existential needs its own **new** function or constant: it cannot have appeared before or be
+used again afterwards.
+
+</Explica>
+
+## Skolem normal form
+
+<Explica concepto="forma-normal-de-skolem">
+
+The **Skolem normal form (SNF)** is a prenex form with two extra conditions: the prefix has only
+**universal** quantifiers, and the matrix is in [[forma-normal-conjuntiva|CNF]]. It is obtained with
+these steps, **in this order**:
+
+1. **Check there are no free variables.** If there are, it is usually a formalisation mistake. If
+   the formula is given that way, they are quantified existentially at the front.
+2. **Rename variables** if two quantifiers use the same one (optional, but it avoids mistakes).
+3. **Remove `→` and `↔`**, as in topic 4.
+4. **Push negations down to the predicates**, with [[leyes-de-morgan|De Morgan's laws]] and those
+   for [[de-morgan-cuantificadores|quantifiers]].
+5. **Skolemise**: remove the existentials.
+6. **Move the quantifiers (all universal by now) to the front.**
+7. **Put the matrix in CNF.**
+
+The order matters. If you skolemise before step 4, in `¬∃x P(x)` the `x` would be replaced by a
+constant, giving `¬P(a)` («a is not P»). But the formula said that **nobody** is `P`: `∀x ¬P(x)`.
+The negated `∃` was really a `∀`.
+
+**Example 1.** `∀x (P(x) → ∃y Q(x, y))`:
+
+| Step | Formula |
+|---|---|
+| 3. Remove `→` | `∀x (¬P(x) ∨ ∃y Q(x, y))` |
+| 5. Skolemise (`y` depends on `x`) | `∀x (¬P(x) ∨ Q(x, f(x)))` |
+
+It is already in SNF: the prefix is `∀x` and the matrix is a clause.
+
+**Example 2.** `¬∀x (P(x) → ∃y R(x, y))`, as if it were the negation of a conclusion:
+
+| Step | Formula |
+|---|---|
+| 3. Remove `→` | `¬∀x (¬P(x) ∨ ∃y R(x, y))` |
+| 4. De Morgan for `∀` | `∃x ¬(¬P(x) ∨ ∃y R(x, y))` |
+| 4. De Morgan for `∨` | `∃x (P(x) ∧ ¬∃y R(x, y))` |
+| 4. De Morgan for `∃` | `∃x (P(x) ∧ ∀y ¬R(x, y))` |
+| 5. Skolemise (`x` depends on nothing) | `P(a) ∧ ∀y ¬R(a, y)` |
+| 6. Quantifiers to the front | `∀y (P(a) ∧ ¬R(a, y))` |
+
+The matrix is already in CNF: two clauses, `P(a)` and `¬R(a, y)`.
+
+**A warning.** The SNF is **not equivalent** to the original formula: `∃x P(x)` and `P(a)` do not
+say the same (the second is about a specific object). What is preserved is what resolution needs:
+a set of formulas is **inconsistent** (no interpretation makes them all true at once) if and only
+if their Skolem forms are.
+
+</Explica>
+
+## Practice
+
+- Find the SNF of `∀x ∃y ∀z ∃w P(x, y, z, w)`.
+- Find the SNF of `∃x P(x) → ∀y Q(y)`. Hint: when removing `→`, the `∃x` ends up negated.
+- Find the SNF of `¬∃x (P(x) ∧ ∀y (Q(y) → R(x, y)))`.
