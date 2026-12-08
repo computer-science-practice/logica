@@ -1,0 +1,11 @@
+nombre: { es: "Cuantificadores en un dominio finito", en: "Quantifiers over a finite domain" }
+tipo: metodo
+definicion:
+  es: "Si el dominio es finito, una fórmula cuantificada equivale a un enunciado: ∀ se convierte en una conjunción y ∃ en una disyunción, con un término por cada objeto del dominio."
+  en: "If the domain is finite, a quantified formula is equivalent to a statement: ∀ becomes a conjunction and ∃ a disjunction, with one term per object of the domain."
+formula: "D = {1, 2}:  ∀x P(x) ≡ P(1) ∧ P(2)   ∃x P(x) ≡ P(1) ∨ P(2)"
+alias: { es: ["paso de fórmulas a enunciados"], en: ["from formulas to statements"] }
+relacionados: [interpretacion-en-predicados, cuantificador-universal, cuantificador-existencial]
+errores:
+  - es: "Cambiar también las constantes al expandir. Solo cambia la variable cuantificada: con a = 2, ∀x Q(x, a) da Q(1, 2) ∧ Q(2, 2)."
+    en: "Also changing the constants when expanding. Only the quantified variable changes: with a = 2, ∀x Q(x, a) gives Q(1, 2) ∧ Q(2, 2)."

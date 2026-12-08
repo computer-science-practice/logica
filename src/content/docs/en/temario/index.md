@@ -19,3 +19,4 @@ A full explanation of each topic of the course.
 ## Predicate logic
 
 6. [Language and formalisation](tema-6/)
+7. [Interpretations and counterexamples](tema-7/)

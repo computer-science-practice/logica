@@ -19,3 +19,4 @@ Versión condensada de cada tema, pensada para repasar.
 ## Lógica de predicados
 
 6. [Lenguaje y formalización](tema-6/)
+7. [Interpretaciones y contraejemplos](tema-7/)

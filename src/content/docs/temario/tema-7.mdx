@@ -1,0 +1,159 @@
+---
+title: 'Tema 7. Interpretaciones y contraejemplos'
+description: Qué es una interpretación en la lógica de predicados, cómo calcular el valor de una fórmula en un dominio finito y cómo refutar un razonamiento con un contraejemplo.
+sidebar:
+  label: '7. Interpretaciones'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En el tema 2 vimos que un razonamiento es válido si no tiene ningún contraejemplo: ninguna
+interpretación hace verdaderas las premisas y falsa la conclusión. Esa definición sigue valiendo
+con predicados. Lo que cambia es qué es una **interpretación**, porque una fórmula tiene más
+piezas que un enunciado: objetos, predicados, constantes y cuantificadores.
+
+Este tema hace el mismo recorrido que el tema 2: qué es una interpretación, cómo se calcula el
+valor de una fórmula en ella y cómo se busca un contraejemplo. Con una diferencia importante que
+veremos al final: ya no se pueden probar todas las interpretaciones.
+
+## Interpretaciones
+
+<Explica concepto="interpretacion-en-predicados">
+
+En la lógica de enunciados, una [[interpretacion|interpretación]] daba un valor a cada átomo. Con
+predicados hace falta decir tres cosas:
+
+1. **El dominio** `D`: un conjunto no vacío de objetos. Para los ejercicios suelen bastar dominios
+   pequeños, como `{1, 2}`.
+2. **El valor de cada predicado** con cada combinación de objetos del dominio. Un predicado con
+   los huecos llenos es un enunciado, y por tanto es V o F.
+3. **El objeto que nombra cada constante.**
+
+Se escribe a veces como un trío `⟨D, Ip, Ic⟩`: el dominio, los valores de los predicados y los
+de las constantes.
+
+**Ejemplo.** Una interpretación de `∃x Q(x, a)`:
+
+- Dominio: `D = {1, 2}`.
+- Predicado `Q`, que tiene dos huecos: hay que dar cuatro valores.
+
+  | `Q(1, 1)` | `Q(1, 2)` | `Q(2, 1)` | `Q(2, 2)` |
+  |:-:|:-:|:-:|:-:|
+  | F | V | V | F |
+
+- Constante: `a = 2`.
+
+Con dos objetos y dos huecos hay cuatro casos; con tres objetos serían nueve. Y además el dominio
+puede tener cualquier tamaño. Por eso, a diferencia de los enunciados (que con *n* átomos tienen
+2ⁿ interpretaciones), **una fórmula tiene infinitas interpretaciones**.
+
+</Explica>
+
+## El valor de una fórmula
+
+<Explica concepto="cuantificadores-en-un-dominio-finito">
+
+Con un dominio finito, una fórmula se puede convertir en un enunciado de los de siempre, con estas
+dos reglas (ya las adelantamos en el tema 6):
+
+- `∀x A(x)` se convierte en la **conjunción** de `A` aplicada a cada objeto.
+- `∃x A(x)` se convierte en la **disyunción** de `A` aplicada a cada objeto.
+
+Después, se sustituyen las constantes por los objetos que nombran y se calcula como en el tema 2.
+
+Con `D = {1, 2, 3}`:
+
+| Fórmula | Enunciado equivalente |
+|---|---|
+| `∀x P(x)` | `P(1) ∧ P(2) ∧ P(3)` |
+| `∃y (Q(y) ∧ R(y))` | `(Q(1) ∧ R(1)) ∨ (Q(2) ∧ R(2)) ∨ (Q(3) ∧ R(3))` |
+| `∀x ∃y P(x, y)` | `∃y P(1, y) ∧ ∃y P(2, y) ∧ ∃y P(3, y)`, y cada `∃` se expande igual |
+
+Con varios cuantificadores, se expanden de fuera adentro. Solo cambia la variable cuantificada:
+las constantes y las demás variables se quedan como están.
+
+**Ejemplo 1.** En la interpretación anterior (`D = {1, 2}`, `a = 2`), ¿qué vale `∃x Q(x, a)`?
+
+```text
+∃x Q(x, a)  →  Q(1, 2) ∨ Q(2, 2)  →  V ∨ F  =  V
+```
+
+**Ejemplo 2.** Con `D = {1, 2}` y `A(x, y)`: «x admira a y», tomamos esta interpretación: cada uno
+se admira a sí mismo y a nadie más.
+
+| `A(1, 1)` | `A(1, 2)` | `A(2, 1)` | `A(2, 2)` |
+|:-:|:-:|:-:|:-:|
+| V | F | F | V |
+
+- `∀x ∃y A(x, y)` («todo el mundo admira a alguien») vale
+  `(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))` = `(V ∨ F) ∧ (F ∨ V)` = **V**.
+- `∃y ∀x A(x, y)` («hay alguien a quien todos admiran») vale
+  `(A(1, 1) ∧ A(2, 1)) ∨ (A(1, 2) ∧ A(2, 2))` = `(V ∧ F) ∨ (F ∧ V)` = **F**.
+
+La misma interpretación da valores distintos: es la prueba de que el orden de los cuantificadores
+importa.
+
+</Explica>
+
+## Refutar razonamientos
+
+Un **[[contraejemplo|contraejemplo]]** sigue siendo lo mismo: una interpretación que hace verdaderas
+todas las premisas y falsa la conclusión. Si existe, el razonamiento no es válido.
+
+El Ejemplo 2 ya lo era: demuestra que `∀x ∃y A(x, y) ∴ ∃y ∀x A(x, y)` **no** es válido.
+
+Para encontrar contraejemplos funciona bien este orden:
+
+1. **Empezar con un dominio pequeño**: un objeto; si no basta, dos.
+2. **Hacer falsa la conclusión primero**, porque suele imponer más condiciones.
+3. **Hacer verdaderas las premisas** con lo que quede libre.
+
+Conviene recordar qué exige cada cuantificador:
+
+| Para que sea… | `∀x A(x)` | `∃x A(x)` |
+|---|---|---|
+| Verdadera | `A` vale V con **todos** los objetos | Con **alguno** |
+| Falsa | Con **alguno** vale F | Con **todos** vale F |
+
+**Ejemplo 3.** «Todos los que estudian aprueban. Alguien ha aprobado. Por tanto, alguien ha
+estudiado»: `∀x (E(x) → A(x)), ∃x A(x) ∴ ∃x E(x)`.
+
+- Con un solo objeto, `D = {1}`. Para que la conclusión sea F, `E(1)` = F.
+- Para la segunda premisa, `A(1)` = V.
+- La primera queda `E(1) → A(1)` = `F → V` = V.
+
+Premisas V y conclusión F: no es válido. Alguien puede aprobar sin estudiar.
+
+**Ejemplo 4.** «Hay estudiantes que trabajan. Hay estudiantes que salen de noche. Por tanto, hay
+estudiantes que trabajan y salen de noche»:
+`∃x (E(x) ∧ T(x)), ∃x (E(x) ∧ N(x)) ∴ ∃x (E(x) ∧ T(x) ∧ N(x))`.
+
+Con un solo objeto no hay contraejemplo: las premisas obligan a que ese objeto trabaje y salga de
+noche, y entonces la conclusión es V. Con dos objetos, uno que trabaja y otro que sale:
+
+| | `E` | `T` | `N` |
+|:-:|:-:|:-:|:-:|
+| 1 | V | V | F |
+| 2 | V | F | V |
+
+Las dos premisas son V (por el objeto 1 y por el 2) y la conclusión es F: ninguno hace las tres
+cosas.
+
+## Lo que no se puede hacer
+
+En el tema 2, si no había contraejemplo en la tabla, el razonamiento era válido: la tabla
+contenía **todas** las interpretaciones. Con predicados eso es imposible: hay infinitas, de
+dominios de todos los tamaños. Que no encontremos contraejemplo con uno, dos o cien objetos no
+garantiza nada.
+
+Así que este tema da una herramienta para **refutar**: un contraejemplo demuestra que un
+razonamiento no es válido. Para **validar** hacen falta los métodos de los próximos temas: la
+deducción natural con cuantificadores (tema 8) y la resolución (tema 10).
+
+## Para practicar
+
+- Con `D = {1, 2}`, `P(1)` = V, `P(2)` = F, `Q(1)` = F y `Q(2)` = V, calcula el valor de
+  `∀x (P(x) ∨ Q(x))` y de `∀x P(x) ∨ ∀x Q(x)`.
+- Da un contraejemplo de `∃x P(x), ∃x Q(x) ∴ ∃x (P(x) ∧ Q(x))`.
+- Da un contraejemplo de `∀x (P(x) → Q(x)), ¬P(a) ∴ ¬Q(a)`.

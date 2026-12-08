@@ -1,0 +1,160 @@
+---
+title: 'Topic 7. Interpretations and counterexamples'
+description: What an interpretation is in predicate logic, how to work out the value of a formula over a finite domain and how to refute an argument with a counterexample.
+sidebar:
+  label: '7. Interpretations'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+In topic 2 we saw that an argument is valid if it has no counterexample: no interpretation makes
+the premises true and the conclusion false. That definition still holds with predicates. What
+changes is what an **interpretation** is, because a formula has more pieces than a statement:
+objects, predicates, constants and quantifiers.
+
+This topic follows the same route as topic 2: what an interpretation is, how to work out the value
+of a formula in it and how to look for a counterexample. With one important difference that we
+will see at the end: we can no longer try every interpretation.
+
+## Interpretations
+
+<Explica concepto="interpretacion-en-predicados">
+
+In propositional logic, an [[interpretacion|interpretation]] gave a value to each atom. With
+predicates we need to say three things:
+
+1. **The domain** `D`: a non-empty set of objects. For exercises, small domains such as `{1, 2}`
+   are usually enough.
+2. **The value of each predicate** with each combination of objects of the domain. A predicate
+   with its gaps filled is a statement, so it is T or F.
+3. **The object each constant names.**
+
+It is sometimes written as a triple `⟨D, Ip, Ic⟩`: the domain, the values of the predicates and
+those of the constants.
+
+**Example.** An interpretation of `∃x Q(x, a)`:
+
+- Domain: `D = {1, 2}`.
+- Predicate `Q`, which has two gaps: four values must be given.
+
+  | `Q(1, 1)` | `Q(1, 2)` | `Q(2, 1)` | `Q(2, 2)` |
+  |:-:|:-:|:-:|:-:|
+  | F | T | T | F |
+
+- Constant: `a = 2`.
+
+With two objects and two gaps there are four cases; with three objects there would be nine. And
+the domain can be of any size. That is why, unlike statements (which with *n* atoms have 2ⁿ
+interpretations), **a formula has infinitely many interpretations**.
+
+</Explica>
+
+## The value of a formula
+
+<Explica concepto="cuantificadores-en-un-dominio-finito">
+
+With a finite domain, a formula can be turned into an ordinary statement, with these two rules (we
+previewed them in topic 6):
+
+- `∀x A(x)` becomes the **conjunction** of `A` applied to each object.
+- `∃x A(x)` becomes the **disjunction** of `A` applied to each object.
+
+Then the constants are replaced with the objects they name and the value is worked out as in
+topic 2.
+
+With `D = {1, 2, 3}`:
+
+| Formula | Equivalent statement |
+|---|---|
+| `∀x P(x)` | `P(1) ∧ P(2) ∧ P(3)` |
+| `∃y (Q(y) ∧ R(y))` | `(Q(1) ∧ R(1)) ∨ (Q(2) ∧ R(2)) ∨ (Q(3) ∧ R(3))` |
+| `∀x ∃y P(x, y)` | `∃y P(1, y) ∧ ∃y P(2, y) ∧ ∃y P(3, y)`, and each `∃` is expanded the same way |
+
+With several quantifiers, expand them from the outside in. Only the quantified variable changes:
+constants and other variables stay as they are.
+
+**Example 1.** In the previous interpretation (`D = {1, 2}`, `a = 2`), what is the value of
+`∃x Q(x, a)`?
+
+```text
+∃x Q(x, a)  →  Q(1, 2) ∨ Q(2, 2)  →  T ∨ F  =  T
+```
+
+**Example 2.** With `D = {1, 2}` and `A(x, y)`: «x admires y», take this interpretation: each one
+admires themselves and nobody else.
+
+| `A(1, 1)` | `A(1, 2)` | `A(2, 1)` | `A(2, 2)` |
+|:-:|:-:|:-:|:-:|
+| T | F | F | T |
+
+- `∀x ∃y A(x, y)` («everyone admires someone») is
+  `(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))` = `(T ∨ F) ∧ (F ∨ T)` = **T**.
+- `∃y ∀x A(x, y)` («there is someone everyone admires») is
+  `(A(1, 1) ∧ A(2, 1)) ∨ (A(1, 2) ∧ A(2, 2))` = `(T ∧ F) ∨ (F ∧ T)` = **F**.
+
+The same interpretation gives different values: proof that the order of quantifiers matters.
+
+</Explica>
+
+## Refuting arguments
+
+A **[[contraejemplo|counterexample]]** is still the same thing: an interpretation that makes every
+premise true and the conclusion false. If there is one, the argument is not valid.
+
+Example 2 already was one: it shows that `∀x ∃y A(x, y) ∴ ∃y ∀x A(x, y)` is **not** valid.
+
+To find counterexamples this order works well:
+
+1. **Start with a small domain**: one object; if that is not enough, two.
+2. **Make the conclusion false first**, because it usually imposes more conditions.
+3. **Make the premises true** with whatever is left free.
+
+It helps to remember what each quantifier requires:
+
+| For it to be… | `∀x A(x)` | `∃x A(x)` |
+|---|---|---|
+| True | `A` is T with **every** object | With **some** object |
+| False | With **some** object it is F | With **every** object it is F |
+
+**Example 3.** «Everyone who studies passes. Someone has passed. So someone has studied»:
+`∀x (E(x) → A(x)), ∃x A(x) ∴ ∃x E(x)`.
+
+- With a single object, `D = {1}`. For the conclusion to be F, `E(1)` = F.
+- For the second premise, `A(1)` = T.
+- The first becomes `E(1) → A(1)` = `F → T` = T.
+
+Premises T and conclusion F: it is not valid. Someone may pass without studying.
+
+**Example 4.** «There are students who work. There are students who go out at night. So there are
+students who work and go out at night»:
+`∃x (E(x) ∧ T(x)), ∃x (E(x) ∧ N(x)) ∴ ∃x (E(x) ∧ T(x) ∧ N(x))`.
+
+With a single object there is no counterexample: the premises force that object to work and go out
+at night, and then the conclusion is T. With two objects, one who works and another who goes out:
+
+| | `E` | `T` | `N` |
+|:-:|:-:|:-:|:-:|
+| 1 | T | T | F |
+| 2 | T | F | T |
+
+Both premises are T (thanks to object 1 and object 2) and the conclusion is F: neither does all
+three things.
+
+## What cannot be done
+
+In topic 2, if the table had no counterexample, the argument was valid: the table contained
+**every** interpretation. With predicates that is impossible: there are infinitely many, with
+domains of every size. Not finding a counterexample with one, two or a hundred objects guarantees
+nothing.
+
+So this topic gives a tool for **refuting**: a counterexample shows that an argument is not valid.
+To **validate**, the methods of the coming topics are needed: natural deduction with quantifiers
+(topic 8) and resolution (topic 10).
+
+## Practice
+
+- With `D = {1, 2}`, `P(1)` = T, `P(2)` = F, `Q(1)` = F and `Q(2)` = T, work out the value of
+  `∀x (P(x) ∨ Q(x))` and of `∀x P(x) ∨ ∀x Q(x)`.
+- Give a counterexample to `∃x P(x), ∃x Q(x) ∴ ∃x (P(x) ∧ Q(x))`.
+- Give a counterexample to `∀x (P(x) → Q(x)), ¬P(a) ∴ ¬Q(a)`.

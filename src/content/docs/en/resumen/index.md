@@ -19,3 +19,4 @@ A condensed version of each topic, meant for review.
 ## Predicate logic
 
 6. [Language and formalisation](tema-6/)
+7. [Interpretations and counterexamples](tema-7/)

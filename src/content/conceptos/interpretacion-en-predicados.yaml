@@ -1,0 +1,16 @@
+nombre: { es: "Interpretación en predicados", en: "Interpretation in predicate logic" }
+tipo: definicion
+definicion:
+  es: "Lo que hace falta para dar valor a una fórmula de predicados: un dominio no vacío, un valor V o F para cada predicado con cada combinación de objetos del dominio, y un objeto del dominio para cada constante."
+  en: "What is needed to give a predicate formula a value: a non-empty domain, a value T or F for each predicate with each combination of objects of the domain, and an object of the domain for each constant."
+formula: "⟨D, Ip, Ic⟩"
+ejemplo:
+  es: "Para ∃x Q(x, a): D = {1, 2}; Q(1, 1) = F, Q(1, 2) = V, Q(2, 1) = V, Q(2, 2) = F; a = 2."
+  en: "For ∃x Q(x, a): D = {1, 2}; Q(1, 1) = F, Q(1, 2) = T, Q(2, 1) = T, Q(2, 2) = F; a = 2."
+alias: { es: ["modelo", "estructura"], en: ["model", "structure"] }
+relacionados: [interpretacion, dominio, cuantificadores-en-un-dominio-finito]
+errores:
+  - es: "Olvidar algún caso del predicado. Con un predicado de dos variables y un dominio de dos objetos hay que dar cuatro valores: P(1, 1), P(1, 2), P(2, 1) y P(2, 2)."
+    en: "Forgetting a case of the predicate. With a two-variable predicate and a two-object domain you must give four values: P(1, 1), P(1, 2), P(2, 1) and P(2, 2)."
+  - es: "Asignar a una constante más de un objeto, o ninguno. Cada constante nombra exactamente uno."
+    en: "Assigning a constant more than one object, or none. Each constant names exactly one."

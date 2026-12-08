@@ -19,3 +19,4 @@ Explicación completa de cada tema de la asignatura.
 ## Lógica de predicados
 
 6. [Lenguaje y formalización](tema-6/)
+7. [Interpretaciones y contraejemplos](tema-7/)
