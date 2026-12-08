@@ -151,5 +151,14 @@
   "logica.formalization.differentModel": "It does not say the same as the sentence. In the interpretation {model}, your formula is {answer}, and it should be {solution}.",
   "logica.formalization.truthLetter": "T",
   "logica.formalization.falsityLetter": "F",
-  "logica.formalization.unknownSymbols": "{atoms} is not in the dictionary, or does not take that number of arguments: use the predicates and constants as they appear."
+  "logica.formalization.unknownSymbols": "{atoms} is not in the dictionary, or does not take that number of arguments: use the predicates and constants as they appear.",
+  "logica.model.hint": "Build a counterexample: choose the domain, click each box to switch between T and F and say which object each constant names. The premises must come out true and the conclusion false.",
+  "logica.model.domain": "Domain",
+  "logica.model.object": "Object",
+  "logica.model.firstArgument": "x \\ y",
+  "logica.model.truth": "T",
+  "logica.model.falsity": "F",
+  "logica.model.correct": "Correct: in your interpretation the premises are true and the conclusion is false.",
+  "logica.model.premiseFalse": "Premise {n}, {formula}, is false in your interpretation: it must be true.",
+  "logica.model.conclusionTrue": "The conclusion is true in your interpretation: it must be false."
 }

@@ -151,5 +151,14 @@
   "logica.formalization.differentModel": "No dice lo mismo que la frase. En la interpretación {model}, tu fórmula es {answer}, y debería ser {solution}.",
   "logica.formalization.truthLetter": "V",
   "logica.formalization.falsityLetter": "F",
-  "logica.formalization.unknownSymbols": "{atoms} no está en el diccionario, o no tiene ese número de argumentos: usa los predicados y constantes tal como aparecen."
+  "logica.formalization.unknownSymbols": "{atoms} no está en el diccionario, o no tiene ese número de argumentos: usa los predicados y constantes tal como aparecen.",
+  "logica.model.hint": "Construye un contraejemplo: elige el dominio, pulsa cada casilla para cambiar entre V y F y di a qué objeto nombra cada constante. Las premisas tienen que salir verdaderas y la conclusión falsa.",
+  "logica.model.domain": "Dominio",
+  "logica.model.object": "Objeto",
+  "logica.model.firstArgument": "x \\ y",
+  "logica.model.truth": "V",
+  "logica.model.falsity": "F",
+  "logica.model.correct": "Correcto: en tu interpretación las premisas son verdaderas y la conclusión es falsa.",
+  "logica.model.premiseFalse": "La premisa {n}, {formula}, es falsa en tu interpretación: tiene que ser verdadera.",
+  "logica.model.conclusionTrue": "La conclusión es verdadera en tu interpretación: tiene que ser falsa."
 }

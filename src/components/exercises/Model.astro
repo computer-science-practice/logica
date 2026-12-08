@@ -1,0 +1,387 @@
+---
+// Respuesta de un ejercicio de interpretación: el razonamiento y un constructor de
+// interpretaciones (tamaño del dominio, una tabla V/F por predicado y un selector por constante).
+// Vale cualquier contraejemplo; si falla, dice qué premisa sale falsa o que la conclusión sale
+// verdadera (ver src/logic/models.js). La tarjeta común (toolkit) pone el resto.
+import { parse } from '../../logic/formula.js';
+import { signatureOf } from '../../logic/models.js';
+import { MAX_DOMAIN } from '../../exercises/model.js';
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	inline: (text: string) => string;
+	id: string;
+}
+
+const { exercise, id } = Astro.props;
+const t = (key: string) => Astro.locals.t(key as any) as string;
+
+const premises: string[] = exercise.premisas;
+const conclusion: string = exercise.conclusion;
+const signature = signatureOf(...[...premises, conclusion].map((text) => parse(text, 'estricto', { predicates: true })));
+const keys = ['correct', 'premiseFalse', 'conclusionTrue', 'truth', 'falsity', 'object', 'firstArgument'];
+const messages = Object.fromEntries(keys.map((key) => [key, t(`logica.model.${key}`)]));
+---
+
+<logica-model-answer
+	class="logica-model not-content"
+	data-csp-answer
+	data-premises={JSON.stringify(premises)}
+	data-conclusion={conclusion}
+	data-signature={JSON.stringify(signature)}
+	data-solution={JSON.stringify(exercise.solucion)}
+	data-messages={JSON.stringify(messages)}
+>
+	<p class="logica-model-argument">
+		{
+			premises.map((premise, index) => (
+				<>
+					<code>{premise}</code>
+					{index < premises.length - 1 ? ', ' : ' '}
+				</>
+			))
+		}
+		∴ <code>{conclusion}</code>
+	</p>
+
+	<p class="logica-model-hint">{t('logica.model.hint')}</p>
+
+	<fieldset class="logica-model-domain">
+		<legend>{t('logica.model.domain')}</legend>
+		{
+			Array.from({ length: MAX_DOMAIN }, (_, k) => k + 1).map((size) => (
+				<label>
+					<input type="radio" name={`${id}-domain`} value={size} checked={size === 1} />
+					<span>{`{${Array.from({ length: size }, (_, i) => i + 1).join(', ')}}`}</span>
+				</label>
+			))
+		}
+	</fieldset>
+
+	<div class="logica-model-tables"></div>
+	<p class="logica-model-result" aria-live="polite"></p>
+</logica-model-answer>
+
+<script>
+	import { parse } from '../../logic/formula.js';
+	import { evaluateIn, tuples, type Model, type Signature } from '../../logic/models.js';
+
+	class ModelAnswer extends HTMLElement {
+		premises = JSON.parse(this.dataset.premises ?? '[]').map((text: string) => parse(text, 'estricto', { predicates: true }));
+		premiseTexts: string[] = JSON.parse(this.dataset.premises ?? '[]');
+		conclusion = parse(this.dataset.conclusion ?? '', 'estricto', { predicates: true });
+		signature: Signature = JSON.parse(this.dataset.signature ?? '{}');
+		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
+		tables = this.querySelector('.logica-model-tables') as HTMLElement;
+		result = this.querySelector('.logica-model-result') as HTMLElement;
+		model: Model = { size: 1, preds: {}, consts: {}, atoms: {} };
+		touched = false;
+
+		connectedCallback() {
+			this.reset(1);
+			this.querySelectorAll<HTMLInputElement>('.logica-model-domain input').forEach((input) =>
+				input.addEventListener('change', () => this.resize(Number(input.value))),
+			);
+		}
+
+		reset(size: number) {
+			this.model = {
+				size,
+				preds: Object.fromEntries(Object.keys(this.signature.preds).map((name) => [name, new Set<string>()])),
+				consts: Object.fromEntries(this.signature.consts.map((name) => [name, 1])),
+				atoms: {},
+			};
+			this.render();
+		}
+
+		/** Cambia el tamaño del dominio y quita lo que se refiere a objetos que ya no están. */
+		resize(size: number) {
+			for (const [name, set] of Object.entries(this.model.preds)) {
+				this.model.preds[name] = new Set([...set].filter((key) => key.split(',').every((object) => Number(object) <= size)));
+			}
+			for (const name of Object.keys(this.model.consts)) this.model.consts[name] = Math.min(this.model.consts[name], size);
+			this.model.size = size;
+			this.render();
+			this.show('', '');
+		}
+
+		toggle(name: string, key: string, button: HTMLButtonElement) {
+			const set = this.model.preds[name];
+			if (set.has(key)) set.delete(key);
+			else set.add(key);
+			this.paint(button, set.has(key));
+			this.touched = true;
+			this.show('', '');
+		}
+
+		paint(button: HTMLButtonElement, value: boolean) {
+			button.textContent = value ? this.messages.truth : this.messages.falsity;
+			button.setAttribute('aria-pressed', String(value));
+		}
+
+		cell(name: string, tuple: number[]) {
+			const key = tuple.join(',');
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = 'logica-model-cell';
+			button.setAttribute('aria-label', `${name}(${tuple.join(', ')})`);
+			this.paint(button, this.model.preds[name].has(key));
+			button.addEventListener('click', () => this.toggle(name, key, button));
+			return button;
+		}
+
+		render() {
+			const n = this.model.size;
+			const objects = Array.from({ length: n }, (_, k) => k + 1);
+			const parts: HTMLElement[] = [];
+			const element = (tag: string, text = '', className = '') => {
+				const node = document.createElement(tag);
+				if (text) node.textContent = text;
+				if (className) node.className = className;
+				return node;
+			};
+			const names = Object.keys(this.signature.preds).sort();
+			const unary = names.filter((name) => this.signature.preds[name] === 1);
+			const binary = names.filter((name) => this.signature.preds[name] === 2);
+			const nullary = names.filter((name) => this.signature.preds[name] === 0);
+
+			// Predicados de un argumento: una tabla, una fila por objeto y una columna por predicado.
+			if (unary.length > 0) {
+				const table = element('table', '', 'logica-model-table');
+				const head = element('tr');
+				head.append(element('th', this.messages.object), ...unary.map((name) => element('th', name)));
+				table.append(head);
+				for (const object of objects) {
+					const row = element('tr');
+					row.append(element('th', String(object)));
+					for (const name of unary) {
+						const td = element('td');
+						td.append(this.cell(name, [object]));
+						row.append(td);
+					}
+					table.append(row);
+				}
+				parts.push(table);
+			}
+
+			// Predicados de dos argumentos: una tabla cada uno, filas para el primero y columnas para el segundo.
+			for (const name of binary) {
+				const figure = element('figure', '', 'logica-model-relation');
+				figure.append(element('figcaption', `${name}(x, y)`));
+				const table = element('table', '', 'logica-model-table');
+				const head = element('tr');
+				head.append(element('th', `${this.messages.firstArgument}`), ...objects.map((object) => element('th', `y = ${object}`)));
+				table.append(head);
+				for (const first of objects) {
+					const row = element('tr');
+					row.append(element('th', `x = ${first}`));
+					for (const second of objects) {
+						const td = element('td');
+						td.append(this.cell(name, [first, second]));
+						row.append(td);
+					}
+					table.append(row);
+				}
+				figure.append(table);
+				parts.push(figure);
+			}
+
+			for (const name of nullary) {
+				const label = element('p', `${name}: `);
+				label.append(this.cell(name, []));
+				parts.push(label);
+			}
+
+			// Constantes: a qué objeto nombra cada una.
+			if (this.signature.consts.length > 0) {
+				const line = element('p', '', 'logica-model-constants');
+				for (const name of this.signature.consts) {
+					const label = element('label');
+					label.append(`${name} = `);
+					const select = document.createElement('select');
+					for (const object of objects) select.append(new Option(String(object), String(object)));
+					select.value = String(this.model.consts[name]);
+					select.addEventListener('change', () => {
+						this.model.consts[name] = Number(select.value);
+						this.touched = true;
+						this.show('', '');
+					});
+					label.append(select);
+					line.append(label);
+				}
+				parts.push(line);
+			}
+			this.tables.replaceChildren(...parts);
+		}
+
+		check() {
+			const premise = this.premises.findIndex((formula: any) => !evaluateIn(formula, this.model));
+			if (premise !== -1) {
+				const message = this.messages.premiseFalse.replace('{n}', String(premise + 1)).replace('{formula}', this.premiseTexts[premise]);
+				this.show(message, 'incorrect');
+				return { correct: false, score: 0 };
+			}
+			if (evaluateIn(this.conclusion, this.model)) {
+				this.show(this.messages.conclusionTrue, 'incorrect');
+				return { correct: false, score: 0 };
+			}
+			this.show(this.messages.correct, 'correct');
+			return { correct: true, score: 1 };
+		}
+
+		reveal() {
+			const solution = JSON.parse(this.dataset.solution ?? '{}');
+			const radio = this.querySelector<HTMLInputElement>(`.logica-model-domain input[value="${solution.dominio}"]`);
+			if (radio) radio.checked = true;
+			this.model = {
+				size: solution.dominio,
+				preds: Object.fromEntries(Object.keys(this.signature.preds).map((name) => [name, new Set<string>((solution.predicados?.[name] ?? []).map((key: string) => key.replace(/\s+/g, '')))])),
+				consts: { ...Object.fromEntries(this.signature.consts.map((name) => [name, 1])), ...(solution.constantes ?? {}) },
+				atoms: {},
+			};
+			this.render();
+			this.show('', 'correct');
+		}
+
+		show(message: string, result: string) {
+			this.result.textContent = message;
+			if (result) this.dataset.result = result;
+			else delete this.dataset.result;
+		}
+	}
+
+	if (!customElements.get('logica-model-answer')) customElements.define('logica-model-answer', ModelAnswer);
+</script>
+
+<style>
+	.logica-model {
+		display: block;
+		margin-top: 1rem;
+	}
+
+	.logica-model-argument {
+		margin: 0;
+		padding: 0.75rem 1rem;
+		font-size: var(--sl-text-lg);
+		background: var(--sl-color-gray-6);
+		border-radius: 0.5rem;
+	}
+
+	.logica-model-hint {
+		margin: 0.75rem 0 0.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+
+	.logica-model-domain {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin: 0 0 0.75rem;
+		padding: 0.5rem 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+	}
+
+	.logica-model-domain legend {
+		padding: 0 0.25rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+	}
+
+	.logica-model-domain label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		min-height: 2.5rem;
+		cursor: pointer;
+	}
+
+	.logica-model-tables {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 1rem;
+	}
+
+	.logica-model-tables :global(.logica-model-relation) {
+		margin: 0;
+	}
+
+	.logica-model-tables :global(figcaption) {
+		margin-bottom: 0.25rem;
+		font-weight: 600;
+	}
+
+	.logica-model-tables :global(.logica-model-table) {
+		width: auto;
+		margin: 0;
+		border-collapse: collapse;
+	}
+
+	.logica-model-tables :global(th),
+	.logica-model-tables :global(td) {
+		padding: 0.25rem 0.5rem;
+		text-align: center;
+		border: 1px solid var(--sl-color-gray-5);
+	}
+
+	.logica-model-tables :global(th) {
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+		background: var(--sl-color-gray-6);
+	}
+
+	.logica-model-tables :global(.logica-model-cell) {
+		min-width: 2.5rem;
+		min-height: 2.5rem;
+		font: inherit;
+		font-weight: 700;
+		color: var(--sl-color-gray-2);
+		background: var(--sl-color-black);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.375rem;
+		cursor: pointer;
+	}
+
+	.logica-model-tables :global(.logica-model-cell[aria-pressed='true']) {
+		color: var(--sl-color-black);
+		background: var(--sl-color-text-accent);
+		border-color: var(--sl-color-text-accent);
+	}
+
+	.logica-model-tables :global(.logica-model-constants) {
+		display: flex;
+		gap: 1rem;
+		margin: 0;
+	}
+
+	.logica-model-tables :global(select) {
+		min-height: 2.5rem;
+		margin-inline-start: 0.25rem;
+		padding: 0 0.5rem;
+		font: inherit;
+		color: var(--sl-color-white);
+		background: var(--sl-color-black);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.375rem;
+	}
+
+	.logica-model-result {
+		margin: 0.75rem 0 0;
+		font-size: var(--sl-text-sm);
+	}
+
+	.logica-model-result:empty {
+		display: none;
+	}
+
+	.logica-model[data-result='correct'] .logica-model-result {
+		color: var(--sl-color-green);
+	}
+
+	.logica-model[data-result='incorrect'] .logica-model-result {
+		color: var(--sl-color-red-high);
+	}
+</style>

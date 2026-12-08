@@ -11,6 +11,7 @@ export default defineSubject({
 		deduccion: './src/components/exercises/Deduction.astro',
 		forma: './src/components/exercises/NormalForm.astro',
 		resolucion: './src/components/exercises/Resolution.astro',
+		modelo: './src/components/exercises/Model.astro',
 	},
 	parts: [
 		{ label: { es: 'Lógica de enunciados', en: 'Propositional logic' }, topics: [1, 2, 3, 4, 5] },
