@@ -13,3 +13,4 @@ Interactive exercises, each linked to the concepts it practises.
 1. [Language and formalisation](tema-1/) · [exam](tema-1/examen/)
 2. [Truth tables](tema-2/) · [exam](tema-2/examen/)
 3. [Natural deduction](tema-3/) · [exam](tema-3/examen/)
+4. [Normal forms](tema-4/) · [exam](tema-4/examen/)
