@@ -236,6 +236,8 @@ const messages = {
 			const previous = this.list.children[index] as HTMLElement | undefined;
 			const depth = previous ? Number(previous.dataset.depth) : 0;
 			const item = this.rowElement({ depth, formula: '', rule: '', refs: '' });
+			// Las líneas que añade el alumno entran con el fundido común (no las del principio).
+			item.classList.add('csp-appear');
 			if (previous) previous.after(item);
 			else this.list.append(item);
 			this.renumber();
@@ -484,6 +486,7 @@ const messages = {
 	.logica-deduction-result {
 		margin: 0.5rem 0 0;
 		font-size: var(--sl-text-sm);
+		animation: csp-appear var(--csp-duration-slow) var(--csp-ease);
 	}
 
 	.logica-deduction-result:empty {

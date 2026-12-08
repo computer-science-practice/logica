@@ -207,6 +207,8 @@ const messages = {
 
 		add() {
 			const item = this.rowElement({ ...EMPTY_ROW });
+			// Las filas que añade el alumno entran con el fundido común (no las del principio).
+			item.classList.add('csp-appear');
 			this.list.append(item);
 			this.sync();
 			this.field(item, 'lateral').focus();
@@ -439,6 +441,7 @@ const messages = {
 	.logica-resolution-result {
 		margin: 0.5rem 0 0;
 		font-size: var(--sl-text-sm);
+		animation: csp-appear var(--csp-duration-slow) var(--csp-ease);
 	}
 
 	.logica-resolution-result:empty {
