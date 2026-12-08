@@ -2,6 +2,7 @@
   "name": "logica",
   "version": "0.0.0",
   "description": "Lógica — asignatura de Computer Science Practice.",
+  "license": "MIT AND CC-BY-NC-SA-4.0",
   "private": true,
   "type": "module",
   "scripts": {

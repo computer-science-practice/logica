@@ -42,3 +42,10 @@ npm run build     # compila la web en dist/
 ## Despliegue
 
 Cada push a `main` compila y publica la web en GitHub Pages automáticamente.
+
+## Licencia
+
+- **Contenido** (todo lo que hay en `src/content/`: temario, conceptos, resúmenes, ejercicios y
+  exámenes): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) ([texto legal](LICENSE-CONTENT)). Puedes compartirlo y
+  adaptarlo citando a Computer Science Practice, sin fines comerciales y con la misma licencia.
+- **Código** (el resto): [licencia MIT](LICENSE).

@@ -41,3 +41,10 @@ npm run build     # builds the site into dist/
 ## Deployment
 
 Every push to `main` builds and publishes the site to GitHub Pages automatically.
+
+## Licence
+
+- **Content** (everything in `src/content/`: lessons, concepts, summaries, exercises and
+  exams): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en) ([legal code](LICENSE-CONTENT)). You may share and adapt it
+  with credit to Computer Science Practice, for non-commercial purposes and under the same licence.
+- **Code** (everything else): [MIT licence](LICENSE).
