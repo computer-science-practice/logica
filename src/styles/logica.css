@@ -17,3 +17,17 @@
 	padding: 0;
 	background: none;
 }
+
+/* Paleta de Lógica: el verde agua de su logo (tono 172). Los grises son los de Starlight, que ya
+   tienen el mismo azul oscuro que el fondo del logo. */
+:root {
+	--sl-color-accent-low: hsl(174, 60%, 14%);
+	--sl-color-accent: hsl(172, 90%, 38%);
+	--sl-color-accent-high: hsl(171, 90%, 70%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(170, 65%, 90%);
+	--sl-color-accent: hsl(174, 95%, 25%);
+	--sl-color-accent-high: hsl(176, 90%, 18%);
+}
