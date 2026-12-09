@@ -19,8 +19,8 @@ describe('corrección de una frase', () => {
 	test('da igual el convenio con el que la escriba el alumno', () => {
 		// Con el convenio habitual, P ∧ Q ∨ R es (P ∧ Q) ∨ R.
 		assert.equal(checkSentence(f('P ∧ Q ∨ R', 'habitual'), f('(P ∧ Q) ∨ R'), dictionary).result, 'correct');
-		// Con el de la UOC, P ∨ Q ∧ R es (P ∨ Q) ∧ R.
-		assert.equal(checkSentence(f('P ∨ Q ∧ R', 'uoc'), f('(P ∨ Q) ∧ R'), dictionary).result, 'correct');
+		// Con el de izquierda a derecha, P ∨ Q ∧ R es (P ∨ Q) ∧ R.
+		assert.equal(checkSentence(f('P ∨ Q ∧ R', 'izquierda'), f('(P ∨ Q) ∧ R'), dictionary).result, 'correct');
 	});
 
 	test('la implicación al revés no es correcta y dice dónde falla', () => {

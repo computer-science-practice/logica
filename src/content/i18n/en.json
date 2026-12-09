@@ -3,7 +3,7 @@
   "logica.convention.hint": "How formulas without brackets are read. Choose your university's; “Strict” asks for brackets wherever conventions differ.",
   "logica.convention.estricto": "Strict",
   "logica.convention.habitual": "Standard",
-  "logica.convention.uoc": "UOC",
+  "logica.convention.izquierda": "Left to right",
   "logica.formula.label": "Formula",
   "logica.formula.reading": "Read as:",
   "logica.formula.symbols": "Insert symbol",

@@ -12,7 +12,7 @@ describe('respuesta del editor', () => {
 
 	test('con un convenio que permite omitir paréntesis, muestra la lectura completa', () => {
 		assert.equal(formulaFeedback('A ∨ B ∧ C', 'habitual', es).reading, 'A ∨ (B ∧ C)');
-		assert.equal(formulaFeedback('A ∨ B ∧ C', 'uoc', es).reading, '(A ∨ B) ∧ C');
+		assert.equal(formulaFeedback('A ∨ B ∧ C', 'izquierda', es).reading, '(A ∨ B) ∧ C');
 		assert.equal(formulaFeedback('A → B → C', 'habitual', es).reading, 'A → (B → C)');
 	});
 

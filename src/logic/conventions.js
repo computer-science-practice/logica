@@ -23,7 +23,7 @@
  * @property {string} source De dónde sale el convenio.
  */
 
-/** @type {Record<'estricto' | 'habitual' | 'uoc', Convention>} */
+/** @type {Record<'estricto' | 'habitual' | 'izquierda', Convention>} */
 export const CONVENTIONS = {
 	estricto: {
 		id: 'estricto',
@@ -44,16 +44,16 @@ export const CONVENTIONS = {
 		],
 		source: 'Convenio de la mayoría de manuales de lógica: ∧ antes que ∨ y → por la derecha.',
 	},
-	uoc: {
-		id: 'uoc',
+	izquierda: {
+		id: 'izquierda',
 		levels: [
 			{ ops: ['iff'], assoc: 'left', mix: false },
 			{ ops: ['imp'], assoc: 'left', mix: false },
 			{ ops: ['and', 'or'], assoc: 'left', mix: true },
 		],
 		source:
-			'UOC, «Lógica de enunciados» (PID_00265957), apartado 1.4: ∧ y ∨ con la misma prioridad ' +
-			'y todo de izquierda a derecha. ↔ no aparece en ese convenio; se le da la prioridad más baja.',
+			'Lo usan algunos manuales y asignaturas: ∧ y ∨ con la misma prioridad y todo de izquierda a ' +
+			'derecha. Como ahí ↔ no suele aparecer, se le da la prioridad más baja.',
 	},
 };
 

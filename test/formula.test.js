@@ -37,7 +37,7 @@ describe('lectura', () => {
 	});
 
 	test('orden común: (∧, ∨) > → > ↔', () => {
-		for (const convention of ['estricto', 'habitual', 'uoc']) {
+		for (const convention of ['estricto', 'habitual', 'izquierda']) {
 			assert.equal(full('A ∧ B → C', convention), '((A ∧ B) → C)');
 			assert.equal(full('A → B ∨ C', convention), '(A → (B ∨ C))');
 			assert.equal(full('A → B ↔ C', convention), '((A → B) ↔ C)');
@@ -45,7 +45,7 @@ describe('lectura', () => {
 	});
 
 	test('la misma conectiva encadenada (∧ o ∨) se agrupa por la izquierda', () => {
-		for (const convention of ['estricto', 'habitual', 'uoc']) {
+		for (const convention of ['estricto', 'habitual', 'izquierda']) {
 			assert.equal(full('A ∧ B ∧ C', convention), '((A ∧ B) ∧ C)');
 			assert.equal(full('A ∨ B ∨ C', convention), '((A ∨ B) ∨ C)');
 		}
@@ -60,12 +60,12 @@ describe('convenios', () => {
 		assert.equal(errorCode('A ↔ B ↔ C', 'habitual'), 'ambiguous-chain');
 	});
 
-	test('UOC: ∧ y ∨ igual de prioritarios y todo de izquierda a derecha', () => {
-		assert.equal(full('A ∨ B ∧ C', 'uoc'), '((A ∨ B) ∧ C)');
-		assert.equal(full('A ∧ B ∨ C', 'uoc'), '((A ∧ B) ∨ C)');
-		assert.equal(full('A → B → C', 'uoc'), '((A → B) → C)');
+	test('De izquierda a derecha: ∧ y ∨ igual de prioritarios y todo de izquierda a derecha', () => {
+		assert.equal(full('A ∨ B ∧ C', 'izquierda'), '((A ∨ B) ∧ C)');
+		assert.equal(full('A ∧ B ∨ C', 'izquierda'), '((A ∧ B) ∨ C)');
+		assert.equal(full('A → B → C', 'izquierda'), '((A → B) → C)');
 		// Ejemplo del temario: P → Q → Q → P se lee ((P → Q) → Q) → P.
-		assert.equal(full('P → Q → Q → P', 'uoc'), '(((P → Q) → Q) → P)');
+		assert.equal(full('P → Q → Q → P', 'izquierda'), '(((P → Q) → Q) → P)');
 	});
 
 	test('estricto: pide paréntesis donde los convenios difieren', () => {
@@ -86,7 +86,7 @@ describe('convenios', () => {
 		for (const text of samples) {
 			const strict = parse(text, 'estricto');
 			assert.ok(sameFormula(strict, parse(text, 'habitual')), text);
-			assert.ok(sameFormula(strict, parse(text, 'uoc')), text);
+			assert.ok(sameFormula(strict, parse(text, 'izquierda')), text);
 		}
 	});
 });
@@ -113,7 +113,7 @@ describe('escritura', () => {
 	test('quita los paréntesis que el convenio no necesita', () => {
 		const formula = parse('(A ∨ (B ∧ C)) → ((D → E) → F)', 'estricto');
 		assert.equal(format(formula, 'habitual'), 'A ∨ B ∧ C → (D → E) → F');
-		assert.equal(format(formula, 'uoc'), 'A ∨ (B ∧ C) → (D → E → F)');
+		assert.equal(format(formula, 'izquierda'), 'A ∨ (B ∧ C) → (D → E → F)');
 		assert.equal(format(formula, 'estricto'), 'A ∨ (B ∧ C) → ((D → E) → F)');
 	});
 
@@ -137,7 +137,7 @@ describe('escritura', () => {
 		];
 		for (const text of samples) {
 			const formula = parse(text, 'estricto');
-			for (const convention of ['estricto', 'habitual', 'uoc']) {
+			for (const convention of ['estricto', 'habitual', 'izquierda']) {
 				const written = format(formula, convention);
 				assert.ok(sameFormula(parse(written, convention), formula), `${text} → ${written} (${convention})`);
 			}

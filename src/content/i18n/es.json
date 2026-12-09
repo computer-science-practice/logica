@@ -3,7 +3,7 @@
   "logica.convention.hint": "Cómo se leen las fórmulas sin paréntesis. Elige el de tu universidad; «Estricto» pide paréntesis donde los convenios difieren.",
   "logica.convention.estricto": "Estricto",
   "logica.convention.habitual": "Habitual",
-  "logica.convention.uoc": "UOC",
+  "logica.convention.izquierda": "De izquierda a derecha",
   "logica.formula.label": "Fórmula",
   "logica.formula.reading": "Se lee así:",
   "logica.formula.symbols": "Insertar símbolo",

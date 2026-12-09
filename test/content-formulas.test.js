@@ -25,7 +25,7 @@ const walk = (dir) =>
 /** ¿Es una fórmula? Lo es si algún convenio la lee, con o sin predicados. */
 function formulaOptions(code) {
 	for (const predicates of [false, true]) {
-		for (const convention of ['habitual', 'uoc']) {
+		for (const convention of ['habitual', 'izquierda']) {
 			try {
 				parse(code, convention, { predicates });
 				return { predicates };
