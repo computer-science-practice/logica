@@ -221,8 +221,8 @@ export const formatPrologTerm = (term) =>
 /** @param {Goal} goal */
 export const formatGoal = (goal) => (goal.args.length === 0 ? goal.name : `${goal.name}(${goal.args.map(formatPrologTerm).join(', ')})`);
 
-/** Objetivos separados por comas; la lista vacía es `□` (ya no queda nada por demostrar). */
-export const formatGoals = (/** @type {Goal[]} */ goals) => (goals.length === 0 ? '□' : goals.map(formatGoal).join(', '));
+/** Objetivos separados por comas; la lista vacía es `■` (ya no queda nada por demostrar). */
+export const formatGoals = (/** @type {Goal[]} */ goals) => (goals.length === 0 ? '■' : goals.map(formatGoal).join(', '));
 
 /** @param {Clause} clause */
 export const formatClause = (clause) =>
@@ -257,7 +257,7 @@ function compose(/** @type {Substitution} */ first, /** @type {Substitution} */ 
 }
 
 /** Si una cláusula tiene variables (si no, no hace falta renombrarla). @param {Clause} clause */
-const clauseHasVariables = (clause) => goalVariables([clause.head, ...clause.body]).length > 0 || JSON.stringify(clause).includes('"name":"_"');
+export const clauseHasVariables = (clause) => goalVariables([clause.head, ...clause.body]).length > 0 || JSON.stringify(clause).includes('"name":"_"');
 
 /** Variables de unos objetivos, en orden de aparición y sin repetir (sin las que empiezan por `_`). */
 function goalVariables(/** @type {Goal[]} */ goals) {

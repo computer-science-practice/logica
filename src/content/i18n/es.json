@@ -213,6 +213,7 @@
   "logica.prolog.end": "el final",
   "logica.prolog.more": "Se ha parado aquí: puede haber más respuestas, o la búsqueda no termina nunca.",
   "logica.prolog.trace.step": "Resuelve {goal} con la cláusula {n}, con variables nuevas:",
+  "logica.prolog.trace.stepFact": "Resuelve {goal} con la cláusula {n}:",
   "logica.prolog.trace.unifier": "Unificador: {unifier}",
   "logica.prolog.trace.left": "Quedan por demostrar: {goals}",
   "logica.prolog.trace.fail": "Ninguna cláusula sirve para {goal}: vuelve atrás.",

@@ -2,7 +2,7 @@
 // Lo que enseñan los componentes de Prolog (tema 11): las respuestas de una consulta, la traza de
 // cómo las encuentra y los errores del intérprete, con los textos de la página.
 
-import { formatBindings, formatClause, formatGoal, formatGoals, formatPrologTerm, PrologError } from '../logic/prolog.js';
+import { clauseHasVariables, formatBindings, formatClause, formatGoal, formatGoals, formatPrologTerm, PrologError } from '../logic/prolog.js';
 
 /** @typedef {import('../logic/prolog.js').TraceStep} TraceStep */
 /** @typedef {import('../logic/prolog.js').Solution} Solution */
@@ -79,7 +79,7 @@ export function renderTrace(list, trace, messages) {
 			item.append(span);
 		};
 		if (step.type === 'step') {
-			line(fill(messages['trace.step'], { goal: formatGoal(step.goals[0]), n: step.clause + 1 }), 'logica-prolog-trace-title');
+			line(fill(messages[clauseHasVariables(step.renamed) ? 'trace.step' : 'trace.stepFact'], { goal: formatGoal(step.goals[0]), n: step.clause + 1 }), 'logica-prolog-trace-title');
 			line(formatClause(step.renamed), 'logica-prolog-trace-code');
 			line(fill(messages['trace.unifier'], { unifier: formatBindings(step.unifier) }), 'logica-prolog-trace-detail');
 			line(fill(messages['trace.left'], { goals: formatGoals(step.result) }), 'logica-prolog-trace-detail');
@@ -95,7 +95,7 @@ export function renderTrace(list, trace, messages) {
 
 /** Los textos comunes de los componentes de Prolog, para pasarlos a la página. */
 export const MESSAGE_KEYS = [
-	'yes', 'no', 'end', 'more', 'trace.step', 'trace.unifier', 'trace.left', 'trace.fail', 'trace.answer',
+	'yes', 'no', 'end', 'more', 'trace.step', 'trace.stepFact', 'trace.unifier', 'trace.left', 'trace.fail', 'trace.answer',
 	'error.syntax', 'error.outside', 'error.variable-head', 'error.empty',
 	'what.lists', 'what.cut', 'what.negation', 'what.disjunction', 'what.conditional', 'what.equality',
 	'what.arithmetic', 'what.strings', 'what.builtins',

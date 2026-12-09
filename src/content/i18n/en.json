@@ -213,6 +213,7 @@
   "logica.prolog.end": "the end",
   "logica.prolog.more": "It stopped here: there may be more answers, or the search never ends.",
   "logica.prolog.trace.step": "Solves {goal} with clause {n}, with fresh variables:",
+  "logica.prolog.trace.stepFact": "Solves {goal} with clause {n}:",
   "logica.prolog.trace.unifier": "Unifier: {unifier}",
   "logica.prolog.trace.left": "Still to prove: {goals}",
   "logica.prolog.trace.fail": "No clause works for {goal}: it backtracks.",
