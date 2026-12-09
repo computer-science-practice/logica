@@ -31,3 +31,35 @@
 	--sl-color-accent: hsl(174, 95%, 25%);
 	--sl-color-accent-high: hsl(176, 90%, 18%);
 }
+
+/* Colores de las subdeducciones de una demostración (ver src/logic/subdeductions.js): ámbar,
+   violeta, azul y rosa, lejos del verde agua del acento y del verde y el rojo de acierto y error. */
+:root {
+	--logica-hypothesis-0: hsl(38, 92%, 58%);
+	--logica-hypothesis-1: hsl(268, 85%, 74%);
+	--logica-hypothesis-2: hsl(210, 95%, 64%);
+	--logica-hypothesis-3: hsl(330, 85%, 70%);
+}
+
+:root[data-theme='light'] {
+	--logica-hypothesis-0: hsl(30, 95%, 36%);
+	--logica-hypothesis-1: hsl(268, 60%, 50%);
+	--logica-hypothesis-2: hsl(214, 85%, 42%);
+	--logica-hypothesis-3: hsl(330, 72%, 44%);
+}
+
+[data-hypothesis-color='0'] {
+	--logica-hypothesis: var(--logica-hypothesis-0);
+}
+
+[data-hypothesis-color='1'] {
+	--logica-hypothesis: var(--logica-hypothesis-1);
+}
+
+[data-hypothesis-color='2'] {
+	--logica-hypothesis: var(--logica-hypothesis-2);
+}
+
+[data-hypothesis-color='3'] {
+	--logica-hypothesis: var(--logica-hypothesis-3);
+}

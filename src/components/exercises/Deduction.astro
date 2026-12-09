@@ -97,6 +97,7 @@ const messages = {
 
 <script>
 	import { checkDeduction, parseProof, type LineInput } from '../../logic/deduction.js';
+	import { subdeductionColors } from '../../logic/subdeductions.js';
 	import { parse, FormulaError } from '../../logic/formula.js';
 	import { loadConvention } from '../../scripts/convention.js';
 	import { insertAt } from '../../scripts/formula-feedback.js';
@@ -211,20 +212,34 @@ const messages = {
 			return button;
 		}
 
-		/** Número, barras y etiquetas accesibles de cada línea. */
+		/** Número, barras (con el color de cada subdeducción) y etiquetas accesibles de cada línea. */
 		renumber() {
+			const items = [...this.list.children] as HTMLElement[];
+			const rows = items.map((item) => ({
+				depth: Number(item.dataset.depth),
+				opens: (item.querySelector('.logica-deduction-rule') as HTMLSelectElement | null)?.value === 'H',
+			}));
+			const colors = subdeductionColors(rows);
 			let previousDepth = 0;
-			[...this.list.children].forEach((child, index) => {
-				const item = child as HTMLElement;
+			items.forEach((item, index) => {
 				const n = String(index + 1);
-				const depth = Number(item.dataset.depth);
+				const { depth, opens } = rows[index];
 				// Una hipótesis que abre una subdeducción al lado de otra se separa un poco, como la
 				// línea en blanco del temario.
-				const opens = (item.querySelector('.logica-deduction-rule') as HTMLSelectElement | null)?.value === 'H';
 				item.toggleAttribute('data-sibling', opens && depth > 0 && previousDepth >= depth);
 				previousDepth = depth;
 				(item.querySelector('.logica-deduction-number') as HTMLElement).textContent = `(${n})`;
-				(item.querySelector('.logica-deduction-bars') as HTMLElement).textContent = '│'.repeat(depth);
+				(item.querySelector('.logica-deduction-bars') as HTMLElement).replaceChildren(
+					...colors[index].bars.map((color) => {
+						const bar = document.createElement('span');
+						bar.textContent = '│';
+						bar.dataset.hypothesisColor = String(color);
+						return bar;
+					}),
+				);
+				const hypothesis = colors[index].hypothesis;
+				if (hypothesis === null) delete item.dataset.hypothesisColor;
+				else item.dataset.hypothesisColor = String(hypothesis);
 				const label = (key: string) => `${this.messages[key]} ${n}`;
 				item.querySelector('.logica-deduction-formula')?.setAttribute('aria-label', `${label('line')}: ${this.messages.formula}`);
 				item.querySelector('.logica-deduction-rule')?.setAttribute('aria-label', `${label('line')}: ${this.messages.rule}`);
@@ -435,6 +450,18 @@ const messages = {
 		font-weight: 700;
 		letter-spacing: 0.15em;
 		color: var(--sl-color-text-accent);
+	}
+
+	/* Cada barra, del color de su subdeducción (src/styles/logica.css). */
+	.logica-deduction-lines :global(.logica-deduction-bars [data-hypothesis-color]) {
+		color: var(--logica-hypothesis);
+	}
+
+	/* La hipótesis que abre una subdeducción lleva su color en la regla (H). */
+	.logica-deduction-lines :global(.logica-deduction-line[data-hypothesis-color] .logica-deduction-rule) {
+		font-weight: 700;
+		color: var(--logica-hypothesis);
+		border-color: var(--logica-hypothesis);
 	}
 
 	.logica-deduction-lines :global(input),
