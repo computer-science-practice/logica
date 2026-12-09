@@ -14,6 +14,8 @@ export default defineSubject({
 		resolucion: './src/components/exercises/Resolution.astro',
 		unificacion: './src/components/exercises/Unification.astro',
 		modelo: './src/components/exercises/Model.astro',
+		consulta: './src/components/exercises/PrologQuery.astro',
+		programa: './src/components/exercises/PrologProgram.astro',
 	},
 	parts: [
 		{ label: { es: 'Lógica de enunciados', en: 'Propositional logic' }, topics: [1, 2, 3, 4, 5] },

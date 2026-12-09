@@ -157,3 +157,167 @@
 		linear-gradient(var(--tint-color), var(--tint-color)) var(--tint-from) 100% / 100% 2px no-repeat,
 		linear-gradient(to right, transparent var(--tint-from), var(--tint) var(--tint-from));
 }
+
+/* Prolog (tema 11): el «Pruébalo» del temario y los ejercicios de consulta y de programa
+   (src/components/Prolog.astro y src/components/exercises/Prolog*.astro). */
+.logica-prolog,
+.logica-prolog-exercise {
+	display: block;
+	margin-block: 1rem;
+}
+
+.logica-prolog {
+	padding: 0.75rem 1rem;
+	background: var(--sl-color-gray-6);
+	border-radius: 0.5rem;
+}
+
+.logica-prolog-label {
+	display: block;
+	margin: 0.75rem 0 0.25rem;
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	color: var(--sl-color-gray-2);
+}
+
+.logica-prolog-label:first-child {
+	margin-top: 0;
+}
+
+.logica-prolog-program,
+.logica-prolog-query,
+.logica-prolog-listing,
+.logica-prolog-value {
+	font-family: var(--sl-font-mono, var(--__sl-font-mono));
+	font-size: var(--sl-text-sm);
+}
+
+.logica-prolog-program,
+.logica-prolog-query,
+.logica-prolog-value {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.375rem 0.5rem;
+	color: var(--sl-color-white);
+	background: var(--sl-color-black);
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.375rem;
+}
+
+.logica-prolog-program {
+	display: block;
+	min-height: 4rem;
+	line-height: 1.6;
+	resize: vertical;
+	tab-size: 4;
+}
+
+.logica-prolog-listing {
+	margin: 0;
+	padding: 0.5rem 0.75rem;
+	overflow-x: auto;
+	line-height: 1.6;
+	white-space: pre;
+	background: var(--sl-color-gray-6);
+	border-radius: 0.375rem;
+}
+
+.logica-prolog-ask {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.logica-prolog-prompt {
+	font-family: var(--sl-font-mono, var(--__sl-font-mono));
+	color: var(--sl-color-gray-3);
+}
+
+.logica-prolog-ask .logica-prolog-query {
+	flex: 1;
+	min-height: 2.5rem;
+}
+
+.logica-prolog button {
+	min-height: 2.5rem;
+	padding: 0 1rem;
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	color: var(--sl-color-black);
+	background: var(--sl-color-text-accent);
+	border: 0;
+	border-radius: 0.375rem;
+	cursor: pointer;
+}
+
+.logica-prolog-answers {
+	margin: 0;
+	padding-inline-start: 1.25rem;
+	font-family: var(--sl-font-mono, var(--__sl-font-mono));
+	font-size: var(--sl-text-sm);
+}
+
+.logica-prolog-answers .logica-prolog-cut {
+	font-family: var(--sl-font, var(--__sl-font));
+	color: var(--sl-color-gray-3);
+	list-style: none;
+}
+
+.logica-prolog-details {
+	margin-top: 0.75rem;
+}
+
+.logica-prolog-details summary {
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-text-accent);
+	cursor: pointer;
+}
+
+/* La traza: cada paso sangrado según lo hondo que está en la búsqueda. */
+.logica-prolog-trace {
+	margin: 0.5rem 0 0;
+	padding: 0;
+	font-size: var(--sl-text-sm);
+	list-style: none;
+}
+
+.logica-prolog-trace li {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	margin: 0 0 0.375rem calc(var(--depth, 0) * 1rem);
+	padding: 0.25rem 0 0.25rem 0.625rem;
+	border-inline-start: 3px solid var(--sl-color-gray-5);
+}
+
+.logica-prolog-trace li[data-type='fail'] {
+	border-color: var(--sl-color-red);
+}
+
+.logica-prolog-trace li[data-type='answer'] {
+	border-color: var(--sl-color-green);
+}
+
+.logica-prolog-trace-title {
+	font-weight: 600;
+}
+
+.logica-prolog-trace-code,
+.logica-prolog-trace-detail {
+	font-family: var(--sl-font-mono, var(--__sl-font-mono));
+	overflow-wrap: anywhere;
+}
+
+.logica-prolog-trace-detail {
+	color: var(--sl-color-gray-2);
+}
+
+.logica-prolog-error:empty {
+	display: none;
+}
+
+.logica-prolog-error {
+	margin: 0.5rem 0 0;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-red-high);
+}

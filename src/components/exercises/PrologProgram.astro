@@ -1,0 +1,174 @@
+---
+// Respuesta de un ejercicio de programa (tema 11): el programa de partida, una casilla para las
+// cláusulas del alumno y un sitio para probar consultas con ellas. Se corrige probando las
+// consultas del ejercicio: vale cualquier definición que dé las mismas respuestas que la solución
+// (ver checkProgram en src/logic/prolog.js). La tarjeta común (toolkit) pone el resto.
+import { MESSAGE_KEYS } from '../../scripts/prolog-view.js';
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	inline: (text: string) => string;
+	id: string;
+}
+
+const { exercise, id } = Astro.props;
+const t = (key: string) => Astro.locals.t(key as any) as string;
+
+const base: string = (exercise.programa ?? '').trim();
+const tests: string[] = exercise.pruebas;
+const keys = [...MESSAGE_KEYS, 'program.correct', 'program.loop', 'program.missing', 'program.extra'];
+const messages = Object.fromEntries(keys.map((key) => [key, t(`logica.prolog.${key}`)]));
+---
+
+<logica-prolog-program
+	class="logica-prolog-exercise not-content"
+	data-csp-answer
+	data-base={base}
+	data-tests={JSON.stringify(tests)}
+	data-solution={exercise.solucion.trim()}
+	data-messages={JSON.stringify(messages)}
+>
+	{
+		base && (
+			<>
+				<p class="logica-prolog-label">{t('logica.prolog.program.base')}</p>
+				<pre class="logica-prolog-listing">{base}</pre>
+			</>
+		)
+	}
+	<label class="logica-prolog-label" for={`${id}-written`}>{t('logica.prolog.program.written')}</label>
+	<textarea id={`${id}-written`} class="logica-prolog-program logica-prolog-written" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+
+	<div class="logica-prolog">
+		<label class="logica-prolog-label" for={`${id}-query`}>{t('logica.prolog.program.try')}</label>
+		<div class="logica-prolog-ask">
+			<span class="logica-prolog-prompt" aria-hidden="true">?-</span>
+			<input id={`${id}-query`} class="logica-prolog-query" type="text" value={tests[0]} spellcheck="false" autocapitalize="off" autocomplete="off" />
+			<button type="button" class="logica-prolog-run">{t('logica.prolog.run')}</button>
+		</div>
+		<div class="logica-prolog-output" hidden>
+			<p class="logica-prolog-label">{t('logica.prolog.answers')}</p>
+			<ul class="logica-prolog-answers" aria-live="polite"></ul>
+			<details class="logica-prolog-details">
+				<summary>{t('logica.prolog.trace')}</summary>
+				<ol class="logica-prolog-trace"></ol>
+			</details>
+		</div>
+		<p class="logica-prolog-error" role="alert"></p>
+	</div>
+
+	<p class="logica-prolog-result" aria-live="polite"></p>
+</logica-prolog-program>
+
+<script>
+	import { ask, checkProgram, parseProgram, parseQuery } from '../../logic/prolog.js';
+	import { errorText, fill, renderAnswers, renderTrace } from '../../scripts/prolog-view.js';
+
+	class PrologProgramAnswer extends HTMLElement {
+		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
+		tests: string[] = JSON.parse(this.dataset.tests ?? '[]');
+		base = this.dataset.base ?? '';
+		written = this.querySelector('.logica-prolog-written') as HTMLTextAreaElement;
+		result = this.querySelector('.logica-prolog-result') as HTMLElement;
+
+		connectedCallback() {
+			const query = this.querySelector('.logica-prolog-query') as HTMLInputElement;
+			this.querySelector('.logica-prolog-run')?.addEventListener('click', () => this.run());
+			query.addEventListener('keydown', (event) => {
+				if (event.key === 'Enter') this.run();
+			});
+			this.written.addEventListener('input', () => this.show('', ''));
+		}
+
+		/** Prueba una consulta con el programa de partida y lo escrito. */
+		run() {
+			const query = (this.querySelector('.logica-prolog-query') as HTMLInputElement).value;
+			const output = this.querySelector('.logica-prolog-output') as HTMLElement;
+			const error = this.querySelector('.logica-prolog-error') as HTMLElement;
+			let where = this.written.value;
+			try {
+				parseProgram(this.written.value);
+				where = query;
+				parseQuery(query);
+				const solution = ask(`${this.base}\n${this.written.value}`, query);
+				renderAnswers(this.querySelector('.logica-prolog-answers') as HTMLElement, solution, this.messages);
+				renderTrace(this.querySelector('.logica-prolog-trace') as HTMLElement, solution.trace, this.messages);
+				output.hidden = false;
+				error.textContent = '';
+			} catch (caught) {
+				output.hidden = true;
+				error.textContent = errorText(caught, where, this.messages);
+			}
+		}
+
+		/** Una lista de respuestas como texto: `X = a, Y = b; X = c`, o «sí». */
+		rows(variables: string[], rows: string[][]) {
+			return rows
+				.map((row) => (variables.length === 0 ? this.messages.yes : variables.map((name, index) => `${name} = ${row[index]}`).join(', ')))
+				.join('; ');
+		}
+
+		check() {
+			if (!this.written.value.trim()) return null;
+			const check = checkProgram(this.base, this.written.value, this.dataset.solution ?? '', this.tests);
+			let message = '';
+			switch (check.result) {
+				case 'correct':
+					message = this.messages['program.correct'];
+					break;
+				case 'error':
+					message = errorText(check.error, this.written.value, this.messages);
+					break;
+				case 'loop':
+					message = fill(this.messages['program.loop'], { query: check.query });
+					break;
+				case 'different':
+					message =
+						check.missing.length > 0
+							? fill(this.messages['program.missing'], { query: check.query, answers: this.rows(check.variables, check.missing) })
+							: fill(this.messages['program.extra'], { query: check.query, answers: this.rows(check.variables, check.extra) });
+					break;
+			}
+			const correct = check.result === 'correct';
+			this.show(message, correct ? 'correct' : 'incorrect');
+			return { correct, score: correct ? 1 : 0 };
+		}
+
+		reveal() {
+			this.written.value = this.dataset.solution ?? '';
+			this.show('', 'correct');
+		}
+
+		show(message: string, result: string) {
+			this.result.textContent = message;
+			if (result) this.dataset.result = result;
+			else delete this.dataset.result;
+		}
+	}
+
+	if (!customElements.get('logica-prolog-program')) customElements.define('logica-prolog-program', PrologProgramAnswer);
+</script>
+
+<style>
+	.logica-prolog-written {
+		margin-bottom: 0.75rem;
+	}
+
+	.logica-prolog-result {
+		margin: 0.75rem 0 0;
+		font-size: var(--sl-text-sm);
+	}
+
+	.logica-prolog-result:empty {
+		display: none;
+	}
+
+	logica-prolog-program[data-result='correct'] .logica-prolog-result {
+		color: var(--sl-color-green-high);
+	}
+
+	logica-prolog-program[data-result='incorrect'] .logica-prolog-result {
+		color: var(--sl-color-red-high);
+	}
+</style>

@@ -1,0 +1,326 @@
+---
+// Respuesta de un ejercicio de consulta (tema 11): el programa y la consulta, y lo que responde
+// Prolog. Sin variables, sí o no; con variables, una fila por respuesta con el valor de cada una,
+// en el orden en que salen (ver checkQueryAnswer en src/logic/prolog.js). La tarjeta común
+// (toolkit) pone el resto.
+import { queryVariables } from '../../logic/prolog.js';
+import { MESSAGE_KEYS } from '../../scripts/prolog-view.js';
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	inline: (text: string) => string;
+	id: string;
+}
+
+const { exercise, id } = Astro.props;
+const t = (key: string) => Astro.locals.t(key as any) as string;
+
+const program: string = exercise.programa.trim();
+const query: string = exercise.consulta;
+const variables = queryVariables(query);
+const keys = [
+	...MESSAGE_KEYS,
+	'query.add', 'query.remove', 'query.answer', 'query.correct', 'query.yes-no', 'query.count', 'query.answer-wrong',
+	'query.order', 'query.syntax',
+];
+const messages = Object.fromEntries(keys.map((key) => [key, t(`logica.prolog.${key}`)]));
+---
+
+<logica-prolog-query
+	class="logica-prolog-exercise not-content"
+	data-csp-answer
+	data-program={program}
+	data-query={query}
+	data-variables={JSON.stringify(variables)}
+	data-messages={JSON.stringify(messages)}
+>
+	<p class="logica-prolog-label">{t('logica.prolog.program')}</p>
+	<pre class="logica-prolog-listing">{program}</pre>
+	<p class="logica-prolog-label">{t('logica.prolog.query')}</p>
+	<pre class="logica-prolog-listing">?- {query}.</pre>
+
+	{
+		variables.length === 0 ? (
+			<fieldset class="logica-prolog-yesno">
+				<legend class="logica-prolog-label">{t('logica.prolog.query.yesNo')}</legend>
+				<label>
+					<input type="radio" name={`${id}-yesno`} value="yes" /> {t('logica.prolog.yes')}
+				</label>
+				<label>
+					<input type="radio" name={`${id}-yesno`} value="no" /> {t('logica.prolog.no')}
+				</label>
+			</fieldset>
+		) : (
+			<div class="logica-prolog-rows-block">
+				<p class="logica-prolog-label">{t('logica.prolog.query.rows')}</p>
+				<ol class="logica-prolog-rows" />
+				<div class="logica-prolog-row-actions">
+					<button type="button" class="logica-prolog-add">+ {t('logica.prolog.query.add')}</button>
+					<label class="logica-prolog-none">
+						<input type="checkbox" /> {t('logica.prolog.query.none')}
+					</label>
+				</div>
+			</div>
+		)
+	}
+
+	<p class="logica-prolog-result" aria-live="polite"></p>
+	<details class="logica-prolog-details" hidden>
+		<summary>{t('logica.prolog.trace')}</summary>
+		<ol class="logica-prolog-trace"></ol>
+	</details>
+</logica-prolog-query>
+
+<script>
+	import { ask, checkQueryAnswer, queryAnswers } from '../../logic/prolog.js';
+	import { fill, renderTrace } from '../../scripts/prolog-view.js';
+
+	class PrologQueryAnswer extends HTMLElement {
+		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
+		variables: string[] = JSON.parse(this.dataset.variables ?? '[]');
+		program = this.dataset.program ?? '';
+		query = this.dataset.query ?? '';
+		rows = this.querySelector('.logica-prolog-rows') as HTMLOListElement | null;
+		none = this.querySelector('.logica-prolog-none input') as HTMLInputElement | null;
+		result = this.querySelector('.logica-prolog-result') as HTMLElement;
+
+		connectedCallback() {
+			if (this.rows) this.addRow();
+			this.querySelector('.logica-prolog-add')?.addEventListener('click', () => {
+				this.addRow()?.focus();
+				this.clear();
+			});
+			this.none?.addEventListener('change', () => {
+				this.toggleAttribute('data-none', Boolean(this.none?.checked));
+				this.clear();
+			});
+			this.addEventListener('input', () => this.clear());
+			this.addEventListener('change', () => this.clear());
+		}
+
+		/** Añade una fila de respuesta; devuelve su primera casilla. */
+		addRow(values: string[] = []) {
+			if (!this.rows) return null;
+			const item = document.createElement('li');
+			item.className = 'logica-prolog-row';
+			this.variables.forEach((name, index) => {
+				const label = document.createElement('label');
+				const text = document.createElement('span');
+				text.className = 'logica-prolog-var';
+				text.textContent = `${name} =`;
+				const input = document.createElement('input');
+				input.type = 'text';
+				input.className = 'logica-prolog-value';
+				input.autocomplete = 'off';
+				input.spellcheck = false;
+				input.setAttribute('autocapitalize', 'off');
+				input.value = values[index] ?? '';
+				label.append(text, input);
+				item.append(label);
+			});
+			const remove = document.createElement('button');
+			remove.type = 'button';
+			remove.className = 'logica-prolog-remove';
+			remove.textContent = '×';
+			remove.addEventListener('click', () => {
+				item.remove();
+				this.renumber();
+				this.clear();
+			});
+			item.append(remove);
+			this.rows.append(item);
+			this.renumber();
+			return item.querySelector('input');
+		}
+
+		renumber() {
+			[...(this.rows?.children ?? [])].forEach((item, index) => {
+				const n = String(index + 1);
+				item.setAttribute('aria-label', fill(this.messages['query.answer'], { n }));
+				item.querySelector('.logica-prolog-remove')?.setAttribute('aria-label', fill(this.messages['query.remove'], { n }));
+			});
+		}
+
+		/** Lo que ha contestado: sí/no, o las filas con algo escrito; null si nada. */
+		answer(): boolean | string[][] | null {
+			if (!this.rows) {
+				const checked = this.querySelector<HTMLInputElement>('.logica-prolog-yesno input:checked');
+				return checked ? checked.value === 'yes' : null;
+			}
+			if (this.none?.checked) return [];
+			const rows = [...this.rows.children]
+				.map((item) => [...item.querySelectorAll<HTMLInputElement>('input')].map((input) => input.value))
+				.filter((values) => values.some((value) => value.trim()));
+			return rows.length > 0 ? rows : null;
+		}
+
+		check() {
+			const answer = this.answer();
+			if (answer === null) return null;
+			const check = checkQueryAnswer(this.program, this.query, answer);
+			const messages = this.messages;
+			let message = '';
+			switch (check.result) {
+				case 'correct':
+					message = messages['query.correct'];
+					break;
+				case 'yes-no':
+					message = fill(messages['query.yes-no'], { expected: check.expected ? messages.yes : messages.no });
+					break;
+				case 'count':
+					message = fill(messages['query.count'], { expected: check.expected, given: check.given });
+					break;
+				case 'answer':
+					message = fill(messages['query.answer-wrong'], { n: check.row + 1 });
+					break;
+				case 'order':
+					message = messages['query.order'];
+					break;
+				case 'syntax':
+					message = fill(messages['query.syntax'], { n: check.row + 1, variable: check.variable });
+					break;
+			}
+			const correct = check.result === 'correct';
+			this.show(message, correct ? 'correct' : 'incorrect');
+			return { correct, score: correct ? 1 : 0 };
+		}
+
+		reveal() {
+			const { answers } = queryAnswers(this.program, this.query);
+			if (this.rows) {
+				this.rows.replaceChildren();
+				if (this.none) this.none.checked = answers.length === 0;
+				this.toggleAttribute('data-none', answers.length === 0);
+				answers.forEach((row) => this.addRow(row));
+				if (answers.length === 0) this.addRow();
+			} else {
+				const value = answers.length > 0 ? 'yes' : 'no';
+				const radio = this.querySelector<HTMLInputElement>(`.logica-prolog-yesno input[value='${value}']`);
+				if (radio) radio.checked = true;
+			}
+			const details = this.querySelector('.logica-prolog-details') as HTMLDetailsElement;
+			renderTrace(this.querySelector('.logica-prolog-trace') as HTMLElement, ask(this.program, this.query).trace, this.messages);
+			details.hidden = false;
+			this.show('', 'correct');
+		}
+
+		clear() {
+			this.show('', '');
+		}
+
+		show(message: string, result: string) {
+			this.result.textContent = message;
+			if (result) this.dataset.result = result;
+			else delete this.dataset.result;
+		}
+	}
+
+	if (!customElements.get('logica-prolog-query')) customElements.define('logica-prolog-query', PrologQueryAnswer);
+</script>
+
+<style>
+	.logica-prolog-yesno {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		margin: 0.75rem 0 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.logica-prolog-yesno legend {
+		width: 100%;
+		margin-bottom: 0.25rem;
+	}
+
+	.logica-prolog-yesno label,
+	.logica-prolog-none {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		cursor: pointer;
+	}
+
+	.logica-prolog-rows {
+		display: grid;
+		gap: 0.5rem;
+		margin: 0;
+		padding-inline-start: 1.5rem;
+	}
+
+	.logica-prolog-rows :global(.logica-prolog-row) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.logica-prolog-rows :global(label) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+	}
+
+	.logica-prolog-rows :global(.logica-prolog-var) {
+		font-family: var(--sl-font-mono, var(--__sl-font-mono));
+	}
+
+	.logica-prolog-rows :global(.logica-prolog-value) {
+		width: 9rem;
+		min-height: 2.5rem;
+	}
+
+	.logica-prolog-rows :global(.logica-prolog-remove) {
+		min-width: 2.5rem;
+		min-height: 2.5rem;
+		color: var(--sl-color-white);
+		background: var(--sl-color-gray-6);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.375rem;
+		cursor: pointer;
+	}
+
+	.logica-prolog-row-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+		margin-top: 0.5rem;
+	}
+
+	.logica-prolog-add {
+		min-height: 2.5rem;
+		padding: 0 0.75rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-text-accent);
+		background: transparent;
+		border: 1px dashed var(--sl-color-text-accent);
+		border-radius: 0.5rem;
+		cursor: pointer;
+	}
+
+	/* «Ninguna»: las filas no cuentan. */
+	logica-prolog-query[data-none] .logica-prolog-rows,
+	logica-prolog-query[data-none] .logica-prolog-add {
+		opacity: 0.4;
+		pointer-events: none;
+	}
+
+	.logica-prolog-result {
+		margin: 0.75rem 0 0;
+		font-size: var(--sl-text-sm);
+	}
+
+	.logica-prolog-result:empty {
+		display: none;
+	}
+
+	logica-prolog-query[data-result='correct'] .logica-prolog-result {
+		color: var(--sl-color-green-high);
+	}
+
+	logica-prolog-query[data-result='incorrect'] .logica-prolog-result {
+		color: var(--sl-color-red-high);
+	}
+</style>

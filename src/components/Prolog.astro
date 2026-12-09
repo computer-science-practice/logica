@@ -1,0 +1,78 @@
+---
+// «Pruébalo» del tema 11: un programa y una consulta que se pueden cambiar; al ejecutar, salen las
+// respuestas de Prolog y, si se quiere, la traza de cómo las encuentra (ver src/logic/prolog.js).
+//
+//     <Prolog programa={`padre(juan, luis).`} consulta="padre(juan, X)" />
+import { MESSAGE_KEYS } from '../scripts/prolog-view.js';
+
+interface Props {
+	programa: string;
+	consulta: string;
+}
+
+const { programa, consulta } = Astro.props;
+const t = (key: string) => Astro.locals.t(key as any) as string;
+const messages = Object.fromEntries(MESSAGE_KEYS.map((key) => [key, t(`logica.prolog.${key}`)]));
+const id = `prolog-${Math.random().toString(36).slice(2, 8)}`;
+const rows = Math.min(14, programa.trim().split('\n').length + 1);
+---
+
+<logica-prolog class="logica-prolog not-content" data-messages={JSON.stringify(messages)}>
+	<label class="logica-prolog-label" for={`${id}-program`}>{t('logica.prolog.program')}</label>
+	<textarea id={`${id}-program`} class="logica-prolog-program" rows={rows} spellcheck="false" autocapitalize="off" autocomplete="off">{programa.trim()}</textarea>
+	<label class="logica-prolog-label" for={`${id}-query`}>{t('logica.prolog.query')}</label>
+	<div class="logica-prolog-ask">
+		<span class="logica-prolog-prompt" aria-hidden="true">?-</span>
+		<input id={`${id}-query`} class="logica-prolog-query" type="text" value={consulta} spellcheck="false" autocapitalize="off" autocomplete="off" />
+		<button type="button" class="logica-prolog-run">{t('logica.prolog.run')}</button>
+	</div>
+	<div class="logica-prolog-output" hidden>
+		<p class="logica-prolog-label">{t('logica.prolog.answers')}</p>
+		<ul class="logica-prolog-answers" aria-live="polite"></ul>
+		<details class="logica-prolog-details">
+			<summary>{t('logica.prolog.trace')}</summary>
+			<ol class="logica-prolog-trace"></ol>
+		</details>
+	</div>
+	<p class="logica-prolog-error" role="alert"></p>
+</logica-prolog>
+
+<script>
+	import { ask, parseProgram, parseQuery } from '../logic/prolog.js';
+	import { errorText, renderAnswers, renderTrace } from '../scripts/prolog-view.js';
+
+	class PrologRunner extends HTMLElement {
+		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
+
+		connectedCallback() {
+			const query = this.querySelector('.logica-prolog-query') as HTMLInputElement;
+			this.querySelector('.logica-prolog-run')?.addEventListener('click', () => this.run());
+			query.addEventListener('keydown', (event) => {
+				if (event.key === 'Enter') this.run();
+			});
+		}
+
+		run() {
+			const program = (this.querySelector('.logica-prolog-program') as HTMLTextAreaElement).value;
+			const query = (this.querySelector('.logica-prolog-query') as HTMLInputElement).value;
+			const output = this.querySelector('.logica-prolog-output') as HTMLElement;
+			const error = this.querySelector('.logica-prolog-error') as HTMLElement;
+			let where = program;
+			try {
+				parseProgram(program);
+				where = query;
+				parseQuery(query);
+				const solution = ask(program, query);
+				renderAnswers(this.querySelector('.logica-prolog-answers') as HTMLElement, solution, this.messages);
+				renderTrace(this.querySelector('.logica-prolog-trace') as HTMLElement, solution.trace, this.messages);
+				output.hidden = false;
+				error.textContent = '';
+			} catch (caught) {
+				output.hidden = true;
+				error.textContent = errorText(caught, where, this.messages);
+			}
+		}
+	}
+
+	if (!customElements.get('logica-prolog')) customElements.define('logica-prolog', PrologRunner);
+</script>
