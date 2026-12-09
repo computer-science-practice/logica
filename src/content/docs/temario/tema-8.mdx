@@ -32,7 +32,7 @@ Todas las `x` ligadas por ese cuantificador se cambian por el mismo término.
 El razonamiento del tema 6, «Todos los informáticos saben programar. Laura es informática. Por
 tanto, Laura sabe programar», se demuestra así:
 
-```text
+```deduccion
 (1) ∀x (I(x) → P(x))   P
 (2) I(a)               P
 (3) I(a) → P(a)        E∀ 1
@@ -61,7 +61,7 @@ La clave es que `u` sea de verdad **arbitraria**. Por eso la regla tiene condici
 
 **Ejemplo correcto.** `∀x (P(x) → Q(x)), ∀x P(x) ⊢ ∀x Q(x)`:
 
-```text
+```deduccion
 (1) ∀x (P(x) → Q(x))   P
 (2) ∀x P(x)            P
 (3) P(u) → Q(u)        E∀ 1
@@ -74,7 +74,7 @@ La clave es que `u` sea de verdad **arbitraria**. Por eso la regla tiene condici
 
 **Ejemplo incorrecto.** Aquí `u` está en la hipótesis de la subdeducción donde se aplica I∀:
 
-```text
+```deduccion
 (1) │ P(u)           H
 (2) │ ∀x P(x)        I∀ 1   ✗
 (3) P(u) → ∀x P(x)   I→ 1-2
@@ -95,7 +95,7 @@ libre. Por ejemplo, de «Laura sabe programar», `P(a)`, sale «alguien sabe pro
 
 Como el dominio nunca está vacío, de un universal se puede llegar a un existencial:
 
-```text
+```deduccion
 (1) ∀x P(x)   P
 (2) P(a)      E∀ 1
 (3) ∃x P(x)   I∃ 2
@@ -113,7 +113,7 @@ suponiendo que el objeto que cumple `A` es justo ese, y no lo sabemos.
 **Ejemplo.** «Todos los que estudian aprueban. Alguien ha estudiado. Por tanto, alguien ha
 aprobado»: `∀x (E(x) → A(x)), ∃x E(x) ⊢ ∃x A(x)`.
 
-```text
+```deduccion
 (1) ∀x (E(x) → A(x))   P
 (2) ∃x E(x)            P
 (3) E(a)               E∃ 2
@@ -135,7 +135,7 @@ Hay dos errores más que las reglas tienen que evitar.
 **Dependencias entre cuantificadores.** «Todo el mundo conoce a alguien» no implica «hay alguien
 a quien todo el mundo conoce». Esta deducción lo «demostraría»:
 
-```text
+```deduccion
 (1) ∀x ∃y C(x, y)   P
 (2) ∃y C(u, y)      E∀ 1
 (3) C(u, a)         E∃ 2
@@ -154,7 +154,7 @@ Si el existencial no está dentro del ámbito del universal, no hay problema: de
 **Constantes locales.** Una constante introducida con E∃ dentro de una subdeducción solo se puede
 usar en ese nivel o en niveles más internos, **nunca fuera**:
 
-```text
+```deduccion
 (1) │ ∃x P(x)        H
 (2) │ P(a)           E∃ 1
 (3) ∃x P(x) → P(a)   I→ 1-2   ✗
@@ -179,7 +179,7 @@ Son la versión con cuantificadores de las [[leyes-de-morgan|leyes de De Morgan]
 igual: el universal es una «y» gigante y el existencial, una «o» gigante. Una dirección de la
 segunda se demuestra así (`¬∃x P(x) ⊢ ∀x ¬P(x)`):
 
-```text
+```deduccion
 (1) ¬∃x P(x)     P
 (2) │ P(u)       H
 (3) │ ∃x P(x)    I∃ 2

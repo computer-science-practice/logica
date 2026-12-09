@@ -4,10 +4,10 @@ import { describe, test } from 'node:test';
 import { parse } from '../src/logic/formula.js';
 import { checkDeduction, parseProof, parseRefs } from '../src/logic/deduction.js';
 
-/** Deducciones de un tema del temario: los bloques de texto cuyas líneas empiezan por (n). */
+/** Deducciones de un tema del temario: los bloques `deduccion` que empiezan por (1). */
 function proofsOf(file) {
 	const text = readFileSync(new URL(`../src/content/docs/${file}`, import.meta.url), 'utf8');
-	return [...text.matchAll(/```text\n([\s\S]*?)```/g)]
+	return [...text.matchAll(/```deduccion\n([\s\S]*?)```/g)]
 		.map((block) => block[1])
 		.filter((block) => /^\(1\)/.test(block.trim()))
 		// Los que solo ilustran una subdeducción acaban dentro de ella.
