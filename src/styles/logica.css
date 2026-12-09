@@ -63,3 +63,35 @@
 [data-hypothesis-color='3'] {
 	--logica-hypothesis: var(--logica-hypothesis-3);
 }
+
+/* Demostraciones del temario (bloques `deduccion`, ver src/markdown/proofs.js): con el aspecto de
+   los demás bloques de código, una línea por elemento y la H de cada hipótesis en negrita. */
+.logica-proof {
+	margin-block: 1rem;
+	padding: 0.75rem 1rem;
+	overflow-x: auto;
+	font-family: var(--sl-font-mono, var(--__sl-font-mono));
+	font-size: var(--sl-text-code, 0.875rem);
+	line-height: 1.65;
+	color: var(--sl-color-white);
+	background: var(--sl-color-gray-6);
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+}
+
+.logica-proof code {
+	padding: 0;
+	font: inherit;
+	background: none;
+}
+
+.logica-proof-line {
+	display: block;
+	min-height: 1lh;
+	white-space: pre;
+}
+
+.logica-proof [data-hypothesis-color] {
+	color: var(--logica-hypothesis);
+	font-weight: 700;
+}
