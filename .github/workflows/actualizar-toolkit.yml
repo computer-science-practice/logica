@@ -1,6 +1,7 @@
 # Cuando cambia toolkit, pone la asignatura en su última versión con el flujo común de toolkit:
-# actualiza el lockfile, pasa las pruebas, compila y, si todo va bien, sube el commit (y ese
-# push despliega la web). También se puede lanzar a mano desde la pestaña Actions.
+# actualiza el lockfile, pasa las pruebas y compila. Como main está protegida, si todo va bien abre
+# una pull request que se une sola cuando pasan sus comprobaciones (y esa unión despliega la web).
+# También se puede lanzar a mano desde la pestaña Actions.
 name: Actualizar toolkit
 
 on:
@@ -14,4 +15,6 @@ permissions:
 jobs:
   update:
     uses: computer-science-practice/toolkit/.github/workflows/actualizar-toolkit.yml@main
+    with:
+      modo: pr
     secrets: inherit
