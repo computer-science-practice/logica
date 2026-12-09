@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ask, formatBindings, formatClause, formatGoals, parseProgram, parseQuery, PrologError } from '../src/logic/prolog.js';
+import { ask, formatBindings, formatClause, formatGoals, formatPrologTerm, parseProgram, parseQuery, PrologError } from '../src/logic/prolog.js';
 
 const FAMILY = `
 % Hechos
@@ -94,13 +94,13 @@ test('lo que no entra en el tema da un error claro', () => {
 		}
 		return null;
 	};
-	assert.deepEqual(outside('p([a, b]).'), ['outside', 'listas']);
-	assert.deepEqual(outside('p(X) :- !.'), ['outside', 'el corte']);
-	assert.deepEqual(outside('p(X) :- \\+ q(X).'), ['outside', 'la negación']);
-	assert.deepEqual(outside('p(X) :- q(X) ; r(X).'), ['outside', 'la disyunción']);
-	assert.deepEqual(outside('p(X) :- X is 1 + 2.'), ['outside', 'la aritmética']);
-	assert.deepEqual(outside('p(X) :- write(X).'), ['outside', 'predicados del sistema']);
-	assert.deepEqual(outside('p(X) :- X = a.'), ['outside', 'la igualdad']);
+	assert.deepEqual(outside('p([a, b]).'), ['outside', 'lists']);
+	assert.deepEqual(outside('p(X) :- !.'), ['outside', 'cut']);
+	assert.deepEqual(outside('p(X) :- \\+ q(X).'), ['outside', 'negation']);
+	assert.deepEqual(outside('p(X) :- q(X) ; r(X).'), ['outside', 'disjunction']);
+	assert.deepEqual(outside('p(X) :- X is 1 + 2.'), ['outside', 'arithmetic']);
+	assert.deepEqual(outside('p(X) :- write(X).'), ['outside', 'builtins']);
+	assert.deepEqual(outside('p(X) :- X = a.'), ['outside', 'equality']);
 });
 
 test('errores de escritura, con la posición', () => {
@@ -117,4 +117,46 @@ test('errores de escritura, con la posición', () => {
 	assert.deepEqual(error('X :- p.'), ['variable-head', 0]);
 	assert.deepEqual(error('p.', ''), ['empty', 0]);
 	assert.deepEqual(error('p.', 'p q'), ['syntax', 2]);
+});
+
+import { checkProgram, checkQueryAnswer, parseTerm, queryAnswers } from '../src/logic/prolog.js';
+
+test('corregir lo que responde Prolog: sí o no', () => {
+	assert.deepEqual(checkQueryAnswer(FAMILY, 'abuelo(juan, eva)', true), { result: 'correct' });
+	assert.deepEqual(checkQueryAnswer(FAMILY, 'abuelo(eva, juan)', true), { result: 'yes-no', expected: false });
+});
+
+test('corregir lo que responde Prolog: las respuestas, en orden', () => {
+	const query = 'progenitor(luis, H)';
+	assert.deepEqual(checkQueryAnswer(FAMILY, query, [['eva'], ['pau']]), { result: 'correct' });
+	assert.deepEqual(checkQueryAnswer(FAMILY, query, [['pau'], ['eva']]), { result: 'order' });
+	assert.deepEqual(checkQueryAnswer(FAMILY, query, [['eva']]), { result: 'count', expected: 2, given: 1 });
+	assert.deepEqual(checkQueryAnswer(FAMILY, query, [['eva'], ['juan']]), { result: 'answer', row: 1 });
+	assert.deepEqual(checkQueryAnswer(FAMILY, query, []), { result: 'count', expected: 2, given: 0 });
+	assert.deepEqual(checkQueryAnswer(FAMILY, query, [['eva'], ['p(']]), { result: 'syntax', row: 1, variable: 'H' });
+	assert.deepEqual(checkQueryAnswer(FAMILY, 'padre(eva, X)', []), { result: 'correct' });
+	assert.deepEqual(checkQueryAnswer('suma(cero, Y, Y).', 'suma(cero, s(cero), R)', [[' s( cero ) ']]), { result: 'correct' });
+});
+
+test('las respuestas de una consulta, para la solución', () => {
+	assert.deepEqual(queryAnswers(FAMILY, 'abuelo(A, N)'), { variables: ['A', 'N'], answers: [['juan', 'eva'], ['juan', 'pau']], complete: true });
+	assert.equal(formatPrologTerm(parseTerm('f(a,  g(X))')), 'f(a, g(X))');
+});
+
+test('corregir un programa: vale cualquier forma de escribir la regla', () => {
+	const base = 'padre(juan, luis).\npadre(juan, marta).\nmadre(rosa, luis).\nmadre(rosa, marta).';
+	const solution = 'hermanos(X, Y) :- padre(P, X), padre(P, Y).';
+	const tests = ['hermanos(luis, marta)', 'hermanos(luis, Y)', 'hermanos(X, Y)'];
+	assert.deepEqual(checkProgram(base, solution, solution, tests), { result: 'correct' });
+	// Con la madre, en vez del padre: mismas respuestas (aunque repetidas u en otro orden).
+	assert.deepEqual(checkProgram(base, 'hermanos(A, B) :- madre(M, A), madre(M, B).', solution, tests), { result: 'correct' });
+	const wrong = checkProgram(base, 'hermanos(X, Y) :- padre(X, Y).', solution, tests);
+	assert.equal(wrong.result, 'different');
+	assert.equal(wrong.query, 'hermanos(luis, marta)');
+	assert.deepEqual(wrong.missing, [[]]);
+	assert.deepEqual(checkProgram(base, 'hermanos(X, X) :- padre(_, X).', solution, ['hermanos(luis, Y)']).missing, [['marta']]);
+	const loop = checkProgram(base, 'hermanos(X, Y) :- hermanos(Y, X).', solution, tests);
+	assert.deepEqual(loop, { result: 'loop', query: 'hermanos(luis, marta)' });
+	const error = checkProgram(base, 'hermanos(X, Y) :- padre(P, X)', solution, tests);
+	assert.equal(error.result, 'error');
 });

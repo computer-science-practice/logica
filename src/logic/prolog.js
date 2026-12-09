@@ -46,23 +46,23 @@ export class PrologError extends Error {
  *   | { kind: '(' | ')' | ',' | '.' | ':-' | '?-'; position: number }} Token
  */
 
-/** Lo que no entra en el tema, para avisar con su nombre. */
+/** Lo que no entra en el tema, con un código de qué es (para el mensaje). */
 const OUTSIDE = [
-	['[', 'listas'],
-	['|', 'listas'],
-	[']', 'listas'],
-	['!', 'el corte'],
-	['\\+', 'la negación'],
-	[';', 'la disyunción'],
-	['->', 'el condicional'],
-	['=', 'la igualdad'],
-	['<', 'la aritmética'],
-	['>', 'la aritmética'],
-	['+', 'la aritmética'],
-	['-', 'la aritmética'],
-	['*', 'la aritmética'],
-	['/', 'la aritmética'],
-	['"', 'las cadenas'],
+	['[', 'lists'],
+	['|', 'lists'],
+	[']', 'lists'],
+	['!', 'cut'],
+	['\\+', 'negation'],
+	[';', 'disjunction'],
+	['->', 'conditional'],
+	['=', 'equality'],
+	['<', 'arithmetic'],
+	['>', 'arithmetic'],
+	['+', 'arithmetic'],
+	['-', 'arithmetic'],
+	['*', 'arithmetic'],
+	['/', 'arithmetic'],
+	['"', 'strings'],
 ];
 const OUTSIDE_WORDS = new Set(['is', 'not', 'fail', 'true', 'call', 'findall', 'assert', 'asserta', 'assertz', 'retract', 'write', 'nl']);
 
@@ -151,7 +151,7 @@ class Reader {
 			if (this.peek()?.kind === '(') throw new PrologError('syntax', this.position(), { text: token.text });
 			return { type: 'var', name: token.text };
 		}
-		if (OUTSIDE_WORDS.has(token.text)) throw new PrologError('outside', token.position, { text: token.text, what: 'predicados del sistema' });
+		if (OUTSIDE_WORDS.has(token.text)) throw new PrologError('outside', token.position, { text: token.text, what: 'builtins' });
 		if (!this.accept('(')) return { type: 'const', name: token.text };
 		const args = [this.term()];
 		while (this.accept(',')) args.push(this.term());
@@ -390,4 +390,145 @@ export function solve(program, query, { maxSteps = 2000, maxAnswers = 50 } = {})
  */
 export function ask(program, query) {
 	return solve(parseProgram(program), parseQuery(query));
+}
+
+// ── Corrección de los ejercicios ─────────────────────────────────────────────────────────────────
+
+/**
+ * Lee un término suelto (el valor de una variable en una respuesta): `eva`, `s(cero)`.
+ * @param {string} text
+ * @returns {Term}
+ */
+export function parseTerm(text) {
+	const reader = new Reader(tokenize(text), text.length);
+	if (!reader.peek()) throw new PrologError('empty', 0);
+	const term = reader.term();
+	if (reader.peek()) throw new PrologError('syntax', reader.position(), { expected: 'end' });
+	return term;
+}
+
+/** Variables de una consulta (las que salen en las respuestas), en orden. @param {string} query */
+export const queryVariables = (query) => goalVariables(parseQuery(query));
+
+/**
+ * Respuestas de una consulta como textos, para compararlas: por cada respuesta, el valor de cada
+ * variable de la consulta (`[['eva'], ['pau']]`). Una consulta sin variables que se cumple da `[[]]`.
+ * @param {Solution} solution
+ * @param {string[]} variables
+ */
+const answerTexts = (solution, variables) =>
+	solution.answers.map((bindings) => variables.map((name) => formatPrologTerm(bindings.get(name) ?? { type: 'var', name })));
+
+/** Un término escrito por el alumno, normalizado (sin espacios de más); null si no se lee. */
+function normalizeTerm(/** @type {string} */ text) {
+	try {
+		return formatPrologTerm(parseTerm(text));
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * @typedef {{ result: 'correct' }
+ *   | { result: 'syntax'; row: number; variable: string }
+ *   | { result: 'yes-no'; expected: boolean }
+ *   | { result: 'count'; expected: number; given: number }
+ *   | { result: 'answer'; row: number }
+ *   | { result: 'order' }} QueryCheck
+ * `yes-no`: en una consulta sin variables, ha dicho sí y es no (o al revés). `count`: no ha dado
+ * tantas respuestas como Prolog. `answer`: la respuesta `row` (desde 0) no es ninguna de las de
+ * Prolog. `order`: son las respuestas, pero no en el orden en que salen.
+ */
+
+/**
+ * Corrige lo que responde Prolog a una consulta.
+ * @param {string} program
+ * @param {string} query
+ * @param {boolean | string[][]} answer En una consulta sin variables, sí (true) o no (false). Con
+ * variables, una fila por respuesta con el valor de cada variable, en el orden de `queryVariables`;
+ * ninguna fila es «no».
+ * @returns {QueryCheck}
+ */
+export function checkQueryAnswer(program, query, answer) {
+	const variables = queryVariables(query);
+	const expected = answerTexts(ask(program, query), variables).map((row) => row.join('\u0000'));
+	if (variables.length === 0) {
+		const yes = expected.length > 0;
+		return answer === yes ? { result: 'correct' } : { result: 'yes-no', expected: yes };
+	}
+	const rows = /** @type {string[][]} */ (Array.isArray(answer) ? answer : []);
+	/** @type {string[]} */
+	const given = [];
+	for (let row = 0; row < rows.length; row++) {
+		const values = [];
+		for (let column = 0; column < variables.length; column++) {
+			const value = normalizeTerm(rows[row][column] ?? '');
+			if (value === null) return { result: 'syntax', row, variable: variables[column] };
+			values.push(value);
+		}
+		given.push(values.join('\u0000'));
+	}
+	const wrong = given.findIndex((row) => !expected.includes(row));
+	if (wrong >= 0) return { result: 'answer', row: wrong };
+	if (given.length !== expected.length) return { result: 'count', expected: expected.length, given: given.length };
+	if (given.some((row, index) => row !== expected[index])) return { result: 'order' };
+	return { result: 'correct' };
+}
+
+/**
+ * Las respuestas de Prolog a una consulta, para enseñarlas como solución.
+ * @param {string} program
+ * @param {string} query
+ * @returns {{ variables: string[]; answers: string[][]; complete: boolean }}
+ */
+export function queryAnswers(program, query) {
+	const variables = queryVariables(query);
+	const solution = ask(program, query);
+	return { variables, answers: answerTexts(solution, variables), complete: solution.complete };
+}
+
+/**
+ * @typedef {{ result: 'correct' }
+ *   | { result: 'error'; error: PrologError }
+ *   | { result: 'loop'; query: string }
+ *   | { result: 'different'; query: string; variables: string[]; missing: string[][]; extra: string[][] }} ProgramCheck
+ * `loop`: con lo escrito, una consulta no termina. `different`: una consulta no da las mismas
+ * respuestas que la solución: las que faltan y las que sobran, con el valor de cada variable (en
+ * una consulta sin variables, `[[]]` es «sí»).
+ */
+
+/**
+ * Corrige un programa: con el programa de partida, lo escrito tiene que dar a cada consulta de
+ * prueba las mismas respuestas que la solución (sin importar el orden ni las repetidas: hay muchas
+ * formas correctas de escribir una regla).
+ * @param {string} base Hechos y reglas que da el ejercicio.
+ * @param {string} written Lo que escribe el alumno.
+ * @param {string} solution Una solución.
+ * @param {string[]} tests Consultas de prueba.
+ * @returns {ProgramCheck}
+ */
+export function checkProgram(base, written, solution, tests) {
+	/** @type {Clause[]} */
+	let program;
+	try {
+		program = [...parseProgram(base), ...parseProgram(written)];
+	} catch (error) {
+		if (error instanceof PrologError) return { result: 'error', error };
+		throw error;
+	}
+	const reference = [...parseProgram(base), ...parseProgram(solution)];
+	for (const test of tests) {
+		const query = parseQuery(test);
+		const variables = goalVariables(query);
+		const key = (/** @type {string[]} */ row) => row.join('\u0000');
+		const mine = solve(program, query);
+		if (!mine.complete) return { result: 'loop', query: test };
+		const theirs = solve(reference, query);
+		const have = new Map(answerTexts(mine, variables).map((row) => [key(row), row]));
+		const want = new Map(answerTexts(theirs, variables).map((row) => [key(row), row]));
+		const missing = [...want].filter(([id]) => !have.has(id)).map(([, row]) => row);
+		const extra = [...have].filter(([id]) => !want.has(id)).map(([, row]) => row);
+		if (missing.length > 0 || extra.length > 0) return { result: 'different', query: test, variables, missing, extra };
+	}
+	return { result: 'correct' };
 }
