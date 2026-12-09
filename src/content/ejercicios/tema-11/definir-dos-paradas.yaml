@@ -1,0 +1,27 @@
+tipo: programa
+dificultad: media
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `dos_paradas(X, Y)`: de X a Y se llega con exactamente dos tramos.'
+  en: 'Define `dos_paradas(X, Y)`: Y is reached from X with exactly two legs.'
+programa: |
+  conecta(sol, opera).
+  conecta(opera, plaza).
+  conecta(plaza, norte).
+  conecta(sol, banco).
+  conecta(banco, puerto).
+pruebas:
+- dos_paradas(sol, plaza)
+- dos_paradas(sol, opera)
+- dos_paradas(X, Y)
+solucion: |
+  dos_paradas(X, Y) :- conecta(X, Z), conecta(Z, Y).
+pistas:
+- es: La coma del cuerpo es «y».
+  en: The comma in the body is «and».
+- es: Hace falta una parada intermedia.
+  en: An intermediate stop is needed.
+explicacion:
+  es: '`dos_paradas(X, Y) :- conecta(X, Z), conecta(Z, Y).`'
+  en: '`dos_paradas(X, Y) :- conecta(X, Z), conecta(Z, Y).`'

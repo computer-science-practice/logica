@@ -1,0 +1,29 @@
+tipo: programa
+dificultad: media
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `con_vegetal(X)`: el plato X lleva algún vegetal.'
+  en: 'Define `con_vegetal(X)`: dish X contains some vegetable.'
+programa: |
+  lleva(tortilla, huevo).
+  lleva(tortilla, patata).
+  lleva(flan, huevo).
+  lleva(flan, leche).
+  lleva(gazpacho, tomate).
+  vegetal(patata).
+  vegetal(tomate).
+pruebas:
+- con_vegetal(tortilla)
+- con_vegetal(flan)
+- con_vegetal(X)
+solucion: |
+  con_vegetal(X) :- lleva(X, Y), vegetal(Y).
+pistas:
+- es: La coma del cuerpo es «y».
+  en: The comma in the body is «and».
+- es: Lo que tienen en común se escribe con la misma variable.
+  en: What they share is written with the same variable.
+explicacion:
+  es: '`con_vegetal(X) :- lleva(X, Y), vegetal(Y).`'
+  en: '`con_vegetal(X) :- lleva(X, Y), vegetal(Y).`'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-de-prolog
+enunciado:
+  es: Prolog unifica el objetivo `musico(ana)` con la cabeza de `musico(X₁) :- toca(X₁, Y₁).` ¿Qué queda por demostrar?
+  en: Prolog unifies the goal `musico(ana)` with the head of `musico(X₁) :- toca(X₁, Y₁).` What is left to prove?
+opciones:
+- texto:
+    es: '`toca(ana, Y₁)`'
+    en: '`toca(ana, Y₁)`'
+  correcta: true
+  porque:
+    es: El cuerpo, con `X₁/ana` aplicado.
+    en: The body, with `X₁/ana` applied.
+- texto:
+    es: '`musico(ana), toca(ana, Y₁)`'
+    en: '`musico(ana), toca(ana, Y₁)`'
+  porque:
+    es: El objetivo resuelto desaparece.
+    en: The solved goal disappears.
+- texto:
+    es: '`toca(X₁, Y₁)`'
+    en: '`toca(X₁, Y₁)`'
+  porque:
+    es: Falta aplicar el unificador.
+    en: The unifier has not been applied.
+- texto:
+    es: 'Nada: ya está demostrado.'
+    en: 'Nothing: it is already proved.'
+  porque:
+    es: Eso pasa con un hecho, no con una regla.
+    en: That happens with a fact, not with a rule.
+pistas:
+- es: El objetivo se cambia por el cuerpo de la regla, con las variables de la cabeza ya unificadas.
+  en: The goal is replaced by the body of the rule, with the head's variables already unified.
+explicacion:
+  es: 'El objetivo se cambia por el cuerpo y se aplica `{X₁/ana}`: queda `toca(ana, Y₁)`.'
+  en: 'The goal is replaced by the body and `{X₁/ana}` is applied: `toca(ana, Y₁)` is left.'

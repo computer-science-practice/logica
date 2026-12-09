@@ -1,0 +1,26 @@
+tipo: programa
+dificultad: media
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `come_indirecto(X, Y)`: X come algo que come Y.'
+  en: 'Define `come_indirecto(X, Y)`: X eats something that eats Y.'
+programa: |
+  come(zorro, conejo).
+  come(conejo, hierba).
+  come(aguila, zorro).
+  come(aguila, conejo).
+pruebas:
+- come_indirecto(aguila, hierba)
+- come_indirecto(zorro, conejo)
+- come_indirecto(X, Y)
+solucion: |
+  come_indirecto(X, Y) :- come(X, Z), come(Z, Y).
+pistas:
+- es: La coma del cuerpo es «y».
+  en: The comma in the body is «and».
+- es: Hace falta un animal intermedio.
+  en: An intermediate animal is needed.
+explicacion:
+  es: '`come_indirecto(X, Y) :- come(X, Z), come(Z, Y).`'
+  en: '`come_indirecto(X, Y) :- come(X, Z), come(Z, Y).`'

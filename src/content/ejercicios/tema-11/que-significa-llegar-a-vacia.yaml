@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-de-prolog
+enunciado:
+  es: ¿Qué significa que la lista de objetivos se quede vacía (■)?
+  en: What does it mean that the list of goals becomes empty (■)?
+opciones:
+- texto:
+    es: 'Que ha encontrado una respuesta: se ha llegado a la cláusula vacía.'
+    en: 'That it has found an answer: the empty clause has been reached.'
+  correcta: true
+  porque:
+    es: Ya no queda nada por demostrar.
+    en: There is nothing left to prove.
+- texto:
+    es: Que la consulta no tiene respuesta.
+    en: That the query has no answer.
+  porque:
+    es: 'Es al revés: hay una respuesta.'
+    en: 'It is the other way round: there is an answer.'
+- texto:
+    es: Que el programa está vacío.
+    en: That the program is empty.
+  porque:
+    es: Habla de los objetivos pendientes.
+    en: It is about the pending goals.
+- texto:
+    es: Que hay que volver a empezar.
+    en: That it must start again.
+  porque:
+    es: Solo vuelve atrás para buscar más respuestas.
+    en: It only backtracks to look for more answers.
+pistas:
+- es: Recuerda qué era ■ en el tema 10.
+  en: Remember what ■ was in topic 10.
+explicacion:
+  es: 'Lista vacía es cláusula vacía: la consulta se ha demostrado, y los valores de sus variables son la respuesta.'
+  en: 'An empty list is the empty clause: the query has been proved, and the values of its variables are the answer.'

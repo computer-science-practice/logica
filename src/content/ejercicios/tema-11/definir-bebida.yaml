@@ -1,0 +1,26 @@
+tipo: programa
+dificultad: media
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `bebida(X)`: X es una bebida si es fría o si es caliente.'
+  en: 'Define `bebida(X)`: X is a drink if it is cold or if it is hot.'
+programa: |
+  caliente(cafe).
+  caliente(te).
+  fria(horchata).
+  fria(limonada).
+pruebas:
+- bebida(cafe)
+- bebida(limonada)
+- bebida(agua)
+- bebida(X)
+solucion: |
+  bebida(X) :- fria(X).
+  bebida(X) :- caliente(X).
+pistas:
+- es: Un «o» son dos reglas con la misma cabeza.
+  en: An «or» is two rules with the same head.
+explicacion:
+  es: '`bebida(X) :- fria(X).` y `bebida(X) :- caliente(X).`'
+  en: '`bebida(X) :- fria(X).` and `bebida(X) :- caliente(X).`'

@@ -1,0 +1,47 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- clausula-de-horn
+- regla-prolog
+enunciado:
+  es: Escribe como fórmula la cláusula de Prolog, con el diccionario.
+  en: Write the Prolog clause as a formula, with the dictionary.
+predicados: true
+diccionario:
+- atomo: L(x, y)
+  significado:
+    es: x lleva y
+    en: x contains y
+- atomo: V(x)
+  significado:
+    es: x es vegetal
+    en: x is a vegetable
+- atomo: C(x)
+  significado:
+    es: x lleva algún vegetal
+    en: x contains some vegetable
+- atomo: P(x)
+  significado:
+    es: x es postre
+    en: x is a dessert
+- atomo: f
+  significado:
+    es: flan
+    en: flan
+- atomo: h
+  significado:
+    es: huevo
+    en: huevo
+frases:
+- texto:
+    es: '`con_vegetal(X) :- lleva(X, Y), vegetal(Y).`'
+    en: '`con_vegetal(X) :- lleva(X, Y), vegetal(Y).`'
+  solucion: ∀x ∀y (L(x, y) ∧ V(y) → C(x))
+pistas:
+- es: Una regla `cabeza :- cuerpo.` es `∀… (cuerpo → cabeza)`, y la coma es `∧`.
+  en: A rule `head :- body.` is `∀… (body → head)`, and the comma is `∧`.
+- es: Cuantifica todas las variables con `∀`.
+  en: Quantify every variable with `∀`.
+explicacion:
+  es: Se formaliza como `∀x ∀y (L(x, y) ∧ V(y) → C(x))`. Equivale a `∀x (∃y (L(x, y) ∧ V(y)) → C(x))`.
+  en: It is formalised as `∀x ∀y (L(x, y) ∧ V(y) → C(x))`. It is equivalent to `∀x (∃y (L(x, y) ∧ V(y)) → C(x))`.

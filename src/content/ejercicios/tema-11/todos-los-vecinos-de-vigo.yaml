@@ -1,0 +1,22 @@
+tipo: consulta
+dificultad: media
+conceptos:
+- consulta
+- regla-prolog
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  vive(lucia, bilbao).
+  vive(marcos, vigo).
+  vive(sara, bilbao).
+  vecinos(X, Y) :- vive(X, C), vive(Y, C).
+consulta: vecinos(X, marcos)
+pistas:
+- es: El objetivo se cambia por el cuerpo de la regla, con las variables de la cabeza ya unificadas.
+  en: The goal is replaced by the body of the rule, with the head's variables already unified.
+- es: Resuelve siempre el primer objetivo y, para cada respuesta suya, el siguiente.
+  en: It always solves the first goal and, for each of its answers, the next one.
+explicacion:
+  es: 'Solo Marcos vive en Vigo: `X = marcos`.'
+  en: 'Only Marcos lives in Vigo: `X = marcos`.'

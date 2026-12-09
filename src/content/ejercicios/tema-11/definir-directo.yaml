@@ -1,0 +1,25 @@
+tipo: programa
+dificultad: media
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `directo(X, Y)`: de X a Y hay tren o avión.'
+  en: 'Define `directo(X, Y)`: from X to Y there is a train or a plane.'
+programa: |
+  tren(madrid, valencia).
+  tren(madrid, sevilla).
+  avion(madrid, tenerife).
+  avion(sevilla, tenerife).
+pruebas:
+- directo(madrid, tenerife)
+- directo(sevilla, X)
+- directo(X, Y)
+solucion: |
+  directo(X, Y) :- tren(X, Y).
+  directo(X, Y) :- avion(X, Y).
+pistas:
+- es: Un «o» son dos reglas con la misma cabeza.
+  en: An «or» is two rules with the same head.
+explicacion:
+  es: Dos reglas, una para el tren y otra para el avión.
+  en: Two rules, one for the train and one for the plane.

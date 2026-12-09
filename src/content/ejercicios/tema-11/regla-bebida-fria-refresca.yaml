@@ -1,0 +1,41 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- clausula-de-horn
+- regla-prolog
+enunciado:
+  es: Escribe como fórmula la cláusula de Prolog, con el diccionario.
+  en: Write the Prolog clause as a formula, with the dictionary.
+predicados: true
+diccionario:
+- atomo: B(x)
+  significado:
+    es: x es una bebida
+    en: x is a drink
+- atomo: F(x)
+  significado:
+    es: x es fría
+    en: x is cold
+- atomo: C(x)
+  significado:
+    es: x es caliente
+    en: x is hot
+- atomo: R(x)
+  significado:
+    es: x refresca
+    en: x is refreshing
+- atomo: a
+  significado:
+    es: cafe
+    en: cafe
+frases:
+- texto:
+    es: '`refresca(X) :- bebida(X), fria(X).`'
+    en: '`refresca(X) :- bebida(X), fria(X).`'
+  solucion: ∀x (B(x) ∧ F(x) → R(x))
+pistas:
+- es: Una regla `cabeza :- cuerpo.` es `∀… (cuerpo → cabeza)`, y la coma es `∧`.
+  en: A rule `head :- body.` is `∀… (body → head)`, and the comma is `∧`.
+explicacion:
+  es: Se formaliza como `∀x (B(x) ∧ F(x) → R(x))`.
+  en: It is formalised as `∀x (B(x) ∧ F(x) → R(x))`.

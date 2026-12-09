@@ -1,0 +1,22 @@
+tipo: consulta
+dificultad: media
+conceptos:
+- consulta
+- regla-prolog
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  vive(lucia, bilbao).
+  vive(marcos, vigo).
+  vive(sara, bilbao).
+  vecinos(X, Y) :- vive(X, C), vive(Y, C).
+consulta: vecinos(lucia, X)
+pistas:
+- es: El objetivo se cambia por el cuerpo de la regla, con las variables de la cabeza ya unificadas.
+  en: The goal is replaced by the body of the rule, with the head's variables already unified.
+- es: Lucía cuenta como vecina de sí misma.
+  en: Lucía counts as her own neighbour.
+explicacion:
+  es: 'Lucía vive en Bilbao; viven en Bilbao Lucía y Sara: `X = lucia`; `X = sara`.'
+  en: 'Lucía lives in Bilbao; Lucía and Sara live in Bilbao: `X = lucia`; `X = sara`.'

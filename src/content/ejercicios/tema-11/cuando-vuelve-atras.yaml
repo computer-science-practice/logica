@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vuelta-atras
+enunciado:
+  es: ¿Cuándo vuelve atrás Prolog?
+  en: When does Prolog backtrack?
+opciones:
+- texto:
+    es: Cuando ningún hecho o regla sirve para el primer objetivo, o después de dar una respuesta para buscar otra.
+    en: When no fact or rule works for the first goal, or after giving an answer to look for another.
+  correcta: true
+  porque:
+    es: Son los dos casos.
+    en: Those are the two cases.
+- texto:
+    es: Solo cuando la consulta tiene variables.
+    en: Only when the query has variables.
+  porque:
+    es: También falla un objetivo en consultas sin variables.
+    en: A goal also fails in queries without variables.
+- texto:
+    es: Cada vez que usa una regla.
+    en: Every time it uses a rule.
+  porque:
+    es: Usar una regla es avanzar.
+    en: Using a rule is moving forward.
+- texto:
+    es: 'Nunca: si un camino falla, responde que no.'
+    en: 'Never: if a path fails, it answers no.'
+  porque:
+    es: Antes de decir que no prueba las alternativas.
+    en: Before saying no it tries the alternatives.
+pistas:
+- es: ¿Qué hace cuando se queda atascado?
+  en: What does it do when it gets stuck?
+explicacion:
+  es: Vuelve a la última elección con alternativas cuando falla un objetivo y, también, para buscar más respuestas.
+  en: It goes back to the last choice with alternatives when a goal fails and also to look for more answers.

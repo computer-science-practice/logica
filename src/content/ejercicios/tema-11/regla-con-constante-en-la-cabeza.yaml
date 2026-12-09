@@ -1,0 +1,39 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- clausula-de-horn
+- regla-prolog
+enunciado:
+  es: Escribe como fórmula la cláusula de Prolog, con el diccionario.
+  en: Write the Prolog clause as a formula, with the dictionary.
+predicados: true
+diccionario:
+- atomo: H(x, y)
+  significado:
+    es: x habla y
+    en: x speaks y
+- atomo: E(x, y)
+  significado:
+    es: x entiende a y
+    en: x understands y
+- atomo: n
+  significado:
+    es: nora
+    en: nora
+- atomo: i
+  significado:
+    es: ingles
+    en: ingles
+frases:
+- texto:
+    es: '`entiende(nora, Y) :- habla(Y, ingles).`'
+    en: '`entiende(nora, Y) :- habla(Y, ingles).`'
+  solucion: ∀x (H(x, i) → E(n, x))
+pistas:
+- es: Una regla `cabeza :- cuerpo.` es `∀… (cuerpo → cabeza)`, y la coma es `∧`.
+  en: A rule `head :- body.` is `∀… (body → head)`, and the comma is `∧`.
+- es: 'Solo `Y` es variable: `nora` e `ingles` son constantes.'
+  en: 'Only `Y` is a variable: `nora` and `ingles` are constants.'
+explicacion:
+  es: Se formaliza como `∀x (H(x, i) → E(n, x))`.
+  en: It is formalised as `∀x (H(x, i) → E(n, x))`.

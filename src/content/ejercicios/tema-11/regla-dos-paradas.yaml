@@ -1,0 +1,39 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- clausula-de-horn
+- regla-prolog
+enunciado:
+  es: Escribe como fórmula la cláusula de Prolog, con el diccionario.
+  en: Write the Prolog clause as a formula, with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conecta con y
+    en: x connects to y
+- atomo: D(x, y)
+  significado:
+    es: de x a y hay dos paradas
+    en: from x to y there are two stops
+- atomo: s
+  significado:
+    es: sol
+    en: sol
+- atomo: o
+  significado:
+    es: opera
+    en: opera
+frases:
+- texto:
+    es: '`dos_paradas(X, Y) :- conecta(X, Z), conecta(Z, Y).`'
+    en: '`dos_paradas(X, Y) :- conecta(X, Z), conecta(Z, Y).`'
+  solucion: ∀x ∀y ∀z (C(x, z) ∧ C(z, y) → D(x, y))
+pistas:
+- es: Una regla `cabeza :- cuerpo.` es `∀… (cuerpo → cabeza)`, y la coma es `∧`.
+  en: A rule `head :- body.` is `∀… (body → head)`, and the comma is `∧`.
+- es: Cuantifica todas las variables con `∀`.
+  en: Quantify every variable with `∀`.
+explicacion:
+  es: Se formaliza como `∀x ∀y ∀z (C(x, z) ∧ C(z, y) → D(x, y))`.
+  en: It is formalised as `∀x ∀y ∀z (C(x, z) ∧ C(z, y) → D(x, y))`.

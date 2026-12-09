@@ -1,0 +1,49 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- clausula-de-horn
+- regla-prolog
+enunciado:
+  es: Escribe como fórmulas las cláusulas de Prolog, con el diccionario.
+  en: Write the Prolog clauses as formulas, with the dictionary.
+predicados: true
+diccionario:
+- atomo: B(x)
+  significado:
+    es: x es una bebida
+    en: x is a drink
+- atomo: F(x)
+  significado:
+    es: x es fría
+    en: x is cold
+- atomo: C(x)
+  significado:
+    es: x es caliente
+    en: x is hot
+- atomo: R(x)
+  significado:
+    es: x refresca
+    en: x is refreshing
+- atomo: a
+  significado:
+    es: cafe
+    en: cafe
+frases:
+- texto:
+    es: '`bebida(X) :- fria(X).`'
+    en: '`bebida(X) :- fria(X).`'
+  solucion: ∀x (F(x) → B(x))
+- texto:
+    es: '`bebida(X) :- caliente(X).`'
+    en: '`bebida(X) :- caliente(X).`'
+  solucion: ∀x (C(x) → B(x))
+pistas:
+- es: Una regla `cabeza :- cuerpo.` es `∀… (cuerpo → cabeza)`, y la coma es `∧`.
+  en: A rule `head :- body.` is `∀… (body → head)`, and the comma is `∧`.
+- es: Cada regla es una fórmula.
+  en: Each rule is a formula.
+explicacion:
+  es: '«`bebida(X) :- fria(X).`»: `∀x (F(x) → B(x))`. «`bebida(X) :- caliente(X).`»: `∀x (C(x) → B(x))`. Juntas
+    equivalen a `∀x (F(x) ∨ C(x) → B(x))`.'
+  en: '«`bebida(X) :- fria(X).`»: `∀x (F(x) → B(x))`. «`bebida(X) :- caliente(X).`»: `∀x (C(x) → B(x))`. Together
+    they are equivalent to `∀x (F(x) ∨ C(x) → B(x))`.'

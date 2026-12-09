@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-prolog
+enunciado:
+  es: ¿Cómo se dice en Prolog «X es bebida si es fría o si es caliente»?
+  en: How is «X is a drink if it is cold or if it is hot» said in Prolog?
+opciones:
+- texto:
+    es: 'Con dos reglas: `bebida(X) :- fria(X).` y `bebida(X) :- caliente(X).`'
+    en: 'With two rules: `bebida(X) :- fria(X).` and `bebida(X) :- caliente(X).`'
+  correcta: true
+  porque:
+    es: Cada regla es un camino; basta con que uno funcione.
+    en: Each rule is a path; one working is enough.
+- texto:
+    es: '`bebida(X) :- fria(X), caliente(X).`'
+    en: '`bebida(X) :- fria(X), caliente(X).`'
+  porque:
+    es: 'La coma es «y»: tendría que ser fría y caliente.'
+    en: 'The comma is «and»: it would have to be cold and hot.'
+- texto:
+    es: '`fria(X), caliente(X) :- bebida(X).`'
+    en: '`fria(X), caliente(X) :- bebida(X).`'
+  porque:
+    es: Una cabeza solo tiene un predicado.
+    en: A head has only one predicate.
+- texto:
+    es: No se puede.
+    en: It cannot be done.
+  porque:
+    es: 'Se puede: un «o» en el cuerpo son dos reglas.'
+    en: 'It can: an «or» in the body is two rules.'
+pistas:
+- es: '`(F ∨ C) → B` equivale a `(F → B) ∧ (C → B)`.'
+  en: '`(F ∨ C) → B` is equivalent to `(F → B) ∧ (C → B)`.'
+explicacion:
+  es: Un «o» en la condición se escribe con una regla por cada caso.
+  en: An «or» in the condition is written with one rule per case.

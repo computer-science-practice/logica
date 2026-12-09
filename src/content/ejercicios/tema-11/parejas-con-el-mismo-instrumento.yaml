@@ -1,0 +1,24 @@
+tipo: consulta
+dificultad: media
+conceptos:
+- consulta
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  toca(ana, piano).
+  toca(ana, guitarra).
+  toca(luis, bateria).
+  toca(marta, guitarra).
+  toca(sergio, violin).
+consulta: toca(X, guitarra), toca(Y, guitarra)
+pistas:
+- es: Resuelve siempre el primer objetivo y, para cada respuesta suya, el siguiente.
+  en: It always solves the first goal and, for each of its answers, the next one.
+- es: '`X` e `Y` pueden ser la misma persona.'
+  en: '`X` and `Y` can be the same person.'
+explicacion:
+  es: 'Para cada guitarrista `X` se recorren todos los guitarristas `Y`: `X = ana, Y = ana`; `X = ana, Y = marta`;
+    `X = marta, Y = ana`; `X = marta, Y = marta`.'
+  en: 'For each guitarist `X`, all the guitarists `Y` are gone through: `X = ana, Y = ana`; `X = ana, Y = marta`;
+    `X = marta, Y = ana`; `X = marta, Y = marta`.'

@@ -1,0 +1,23 @@
+tipo: consulta
+dificultad: media
+conceptos:
+- consulta
+- regla-prolog
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  habla(nora, catalan).
+  habla(nora, ingles).
+  habla(omar, arabe).
+  habla(omar, ingles).
+  habla(ines, frances).
+
+  entiende(X, Y) :- habla(X, L), habla(Y, L).
+consulta: entiende(omar, ines)
+pistas:
+- es: El objetivo se cambia por el cuerpo de la regla, con las variables de la cabeza ya unificadas.
+  en: The goal is replaced by the body of the rule, with the head's variables already unified.
+explicacion:
+  es: 'Omar habla árabe e inglés e Inés solo francés: no hay idioma en común, no.'
+  en: 'Omar speaks Arabic and English and Inés only French: there is no common language, no.'

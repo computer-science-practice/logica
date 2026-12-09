@@ -1,0 +1,21 @@
+tipo: consulta
+dificultad: media
+conceptos:
+- consulta
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  come(zorro, conejo).
+  come(conejo, hierba).
+  come(aguila, zorro).
+  come(aguila, conejo).
+consulta: come(X, Y), come(Y, hierba)
+pistas:
+- es: Resuelve siempre el primer objetivo y, para cada respuesta suya, el siguiente.
+  en: It always solves the first goal and, for each of its answers, the next one.
+explicacion:
+  es: 'Hace falta un `Y` que coma hierba: solo el conejo. Se lo comen el zorro y el águila: `X = zorro, Y = conejo`;
+    `X = aguila, Y = conejo`.'
+  en: 'A `Y` that eats grass is needed: only the rabbit. The fox and the eagle eat it: `X = zorro, Y = conejo`;
+    `X = aguila, Y = conejo`.'

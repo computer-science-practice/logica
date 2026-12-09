@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vuelta-atras
+enunciado:
+  es: Cuando Prolog vuelve atrás, ¿a qué elección vuelve?
+  en: When Prolog backtracks, which choice does it go back to?
+opciones:
+- texto:
+    es: A la última que tenía alternativas sin probar.
+    en: To the last one that had untried alternatives.
+  correcta: true
+  porque:
+    es: Deshace lo de después y prueba la cláusula siguiente.
+    en: It undoes what came after and tries the next clause.
+- texto:
+    es: Al principio de la consulta, siempre.
+    en: To the beginning of the query, always.
+  porque:
+    es: Solo si no hay otra elección pendiente.
+    en: Only if there is no other pending choice.
+- texto:
+    es: A la primera elección que hizo.
+    en: To the first choice it made.
+  porque:
+    es: Vuelve a la más reciente.
+    en: It goes back to the most recent.
+- texto:
+    es: A la que tenga más alternativas.
+    en: To the one with most alternatives.
+  porque:
+    es: 'No elige: va a la más reciente.'
+    en: 'It does not choose: it goes to the most recent.'
+pistas:
+- es: Es como revisar la última decisión del tema 5.
+  en: It is like revising the last decision in topic 5.
+explicacion:
+  es: Vuelve a la última elección con alternativas y deshace lo que hizo después, valores de variables incluidos.
+  en: It goes back to the last choice with alternatives and undoes what it did afterwards, variable values included.

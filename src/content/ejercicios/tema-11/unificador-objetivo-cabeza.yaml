@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-de-prolog
+- unificacion
+enunciado:
+  es: ¿Qué unificador da el objetivo `directo(madrid, D)` con la cabeza `directo(X₁, Y₁)`?
+  en: Which unifier do the goal `directo(madrid, D)` and the head `directo(X₁, Y₁)` give?
+opciones:
+- texto:
+    es: '`{X₁/madrid, Y₁/D}`'
+    en: '`{X₁/madrid, Y₁/D}`'
+  correcta: true
+  porque:
+    es: Cada variable de la cabeza toma lo que hay en su sitio.
+    en: Each variable of the head takes what is in its place.
+- texto:
+    es: '`{madrid/X₁, D/Y₁}`'
+    en: '`{madrid/X₁, D/Y₁}`'
+  porque:
+    es: Una constante no se sustituye.
+    en: A constant is not substituted.
+- texto:
+    es: '`{X₁/madrid}`'
+    en: '`{X₁/madrid}`'
+  porque:
+    es: Falta unir `D` con `Y₁`.
+    en: '`D` and `Y₁` still have to be joined.'
+- texto:
+    es: No se pueden unificar.
+    en: They cannot be unified.
+  porque:
+    es: Mismo predicado y mismo número de argumentos.
+    en: The same predicate and the same number of arguments.
+pistas:
+- es: Es la unificación del tema 10.
+  en: It is the unification of topic 10.
+explicacion:
+  es: '`{X₁/madrid, Y₁/D}`; también valdría `{X₁/madrid, D/Y₁}`, que es igual de general.'
+  en: '`{X₁/madrid, Y₁/D}`; `{X₁/madrid, D/Y₁}` would also do, it is just as general.'

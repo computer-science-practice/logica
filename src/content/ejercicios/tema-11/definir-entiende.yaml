@@ -1,0 +1,28 @@
+tipo: programa
+dificultad: media
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `entiende(X, Y)`: X e Y hablan algún idioma en común.'
+  en: 'Define `entiende(X, Y)`: X and Y speak some language in common.'
+programa: |
+  habla(nora, catalan).
+  habla(nora, ingles).
+  habla(omar, arabe).
+  habla(omar, ingles).
+  habla(ines, frances).
+pruebas:
+- entiende(nora, omar)
+- entiende(omar, ines)
+- entiende(ines, X)
+- entiende(X, Y)
+solucion: |
+  entiende(X, Y) :- habla(X, L), habla(Y, L).
+pistas:
+- es: La coma del cuerpo es «y».
+  en: The comma in the body is «and».
+- es: Lo que tienen en común se escribe con la misma variable.
+  en: What they share is written with the same variable.
+explicacion:
+  es: '`entiende(X, Y) :- habla(X, L), habla(Y, L).` El idioma es la misma variable en los dos objetivos.'
+  en: '`entiende(X, Y) :- habla(X, L), habla(Y, L).` The language is the same variable in both goals.'

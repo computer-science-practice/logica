@@ -1,0 +1,23 @@
+tipo: programa
+dificultad: media
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `ida_y_vuelta(X, Y)`: hay tren de X a Y y de Y a X.'
+  en: 'Define `ida_y_vuelta(X, Y)`: there is a train from X to Y and from Y to X.'
+programa: |
+  tren(madrid, valencia).
+  tren(valencia, madrid).
+  tren(madrid, sevilla).
+pruebas:
+- ida_y_vuelta(madrid, valencia)
+- ida_y_vuelta(madrid, sevilla)
+- ida_y_vuelta(X, Y)
+solucion: |
+  ida_y_vuelta(X, Y) :- tren(X, Y), tren(Y, X).
+pistas:
+- es: La coma del cuerpo es «y».
+  en: The comma in the body is «and».
+explicacion:
+  es: '`ida_y_vuelta(X, Y) :- tren(X, Y), tren(Y, X).`'
+  en: '`ida_y_vuelta(X, Y) :- tren(X, Y), tren(Y, X).`'

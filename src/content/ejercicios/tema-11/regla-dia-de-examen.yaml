@@ -1,0 +1,43 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- clausula-de-horn
+- regla-prolog
+enunciado:
+  es: Escribe como fórmula la cláusula de Prolog, con el diccionario.
+  en: Write the Prolog clause as a formula, with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: el día x hay clase de y
+    en: on day x there is a class of y
+- atomo: E(x)
+  significado:
+    es: x tiene examen
+    en: x has an exam
+- atomo: D(x)
+  significado:
+    es: x es día de examen
+    en: x is an exam day
+- atomo: l
+  significado:
+    es: lunes
+    en: lunes
+- atomo: a
+  significado:
+    es: algebra
+    en: algebra
+frases:
+- texto:
+    es: '`dia_de_examen(D) :- clase(D, A), examen(A).`'
+    en: '`dia_de_examen(D) :- clase(D, A), examen(A).`'
+  solucion: ∀x ∀y (C(x, y) ∧ E(y) → D(x))
+pistas:
+- es: Una regla `cabeza :- cuerpo.` es `∀… (cuerpo → cabeza)`, y la coma es `∧`.
+  en: A rule `head :- body.` is `∀… (body → head)`, and the comma is `∧`.
+- es: '`D` y `A` son variables de Prolog; en la fórmula usa `x`, `y`… y deja `D` para el predicado.'
+  en: '`D` and `A` are Prolog variables; in the formula use `x`, `y`… and keep `D` for the predicate.'
+explicacion:
+  es: Se formaliza como `∀x ∀y (C(x, y) ∧ E(y) → D(x))`.
+  en: It is formalised as `∀x ∀y (C(x, y) ∧ E(y) → D(x))`.

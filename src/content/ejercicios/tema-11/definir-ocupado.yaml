@@ -1,0 +1,23 @@
+tipo: programa
+dificultad: media
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `ocupado(D)`: el día D hay alguna clase.'
+  en: 'Define `ocupado(D)`: on day D there is some class.'
+programa: |
+  clase(lunes, logica).
+  clase(lunes, algebra).
+  clase(miercoles, redes).
+pruebas:
+- ocupado(lunes)
+- ocupado(martes)
+- ocupado(D)
+solucion: |
+  ocupado(D) :- clase(D, _).
+pistas:
+- es: Lo que no importa se puede escribir como `_`.
+  en: What does not matter can be written as `_`.
+explicacion:
+  es: '`ocupado(D) :- clase(D, _).`'
+  en: '`ocupado(D) :- clase(D, _).`'

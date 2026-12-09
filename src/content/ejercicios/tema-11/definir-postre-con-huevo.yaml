@@ -1,0 +1,31 @@
+tipo: programa
+dificultad: media
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `postre_con_huevo(X)`: X es un postre y lleva huevo.'
+  en: 'Define `postre_con_huevo(X)`: X is a dessert and contains egg.'
+programa: |
+  lleva(tortilla, huevo).
+  lleva(tortilla, patata).
+  lleva(flan, huevo).
+  lleva(flan, leche).
+  lleva(gazpacho, tomate).
+  vegetal(patata).
+  vegetal(tomate).
+  postre(flan).
+  postre(natillas).
+pruebas:
+- postre_con_huevo(flan)
+- postre_con_huevo(tortilla)
+- postre_con_huevo(X)
+solucion: |
+  postre_con_huevo(X) :- postre(X), lleva(X, huevo).
+pistas:
+- es: La coma del cuerpo es «y».
+  en: The comma in the body is «and».
+- es: '`huevo` es una constante.'
+  en: '`huevo` is a constant.'
+explicacion:
+  es: '`postre_con_huevo(X) :- postre(X), lleva(X, huevo).`'
+  en: '`postre_con_huevo(X) :- postre(X), lleva(X, huevo).`'

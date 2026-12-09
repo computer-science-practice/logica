@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-prolog
+- clausula-de-horn
+enunciado:
+  es: En `con_vegetal(X) :- lleva(X, Y), vegetal(Y).`, ¿cómo se lee la `Y`?
+  en: In `con_vegetal(X) :- lleva(X, Y), vegetal(Y).`, how is `Y` read?
+opciones:
+- texto:
+    es: '«algún Y»: X lleva algún vegetal.'
+    en: '«some Y»: X contains some vegetable.'
+  correcta: true
+  porque:
+    es: '`∀x ∀y (L(x, y) ∧ V(y) → C(x))` equivale a `∀x (∃y (L(x, y) ∧ V(y)) → C(x))`.'
+    en: '`∀x ∀y (L(x, y) ∧ V(y) → C(x))` is equivalent to `∀x (∃y (L(x, y) ∧ V(y)) → C(x))`.'
+- texto:
+    es: '«todo Y»: X lleva todos los vegetales.'
+    en: '«every Y»: X contains every vegetable.'
+  porque:
+    es: 'Basta con uno: la regla se cumple con cualquier `Y` que encaje.'
+    en: 'One is enough: the rule holds with any `Y` that fits.'
+- texto:
+    es: 'Es un error: todas las variables tienen que estar en la cabeza.'
+    en: 'It is an error: every variable must be in the head.'
+  porque:
+    es: Es normal tener variables solo en el cuerpo.
+    en: It is normal to have variables only in the body.
+- texto:
+    es: Es una constante.
+    en: It is a constant.
+  porque:
+    es: Empieza por mayúscula.
+    en: It starts with an uppercase letter.
+pistas:
+- es: Pasa la regla a fórmula y saca el `∀y` del antecedente.
+  en: Write the rule as a formula and take `∀y` out of the antecedent.
+explicacion:
+  es: Una variable que solo está en el cuerpo se lee «alguna».
+  en: A variable that is only in the body is read «some».

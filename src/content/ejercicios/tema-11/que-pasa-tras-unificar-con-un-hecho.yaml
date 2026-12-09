@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-de-prolog
+enunciado:
+  es: Los objetivos son `lleva(X, huevo), vegetal(X)` y Prolog usa el hecho `lleva(tortilla, huevo).` ¿Qué queda?
+  en: The goals are `lleva(X, huevo), vegetal(X)` and Prolog uses the fact `lleva(tortilla, huevo).` What is left?
+opciones:
+- texto:
+    es: '`vegetal(tortilla)`'
+    en: '`vegetal(tortilla)`'
+  correcta: true
+  porque:
+    es: El hecho no tiene cuerpo y se aplica `{X/tortilla}` al resto.
+    en: The fact has no body and `{X/tortilla}` is applied to the rest.
+- texto:
+    es: '`vegetal(X)`'
+    en: '`vegetal(X)`'
+  porque:
+    es: Hay que aplicar el unificador también al resto de la lista.
+    en: The unifier must also be applied to the rest of the list.
+- texto:
+    es: ■
+    en: ■
+  porque:
+    es: Aún queda el segundo objetivo.
+    en: The second goal is still left.
+- texto:
+    es: '`lleva(tortilla, huevo), vegetal(tortilla)`'
+    en: '`lleva(tortilla, huevo), vegetal(tortilla)`'
+  porque:
+    es: El objetivo resuelto desaparece.
+    en: The solved goal disappears.
+pistas:
+- es: 'Un hecho no tiene cuerpo: el objetivo desaparece.'
+  en: 'A fact has no body: the goal disappears.'
+explicacion:
+  es: El primer objetivo desaparece y el unificador `{X/tortilla}` se aplica a lo que queda.
+  en: The first goal disappears and the unifier `{X/tortilla}` is applied to what is left.

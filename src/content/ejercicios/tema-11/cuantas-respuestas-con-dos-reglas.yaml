@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- consulta
+- regla-prolog
+enunciado:
+  es: Con el programa de bebidas (dos frías, dos calientes y una regla para cada tipo), ¿cuántas respuestas tiene
+    `?- bebida(X).`?
+  en: With the drinks program (two cold, two hot and one rule for each kind), how many answers does `?- bebida(X).`
+    have?
+opciones:
+- texto:
+    es: Cuatro.
+    en: Four.
+  correcta: true
+  porque:
+    es: Dos por cada regla.
+    en: Two for each rule.
+- texto:
+    es: Dos.
+    en: Two.
+  porque:
+    es: Las dos reglas dan respuestas.
+    en: Both rules give answers.
+- texto:
+    es: 'Una: se para en la primera.'
+    en: 'One: it stops at the first.'
+  porque:
+    es: Con variables da todas.
+    en: With variables it gives all of them.
+- texto:
+    es: Seis.
+    en: Six.
+  porque:
+    es: Las reglas no son respuestas.
+    en: The rules are not answers.
+pistas:
+- es: Primero salen todas las respuestas de la primera regla y después las de la segunda.
+  en: First all the answers of the first rule come out, then those of the second.
+explicacion:
+  es: 'Cuatro: `horchata` y `limonada` por la primera regla y `cafe` y `te` por la segunda.'
+  en: 'Four: `horchata` and `limonada` from the first rule and `cafe` and `te` from the second.'

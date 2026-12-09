@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- programacion-logica
+- regla-prolog
+enunciado:
+  es: En el programa de bebidas, la regla de `fria` va antes que la de `caliente`. Si se cambian de orden, ¿qué
+    pasa con `?- bebida(X).`?
+  en: In the drinks program, the `fria` rule comes before the `caliente` one. If they are swapped, what happens
+    with `?- bebida(X).`?
+opciones:
+- texto:
+    es: Salen las mismas respuestas, pero primero las calientes.
+    en: The same answers come out, but the hot ones first.
+  correcta: true
+  porque:
+    es: Las reglas se prueban de arriba abajo.
+    en: The rules are tried from top to bottom.
+- texto:
+    es: Salen las mismas y en el mismo orden.
+    en: The same ones, in the same order.
+  porque:
+    es: El orden de las reglas decide el de las respuestas.
+    en: The order of the rules decides that of the answers.
+- texto:
+    es: Solo salen las calientes.
+    en: Only the hot ones come out.
+  porque:
+    es: Las dos reglas se siguen probando.
+    en: Both rules are still tried.
+- texto:
+    es: La consulta deja de terminar.
+    en: The query stops ending.
+  porque:
+    es: 'No hay recursión: siempre termina.'
+    en: 'There is no recursion: it always ends.'
+pistas:
+- es: Primero salen todas las respuestas de la primera regla y después las de la segunda.
+  en: First all the answers of the first rule come out, then those of the second.
+explicacion:
+  es: Cambia el orden de las respuestas, no cuáles son.
+  en: The order of the answers changes, not which ones they are.

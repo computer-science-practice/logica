@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- clausula-de-horn
+- consulta
+enunciado:
+  es: Para responder `?- dia_de_examen(lunes).`, ¿qué añade Prolog a las cláusulas del programa?
+  en: To answer `?- dia_de_examen(lunes).`, what does Prolog add to the clauses of the program?
+opciones:
+- texto:
+    es: La negación de la consulta, `¬D(l)`, y busca ■.
+    en: The negation of the query, `¬D(l)`, and looks for ■.
+  correcta: true
+  porque:
+    es: Es la resolución del tema 10.
+    en: It is the resolution of topic 10.
+- texto:
+    es: La consulta tal cual, `D(l)`, y busca ■.
+    en: The query as it is, `D(l)`, and looks for ■.
+  porque:
+    es: Para refutar hay que negar la conclusión.
+    en: To refute, the conclusion must be negated.
+- texto:
+    es: 'Nada: busca la consulta entre los hechos.'
+    en: 'Nothing: it looks for the query among the facts.'
+  porque:
+    es: Con reglas no basta con mirar los hechos.
+    en: With rules, looking at the facts is not enough.
+- texto:
+    es: Todas las consultas posibles.
+    en: Every possible query.
+  porque:
+    es: Solo la que se le hace.
+    en: Only the one it is asked.
+pistas:
+- es: La consulta es la conclusión que se quiere demostrar.
+  en: The query is the conclusion to be proved.
+explicacion:
+  es: Como en el tema 10, se niega la conclusión y se busca la cláusula vacía.
+  en: As in topic 10, the conclusion is negated and the empty clause is looked for.

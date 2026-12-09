@@ -1,0 +1,27 @@
+tipo: programa
+dificultad: media
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `companeros(X, Y)`: X e Y tocan el mismo instrumento.'
+  en: 'Define `companeros(X, Y)`: X and Y play the same instrument.'
+programa: |
+  toca(ana, piano).
+  toca(ana, guitarra).
+  toca(luis, bateria).
+  toca(marta, guitarra).
+  toca(sergio, violin).
+pruebas:
+- companeros(ana, marta)
+- companeros(luis, ana)
+- companeros(X, Y)
+solucion: |
+  companeros(X, Y) :- toca(X, I), toca(Y, I).
+pistas:
+- es: La coma del cuerpo es «y».
+  en: The comma in the body is «and».
+- es: Lo que tienen en común se escribe con la misma variable.
+  en: What they share is written with the same variable.
+explicacion:
+  es: '`companeros(X, Y) :- toca(X, I), toca(Y, I).`'
+  en: '`companeros(X, Y) :- toca(X, I), toca(Y, I).`'

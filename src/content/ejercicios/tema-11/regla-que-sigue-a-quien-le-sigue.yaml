@@ -1,0 +1,39 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- clausula-de-horn
+- regla-prolog
+enunciado:
+  es: Escribe como fórmula la cláusula de Prolog, con el diccionario.
+  en: Write the Prolog clause as a formula, with the dictionary.
+predicados: true
+diccionario:
+- atomo: S(x, y)
+  significado:
+    es: x sigue a y
+    en: x follows y
+- atomo: M(x, y)
+  significado:
+    es: x e y se siguen
+    en: x and y follow each other
+- atomo: e
+  significado:
+    es: eva
+    en: eva
+- atomo: p
+  significado:
+    es: pau
+    en: pau
+frases:
+- texto:
+    es: '`sigue(pau, X) :- sigue(X, pau).`'
+    en: '`sigue(pau, X) :- sigue(X, pau).`'
+  solucion: ∀x (S(x, p) → S(p, x))
+pistas:
+- es: Una regla `cabeza :- cuerpo.` es `∀… (cuerpo → cabeza)`, y la coma es `∧`.
+  en: A rule `head :- body.` is `∀… (body → head)`, and the comma is `∧`.
+- es: La cabeza y el cuerpo pueden tener el mismo predicado.
+  en: The head and the body may have the same predicate.
+explicacion:
+  es: Se formaliza como `∀x (S(x, p) → S(p, x))`.
+  en: It is formalised as `∀x (S(x, p) → S(p, x))`.

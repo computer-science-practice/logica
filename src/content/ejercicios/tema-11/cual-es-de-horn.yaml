@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- clausula-de-horn
+enunciado:
+  es: ¿Cuál de estas cláusulas es de Horn?
+  en: Which of these clauses is a Horn clause?
+opciones:
+- texto:
+    es: '`¬P(x) ∨ ¬Q(x) ∨ R(x)`'
+    en: '`¬P(x) ∨ ¬Q(x) ∨ R(x)`'
+  correcta: true
+  porque:
+    es: Tiene un solo literal positivo, `R(x)`.
+    en: It has a single positive literal, `R(x)`.
+- texto:
+    es: '`P(x) ∨ Q(x)`'
+    en: '`P(x) ∨ Q(x)`'
+  porque:
+    es: Tiene dos literales positivos.
+    en: It has two positive literals.
+- texto:
+    es: '`¬P(x) ∨ Q(x) ∨ R(x)`'
+    en: '`¬P(x) ∨ Q(x) ∨ R(x)`'
+  porque:
+    es: Tiene dos literales positivos.
+    en: It has two positive literals.
+- texto:
+    es: '`P(a) ∨ P(b)`'
+    en: '`P(a) ∨ P(b)`'
+  porque:
+    es: Dos literales positivos, aunque sea el mismo predicado.
+    en: Two positive literals, even if it is the same predicate.
+pistas:
+- es: Cuenta los literales sin `¬`.
+  en: Count the literals without `¬`.
+explicacion:
+  es: Una cláusula de Horn tiene como mucho un literal positivo.
+  en: A Horn clause has at most one positive literal.

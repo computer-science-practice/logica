@@ -1,0 +1,50 @@
+tipo: formalizacion
+dificultad: media
+conceptos:
+- clausula-de-horn
+- regla-prolog
+- hecho
+enunciado:
+  es: Escribe como fórmulas las cláusulas de Prolog, con el diccionario.
+  en: Write the Prolog clauses as formulas, with the dictionary.
+predicados: true
+diccionario:
+- atomo: L(x, y)
+  significado:
+    es: x lleva y
+    en: x contains y
+- atomo: V(x)
+  significado:
+    es: x es vegetal
+    en: x is a vegetable
+- atomo: C(x)
+  significado:
+    es: x lleva algún vegetal
+    en: x contains some vegetable
+- atomo: P(x)
+  significado:
+    es: x es postre
+    en: x is a dessert
+- atomo: f
+  significado:
+    es: flan
+    en: flan
+- atomo: h
+  significado:
+    es: huevo
+    en: huevo
+frases:
+- texto:
+    es: '`lleva(flan, huevo).`'
+    en: '`lleva(flan, huevo).`'
+  solucion: L(f, h)
+- texto:
+    es: '`postre(X) :- lleva(X, huevo).`'
+    en: '`postre(X) :- lleva(X, huevo).`'
+  solucion: ∀x (L(x, h) → P(x))
+pistas:
+- es: Un hecho es atómico; una regla, una implicación.
+  en: A fact is atomic; a rule, an implication.
+explicacion:
+  es: '«`lleva(flan, huevo).`»: `L(f, h)`. «`postre(X) :- lleva(X, huevo).`»: `∀x (L(x, h) → P(x))`.'
+  en: '«`lleva(flan, huevo).`»: `L(f, h)`. «`postre(X) :- lleva(X, huevo).`»: `∀x (L(x, h) → P(x))`.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-de-prolog
+enunciado:
+  es: ¿Por qué Prolog da variables nuevas (`X₁`, `X₂`…) a una cláusula cada vez que la usa?
+  en: Why does Prolog give a clause fresh variables (`X₁`, `X₂`…) every time it uses it?
+opciones:
+- texto:
+    es: Para que no se mezclen con las de la consulta ni con otro uso de la misma cláusula.
+    en: So that they are not mixed up with the query's or with another use of the same clause.
+  correcta: true
+  porque:
+    es: Cada uso es una copia independiente.
+    en: Each use is an independent copy.
+- texto:
+    es: Para que las respuestas salgan ordenadas.
+    en: So that the answers come out in order.
+  porque:
+    es: El orden lo da el recorrido, no los nombres.
+    en: The order comes from the search, not from the names.
+- texto:
+    es: Porque las variables solo se pueden usar una vez en todo el programa.
+    en: Because variables can only be used once in the whole program.
+  porque:
+    es: Se pueden repetir; lo que se evita es que choquen.
+    en: They can be repeated; what is avoided is a clash.
+- texto:
+    es: Para que la búsqueda siempre termine.
+    en: So that the search always ends.
+  porque:
+    es: Renombrar no evita los bucles.
+    en: Renaming does not prevent loops.
+pistas:
+- es: Piensa en `necesita` usada dos veces en la misma búsqueda.
+  en: Think of `necesita` used twice in the same search.
+explicacion:
+  es: Las variables de una cláusula valen para cualquier objeto; cada vez que se usa es otra copia.
+  en: The variables of a clause stand for any object; every use is another copy.

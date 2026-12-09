@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- clausula-de-horn
+enunciado:
+  es: ¿Cuál de estas frases no se puede escribir como hecho o regla de Prolog?
+  en: Which of these sentences cannot be written as a Prolog fact or rule?
+opciones:
+- texto:
+    es: Toda bebida es fría o caliente.
+    en: Every drink is cold or hot.
+  correcta: true
+  porque:
+    es: Da `¬B(x) ∨ F(x) ∨ C(x)`, con dos literales positivos.
+    en: It gives `¬B(x) ∨ F(x) ∨ C(x)`, with two positive literals.
+- texto:
+    es: Toda bebida fría refresca.
+    en: Every cold drink is refreshing.
+  porque:
+    es: '`refresca(X) :- bebida(X), fria(X).`'
+    en: '`refresca(X) :- bebida(X), fria(X).`'
+- texto:
+    es: El café es caliente.
+    en: Coffee is hot.
+  porque:
+    es: 'Es un hecho: `caliente(cafe).`'
+    en: 'It is a fact: `caliente(cafe).`'
+- texto:
+    es: Lo que es frío o caliente es una bebida.
+    en: What is cold or hot is a drink.
+  porque:
+    es: 'Son dos reglas: `bebida(X) :- fria(X).` y `bebida(X) :- caliente(X).`'
+    en: 'They are two rules: `bebida(X) :- fria(X).` and `bebida(X) :- caliente(X).`'
+pistas:
+- es: Pásalas a cláusulas y cuenta los literales positivos.
+  en: Turn them into clauses and count the positive literals.
+explicacion:
+  es: 'Una disyunción en lo que se concluye da dos literales positivos: no es de Horn.'
+  en: 'A disjunction in what is concluded gives two positive literals: it is not a Horn clause.'

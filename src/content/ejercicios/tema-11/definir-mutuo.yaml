@@ -1,0 +1,24 @@
+tipo: programa
+dificultad: media
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `mutuo(X, Y)`: X sigue a Y e Y sigue a X.'
+  en: 'Define `mutuo(X, Y)`: X follows Y and Y follows X.'
+programa: |
+  sigue(eva, pau).
+  sigue(pau, eva).
+  sigue(pau, ines).
+  sigue(ines, teo).
+pruebas:
+- mutuo(eva, pau)
+- mutuo(pau, ines)
+- mutuo(X, Y)
+solucion: |
+  mutuo(X, Y) :- sigue(X, Y), sigue(Y, X).
+pistas:
+- es: La coma del cuerpo es «y».
+  en: The comma in the body is «and».
+explicacion:
+  es: '`mutuo(X, Y) :- sigue(X, Y), sigue(Y, X).`'
+  en: '`mutuo(X, Y) :- sigue(X, Y), sigue(Y, X).`'
