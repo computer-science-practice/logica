@@ -1,22 +1,28 @@
 // @ts-check
 /**
  * Símbolos de un razonamiento para los botones de los ejercicios (átomos; o predicados, variables y
- * constantes) y la siguiente letra libre de cada clase, para el botón «Añadir».
+ * constantes) y las letras que se pueden añadir con el botón «Añadir».
  *
- * Las letras siguen el temario: átomos y predicados en mayúscula; variables de la `u` a la `z`
- * (las libres y arbitrarias para introducir el ∀, como la `u` y la `w` de la UOC) y constantes de
- * la `a` a la `t`.
+ * Las letras siguen la convención del temario: átomos y predicados en mayúscula; variables de la
+ * `u` a la `z` (`u`, `v`, `w` libres y arbitrarias, las que deja E∀ y pide I∀; `x`, `y`, `z` ligadas
+ * a un cuantificador) y constantes de la `a` a la `t` (una nueva para E∃).
  */
 import { signatureOf } from './models.js';
 import { symbolsOf } from './skolem.js';
 
 /** @typedef {import('./formula.js').Formula} Formula */
 
-/** Orden en que se ofrecen las letras nuevas de cada clase. */
-const LETTERS = {
-	atom: [...'PQRSTUVWXYZABCDEFGHIJKLMNO'],
-	variable: [...'uvwxyz'],
-	constant: [...'abcdefghijklmnopqrst'],
+/**
+ * Letras que ofrece «Añadir», agrupadas por su papel. `row` es la fila de botones a la que van.
+ * @type {Record<'propositional' | 'predicates', { group: string, row: 'atom' | 'variable' | 'constant', letters: string[] }[]>}
+ */
+export const ADD_GROUPS = {
+	propositional: [{ group: 'atom', row: 'atom', letters: [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'] }],
+	predicates: [
+		{ group: 'free', row: 'variable', letters: [...'uvw'] },
+		{ group: 'bound', row: 'variable', letters: [...'xyz'] },
+		{ group: 'constant', row: 'constant', letters: [...'abcdefghijklmnopqrst'] },
+	],
 };
 
 /**
@@ -50,20 +56,4 @@ export function argumentSymbols(formulas) {
 		variables: [...variables].sort(),
 		constants: [...constants].sort(),
 	};
-}
-
-/**
- * Siguiente letra libre de una clase: la primera de su lista que no se usa; si se han usado todas,
- * la primera con un número (`u1`, `a1`…).
- * @param {'atom' | 'variable' | 'constant'} kind
- * @param {Iterable<string>} used Símbolos que ya hay (de cualquier clase).
- */
-export function nextSymbol(kind, used) {
-	const taken = new Set(used);
-	const free = LETTERS[kind].find((letter) => !taken.has(letter));
-	if (free) return free;
-	for (let n = 1; ; n++) {
-		const candidate = `${LETTERS[kind][0]}${n}`;
-		if (!taken.has(candidate)) return candidate;
-	}
 }

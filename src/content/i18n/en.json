@@ -196,9 +196,10 @@
   "logica.deduction.symbols.variables": "Variables",
   "logica.deduction.symbols.constants": "Constants",
   "logica.deduction.symbols.add": "Add",
-  "logica.deduction.symbols.add.atom": "Atom",
-  "logica.deduction.symbols.add.variable": "Variable",
-  "logica.deduction.symbols.add.constant": "Constant",
+  "logica.deduction.symbols.add.atom": "Atoms",
+  "logica.deduction.symbols.add.free": "Free (arbitrary) variables",
+  "logica.deduction.symbols.add.bound": "Quantifier variables",
+  "logica.deduction.symbols.add.constant": "Constants",
   "logica.deduction.symbols.added": "Added {symbol}.",
   "logica.deduction.symbols.back": "Delete the character before the cursor",
   "logica.deduction.symbols.clear": "Empty the line you are writing in"
