@@ -1,0 +1,27 @@
+tipo: consulta
+dificultad: alta
+conceptos:
+- consulta
+- regla-prolog
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  jefe(ana, bea).
+  jefe(bea, carla).
+  jefe(bea, dani).
+  jefe(dani, eloy).
+
+  manda(X, Y) :- jefe(X, Y).
+  manda(X, Y) :- jefe(X, Z), manda(Z, Y).
+consulta: manda(X, eloy)
+pistas:
+- es: La primera regla da los tramos directos; la segunda da un tramo y sigue con la misma relación.
+  en: The first rule gives the direct legs; the second gives one leg and continues with the same relation.
+- es: Prolog sigue cada camino hasta el final antes de probar el siguiente (y vuelve atrás).
+  en: Prolog follows each path to the end before trying the next (and backtracks).
+explicacion:
+  es: 'Directo, Dani. Con la regla recursiva se recorren los hechos de `jefe` en orden: Ana (por Bea) sale antes
+    que Bea (por Dani): `X = dani`; `X = ana`; `X = bea`.'
+  en: 'Directly, Dani. With the recursive rule the `jefe` facts are gone through in order: Ana (through Bea) comes
+    out before Bea (through Dani): `X = dani`; `X = ana`; `X = bea`.'

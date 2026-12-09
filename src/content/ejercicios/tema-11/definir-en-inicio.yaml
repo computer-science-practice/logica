@@ -1,0 +1,29 @@
+tipo: programa
+dificultad: alta
+conceptos:
+- regla-prolog
+- resolucion-de-prolog
+enunciado:
+  es: 'Define `en_inicio(X)`: la carpeta X está, directa o indirectamente, dentro de `inicio`.'
+  en: 'Define `en_inicio(X)`: folder X is, directly or indirectly, inside `inicio`.'
+programa: |
+  dentro(documentos, inicio).
+  dentro(fotos, documentos).
+  dentro(viaje, fotos).
+  dentro(musica, inicio).
+  dentro(apuntes, escritorio).
+pruebas:
+- en_inicio(viaje)
+- en_inicio(apuntes)
+- en_inicio(X)
+solucion: |
+  en_inicio(X) :- dentro(X, inicio).
+  en_inicio(X) :- dentro(X, Z), en_inicio(Z).
+pistas:
+- es: 'Hacen falta dos reglas: la de salida y la recursiva.'
+  en: 'Two rules are needed: the exit one and the recursive one.'
+- es: '`inicio` es una constante: va en la regla de salida.'
+  en: '`inicio` is a constant: it goes in the exit rule.'
+explicacion:
+  es: '`en_inicio(X) :- dentro(X, inicio).` y `en_inicio(X) :- dentro(X, Z), en_inicio(Z).`'
+  en: '`en_inicio(X) :- dentro(X, inicio).` and `en_inicio(X) :- dentro(X, Z), en_inicio(Z).`'

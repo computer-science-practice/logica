@@ -1,0 +1,32 @@
+tipo: programa
+dificultad: alta
+conceptos:
+- regla-prolog
+- resolucion-de-prolog
+enunciado:
+  es: 'Define `por_encima(X, Y)`: X está por encima de Y en la cadena alimentaria (X come Y, o come algo que está
+    por encima de Y).'
+  en: 'Define `por_encima(X, Y)`: X is above Y in the food chain (X eats Y, or eats something above Y).'
+programa: |
+  come(zorro, conejo).
+  come(conejo, hierba).
+  come(aguila, zorro).
+  come(aguila, conejo).
+pruebas:
+- por_encima(aguila, hierba)
+- por_encima(conejo, zorro)
+- por_encima(zorro, X)
+- por_encima(X, Y)
+solucion: |
+  por_encima(X, Y) :- come(X, Y).
+  por_encima(X, Y) :- come(X, Z), por_encima(Z, Y).
+pistas:
+- es: 'Hacen falta dos reglas: la de salida y la recursiva.'
+  en: 'Two rules are needed: the exit one and the recursive one.'
+- es: Pon primero el caso que no es recursivo.
+  en: Put the non-recursive case first.
+- es: En la regla recursiva, el objetivo que avanza va antes de la llamada recursiva.
+  en: In the recursive rule, the goal that makes progress goes before the recursive call.
+explicacion:
+  es: '`por_encima(X, Y) :- come(X, Y).` y `por_encima(X, Y) :- come(X, Z), por_encima(Z, Y).`'
+  en: '`por_encima(X, Y) :- come(X, Y).` and `por_encima(X, Y) :- come(X, Z), por_encima(Z, Y).`'

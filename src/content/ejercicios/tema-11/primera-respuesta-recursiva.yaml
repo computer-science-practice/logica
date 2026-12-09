@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- resolucion-de-prolog
+enunciado:
+  es: Con `?- llega(sol, X).` (salida primero), ¿qué respuesta sale antes, `plaza` o `banco`?
+  en: With `?- llega(sol, X).` (exit first), which answer comes out first, `plaza` or `banco`?
+opciones:
+- texto:
+    es: '`banco`: todas las directas salen antes que las de la regla recursiva.'
+    en: '`banco`: all the direct ones come out before those of the recursive rule.'
+  correcta: true
+  porque:
+    es: La regla de salida da `opera` y `banco`; la recursiva, el resto.
+    en: The exit rule gives `opera` and `banco`; the recursive one, the rest.
+- texto:
+    es: '`plaza`: está más cerca de Ópera.'
+    en: '`plaza`: it is nearer Ópera.'
+  porque:
+    es: No importa la cercanía, sino qué regla la da.
+    en: Nearness does not matter, but which rule gives it.
+- texto:
+    es: Salen a la vez.
+    en: They come out at the same time.
+  porque:
+    es: Las respuestas salen de una en una.
+    en: The answers come out one at a time.
+- texto:
+    es: '`plaza`: va antes en el orden alfabético.'
+    en: '`plaza`: it comes first alphabetically.'
+  porque:
+    es: Prolog no ordena las respuestas.
+    en: Prolog does not sort the answers.
+pistas:
+- es: La primera regla da los tramos directos; la segunda da un tramo y sigue con la misma relación.
+  en: The first rule gives the direct legs; the second gives one leg and continues with the same relation.
+explicacion:
+  es: El orden es `opera`, `banco`, `plaza`, `norte`, `puerto`.
+  en: The order is `opera`, `banco`, `plaza`, `norte`, `puerto`.

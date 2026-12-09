@@ -1,0 +1,29 @@
+tipo: programa
+dificultad: alta
+conceptos:
+- regla-prolog
+- resolucion-de-prolog
+enunciado:
+  es: 'Define `desde_sol(X)`: a X se llega desde Sol. `llega` ya está definida.'
+  en: 'Define `desde_sol(X)`: X can be reached from Sol. `llega` is already defined.'
+programa: |
+  conecta(sol, opera).
+  conecta(opera, plaza).
+  conecta(plaza, norte).
+  conecta(sol, banco).
+  conecta(banco, puerto).
+
+  llega(X, Y) :- conecta(X, Y).
+  llega(X, Y) :- conecta(X, Z), llega(Z, Y).
+pruebas:
+- desde_sol(norte)
+- desde_sol(sol)
+- desde_sol(X)
+solucion: |
+  desde_sol(X) :- llega(sol, X).
+pistas:
+- es: Basta con una regla que use `llega` con una constante.
+  en: One rule using `llega` with a constant is enough.
+explicacion:
+  es: '`desde_sol(X) :- llega(sol, X).`'
+  en: '`desde_sol(X) :- llega(sol, X).`'

@@ -1,0 +1,42 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- clausula-de-horn
+- regla-prolog
+- consulta
+enunciado:
+  es: Escribe como fórmula lo que pregunta la consulta, con el diccionario.
+  en: Write as a formula what the query asks, with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conecta con y
+    en: x connects to y
+- atomo: L(x, y)
+  significado:
+    es: de x se llega a y
+    en: y can be reached from x
+- atomo: s
+  significado:
+    es: sol
+    en: sol
+- atomo: n
+  significado:
+    es: norte
+    en: norte
+frases:
+- texto:
+    es: '`?- llega(sol, X).`'
+    en: '`?- llega(sol, X).`'
+  solucion: ∃x L(s, x)
+pistas:
+- es: Una consulta pregunta si hay valores para sus variables que la cumplen.
+  en: A query asks whether there are values for its variables that satisfy it.
+- es: «¿Hay algún X…?» es un existencial.
+  en: «Is there some X…?» is an existential.
+explicacion:
+  es: Se formaliza como `∃x L(s, x)`. Prolog la niega, `∀x ¬L(s, x)` (la cláusula `¬L(s, x)`), y busca ■; los valores
+    de `x` en la refutación son las respuestas.
+  en: It is formalised as `∃x L(s, x)`. Prolog negates it, `∀x ¬L(s, x)` (the clause `¬L(s, x)`), and looks for
+    ■; the values of `x` in the refutation are the answers.

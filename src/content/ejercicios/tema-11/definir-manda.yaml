@@ -1,0 +1,31 @@
+tipo: programa
+dificultad: alta
+conceptos:
+- regla-prolog
+- resolucion-de-prolog
+enunciado:
+  es: 'Define `manda(X, Y)`: X está por encima de Y en la cadena de jefes.'
+  en: 'Define `manda(X, Y)`: X is above Y in the chain of bosses.'
+programa: |
+  jefe(ana, bea).
+  jefe(bea, carla).
+  jefe(bea, dani).
+  jefe(dani, eloy).
+pruebas:
+- manda(ana, eloy)
+- manda(eloy, ana)
+- manda(bea, X)
+- manda(X, Y)
+solucion: |
+  manda(X, Y) :- jefe(X, Y).
+  manda(X, Y) :- jefe(X, Z), manda(Z, Y).
+pistas:
+- es: 'Hacen falta dos reglas: la de salida y la recursiva.'
+  en: 'Two rules are needed: the exit one and the recursive one.'
+- es: Pon primero el caso que no es recursivo.
+  en: Put the non-recursive case first.
+- es: En la regla recursiva, el objetivo que avanza va antes de la llamada recursiva.
+  en: In the recursive rule, the goal that makes progress goes before the recursive call.
+explicacion:
+  es: '`manda(X, Y) :- jefe(X, Y).` y `manda(X, Y) :- jefe(X, Z), manda(Z, Y).`'
+  en: '`manda(X, Y) :- jefe(X, Y).` and `manda(X, Y) :- jefe(X, Z), manda(Z, Y).`'

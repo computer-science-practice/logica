@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-prolog
+- resolucion-de-prolog
+enunciado:
+  es: Si el programa solo tiene los hechos de `conecta` y `llega(X, Y) :- conecta(X, Z), llega(Z, Y).`, sin la regla
+    de salida, ¿qué responde `?- llega(sol, X).`?
+  en: If the program only has the `conecta` facts and `llega(X, Y) :- conecta(X, Z), llega(Z, Y).`, without the
+    exit rule, what does `?- llega(sol, X).` answer?
+opciones:
+- texto:
+    es: '«no»: ningún camino termina en un hecho de `llega`.'
+    en: '«no»: no path ends in a `llega` fact.'
+  correcta: true
+  porque:
+    es: Siempre queda un `llega` pendiente, y al final de cada línea falla.
+    en: There is always a pending `llega`, and at the end of each line it fails.
+- texto:
+    es: Todas las paradas a las que se llega.
+    en: Every stop that can be reached.
+  porque:
+    es: Sin caso de salida, nunca se demuestra un `llega`.
+    en: Without an exit case, no `llega` is ever proved.
+- texto:
+    es: No termina.
+    en: It never ends.
+  porque:
+    es: Cada paso consume un tramo, y los tramos se acaban.
+    en: Each step uses up a leg, and the legs run out.
+- texto:
+    es: Solo las paradas directas.
+    en: Only the direct stops.
+  porque:
+    es: Para eso hace falta la regla de salida.
+    en: That needs the exit rule.
+pistas:
+- es: ¿Cómo se podría quitar el último `llega` pendiente?
+  en: How could the last pending `llega` be removed?
+explicacion:
+  es: 'Sin la regla de salida, la recursión no tiene dónde acabar con éxito: la respuesta es «no».'
+  en: 'Without the exit rule, the recursion has nowhere to end successfully: the answer is «no».'

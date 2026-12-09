@@ -1,0 +1,45 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- clausula-de-horn
+- regla-prolog
+enunciado:
+  es: Escribe como fórmulas las cláusulas de Prolog, con el diccionario.
+  en: Write the Prolog clauses as formulas, with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conecta con y
+    en: x connects to y
+- atomo: L(x, y)
+  significado:
+    es: de x se llega a y
+    en: y can be reached from x
+- atomo: s
+  significado:
+    es: sol
+    en: sol
+- atomo: n
+  significado:
+    es: norte
+    en: norte
+frases:
+- texto:
+    es: '`llega(X, Y) :- conecta(X, Y).`'
+    en: '`llega(X, Y) :- conecta(X, Y).`'
+  solucion: ∀x ∀y (C(x, y) → L(x, y))
+- texto:
+    es: '`llega(X, Y) :- conecta(X, Z), llega(Z, Y).`'
+    en: '`llega(X, Y) :- conecta(X, Z), llega(Z, Y).`'
+  solucion: ∀x ∀y ∀z (C(x, z) ∧ L(z, y) → L(x, y))
+pistas:
+- es: Una regla `cabeza :- cuerpo.` es `∀… (cuerpo → cabeza)`.
+  en: A rule `head :- body.` is `∀… (body → head)`.
+- es: 'La recursión no cambia nada: el predicado de la cabeza también puede estar en el cuerpo.'
+  en: 'Recursion changes nothing: the head''s predicate can also be in the body.'
+explicacion:
+  es: '«`llega(X, Y) :- conecta(X, Y).`»: `∀x ∀y (C(x, y) → L(x, y))`. «`llega(X, Y) :- conecta(X, Z), llega(Z,
+    Y).`»: `∀x ∀y ∀z (C(x, z) ∧ L(z, y) → L(x, y))`.'
+  en: '«`llega(X, Y) :- conecta(X, Y).`»: `∀x ∀y (C(x, y) → L(x, y))`. «`llega(X, Y) :- conecta(X, Z), llega(Z,
+    Y).`»: `∀x ∀y ∀z (C(x, z) ∧ L(z, y) → L(x, y))`.'

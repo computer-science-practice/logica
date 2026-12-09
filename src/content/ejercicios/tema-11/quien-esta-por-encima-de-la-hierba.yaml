@@ -1,0 +1,27 @@
+tipo: consulta
+dificultad: alta
+conceptos:
+- consulta
+- regla-prolog
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  come(zorro, conejo).
+  come(conejo, hierba).
+  come(aguila, zorro).
+  come(aguila, conejo).
+
+  por_encima(X, Y) :- come(X, Y).
+  por_encima(X, Y) :- come(X, Z), por_encima(Z, Y).
+consulta: por_encima(X, hierba)
+pistas:
+- es: La primera regla da los tramos directos; la segunda da un tramo y sigue con la misma relación.
+  en: The first rule gives the direct legs; the second gives one leg and continues with the same relation.
+- es: Prolog sigue cada camino hasta el final antes de probar el siguiente (y vuelve atrás).
+  en: Prolog follows each path to the end before trying the next (and backtracks).
+explicacion:
+  es: 'Directo, el conejo. Con la regla recursiva: el zorro (por el conejo) y el águila dos veces (por el zorro
+    y por el conejo): `X = conejo`; `X = zorro`; `X = aguila`; `X = aguila`.'
+  en: 'Directly, the rabbit. With the recursive rule: the fox (through the rabbit) and the eagle twice (through
+    the fox and through the rabbit): `X = conejo`; `X = zorro`; `X = aguila`; `X = aguila`.'

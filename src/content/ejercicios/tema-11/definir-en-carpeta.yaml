@@ -1,0 +1,31 @@
+tipo: programa
+dificultad: alta
+conceptos:
+- regla-prolog
+- resolucion-de-prolog
+enunciado:
+  es: 'Define `en(X, Y)`: la carpeta X está dentro de Y, directamente o a través de otras.'
+  en: 'Define `en(X, Y)`: folder X is inside Y, directly or through others.'
+programa: |
+  dentro(documentos, inicio).
+  dentro(fotos, documentos).
+  dentro(viaje, fotos).
+  dentro(musica, inicio).
+pruebas:
+- en(viaje, inicio)
+- en(musica, fotos)
+- en(X, documentos)
+- en(X, Y)
+solucion: |
+  en(X, Y) :- dentro(X, Y).
+  en(X, Y) :- dentro(X, Z), en(Z, Y).
+pistas:
+- es: 'Hacen falta dos reglas: la de salida y la recursiva.'
+  en: 'Two rules are needed: the exit one and the recursive one.'
+- es: Pon primero el caso que no es recursivo.
+  en: Put the non-recursive case first.
+- es: En la regla recursiva, el objetivo que avanza va antes de la llamada recursiva.
+  en: In the recursive rule, the goal that makes progress goes before the recursive call.
+explicacion:
+  es: '`en(X, Y) :- dentro(X, Y).` y `en(X, Y) :- dentro(X, Z), en(Z, Y).`'
+  en: '`en(X, Y) :- dentro(X, Y).` and `en(X, Y) :- dentro(X, Z), en(Z, Y).`'

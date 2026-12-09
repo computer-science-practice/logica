@@ -1,0 +1,40 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- clausula-de-horn
+- regla-prolog
+- consulta
+enunciado:
+  es: Escribe como fórmula lo que pregunta la consulta, con el diccionario.
+  en: Write as a formula what the query asks, with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x conecta con y
+    en: x connects to y
+- atomo: L(x, y)
+  significado:
+    es: de x se llega a y
+    en: y can be reached from x
+- atomo: s
+  significado:
+    es: sol
+    en: sol
+- atomo: n
+  significado:
+    es: norte
+    en: norte
+frases:
+- texto:
+    es: '`?- llega(sol, norte).`'
+    en: '`?- llega(sol, norte).`'
+  solucion: L(s, n)
+pistas:
+- es: Una consulta pregunta si hay valores para sus variables que la cumplen.
+  en: A query asks whether there are values for its variables that satisfy it.
+- es: Sin variables, pregunta si la fórmula atómica se deduce.
+  en: Without variables, it asks whether the atomic formula follows.
+explicacion:
+  es: Se formaliza como `L(s, n)`.
+  en: It is formalised as `L(s, n)`.

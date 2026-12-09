@@ -1,0 +1,28 @@
+tipo: consulta
+dificultad: alta
+conceptos:
+- consulta
+- regla-prolog
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  conecta(sol, opera).
+  conecta(opera, plaza).
+  conecta(plaza, norte).
+  conecta(sol, banco).
+  conecta(banco, puerto).
+
+  llega(X, Y) :- conecta(X, Z), llega(Z, Y).
+  llega(X, Y) :- conecta(X, Y).
+consulta: llega(sol, X)
+pistas:
+- es: Prolog sigue cada camino hasta el final antes de probar el siguiente (y vuelve atrás).
+  en: Prolog follows each path to the end before trying the next (and backtracks).
+- es: Ahora la regla recursiva va primero.
+  en: Now the recursive rule comes first.
+explicacion:
+  es: 'Baja por cada línea hasta el final antes de usar la regla de salida, así que las paradas lejanas salen antes:
+    `X = norte`; `X = plaza`; `X = puerto`; `X = opera`; `X = banco`.'
+  en: 'It goes down each line to the end before using the exit rule, so the far stops come out first: `X = norte`;
+    `X = plaza`; `X = puerto`; `X = opera`; `X = banco`.'

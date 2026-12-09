@@ -1,0 +1,31 @@
+tipo: programa
+dificultad: alta
+conceptos:
+- regla-prolog
+- resolucion-de-prolog
+enunciado:
+  es: 'Define `acaba_en(X, Y)`: el agua del río X acaba en Y.'
+  en: 'Define `acaba_en(X, Y)`: the water of river X ends in Y.'
+programa: |
+  desemboca(henares, jarama).
+  desemboca(jarama, tajo).
+  desemboca(alberche, tajo).
+  desemboca(tajo, atlantico).
+pruebas:
+- acaba_en(henares, atlantico)
+- acaba_en(tajo, jarama)
+- acaba_en(X, tajo)
+- acaba_en(X, Y)
+solucion: |
+  acaba_en(X, Y) :- desemboca(X, Y).
+  acaba_en(X, Y) :- desemboca(X, Z), acaba_en(Z, Y).
+pistas:
+- es: 'Hacen falta dos reglas: la de salida y la recursiva.'
+  en: 'Two rules are needed: the exit one and the recursive one.'
+- es: Pon primero el caso que no es recursivo.
+  en: Put the non-recursive case first.
+- es: En la regla recursiva, el objetivo que avanza va antes de la llamada recursiva.
+  en: In the recursive rule, the goal that makes progress goes before the recursive call.
+explicacion:
+  es: '`acaba_en(X, Y) :- desemboca(X, Y).` y `acaba_en(X, Y) :- desemboca(X, Z), acaba_en(Z, Y).`'
+  en: '`acaba_en(X, Y) :- desemboca(X, Y).` and `acaba_en(X, Y) :- desemboca(X, Z), acaba_en(Z, Y).`'

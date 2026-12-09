@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- vuelta-atras
+- consulta
+enunciado:
+  es: En el programa del bosque, `?- por_encima(aguila, X).` da `conejo` dos veces. ¿Por qué?
+  en: In the forest program, `?- por_encima(aguila, X).` gives `conejo` twice. Why?
+opciones:
+- texto:
+    es: 'Porque hay dos demostraciones: el águila come conejo y también come zorro, que come conejo.'
+    en: 'Because there are two proofs: the eagle eats rabbit and also eats fox, which eats rabbit.'
+  correcta: true
+  porque:
+    es: Cada camino hasta ■ es una respuesta.
+    en: Each path to ■ is an answer.
+- texto:
+    es: Por un error del programa.
+    en: Because of a bug in the program.
+  porque:
+    es: Es lo normal en Prolog.
+    en: It is normal in Prolog.
+- texto:
+    es: Porque el hecho `come(aguila, conejo)` está repetido.
+    en: Because the fact `come(aguila, conejo)` is repeated.
+  porque:
+    es: Solo está una vez.
+    en: It is only there once.
+- texto:
+    es: Porque la consulta tiene una variable.
+    en: Because the query has a variable.
+  porque:
+    es: Eso no basta para repetir.
+    en: That is not enough to repeat.
+pistas:
+- es: Cuenta cuántos caminos llegan al conejo.
+  en: Count how many paths reach the rabbit.
+explicacion:
+  es: Prolog da una respuesta por cada demostración, no por cada valor distinto.
+  en: Prolog gives one answer per proof, not per different value.

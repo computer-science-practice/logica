@@ -1,0 +1,28 @@
+tipo: programa
+dificultad: alta
+conceptos:
+- regla-prolog
+- resolucion-de-prolog
+enunciado:
+  es: 'Define `misma_cuenca(X, Y)`: el agua de X y la de Y acaban en el mismo sitio. `acaba_en` ya está definida.'
+  en: 'Define `misma_cuenca(X, Y)`: the water of X and that of Y end in the same place. `acaba_en` is already defined.'
+programa: |
+  desemboca(henares, jarama).
+  desemboca(jarama, tajo).
+  desemboca(alberche, tajo).
+  desemboca(tajo, atlantico).
+
+  acaba_en(X, Y) :- desemboca(X, Y).
+  acaba_en(X, Y) :- desemboca(X, Z), acaba_en(Z, Y).
+pruebas:
+- misma_cuenca(henares, alberche)
+- misma_cuenca(tajo, henares)
+- misma_cuenca(henares, X)
+solucion: |
+  misma_cuenca(X, Y) :- acaba_en(X, Z), acaba_en(Y, Z).
+pistas:
+- es: Lo que comparten es dónde acaban.
+  en: What they share is where they end.
+explicacion:
+  es: '`misma_cuenca(X, Y) :- acaba_en(X, Z), acaba_en(Y, Z).`'
+  en: '`misma_cuenca(X, Y) :- acaba_en(X, Z), acaba_en(Y, Z).`'

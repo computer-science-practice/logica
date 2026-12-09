@@ -1,0 +1,31 @@
+tipo: programa
+dificultad: alta
+conceptos:
+- regla-prolog
+- resolucion-de-prolog
+enunciado:
+  es: 'Define `deriva(X, Y)`: la versión X viene, directa o indirectamente, de la versión Y.'
+  en: 'Define `deriva(X, Y)`: version X comes, directly or indirectly, from version Y.'
+programa: |
+  basada_en(v2, v1).
+  basada_en(v3, v2).
+  basada_en(v4, v3).
+  basada_en(beta, v3).
+pruebas:
+- deriva(beta, v1)
+- deriva(v1, v2)
+- deriva(v4, X)
+- deriva(X, Y)
+solucion: |
+  deriva(X, Y) :- basada_en(X, Y).
+  deriva(X, Y) :- basada_en(X, Z), deriva(Z, Y).
+pistas:
+- es: 'Hacen falta dos reglas: la de salida y la recursiva.'
+  en: 'Two rules are needed: the exit one and the recursive one.'
+- es: Pon primero el caso que no es recursivo.
+  en: Put the non-recursive case first.
+- es: En la regla recursiva, el objetivo que avanza va antes de la llamada recursiva.
+  en: In the recursive rule, the goal that makes progress goes before the recursive call.
+explicacion:
+  es: '`deriva(X, Y) :- basada_en(X, Y).` y `deriva(X, Y) :- basada_en(X, Z), deriva(Z, Y).`'
+  en: '`deriva(X, Y) :- basada_en(X, Y).` and `deriva(X, Y) :- basada_en(X, Z), deriva(Z, Y).`'

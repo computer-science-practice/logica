@@ -1,0 +1,41 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- clausula-de-horn
+- regla-prolog
+enunciado:
+  es: Escribe como fórmula la cláusula de Prolog, con el diccionario.
+  en: Write the Prolog clause as a formula, with the dictionary.
+predicados: true
+diccionario:
+- atomo: D(x, y)
+  significado:
+    es: x desemboca en y
+    en: x flows into y
+- atomo: A(x, y)
+  significado:
+    es: el agua de x acaba en y
+    en: the water of x ends in y
+- atomo: m
+  significado:
+    es: atlantico
+    en: atlantico
+- atomo: t
+  significado:
+    es: tajo
+    en: tajo
+frases:
+- texto:
+    es: '`acaba(X, Y) :- acaba(Z, Y), desemboca(X, Z).`'
+    en: '`acaba(X, Y) :- acaba(Z, Y), desemboca(X, Z).`'
+  solucion: ∀x ∀y ∀z (A(z, y) ∧ D(x, z) → A(x, y))
+pistas:
+- es: Una regla `cabeza :- cuerpo.` es `∀… (cuerpo → cabeza)`.
+  en: A rule `head :- body.` is `∀… (body → head)`.
+- es: Para la fórmula da igual el orden de los objetivos.
+  en: For the formula the order of the goals does not matter.
+explicacion:
+  es: Se formaliza como `∀x ∀y ∀z (A(z, y) ∧ D(x, z) → A(x, y))`. Para la lógica equivale a `∀x ∀y ∀z (D(x, z) ∧
+    A(z, y) → A(x, y))`; para Prolog, esta versión puede no terminar.
+  en: It is formalised as `∀x ∀y ∀z (A(z, y) ∧ D(x, z) → A(x, y))`. For logic it is equivalent to `∀x ∀y ∀z (D(x,
+    z) ∧ A(z, y) → A(x, y))`; for Prolog, this version may not end.

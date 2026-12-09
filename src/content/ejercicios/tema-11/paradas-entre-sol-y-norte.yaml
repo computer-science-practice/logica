@@ -1,0 +1,26 @@
+tipo: consulta
+dificultad: alta
+conceptos:
+- consulta
+- regla-prolog
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  conecta(sol, opera).
+  conecta(opera, plaza).
+  conecta(plaza, norte).
+  conecta(sol, banco).
+  conecta(banco, puerto).
+
+  llega(X, Y) :- conecta(X, Y).
+  llega(X, Y) :- conecta(X, Z), llega(Z, Y).
+consulta: llega(sol, X), llega(X, norte)
+pistas:
+- es: Prolog sigue cada camino hasta el final antes de probar el siguiente (y vuelve atrás).
+  en: Prolog follows each path to the end before trying the next (and backtracks).
+- es: Para cada `X` al que se llega desde Sol, se mira si desde `X` se llega a Norte.
+  en: For each `X` reachable from Sol, it checks whether Norte is reachable from `X`.
+explicacion:
+  es: 'De lo que se alcanza desde Sol, solo Ópera y Plaza llevan a Norte: `X = opera`; `X = plaza`.'
+  en: 'Of what is reachable from Sol, only Ópera and Plaza lead to Norte: `X = opera`; `X = plaza`.'

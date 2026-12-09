@@ -1,0 +1,40 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- clausula-de-horn
+- regla-prolog
+- consulta
+enunciado:
+  es: Escribe como fórmula lo que pregunta la consulta, con el diccionario.
+  en: Write as a formula what the query asks, with the dictionary.
+predicados: true
+diccionario:
+- atomo: J(x, y)
+  significado:
+    es: x es jefe directo de y
+    en: x is the direct boss of y
+- atomo: M(x, y)
+  significado:
+    es: x manda sobre y
+    en: x is above y
+- atomo: a
+  significado:
+    es: ana
+    en: ana
+- atomo: e
+  significado:
+    es: eloy
+    en: eloy
+frases:
+- texto:
+    es: '`?- manda(ana, X), jefe(X, eloy).`'
+    en: '`?- manda(ana, X), jefe(X, eloy).`'
+  solucion: ∃x (M(a, x) ∧ J(x, e))
+pistas:
+- es: Una consulta pregunta si hay valores para sus variables que la cumplen.
+  en: A query asks whether there are values for its variables that satisfy it.
+- es: La coma de la consulta también es «y».
+  en: The comma in the query is also «and».
+explicacion:
+  es: Se formaliza como `∃x (M(a, x) ∧ J(x, e))`.
+  en: It is formalised as `∃x (M(a, x) ∧ J(x, e))`.

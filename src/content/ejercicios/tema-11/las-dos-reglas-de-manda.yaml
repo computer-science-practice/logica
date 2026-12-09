@@ -1,0 +1,45 @@
+tipo: formalizacion
+dificultad: alta
+conceptos:
+- clausula-de-horn
+- regla-prolog
+enunciado:
+  es: Escribe como fórmulas las cláusulas de Prolog, con el diccionario.
+  en: Write the Prolog clauses as formulas, with the dictionary.
+predicados: true
+diccionario:
+- atomo: J(x, y)
+  significado:
+    es: x es jefe directo de y
+    en: x is the direct boss of y
+- atomo: M(x, y)
+  significado:
+    es: x manda sobre y
+    en: x is above y
+- atomo: a
+  significado:
+    es: ana
+    en: ana
+- atomo: e
+  significado:
+    es: eloy
+    en: eloy
+frases:
+- texto:
+    es: '`manda(X, Y) :- jefe(X, Y).`'
+    en: '`manda(X, Y) :- jefe(X, Y).`'
+  solucion: ∀x ∀y (J(x, y) → M(x, y))
+- texto:
+    es: '`manda(X, Y) :- jefe(X, Z), manda(Z, Y).`'
+    en: '`manda(X, Y) :- jefe(X, Z), manda(Z, Y).`'
+  solucion: ∀x ∀y ∀z (J(x, z) ∧ M(z, y) → M(x, y))
+pistas:
+- es: Una regla `cabeza :- cuerpo.` es `∀… (cuerpo → cabeza)`.
+  en: A rule `head :- body.` is `∀… (body → head)`.
+- es: '`Z` solo está en el cuerpo: «algún jefe intermedio».'
+  en: '`Z` is only in the body: «some boss in between».'
+explicacion:
+  es: '«`manda(X, Y) :- jefe(X, Y).`»: `∀x ∀y (J(x, y) → M(x, y))`. «`manda(X, Y) :- jefe(X, Z), manda(Z, Y).`»:
+    `∀x ∀y ∀z (J(x, z) ∧ M(z, y) → M(x, y))`.'
+  en: '«`manda(X, Y) :- jefe(X, Y).`»: `∀x ∀y (J(x, y) → M(x, y))`. «`manda(X, Y) :- jefe(X, Z), manda(Z, Y).`»:
+    `∀x ∀y ∀z (J(x, z) ∧ M(z, y) → M(x, y))`.'

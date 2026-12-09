@@ -1,0 +1,32 @@
+tipo: programa
+dificultad: alta
+conceptos:
+- regla-prolog
+- resolucion-de-prolog
+enunciado:
+  es: 'Define `en_tren(X, Y)`: de X a Y se puede ir solo en tren, con uno o más trayectos.'
+  en: 'Define `en_tren(X, Y)`: one can go from X to Y by train only, with one or more trips.'
+programa: |
+  tren(madrid, valencia).
+  tren(valencia, barcelona).
+  avion(barcelona, palma).
+  avion(madrid, tenerife).
+  directo(X, Y) :- tren(X, Y).
+  directo(X, Y) :- avion(X, Y).
+pruebas:
+- en_tren(madrid, barcelona)
+- en_tren(madrid, palma)
+- en_tren(madrid, X)
+- en_tren(X, Y)
+solucion: |
+  en_tren(X, Y) :- tren(X, Y).
+  en_tren(X, Y) :- tren(X, Z), en_tren(Z, Y).
+pistas:
+- es: 'Hacen falta dos reglas: la de salida y la recursiva.'
+  en: 'Two rules are needed: the exit one and the recursive one.'
+- es: Usa `tren`, no `directo`.
+  en: Use `tren`, not `directo`.
+explicacion:
+  es: '`en_tren(X, Y) :- tren(X, Y).` y `en_tren(X, Y) :- tren(X, Z), en_tren(Z, Y).` A Palma no se llega en tren.'
+  en: '`en_tren(X, Y) :- tren(X, Y).` and `en_tren(X, Y) :- tren(X, Z), en_tren(Z, Y).` Palma cannot be reached
+    by train.'

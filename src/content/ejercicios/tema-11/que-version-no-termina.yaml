@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- resolucion-de-prolog
+- regla-prolog
+enunciado:
+  es: Con los hechos de `conecta` y la regla `llega(X, Y) :- conecta(X, Y).` delante, ¿con cuál de estas reglas
+    recursivas puede no terminar una consulta?
+  en: With the `conecta` facts and the rule `llega(X, Y) :- conecta(X, Y).` first, with which of these recursive
+    rules may a query not end?
+opciones:
+- texto:
+    es: '`llega(X, Y) :- llega(X, Z), conecta(Z, Y).`'
+    en: '`llega(X, Y) :- llega(X, Z), conecta(Z, Y).`'
+  correcta: true
+  porque:
+    es: Para resolver `llega` empieza por otro `llega`, sin avanzar.
+    en: To solve `llega` it starts with another `llega`, without progress.
+- texto:
+    es: '`llega(X, Y) :- conecta(X, Z), llega(Z, Y).`'
+    en: '`llega(X, Y) :- conecta(X, Z), llega(Z, Y).`'
+  porque:
+    es: Cada paso consume un tramo; como no hay ciclos, termina.
+    en: Each step uses up a leg; as there are no cycles, it ends.
+- texto:
+    es: '`llega(X, Y) :- conecta(Z, Y), llega(X, Z).`'
+    en: '`llega(X, Y) :- conecta(Z, Y), llega(X, Z).`'
+  porque:
+    es: 'También empieza por un tramo (hacia atrás): termina.'
+    en: 'It also starts with a leg (backwards): it ends.'
+- texto:
+    es: 'Con ninguna: para la lógica las tres dicen lo mismo.'
+    en: 'With none: for logic the three say the same.'
+  porque:
+    es: Para la lógica sí, pero Prolog sigue un orden fijo.
+    en: For logic yes, but Prolog follows a fixed order.
+pistas:
+- es: En la regla recursiva, el objetivo que avanza va antes de la llamada recursiva.
+  en: In the recursive rule, the goal that makes progress goes before the recursive call.
+explicacion:
+  es: Si la llamada recursiva va primero, Prolog la resuelve antes de comprobar ningún tramo y entra en un bucle.
+  en: If the recursive call goes first, Prolog solves it before checking any leg and gets into a loop.

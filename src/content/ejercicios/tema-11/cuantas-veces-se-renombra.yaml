@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- resolucion-de-prolog
+enunciado:
+  es: Con el programa del metro (salida primero), la traza de `?- llega(sol, norte).` usa reglas cinco veces. ¿Qué
+    nombres lleva la `X` de la regla en el último uso?
+  en: With the metro program (exit first), the trace of `?- llega(sol, norte).` uses rules five times. What name
+    does the rule's `X` have in the last use?
+opciones:
+- texto:
+    es: '`X₅`'
+    en: '`X₅`'
+  correcta: true
+  porque:
+    es: Cada uso de una cláusula con variables lleva un número nuevo.
+    en: Each use of a clause with variables gets a new number.
+- texto:
+    es: '`X₂`'
+    en: '`X₂`'
+  porque:
+    es: Hay un número por uso, no por regla.
+    en: There is a number per use, not per rule.
+- texto:
+    es: '`X`'
+    en: '`X`'
+  porque:
+    es: Siempre se renombran.
+    en: They are always renamed.
+- texto:
+    es: '`X₈`'
+    en: '`X₈`'
+  porque:
+    es: Los hechos sin variables no gastan números.
+    en: Facts without variables do not use up numbers.
+pistas:
+- es: Los números cuentan los usos de cláusulas con variables.
+  en: The numbers count the uses of clauses with variables.
+explicacion:
+  es: Las reglas se usan cinco veces (`X₁` a `X₅`); los tres hechos que se usan no tienen variables y no cuentan.
+  en: The rules are used five times (`X₁` to `X₅`); the three facts used have no variables and do not count.

@@ -1,0 +1,33 @@
+tipo: programa
+dificultad: alta
+conceptos:
+- regla-prolog
+- resolucion-de-prolog
+enunciado:
+  es: 'Define `viaje(X, Y)`: de X a Y se puede ir encadenando tramos `directo` (en tren o en avión).'
+  en: 'Define `viaje(X, Y)`: one can go from X to Y by chaining `directo` legs (by train or plane).'
+programa: |
+  tren(madrid, valencia).
+  tren(valencia, barcelona).
+  avion(barcelona, palma).
+  avion(madrid, tenerife).
+  directo(X, Y) :- tren(X, Y).
+  directo(X, Y) :- avion(X, Y).
+pruebas:
+- viaje(madrid, palma)
+- viaje(palma, madrid)
+- viaje(madrid, X)
+- viaje(X, Y)
+solucion: |
+  viaje(X, Y) :- directo(X, Y).
+  viaje(X, Y) :- directo(X, Z), viaje(Z, Y).
+pistas:
+- es: 'Hacen falta dos reglas: la de salida y la recursiva.'
+  en: 'Two rules are needed: the exit one and the recursive one.'
+- es: Usa `directo`, que ya junta tren y avión.
+  en: Use `directo`, which already joins train and plane.
+explicacion:
+  es: '`viaje(X, Y) :- directo(X, Y).` y `viaje(X, Y) :- directo(X, Z), viaje(Z, Y).` De Madrid a Palma: tren a
+    Valencia, tren a Barcelona y avión.'
+  en: '`viaje(X, Y) :- directo(X, Y).` and `viaje(X, Y) :- directo(X, Z), viaje(Z, Y).` From Madrid to Palma: train
+    to Valencia, train to Barcelona and plane.'

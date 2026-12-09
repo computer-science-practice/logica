@@ -1,0 +1,28 @@
+tipo: consulta
+dificultad: alta
+conceptos:
+- consulta
+- regla-prolog
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  conecta(sol, opera).
+  conecta(opera, plaza).
+  conecta(plaza, norte).
+  conecta(sol, banco).
+  conecta(banco, puerto).
+
+  llega(X, Y) :- conecta(X, Y).
+  llega(X, Y) :- conecta(X, Z), llega(Z, Y).
+consulta: llega(X, norte)
+pistas:
+- es: La primera regla da los tramos directos; la segunda da un tramo y sigue con la misma relación.
+  en: The first rule gives the direct legs; the second gives one leg and continues with the same relation.
+- es: Prolog sigue cada camino hasta el final antes de probar el siguiente (y vuelve atrás).
+  en: Prolog follows each path to the end before trying the next (and backtracks).
+explicacion:
+  es: 'Directo, solo Plaza. Con la regla recursiva se recorren los tramos en orden: el de Sol (por Ópera) sale antes
+    que el de Ópera: `X = plaza`; `X = sol`; `X = opera`.'
+  en: 'Directly, only Plaza. With the recursive rule the legs are gone through in order: Sol''s (through Ópera)
+    comes out before Ópera''s: `X = plaza`; `X = sol`; `X = opera`.'

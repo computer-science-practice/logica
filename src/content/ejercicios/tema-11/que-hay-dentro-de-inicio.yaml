@@ -1,0 +1,27 @@
+tipo: consulta
+dificultad: alta
+conceptos:
+- consulta
+- regla-prolog
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  dentro(documentos, inicio).
+  dentro(fotos, documentos).
+  dentro(viaje, fotos).
+  dentro(musica, inicio).
+
+  en(X, Y) :- dentro(X, Y).
+  en(X, Y) :- dentro(X, Z), en(Z, Y).
+consulta: en(X, inicio)
+pistas:
+- es: La primera regla da los tramos directos; la segunda da un tramo y sigue con la misma relación.
+  en: The first rule gives the direct legs; the second gives one leg and continues with the same relation.
+- es: Prolog sigue cada camino hasta el final antes de probar el siguiente (y vuelve atrás).
+  en: Prolog follows each path to the end before trying the next (and backtracks).
+explicacion:
+  es: 'Directas: Documentos y Música. Después, por la regla recursiva, Fotos (dentro de Documentos) y Viaje (dentro
+    de Fotos): `X = documentos`; `X = musica`; `X = fotos`; `X = viaje`.'
+  en: 'Directly: Documentos and Música. Then, through the recursive rule, Fotos (inside Documentos) and Viaje (inside
+    Fotos): `X = documentos`; `X = musica`; `X = fotos`; `X = viaje`.'

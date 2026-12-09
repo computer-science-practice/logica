@@ -1,0 +1,23 @@
+tipo: consulta
+dificultad: alta
+conceptos:
+- consulta
+- regla-prolog
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  conecta(sol, opera).
+  conecta(opera, plaza).
+  conecta(plaza, norte).
+  conecta(sol, banco).
+  conecta(banco, puerto).
+
+  llega(X, Y) :- conecta(X, Z), llega(Z, Y).
+consulta: llega(sol, X)
+pistas:
+- es: ¿Hay alguna forma de quitar el último `llega` que queda pendiente?
+  en: Is there any way to remove the last pending `llega`?
+explicacion:
+  es: 'Siempre queda un `llega` por demostrar y, al final de cada línea, no hay tramo: no.'
+  en: 'There is always a `llega` left to prove and, at the end of each line, there is no leg: no.'

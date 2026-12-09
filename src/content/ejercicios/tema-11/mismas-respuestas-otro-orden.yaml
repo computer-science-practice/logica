@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-prolog
+- programacion-logica
+enunciado:
+  es: En el programa del metro, se pone la regla recursiva `llega(X, Y) :- conecta(X, Z), llega(Z, Y).` delante
+    de la de salida. ¿Qué pasa con `?- llega(sol, X).`?
+  en: In the metro program, the recursive rule `llega(X, Y) :- conecta(X, Z), llega(Z, Y).` is placed before the
+    exit one. What happens with `?- llega(sol, X).`?
+opciones:
+- texto:
+    es: 'Da las mismas respuestas en otro orden: primero las más lejanas.'
+    en: 'It gives the same answers in another order: the furthest first.'
+  correcta: true
+  porque:
+    es: Baja hasta el final de cada línea antes de usar la regla de salida.
+    en: It goes down to the end of each line before using the exit rule.
+- texto:
+    es: No termina.
+    en: It never ends.
+  porque:
+    es: 'La recursión empieza por un tramo: termina.'
+    en: 'The recursion starts with a leg: it ends.'
+- texto:
+    es: Da las mismas y en el mismo orden.
+    en: The same ones, in the same order.
+  porque:
+    es: El orden de las reglas cambia el de las respuestas.
+    en: The order of the rules changes that of the answers.
+- texto:
+    es: Solo da las directas.
+    en: It only gives the direct ones.
+  porque:
+    es: Las dos reglas se siguen probando.
+    en: Both rules are still tried.
+pistas:
+- es: Prolog sigue cada camino hasta el final antes de probar el siguiente (y vuelve atrás).
+  en: Prolog follows each path to the end before trying the next (and backtracks).
+explicacion:
+  es: 'Salen `norte`, `plaza`, `puerto`, `opera` y `banco`: las mismas cinco, en otro orden.'
+  en: '`norte`, `plaza`, `puerto`, `opera` and `banco` come out: the same five, in another order.'

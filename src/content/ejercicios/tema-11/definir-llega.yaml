@@ -1,0 +1,34 @@
+tipo: programa
+dificultad: alta
+conceptos:
+- regla-prolog
+- resolucion-de-prolog
+enunciado:
+  es: 'Define `llega(X, Y)`: de X se llega a Y con uno o más tramos de `conecta`.'
+  en: 'Define `llega(X, Y)`: Y can be reached from X with one or more `conecta` legs.'
+programa: |
+  conecta(sol, opera).
+  conecta(opera, plaza).
+  conecta(plaza, norte).
+  conecta(sol, banco).
+  conecta(banco, puerto).
+pruebas:
+- llega(sol, norte)
+- llega(norte, sol)
+- llega(sol, X)
+- llega(X, Y)
+solucion: |
+  llega(X, Y) :- conecta(X, Y).
+  llega(X, Y) :- conecta(X, Z), llega(Z, Y).
+pistas:
+- es: 'Hacen falta dos reglas: la de salida y la recursiva.'
+  en: 'Two rules are needed: the exit one and the recursive one.'
+- es: Pon primero el caso que no es recursivo.
+  en: Put the non-recursive case first.
+- es: En la regla recursiva, el objetivo que avanza va antes de la llamada recursiva.
+  en: In the recursive rule, the goal that makes progress goes before the recursive call.
+explicacion:
+  es: 'Un tramo directo, o un tramo y seguir desde ahí: `llega(X, Y) :- conecta(X, Y).` y `llega(X, Y) :- conecta(X,
+    Z), llega(Z, Y).`'
+  en: 'A direct leg, or one leg and carry on from there: `llega(X, Y) :- conecta(X, Y).` and `llega(X, Y) :- conecta(X,
+    Z), llega(Z, Y).`'

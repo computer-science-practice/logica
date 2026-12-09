@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- resolucion-de-prolog
+- vuelta-atras
+enunciado:
+  es: Con la regla `llega(X, Y) :- llega(X, Z), conecta(Z, Y).` (después de la de salida), `?- llega(sol, norte).`
+    responde «sí». ¿Qué pasa con `?- llega(norte, sol).`?
+  en: With the rule `llega(X, Y) :- llega(X, Z), conecta(Z, Y).` (after the exit one), `?- llega(sol, norte).` answers
+    «yes». What happens with `?- llega(norte, sol).`?
+opciones:
+- texto:
+    es: 'No termina: nunca llega a responder «no».'
+    en: 'It never ends: it never gets to answer «no».'
+  correcta: true
+  porque:
+    es: Para decir «no» tiene que agotar la búsqueda, y la búsqueda es infinita.
+    en: To say «no» it must exhaust the search, and the search is infinite.
+- texto:
+    es: Responde «no».
+    en: It answers «no».
+  porque:
+    es: Tendría que acabar de buscar, y no acaba.
+    en: It would have to finish searching, and it does not.
+- texto:
+    es: Responde «sí».
+    en: It answers «yes».
+  porque:
+    es: De Norte no sale ningún tramo.
+    en: No leg leaves Norte.
+- texto:
+    es: Da un error de sintaxis.
+    en: It gives a syntax error.
+  porque:
+    es: El programa está bien escrito.
+    en: The program is well written.
+pistas:
+- es: El «sí» llega antes de entrar en el bucle; el «no» no.
+  en: The «yes» comes before entering the loop; the «no» does not.
+explicacion:
+  es: Encontrar una respuesta puede pasar antes del bucle; demostrar que no hay ninguna exige recorrerlo todo.
+  en: Finding an answer may happen before the loop; showing there is none requires going through everything.

@@ -1,0 +1,30 @@
+tipo: programa
+dificultad: alta
+conceptos:
+- regla-prolog
+- resolucion-de-prolog
+enunciado:
+  es: 'Define `mismo_jefe(X, Y)`: alguien manda a la vez sobre X y sobre Y. `manda` ya está definida.'
+  en: 'Define `mismo_jefe(X, Y)`: someone is above both X and Y. `manda` is already defined.'
+programa: |
+  jefe(ana, bea).
+  jefe(bea, carla).
+  jefe(bea, dani).
+  jefe(dani, eloy).
+
+  manda(X, Y) :- jefe(X, Y).
+  manda(X, Y) :- jefe(X, Z), manda(Z, Y).
+pruebas:
+- mismo_jefe(carla, eloy)
+- mismo_jefe(ana, bea)
+- mismo_jefe(eloy, X)
+solucion: |
+  mismo_jefe(X, Y) :- manda(J, X), manda(J, Y).
+pistas:
+- es: 'No hace falta recursión nueva: usa `manda` dos veces.'
+  en: 'No new recursion is needed: use `manda` twice.'
+- es: El jefe común es la misma variable.
+  en: The common boss is the same variable.
+explicacion:
+  es: '`mismo_jefe(X, Y) :- manda(J, X), manda(J, Y).`'
+  en: '`mismo_jefe(X, Y) :- manda(J, X), manda(J, Y).`'

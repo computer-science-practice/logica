@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- resolucion-de-prolog
+- programacion-logica
+enunciado:
+  es: Si una consulta es consecuencia lógica del programa, ¿la demuestra siempre Prolog?
+  en: If a query is a logical consequence of the program, does Prolog always prove it?
+opciones:
+- texto:
+    es: 'No siempre: puede quedarse en una rama infinita antes de llegar a la que la demuestra.'
+    en: 'Not always: it may get stuck in an infinite branch before reaching the one that proves it.'
+  correcta: true
+  porque:
+    es: Va en profundidad y en un orden fijo.
+    en: It goes in depth and in a fixed order.
+- texto:
+    es: Sí, siempre, porque la resolución es completa.
+    en: Yes, always, because resolution is complete.
+  porque:
+    es: La estrategia de Prolog puede perderse en una rama infinita.
+    en: Prolog's strategy may get lost in an infinite branch.
+- texto:
+    es: Solo si la consulta no tiene variables.
+    en: Only if the query has no variables.
+  porque:
+    es: Las variables no son el problema.
+    en: Variables are not the problem.
+- texto:
+    es: 'Nunca: Prolog solo busca en los hechos.'
+    en: 'Never: Prolog only searches the facts.'
+  porque:
+    es: Usa también las reglas.
+    en: It also uses the rules.
+pistas:
+- es: Recuerda las reglas que empiezan por la llamada recursiva.
+  en: Remember the rules that start with the recursive call.
+explicacion:
+  es: El orden fijo y la búsqueda en profundidad hacen que Prolog pueda no terminar en casos que tienen respuesta.
+  en: The fixed order and the depth-first search mean that Prolog may not end in cases that have an answer.
