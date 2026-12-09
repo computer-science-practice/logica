@@ -13,9 +13,9 @@ test('sin subdeducciones no hay colores', () => {
 (2) P       P
 (3) Q       E→ 1, 2`);
 	assert.deepEqual(rows, [
-		{ bars: [], hypothesis: null },
-		{ bars: [], hypothesis: null },
-		{ bars: [], hypothesis: null },
+		{ bars: [], hypothesis: null, ids: [] },
+		{ bars: [], hypothesis: null, ids: [] },
+		{ bars: [], hypothesis: null, ids: [] },
 	]);
 });
 
@@ -66,7 +66,7 @@ test('los colores se turnan y siempre están entre 0 y COLORS - 1', () => {
 	assert.equal(new Set(used).size, COLORS);
 });
 
-test('anidadas a varios niveles: cada una distinta de la que la contiene', () => {
+test('anidadas a varios niveles: cada una distinta de todas las que la contienen', () => {
 	const rows = colors(`
 (1) │ P         H
 (2) │ │ Q       H
@@ -74,8 +74,7 @@ test('anidadas a varios niveles: cada una distinta de la que la contiene', () =>
 (4) │ │ │ P     It 1
 (5) │ │ R → P   I→ 3-4`);
 	const [a, b, c] = rows[3].bars;
-	assert.notEqual(a, b);
-	assert.notEqual(b, c);
+	assert.equal(new Set([a, b, c]).size, 3);
 	assert.deepEqual(rows[4].bars, [a, b]);
 });
 
@@ -89,5 +88,30 @@ test('una línea mal sangrada (salta un nivel) también lleva barras de color', 
 });
 
 test('una H fuera de toda subdeducción no abre ninguna', () => {
-	assert.deepEqual(subdeductionColors([{ depth: 0, opens: true }]), [{ bars: [], hypothesis: null }]);
+	assert.deepEqual(subdeductionColors([{ depth: 0, opens: true }]), [{ bars: [], hypothesis: null, ids: [] }]);
+});
+
+test('el tercer nivel no repite el color del primero, aunque su hermana anterior lo evite', () => {
+	// Como la captura de ALURA: dentro de la segunda subdeducción de un nivel 3, la siguiente.
+	const depths = [0, 1, 1, 2, 2, 3, 4, 3, 3, 3, 3, 3, 2, 2, 2, 1, 0];
+	const opens = [2, 4, 6, 7, 10, 14];
+	const rows = subdeductionColors(depths.map((depth, i) => ({ depth, opens: opens.includes(i + 1) })));
+	for (const row of rows) assert.equal(new Set(row.bars).size, row.bars.length, JSON.stringify(row));
+});
+
+test('cada subdeducción tiene su identificador: la barra sigue o se corta', () => {
+	const rows = colors(`
+(1) P ∨ Q     P
+(2) │ P       H
+(3) │ │ R     H
+(4) │ │ R     It 3
+(5) │ P       It 2
+(6) │ Q       H
+(7) │ Q       It 6
+(8) Q ∨ P     E∨ 1, 2-5, 6-7`);
+	assert.deepEqual(rows[1].ids, rows[4].ids);
+	assert.equal(rows[2].ids[0], rows[1].ids[0]);
+	assert.notEqual(rows[2].ids[1], undefined);
+	assert.notEqual(rows[5].ids[0], rows[4].ids[0]);
+	assert.deepEqual(rows[7].ids, []);
 });
