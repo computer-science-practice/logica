@@ -1,0 +1,10 @@
+nombre: { es: "Resolución de Prolog", en: "Prolog resolution" }
+tipo: metodo
+definicion:
+  es: "Cómo responde Prolog: niega la consulta y busca la cláusula vacía. Siempre resuelve el primer objetivo, prueba las cláusulas del programa de arriba abajo, les pone variables nuevas, unifica la cabeza con el objetivo y cambia el objetivo por el cuerpo. Si no quedan objetivos, tiene una respuesta."
+  en: "How Prolog answers: it negates the query and looks for the empty clause. It always resolves the first goal, tries the clauses of the program from top to bottom, gives them fresh variables, unifies the head with the goal and replaces the goal by the body. When no goals are left, it has an answer."
+alias: { es: ["resolución SLD", "regla de la izquierda", "renombrar variables"], en: ["SLD resolution", "leftmost rule", "renaming variables"] }
+relacionados: [resolucion-lineal, unificacion, vuelta-atras, clausula-de-horn]
+errores:
+  - es: "Usar las variables de la cláusula tal cual. Cada vez que se usa una cláusula se le ponen variables nuevas (X₁, X₂…): la X de una regla no tiene nada que ver con la X de la consulta."
+    en: "Using the clause's variables as they are. Every time a clause is used it gets fresh variables (X₁, X₂…): the X in a rule has nothing to do with the X in the query."

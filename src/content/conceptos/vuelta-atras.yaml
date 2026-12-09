@@ -1,0 +1,13 @@
+nombre: { es: "Vuelta atrás", en: "Backtracking" }
+tipo: metodo
+definicion:
+  es: "Cuando ninguna cláusula sirve para un objetivo, Prolog vuelve a la última elección que tenía otras opciones y prueba la siguiente cláusula. También la usa después de cada respuesta, para buscar la siguiente."
+  en: "When no clause works for a goal, Prolog goes back to the last choice that had other options and tries the next clause. It also does so after each answer, to look for the next one."
+ejemplo:
+  es: "Con le_gusta(ana, te). y le_gusta(ana, cafe)., la consulta le_gusta(ana, X), caliente(X) prueba primero X = te; si caliente(te) falla, vuelve atrás y prueba X = cafe."
+  en: "With le_gusta(ana, te). and le_gusta(ana, cafe)., the query le_gusta(ana, X), caliente(X) first tries X = te; if caliente(te) fails, it backtracks and tries X = cafe."
+alias: { es: ["backtracking", "replanteamiento de la última decisión"], en: ["backtrack", "revising the last decision"] }
+relacionados: [resolucion-de-prolog, resolucion-lineal]
+errores:
+  - es: "Creer que al volver atrás se deshace todo. Solo se deshace lo que vino después de la última elección con alternativas, incluidas las variables que se unificaron desde entonces."
+    en: "Believing that backtracking undoes everything. It only undoes what came after the last choice with alternatives, including the variables unified since then."

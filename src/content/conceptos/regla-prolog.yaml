@@ -1,0 +1,16 @@
+nombre: { es: "Regla (Prolog)", en: "Rule (Prolog)" }
+tipo: definicion
+definicion:
+  es: "Cláusula con condiciones: cabeza :- cuerpo. La cabeza se cumple si se cumplen todos los objetivos del cuerpo, separados por comas. Como fórmula, es una implicación del cuerpo a la cabeza, con todas las variables cuantificadas universalmente."
+  en: "A clause with conditions: head :- body. The head holds if all the goals in the body, separated by commas, hold. As a formula, it is an implication from the body to the head, with every variable universally quantified."
+formula: "c :- a, b.   ≡   ∀… (a ∧ b → c)"
+ejemplo:
+  es: "necesita(X, Y) :- requiere(X, Z), necesita(Z, Y). dice: si X requiere Z y Z necesita Y, entonces X necesita Y."
+  en: "necesita(X, Y) :- requiere(X, Z), necesita(Z, Y). says: if X requires Z and Z needs Y, then X needs Y."
+alias: { es: ["regla", "cabeza", "cuerpo", "regla recursiva"], en: ["rule", "head", "body", "recursive rule"] }
+relacionados: [hecho, clausula-de-horn, implicacion, cuantificador-universal]
+errores:
+  - es: "Leer :- como «entonces». Va al revés: «la cabeza se cumple si se cumple el cuerpo»."
+    en: "Reading :- as «then». It goes the other way: «the head holds if the body holds»."
+  - es: "Leer la coma como «o». En el cuerpo, la coma es una conjunción: hacen falta todos los objetivos."
+    en: "Reading the comma as «or». In the body, the comma is a conjunction: all the goals are needed."

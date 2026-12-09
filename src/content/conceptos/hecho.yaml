@@ -1,0 +1,15 @@
+nombre: { es: "Hecho", en: "Fact" }
+tipo: definicion
+definicion:
+  es: "Cláusula de un programa que se cumple sin condiciones: un predicado con sus argumentos, acabado en punto. Como fórmula, es una fórmula atómica."
+  en: "A clause of a program that holds unconditionally: a predicate with its arguments, ending with a full stop. As a formula, it is an atomic formula."
+ejemplo:
+  es: "requiere(grafos, matematicas). dice que la asignatura de grafos requiere la de matemáticas."
+  en: "requiere(grafos, matematicas). says that the graphs course requires the mathematics course."
+alias: { es: ["hechos"], en: ["facts"] }
+relacionados: [regla-prolog, clausula-de-horn, predicado, constante]
+errores:
+  - es: "Escribir las constantes con mayúscula: Grafos sería una variable, y el hecho diría que cualquier cosa requiere matemáticas."
+    en: "Writing constants with a capital letter: Grafos would be a variable, and the fact would say that anything requires mathematics."
+  - es: "Olvidar el punto final: sin él, Prolog no sabe dónde acaba la cláusula."
+    en: "Forgetting the final full stop: without it, Prolog does not know where the clause ends."

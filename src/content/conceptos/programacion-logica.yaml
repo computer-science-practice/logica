@@ -1,0 +1,13 @@
+nombre: { es: "Programación lógica", en: "Logic programming" }
+tipo: definicion
+definicion:
+  es: "Forma de programar en la que se describe lo que es verdad (hechos y reglas) en vez de los pasos para calcular algo. Para responder una pregunta, el ordenador busca una demostración por resolución."
+  en: "A way of programming in which you describe what is true (facts and rules) instead of the steps to compute something. To answer a question, the computer looks for a proof by resolution."
+ejemplo:
+  es: "Se escribe que compiladores requiere algoritmos y que algoritmos requiere programación; Prolog deduce solo que compiladores necesita programación."
+  en: "You write that compilers requires algorithms and that algorithms requires programming; Prolog works out by itself that compilers needs programming."
+alias: { es: ["Prolog", "programa lógico"], en: ["Prolog", "logic program"] }
+relacionados: [hecho, regla-prolog, consulta, metodo-de-resolucion]
+errores:
+  - es: "Pensar que el orden de las cláusulas da igual. Para la lógica da igual, pero Prolog las prueba de arriba abajo: el orden cambia el orden de las respuestas y puede hacer que una búsqueda no termine."
+    en: "Thinking that the order of the clauses does not matter. For logic it does not, but Prolog tries them from top to bottom: the order changes the order of the answers and can make a search never end."

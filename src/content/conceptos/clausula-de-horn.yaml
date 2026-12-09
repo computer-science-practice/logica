@@ -1,0 +1,13 @@
+nombre: { es: "Cláusula de Horn", en: "Horn clause" }
+tipo: definicion
+definicion:
+  es: "Cláusula con un literal positivo como mucho. Los hechos (solo el positivo), las reglas (el positivo y los negados del cuerpo) y la consulta negada (solo negados) son cláusulas de Horn; por eso Prolog puede usar una resolución tan sencilla."
+  en: "A clause with at most one positive literal. Facts (only the positive one), rules (the positive one and the negated body) and the negated query (only negated ones) are Horn clauses; that is why Prolog can use such a simple resolution."
+formula: "c :- a, b.   ≡   ¬a ∨ ¬b ∨ c"
+ejemplo:
+  es: "La regla aprueba(X) :- estudia(X). es la cláusula ¬E(x) ∨ A(x): un solo literal positivo."
+  en: "The rule aprueba(X) :- estudia(X). is the clause ¬E(x) ∨ A(x): a single positive literal."
+relacionados: [clausula, literal, hecho, regla-prolog]
+errores:
+  - es: "Pensar que una regla con dos literales positivos es de Horn. «a o b si c» no se puede escribir como una regla de Prolog."
+    en: "Thinking that a rule with two positive literals is a Horn clause. «a or b if c» cannot be written as a Prolog rule."

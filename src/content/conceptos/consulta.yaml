@@ -1,0 +1,13 @@
+nombre: { es: "Consulta", en: "Query" }
+tipo: definicion
+definicion:
+  es: "Pregunta que se hace a un programa: uno o varios objetivos, como ?- necesita(compiladores, X). Sin variables, Prolog responde sí o no; con variables, da los valores que las cumplen, uno tras otro."
+  en: "A question asked to a program: one or more goals, such as ?- necesita(compiladores, X). Without variables, Prolog answers yes or no; with variables, it gives the values that satisfy them, one after another."
+ejemplo:
+  es: "?- requiere(grafos, X). pregunta qué requiere grafos; la respuesta es X = matematicas."
+  en: "?- requiere(grafos, X). asks what graphs requires; the answer is X = matematicas."
+alias: { es: ["objetivo", "pregunta"], en: ["goal", "question"] }
+relacionados: [programacion-logica, resolucion-de-prolog, razonamiento-valido]
+errores:
+  - es: "Entender un «no» como «es falso». Prolog dice «no» cuando no puede demostrarlo con lo que sabe del programa."
+    en: "Taking a «no» to mean «it is false». Prolog says «no» when it cannot prove it from what it knows about the program."
