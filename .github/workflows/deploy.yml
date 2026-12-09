@@ -1,8 +1,11 @@
-# Despliega la asignatura en GitHub Pages con el flujo común de toolkit.
+# Despliega la asignatura en GitHub Pages con el flujo común de toolkit. En cada pull request hace
+# las mismas comprobaciones sin publicar: main está protegida y solo se une lo que las pasa.
 name: Desplegar
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
