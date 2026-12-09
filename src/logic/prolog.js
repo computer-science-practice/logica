@@ -256,6 +256,9 @@ function compose(/** @type {Substitution} */ first, /** @type {Substitution} */ 
 	return result;
 }
 
+/** Si una cláusula tiene variables (si no, no hace falta renombrarla). @param {Clause} clause */
+const clauseHasVariables = (clause) => goalVariables([clause.head, ...clause.body]).length > 0 || JSON.stringify(clause).includes('"name":"_"');
+
 /** Variables de unos objetivos, en orden de aparición y sin repetir (sin las que empiezan por `_`). */
 function goalVariables(/** @type {Goal[]} */ goals) {
 	/** @type {string[]} */
@@ -322,9 +325,12 @@ function answerBindings(variables, substitution) {
  * @param {{ maxSteps?: number; maxAnswers?: number }} [options] Límites, para que una recursión
  * sin fin no cuelgue la página.
  * @returns {Solution}
+ *
+ * Una consulta sin variables solo pregunta «¿sí o no?»: se para en el primer «sí».
  */
 export function solve(program, query, { maxSteps = 2000, maxAnswers = 50 } = {}) {
 	const variables = goalVariables(query);
+	const yesNo = variables.length === 0;
 	/** @type {Substitution[]} */
 	const answers = [];
 	/** @type {TraceStep[]} */
@@ -345,6 +351,7 @@ export function solve(program, query, { maxSteps = 2000, maxAnswers = 50 } = {})
 			const bindings = answerBindings(variables, substitution);
 			answers.push(bindings);
 			trace.push({ type: 'answer', bindings, depth });
+			if (yesNo) return false;
 			if (answers.length < maxAnswers) return true;
 			complete = false; // Puede haber más respuestas.
 			return false;
@@ -358,16 +365,19 @@ export function solve(program, query, { maxSteps = 2000, maxAnswers = 50 } = {})
 				complete = false;
 				return false;
 			}
-			// Cada uso de una cláusula lleva variables nuevas: `X` pasa a `X₁`, `X₂`… (con subíndices, que
-			// no se pueden escribir, para no chocar con las de la consulta). Cada `_` es distinta.
-			const suffix = subscript(++renames);
+			// Cada uso de una cláusula con variables lleva variables nuevas: `X` pasa a `X₁`, `X₂`… (con
+			// subíndices, que no se pueden escribir, para no chocar con las de la consulta). Cada `_`
+			// es distinta. Los números solo cuentan los usos que salen bien, para que vayan seguidos.
+			const suffix = subscript(renames + 1);
+			const anonymousBefore = anonymous;
 			const rename = (/** @type {string} */ name) => (name === '_' ? `_${subscript(++anonymous)}` : `${name}${suffix}`);
 			const renamed = { head: renameGoal(clause.head, rename), body: clause.body.map((goal) => renameGoal(goal, rename)) };
 			const unifier = unify(first, renamed.head);
 			if (!unifier) {
-				renames--; // No se ha usado: el siguiente uso lleva su número.
+				anonymous = anonymousBefore;
 				continue;
 			}
+			if (clauseHasVariables(clause)) renames++;
 			matched = true;
 			const result = [...renamed.body, ...rest].map((goal) => applyGoal(goal, unifier));
 			trace.push({ type: 'step', goals, clause: index, renamed, unifier, result, depth });
