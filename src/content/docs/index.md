@@ -16,6 +16,8 @@ de conceptos, resúmenes y ejercicios que se corrigen al momento.
 - **Resumen**: cada tema en una página, para repasar.
 - **Ejercicios**: 140 por tema, de nivel fácil, medio y difícil, con pistas y corrección al
   momento. Cada tema tiene además un examen.
+- **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
+  elijas, sin saber de cuál es cada una.
 - **Recursos**: enlaces externos útiles.
 
 ## Los temas
@@ -47,6 +49,9 @@ trata la lógica de enunciados y la segunda amplía las mismas ideas a la lógic
 3. Cuando te veas con soltura, haz el examen: diez preguntas al azar, alguna de los temas
    anteriores, con nota de 0 a 10. Cada intento es distinto.
 4. Antes de pasar al siguiente tema, o antes de un examen de verdad, repasa con el resumen.
+
+Cuando hayas terminado los temas que entran en tu examen, haz el [examen final](examen-final/):
+marca esos temas y comprueba si sabes reconocer qué pide cada pregunta.
 
 ## Cómo escribir las fórmulas
 

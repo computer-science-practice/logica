@@ -18,6 +18,8 @@ This content follows the curricula of Spanish universities.
 - **Summary**: each topic on one page, for revision.
 - **Exercises**: 140 per topic, at easy, medium and hard level, with hints and instant checking.
   Each topic also has an exam.
+- **[Final exam](examen-final/)**: ten intermediate and hard questions from the topics you
+  choose, without knowing which topic each one comes from.
 - **Resources**: useful external links.
 
 ## The topics
@@ -49,6 +51,9 @@ half covers propositional logic, and the second extends the same ideas to predic
 3. When you feel confident, take the exam: ten random questions, some from earlier topics, with
    a mark from 0 to 10. Every attempt is different.
 4. Before moving on to the next topic, or before a real exam, revise with the summary.
+
+Once you have finished the topics in your exam, take the [final exam](examen-final/): tick those
+topics and check whether you can recognise what each question asks for.
 
 ## How to write formulas
 
