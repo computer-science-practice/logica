@@ -43,6 +43,10 @@ half covers propositional logic, and the second extends the same ideas to predic
 9. [Skolem normal form](temario/tema-9/) · [summary](resumen/tema-9/) · [exercises](ejercicios/tema-9/) · [exam](ejercicios/tema-9/examen/)
 10. [Resolution and unification](temario/tema-10/) · [summary](resumen/tema-10/) · [exercises](ejercicios/tema-10/) · [exam](ejercicios/tema-10/examen/)
 
+### Logic programming
+
+11. [Logic programming](temario/tema-11/) · [summary](resumen/tema-11/) · [exercises](ejercicios/tema-11/) · [exam](ejercicios/tema-11/examen/)
+
 ## How to study each topic
 
 1. Read the lesson. If a term is unfamiliar, click on it.

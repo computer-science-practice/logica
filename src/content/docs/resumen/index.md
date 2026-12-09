@@ -23,3 +23,7 @@ Versión condensada de cada tema, pensada para repasar.
 8. [Deducción natural con cuantificadores](tema-8/)
 9. [Forma normal de Skolem](tema-9/)
 10. [Resolución y unificación](tema-10/)
+
+## Programación lógica
+
+11. [Programación lógica](tema-11/)

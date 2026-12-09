@@ -23,3 +23,7 @@ A full explanation of each topic of the course.
 8. [Natural deduction with quantifiers](tema-8/)
 9. [Skolem normal form](tema-9/)
 10. [Resolution and unification](tema-10/)
+
+## Logic programming
+
+11. [Logic programming](tema-11/)

@@ -41,6 +41,10 @@ trata la lógica de enunciados y la segunda amplía las mismas ideas a la lógic
 9. [Forma normal de Skolem](temario/tema-9/) · [resumen](resumen/tema-9/) · [ejercicios](ejercicios/tema-9/) · [examen](ejercicios/tema-9/examen/)
 10. [Resolución y unificación](temario/tema-10/) · [resumen](resumen/tema-10/) · [ejercicios](ejercicios/tema-10/) · [examen](ejercicios/tema-10/examen/)
 
+### Programación lógica
+
+11. [Programación lógica](temario/tema-11/) · [resumen](resumen/tema-11/) · [ejercicios](ejercicios/tema-11/) · [examen](ejercicios/tema-11/examen/)
+
 ## Cómo estudiar cada tema
 
 1. Lee el temario. Si un término no te suena, pulsa sobre él.

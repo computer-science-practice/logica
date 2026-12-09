@@ -20,6 +20,7 @@ export default defineSubject({
 	parts: [
 		{ label: { es: 'Lógica de enunciados', en: 'Propositional logic' }, topics: [1, 2, 3, 4, 5] },
 		{ label: { es: 'Lógica de predicados', en: 'Predicate logic' }, topics: [6, 7, 8, 9, 10] },
+		{ label: { es: 'Programación lógica', en: 'Logic programming' }, topics: [11] },
 	],
 	starlight: { customCss: ['./src/styles/logica.css'] },
 	// Demostraciones del temario con colores (bloques `deduccion`).

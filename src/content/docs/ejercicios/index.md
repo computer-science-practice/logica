@@ -23,3 +23,7 @@ Ejercicios interactivos, cada uno ligado a los conceptos que practica.
 8. [Deducción con cuantificadores](tema-8/) · [examen](tema-8/examen/)
 9. [Forma normal de Skolem](tema-9/) · [examen](tema-9/examen/)
 10. [Resolución y unificación](tema-10/) · [examen](tema-10/examen/)
+
+## Programación lógica
+
+11. [Programación lógica](tema-11/) · [examen](tema-11/examen/)
