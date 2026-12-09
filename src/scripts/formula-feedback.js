@@ -126,3 +126,20 @@ export function deleteBefore(text, start, end) {
 	before = before.slice(0, before.length - length).replace(/\s+$/, '');
 	return { text: before + after, cursor: before.length };
 }
+
+/**
+ * Borra un carácter: la selección, si la hay, o el carácter justo antes del cursor. Los espacios que
+ * lo rodean (los que se ponen solos alrededor de las conectivas) se van con él, para no tener que
+ * pulsar más veces sin que se vea ningún cambio.
+ * @param {string} text
+ * @param {number} start
+ * @param {number} end
+ */
+export function deleteCharBefore(text, start, end) {
+	if (start !== end) return { text: text.slice(0, start) + text.slice(end), cursor: start };
+	const after = text.slice(end);
+	const chars = Array.from(text.slice(0, start).replace(/\s+$/, ''));
+	chars.pop();
+	const before = chars.join('').replace(/\s+$/, '');
+	return { text: before + after, cursor: before.length };
+}
