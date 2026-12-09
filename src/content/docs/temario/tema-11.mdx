@@ -1,0 +1,291 @@
+---
+title: 'Tema 11. Programación lógica'
+description: Prolog como lógica de predicados que se ejecuta. Hechos, reglas y consultas, su lectura como fórmulas y cómo responde Prolog por resolución.
+sidebar:
+  label: '11. Programación lógica'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Prolog from '../../../components/Prolog.astro';
+
+En el tema 10, el [[metodo-de-resolucion|método de resolución]] decide si una conclusión se
+deduce de unas premisas. Este tema le da la vuelta a la idea: si un ordenador sabe hacer
+resolución, podemos **programarlo escribiendo premisas** y preguntarle conclusiones. El lenguaje más
+conocido que trabaja así es **Prolog**.
+
+Aquí verás solo el núcleo de Prolog, lo que conecta con la lógica: hechos, reglas y consultas, y
+cómo las responde. Prolog tiene mucho más (listas, aritmética, el corte…), pero eso ya es un curso
+de programación, no de lógica.
+
+## Describir en vez de dar órdenes
+
+<Explica concepto="programacion-logica">
+
+En casi todos los lenguajes, un programa es una lista de órdenes: «haz esto, después esto, repite
+hasta que…». En la **programación lógica**, el programa **describe** lo que es verdad en un
+pequeño mundo, y el trabajo de buscar respuestas lo hace el ordenador, por resolución.
+
+Durante el tema usaremos un mundo concreto: las asignaturas de una carrera y cuáles hay que haber
+aprobado antes de cursar otras. Por ejemplo, «Compiladores requiere Algoritmos». Con unas pocas
+frases así, Prolog podrá responder preguntas que nadie le ha escrito, como «¿qué necesito haber
+aprobado, directa o indirectamente, para cursar Compiladores?».
+
+Hay una advertencia que conviene tener presente desde el principio: para la lógica, el orden en que
+se escriben las premisas no importa; para Prolog, sí. Prolog prueba las cláusulas de arriba abajo,
+así que el orden decide **en qué orden salen las respuestas** y, a veces, si la búsqueda termina.
+
+</Explica>
+
+## Hechos
+
+<Explica concepto="hecho">
+
+Un **hecho** es algo que se cumple sin condiciones. Se escribe como un predicado con sus
+argumentos y se cierra con un **punto**:
+
+```text
+requiere(compiladores, algoritmos).
+requiere(compiladores, logica).
+```
+
+Dos convenios de escritura que en Prolog son obligatorios:
+
+- Los **predicados** y las **constantes** empiezan por **minúscula**: `requiere`, `compiladores`.
+  Se pueden usar palabras enteras, con `_` si hace falta: `le_gusta`.
+- Las **variables** empiezan por **mayúscula** (o por `_`): `X`, `Asignatura`.
+
+Así que `requiere(compiladores, Algo).` no diría «Compiladores requiere Algo», sino «Compiladores
+lo requiere todo», porque `Algo` es una variable. Cuidado con las mayúsculas.
+
+Como fórmula, un hecho es una fórmula atómica. Con el diccionario `R(x, y)`: «x requiere y», `c`:
+Compiladores y `a`: Algoritmos, el primer hecho es `R(c, a)`.
+
+</Explica>
+
+## Consultas
+
+<Explica concepto="consulta">
+
+Un programa no hace nada hasta que se le pregunta. Una **consulta** se escribe tras el indicador
+`?-` y también acaba en punto:
+
+```text
+?- requiere(compiladores, logica).
+```
+
+Si la consulta no tiene variables, Prolog contesta **sí** o **no**. Si tiene variables, contesta
+con los valores que las cumplen, **uno detrás de otro**:
+
+```text
+?- requiere(compiladores, X).
+X = algoritmos ;
+X = logica.
+```
+
+Un «no» de Prolog no significa «es falso», sino «no lo puedo demostrar con lo que sé». Si el
+programa no dice nada sobre Física, `?- requiere(fisica, matematicas).` responde «no», aunque en la
+vida real fuera verdad.
+
+Pruébalo: cambia la consulta, o añade hechos al programa, y vuelve a ejecutar.
+
+<Prolog
+	programa={`requiere(programacion2, programacion1).
+requiere(algoritmos, programacion2).
+requiere(algoritmos, matematicas).
+requiere(compiladores, algoritmos).
+requiere(compiladores, logica).`}
+	consulta="requiere(algoritmos, X)"
+/>
+
+Una consulta puede tener varios objetivos separados por comas, y entonces tienen que cumplirse
+todos: `?- requiere(X, algoritmos), requiere(X, logica).` pregunta qué asignatura requiere las dos
+a la vez.
+
+</Explica>
+
+## Reglas
+
+<Explica concepto="regla-prolog">
+
+Con solo hechos, Prolog sería una base de datos. Lo interesante son las **reglas**, que dicen
+cuándo se cumple algo a partir de otras cosas:
+
+```text
+necesita(X, Y) :- requiere(X, Y).
+```
+
+Se lee «X necesita Y **si** X requiere Y». La parte de la izquierda es la **cabeza**; la de la
+derecha, el **cuerpo**. El símbolo `:-` es una implicación escrita al revés: primero lo que se
+concluye y después la condición.
+
+Si el cuerpo tiene varios objetivos, la **coma** significa «y». Esta segunda regla dice que
+también se necesita lo que necesitan las asignaturas requeridas:
+
+```text
+necesita(X, Y) :- requiere(X, Z), necesita(Z, Y).
+```
+
+«X necesita Y si X requiere alguna Z y Z necesita Y». Fíjate en que la regla usa `necesita` en su
+propio cuerpo: es una **regla recursiva**. Funciona porque la primera regla da un caso que no
+depende de nada más, y en cada paso se avanza un eslabón en la cadena de requisitos.
+
+En una regla, las variables valen para cualquier objeto: la `X` y la `Y` de la cabeza están
+cuantificadas universalmente. La `Z`, que solo sale en el cuerpo, se puede leer como «alguna Z»,
+como verás en el siguiente apartado.
+
+</Explica>
+
+Con los hechos y las dos reglas, Prolog ya responde preguntas que no están escritas en ninguna
+parte:
+
+<Prolog
+	programa={`requiere(programacion2, programacion1).
+requiere(algoritmos, programacion2).
+requiere(algoritmos, matematicas).
+requiere(compiladores, algoritmos).
+requiere(compiladores, logica).
+
+necesita(X, Y) :- requiere(X, Y).
+necesita(X, Y) :- requiere(X, Z), necesita(Z, Y).`}
+	consulta="necesita(compiladores, X)"
+/>
+
+Las respuestas salen en este orden: primero `algoritmos` y `logica`, que da la primera regla, y
+después `programacion2`, `matematicas` y `programacion1`, que da la segunda. Si cambias de sitio las
+dos reglas, las respuestas son las mismas, pero salen en otro orden.
+
+## Un programa es un conjunto de fórmulas
+
+<Explica concepto="clausula-de-horn">
+
+Todo lo anterior se puede escribir con la lógica de predicados de los temas 6 a 10. Con el
+diccionario `R(x, y)`: «x requiere y», `N(x, y)`: «x necesita y», `c`: Compiladores y `m`:
+Matemáticas:
+
+| Prolog | Fórmula | Cláusula |
+|---|---|---|
+| `requiere(compiladores, algoritmos).` | `R(c, a)` | `R(c, a)` |
+| `necesita(X, Y) :- requiere(X, Y).` | `∀x ∀y (R(x, y) → N(x, y))` | `¬R(x, y) ∨ N(x, y)` |
+| `necesita(X, Y) :- requiere(X, Z), necesita(Z, Y).` | `∀x ∀y ∀z (R(x, z) ∧ N(z, y) → N(x, y))` | `¬R(x, z) ∨ ¬N(z, y) ∨ N(x, y)` |
+
+La segunda regla tiene la `z` cuantificada universalmente con las demás. Como `z` no sale en la
+cabeza, es lo mismo que decir «si hay **alguna** z con R(x, z) y N(z, y), entonces N(x, y)»; por eso
+se lee «alguna Z».
+
+Mira la última columna: cada cláusula tiene **como mucho un literal positivo** (la cabeza). Las
+cláusulas así se llaman **cláusulas de Horn**, y son las únicas que se pueden escribir como hechos
+o reglas de Prolog. Una frase como «toda asignatura es teórica o práctica» daría la cláusula
+`T(x) ∨ P(x)`, con dos literales positivos, y no tiene una regla equivalente.
+
+Una consulta es la **conclusión** que se quiere demostrar. `?- necesita(compiladores, matematicas).`
+pregunta si el razonamiento
+
+`R(c, a), R(a, m), ∀x ∀y (R(x, y) → N(x, y)), … ∴ N(c, m)`
+
+es válido. Igual que en el tema 10, Prolog niega la conclusión, `¬N(c, m)`, y busca la cláusula
+vacía. La consulta negada solo tiene literales negativos: también es una cláusula de Horn.
+
+</Explica>
+
+## Cómo responde Prolog
+
+<Explica concepto="resolucion-de-prolog">
+
+Prolog hace una [[resolucion-lineal|resolución lineal]] con unas reglas fijas, siempre las mismas:
+
+1. La cláusula troncal es siempre la lista de **objetivos** pendientes; al principio, la consulta.
+2. Resuelve siempre el **primer** objetivo de la lista.
+3. Busca en el programa, **de arriba abajo**, una cláusula cuya cabeza se pueda
+   [[unificacion|unificar]] con ese objetivo.
+4. Antes de unificar, le pone a la cláusula **variables nuevas**: `X` pasa a ser `X₁` la primera vez
+   que se usa una cláusula, `X₂` la segunda… Así, la `X` de una regla no se confunde con la `X` de
+   la consulta ni con la de otro uso de la misma regla.
+5. Cambia el objetivo por el **cuerpo** de la cláusula (un hecho no tiene cuerpo: el objetivo
+   desaparece) y aplica el unificador a toda la lista.
+6. Si la lista se queda **vacía** (■), ha llegado a la cláusula vacía: tiene una respuesta. Los
+   valores que han tomado las variables de la consulta son la respuesta.
+
+Veamos `?- necesita(algoritmos, programacion1).` con el programa de arriba, en el que las
+cláusulas están numeradas del 1 al 7 (los cinco hechos y las dos reglas):
+
+| Objetivos | Cláusula, con variables nuevas | Unificador | Quedan |
+|---|---|---|---|
+| `necesita(algoritmos, programacion1)` | 6: `necesita(X₁, Y₁) :- requiere(X₁, Y₁).` | `{X₁/algoritmos, Y₁/programacion1}` | `requiere(algoritmos, programacion1)` |
+| `requiere(algoritmos, programacion1)` | ninguna sirve | | vuelta atrás |
+| `necesita(algoritmos, programacion1)` | 7: `necesita(X₂, Y₂) :- requiere(X₂, Z₂), necesita(Z₂, Y₂).` | `{X₂/algoritmos, Y₂/programacion1}` | `requiere(algoritmos, Z₂), necesita(Z₂, programacion1)` |
+| `requiere(algoritmos, Z₂), …` | 2: `requiere(algoritmos, programacion2).` | `{Z₂/programacion2}` | `necesita(programacion2, programacion1)` |
+| `necesita(programacion2, programacion1)` | 6: `necesita(X₃, Y₃) :- requiere(X₃, Y₃).` | `{X₃/programacion2, Y₃/programacion1}` | `requiere(programacion2, programacion1)` |
+| `requiere(programacion2, programacion1)` | 1: `requiere(programacion2, programacion1).` | `{}` | ■ |
+
+Ha llegado a ■, así que responde **sí**. La segunda fila es interesante: la primera regla no
+servía, porque Algoritmos no requiere directamente Programación 1, y Prolog tuvo que volver atrás y
+probar la siguiente cláusula. Eso es la vuelta atrás.
+
+Puedes ver esta traza, y la de cualquier otra consulta, pulsando «Ver cómo lo resuelve» bajo las
+respuestas:
+
+<Prolog
+	programa={`requiere(programacion2, programacion1).
+requiere(algoritmos, programacion2).
+requiere(algoritmos, matematicas).
+requiere(compiladores, algoritmos).
+requiere(compiladores, logica).
+
+necesita(X, Y) :- requiere(X, Y).
+necesita(X, Y) :- requiere(X, Z), necesita(Z, Y).`}
+	consulta="necesita(algoritmos, programacion1)"
+/>
+
+Los objetivos ya resueltos no vuelven: el cuerpo de la cláusula **sustituye** al objetivo. Y las
+variables de la consulta van recogiendo valores en cada unificación; cuando la lista se vacía,
+esos valores son la respuesta.
+
+</Explica>
+
+## Vuelta atrás y varias respuestas
+
+<Explica concepto="vuelta-atras">
+
+Cada vez que Prolog elige una cláusula para un objetivo, puede que haya otras más abajo que
+también servirían. Prolog **se apunta** esa elección. Si más adelante un objetivo no tiene
+ninguna cláusula que le sirva, vuelve a la **última** elección que tenía alternativas, deshace lo
+que hizo después (también los valores que tomaron las variables) y prueba la siguiente cláusula.
+
+Es la misma idea que el replanteamiento de la última decisión del tema 5, aplicada con un orden
+fijo: el de las cláusulas en el programa.
+
+La vuelta atrás también sirve para encontrar **más respuestas**. Después de dar una, Prolog hace
+como si hubiera fallado y vuelve atrás para buscar la siguiente. Por eso, en una consulta con
+variables, las respuestas salen en un orden concreto: el orden en que las encuentra recorriendo el
+programa de arriba abajo y probando primero el primer objetivo.
+
+Si en toda la búsqueda no llega nunca a ■, la respuesta es **no**.
+
+</Explica>
+
+## Cuándo una búsqueda no termina
+
+Como Prolog sigue siempre el mismo orden, una regla puede hacerle dar vueltas sin fin. Si la regla
+recursiva se escribe con el objetivo recursivo **primero**:
+
+```text
+necesita(X, Y) :- necesita(Z, Y), requiere(X, Z).
+```
+
+Prolog da las respuestas que salen de la primera regla, pero cuando prueba esta, para resolver
+`necesita(…)` empieza por otro `necesita(…)`, que con esta misma regla empieza por otro, y así sin
+fin: cada vez añade un objetivo nuevo antes de comprobar ningún `requiere`. Da las cinco respuestas
+y después se queda buscando para siempre. Para la lógica, las dos versiones dicen lo mismo (la
+conjunción es conmutativa); para Prolog, una termina y la otra no. Pruébalo: cambia la regla en
+cualquiera de los programas de arriba.
+
+Dos costumbres evitan casi todos estos problemas:
+
+- Poner primero los casos que no son recursivos (los hechos y las reglas «de salida»).
+- En las reglas recursivas, poner antes los objetivos que avanzan (aquí, `requiere`) que la
+  llamada recursiva.
+
+Esto conecta con lo que vimos en el tema 10: con predicados, la resolución puede no terminar, y no
+hay ningún método que lo evite siempre. En las herramientas de esta web, una búsqueda que no
+termina se para a los pocos miles de pasos y lo avisa.

@@ -1,0 +1,292 @@
+---
+title: 'Topic 11. Logic programming'
+description: Prolog as predicate logic that runs. Facts, rules and queries, how to read them as formulas and how Prolog answers by resolution.
+sidebar:
+  label: '11. Logic programming'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Prolog from '../../../../components/Prolog.astro';
+
+In topic 10, the [[metodo-de-resolucion|resolution method]] decides whether a conclusion follows
+from some premises. This topic turns the idea around: if a computer can do resolution, we can
+**program it by writing premises** and ask it for conclusions. The best-known language that works
+this way is **Prolog**.
+
+Here you will only see the core of Prolog, the part that connects with logic: facts, rules and
+queries, and how it answers them. Prolog has much more (lists, arithmetic, the cut…), but that is a
+programming course, not a logic one.
+
+The examples use Spanish words for the predicates and constants (`requiere` means «requires»,
+`necesita` means «needs»), as in the Spanish version of this page.
+
+## Describing instead of giving orders
+
+<Explica concepto="programacion-logica">
+
+In almost every language, a program is a list of orders: «do this, then this, repeat until…». In
+**logic programming**, the program **describes** what is true in a small world, and the work of
+looking for answers is done by the computer, by resolution.
+
+Throughout the topic we will use a concrete world: the courses of a degree and which ones must be
+passed before taking others. For example, «Compilers requires Algorithms». With a few sentences
+like that, Prolog will be able to answer questions nobody has written for it, such as «what do I
+need to have passed, directly or indirectly, to take Compilers?».
+
+There is a warning worth keeping in mind from the start: for logic, the order in which the premises
+are written does not matter; for Prolog, it does. Prolog tries the clauses from top to bottom, so
+the order decides **in which order the answers come out** and, sometimes, whether the search ends.
+
+</Explica>
+
+## Facts
+
+<Explica concepto="hecho">
+
+A **fact** is something that holds unconditionally. It is written as a predicate with its
+arguments and ends with a **full stop**:
+
+```text
+requiere(compiladores, algoritmos).
+requiere(compiladores, logica).
+```
+
+Two writing conventions that are compulsory in Prolog:
+
+- **Predicates** and **constants** start with a **lowercase** letter: `requiere`, `compiladores`.
+  Whole words can be used, with `_` if needed: `le_gusta`.
+- **Variables** start with an **uppercase** letter (or with `_`): `X`, `Asignatura`.
+
+So `requiere(compiladores, Algo).` would not say «Compilers requires Algo», but «Compilers requires
+everything», because `Algo` is a variable. Watch the capital letters.
+
+As a formula, a fact is an atomic formula. With the dictionary `R(x, y)`: «x requires y», `c`:
+Compilers and `a`: Algorithms, the first fact is `R(c, a)`.
+
+</Explica>
+
+## Queries
+
+<Explica concepto="consulta">
+
+A program does nothing until it is asked something. A **query** is written after the `?-` prompt
+and also ends with a full stop:
+
+```text
+?- requiere(compiladores, logica).
+```
+
+If the query has no variables, Prolog answers **yes** or **no**. If it has variables, it answers
+with the values that satisfy them, **one after another**:
+
+```text
+?- requiere(compiladores, X).
+X = algoritmos ;
+X = logica.
+```
+
+A «no» from Prolog does not mean «it is false», but «I cannot prove it with what I know». If the
+program says nothing about Physics, `?- requiere(fisica, matematicas).` answers «no», even if it
+were true in real life.
+
+Try it: change the query, or add facts to the program, and run it again.
+
+<Prolog
+	programa={`requiere(programacion2, programacion1).
+requiere(algoritmos, programacion2).
+requiere(algoritmos, matematicas).
+requiere(compiladores, algoritmos).
+requiere(compiladores, logica).`}
+	consulta="requiere(algoritmos, X)"
+/>
+
+A query can have several goals separated by commas, and then all of them must hold:
+`?- requiere(X, algoritmos), requiere(X, logica).` asks which course requires both at once.
+
+</Explica>
+
+## Rules
+
+<Explica concepto="regla-prolog">
+
+With facts alone, Prolog would be a database. The interesting part is **rules**, which say when
+something holds based on other things:
+
+```text
+necesita(X, Y) :- requiere(X, Y).
+```
+
+It reads «X needs Y **if** X requires Y». The left part is the **head**; the right part, the
+**body**. The `:-` symbol is an implication written backwards: first what is concluded and then the
+condition.
+
+If the body has several goals, the **comma** means «and». This second rule says that you also need
+what the required courses need:
+
+```text
+necesita(X, Y) :- requiere(X, Z), necesita(Z, Y).
+```
+
+«X needs Y if X requires some Z and Z needs Y». Notice that the rule uses `necesita` in its own
+body: it is a **recursive rule**. It works because the first rule gives a case that depends on
+nothing else, and every step moves one link along the chain of requirements.
+
+In a rule, the variables stand for any object: the `X` and the `Y` in the head are universally
+quantified. The `Z`, which only appears in the body, can be read as «some Z», as you will see in the
+next section.
+
+</Explica>
+
+With the facts and the two rules, Prolog can already answer questions that are not written
+anywhere:
+
+<Prolog
+	programa={`requiere(programacion2, programacion1).
+requiere(algoritmos, programacion2).
+requiere(algoritmos, matematicas).
+requiere(compiladores, algoritmos).
+requiere(compiladores, logica).
+
+necesita(X, Y) :- requiere(X, Y).
+necesita(X, Y) :- requiere(X, Z), necesita(Z, Y).`}
+	consulta="necesita(compiladores, X)"
+/>
+
+The answers come out in this order: first `algoritmos` and `logica`, from the first rule, and then
+`programacion2`, `matematicas` and `programacion1`, from the second. If you swap the two rules, the
+answers are the same, but they come out in another order.
+
+## A program is a set of formulas
+
+<Explica concepto="clausula-de-horn">
+
+Everything above can be written with the predicate logic of topics 6 to 10. With the dictionary
+`R(x, y)`: «x requires y», `N(x, y)`: «x needs y», `c`: Compilers and `m`: Mathematics:
+
+| Prolog | Formula | Clause |
+|---|---|---|
+| `requiere(compiladores, algoritmos).` | `R(c, a)` | `R(c, a)` |
+| `necesita(X, Y) :- requiere(X, Y).` | `∀x ∀y (R(x, y) → N(x, y))` | `¬R(x, y) ∨ N(x, y)` |
+| `necesita(X, Y) :- requiere(X, Z), necesita(Z, Y).` | `∀x ∀y ∀z (R(x, z) ∧ N(z, y) → N(x, y))` | `¬R(x, z) ∨ ¬N(z, y) ∨ N(x, y)` |
+
+The second rule has `z` universally quantified together with the others. Since `z` does not appear
+in the head, it amounts to saying «if there is **some** z with R(x, z) and N(z, y), then N(x, y)»;
+that is why it is read «some Z».
+
+Look at the last column: each clause has **at most one positive literal** (the head). Clauses like
+that are called **Horn clauses**, and they are the only ones that can be written as Prolog facts or
+rules. A sentence such as «every course is theoretical or practical» would give the clause
+`T(x) ∨ P(x)`, with two positive literals, and it has no equivalent rule.
+
+A query is the **conclusion** to be proved. `?- necesita(compiladores, matematicas).` asks whether
+the argument
+
+`R(c, a), R(a, m), ∀x ∀y (R(x, y) → N(x, y)), … ∴ N(c, m)`
+
+is valid. Just as in topic 10, Prolog negates the conclusion, `¬N(c, m)`, and looks for the empty
+clause. The negated query only has negative literals: it is a Horn clause too.
+
+</Explica>
+
+## How Prolog answers
+
+<Explica concepto="resolucion-de-prolog">
+
+Prolog does a [[resolucion-lineal|linear resolution]] with fixed rules, always the same:
+
+1. The main clause is always the list of pending **goals**; at the start, the query.
+2. It always resolves the **first** goal in the list.
+3. It looks through the program, **from top to bottom**, for a clause whose head can be
+   [[unificacion|unified]] with that goal.
+4. Before unifying, it gives the clause **fresh variables**: `X` becomes `X₁` the first time a
+   clause is used, `X₂` the second… That way, the `X` of a rule is not mixed up with the `X` of the
+   query or with another use of the same rule.
+5. It replaces the goal by the **body** of the clause (a fact has no body: the goal disappears) and
+   applies the unifier to the whole list.
+6. If the list becomes **empty** (■), it has reached the empty clause: it has an answer. The values
+   taken by the query's variables are the answer.
+
+Let us look at `?- necesita(algoritmos, programacion1).` with the program above, whose clauses are
+numbered from 1 to 7 (the five facts and the two rules):
+
+| Goals | Clause, with fresh variables | Unifier | Left |
+|---|---|---|---|
+| `necesita(algoritmos, programacion1)` | 6: `necesita(X₁, Y₁) :- requiere(X₁, Y₁).` | `{X₁/algoritmos, Y₁/programacion1}` | `requiere(algoritmos, programacion1)` |
+| `requiere(algoritmos, programacion1)` | none works | | backtrack |
+| `necesita(algoritmos, programacion1)` | 7: `necesita(X₂, Y₂) :- requiere(X₂, Z₂), necesita(Z₂, Y₂).` | `{X₂/algoritmos, Y₂/programacion1}` | `requiere(algoritmos, Z₂), necesita(Z₂, programacion1)` |
+| `requiere(algoritmos, Z₂), …` | 2: `requiere(algoritmos, programacion2).` | `{Z₂/programacion2}` | `necesita(programacion2, programacion1)` |
+| `necesita(programacion2, programacion1)` | 6: `necesita(X₃, Y₃) :- requiere(X₃, Y₃).` | `{X₃/programacion2, Y₃/programacion1}` | `requiere(programacion2, programacion1)` |
+| `requiere(programacion2, programacion1)` | 1: `requiere(programacion2, programacion1).` | `{}` | ■ |
+
+It has reached ■, so it answers **yes**. The second row is interesting: the first rule did not
+work, because Algorithms does not directly require Programming 1, and Prolog had to go back and try
+the next clause. That is backtracking.
+
+You can see this trace, and the trace of any other query, by pressing «See how it solves it» under
+the answers:
+
+<Prolog
+	programa={`requiere(programacion2, programacion1).
+requiere(algoritmos, programacion2).
+requiere(algoritmos, matematicas).
+requiere(compiladores, algoritmos).
+requiere(compiladores, logica).
+
+necesita(X, Y) :- requiere(X, Y).
+necesita(X, Y) :- requiere(X, Z), necesita(Z, Y).`}
+	consulta="necesita(algoritmos, programacion1)"
+/>
+
+Goals that have been solved do not come back: the body of the clause **replaces** the goal. And the
+query's variables pick up values in each unification; when the list is empty, those values are the
+answer.
+
+</Explica>
+
+## Backtracking and several answers
+
+<Explica concepto="vuelta-atras">
+
+Every time Prolog chooses a clause for a goal, there may be others further down that would also
+work. Prolog **makes a note** of that choice. If later on a goal has no clause that works for it,
+it goes back to the **last** choice that had alternatives, undoes what it did afterwards (including
+the values the variables took) and tries the next clause.
+
+It is the same idea as revising the last decision in topic 5, applied with a fixed order: the
+order of the clauses in the program.
+
+Backtracking is also used to find **more answers**. After giving one, Prolog acts as if it had
+failed and goes back to look for the next. That is why, in a query with variables, the answers come
+out in a definite order: the order in which it finds them going through the program from top to
+bottom and always trying the first goal first.
+
+If in the whole search it never reaches ■, the answer is **no**.
+
+</Explica>
+
+## When a search never ends
+
+Since Prolog always follows the same order, a rule can make it go round in circles. If the recursive
+rule is written with the recursive goal **first**:
+
+```text
+necesita(X, Y) :- necesita(Z, Y), requiere(X, Z).
+```
+
+Prolog gives the answers that come from the first rule, but when it tries this one, to solve
+`necesita(…)` it starts with another `necesita(…)`, which with this same rule starts with another,
+and so on endlessly: each time it adds a new goal before checking any `requiere`. It gives the five
+answers and then keeps searching forever. For logic, both versions say the same thing (conjunction
+is commutative); for Prolog, one ends and the other does not. Try it: change the rule in any of the
+programs above.
+
+Two habits avoid almost all of these problems:
+
+- Put the cases that are not recursive first (the facts and the «exit» rules).
+- In recursive rules, put the goals that make progress (here, `requiere`) before the recursive
+  call.
+
+This connects with what we saw in topic 10: with predicates, resolution may not end, and there is
+no method that always avoids it. In this site's tools, a search that does not end stops after a few
+thousand steps and says so.
