@@ -95,3 +95,65 @@
 	color: var(--logica-hypothesis);
 	font-weight: 700;
 }
+
+/* Cada barra es una línea continua mientras dura su subdeducción. El carácter │ sigue en el texto
+   (para copiarlo), pero transparente: la línea la pinta ::before, de arriba abajo de la línea. */
+.logica-proof .logica-proof-bar {
+	position: relative;
+	display: inline-block;
+	height: 1lh;
+	vertical-align: top;
+	color: transparent;
+	font-weight: 400;
+}
+
+.logica-proof-bar::before {
+	content: '';
+	position: absolute;
+	inset-inline-start: calc(50% - 1.5px);
+	top: 0;
+	bottom: 0;
+	width: 3px;
+	background: var(--logica-hypothesis);
+}
+
+.logica-proof-bar[data-start]::before {
+	top: 0.15lh;
+	border-start-start-radius: 2px;
+	border-start-end-radius: 2px;
+}
+
+.logica-proof-bar[data-end]::before {
+	bottom: 0.15lh;
+	border-end-start-radius: 2px;
+	border-end-end-radius: 2px;
+}
+
+/* Fondo suave de la subdeducción más interior, desde su barra; la hipótesis lleva una línea debajo
+   (notación de Fitch). */
+.logica-proof-line[data-tint='0'] {
+	--tint-color: var(--logica-hypothesis-0);
+}
+
+.logica-proof-line[data-tint='1'] {
+	--tint-color: var(--logica-hypothesis-1);
+}
+
+.logica-proof-line[data-tint='2'] {
+	--tint-color: var(--logica-hypothesis-2);
+}
+
+.logica-proof-line[data-tint='3'] {
+	--tint-color: var(--logica-hypothesis-3);
+}
+
+.logica-proof-line[data-tint] {
+	--tint: color-mix(in srgb, var(--tint-color) 14%, transparent);
+	background: linear-gradient(to right, transparent var(--tint-from), var(--tint) var(--tint-from));
+}
+
+.logica-proof-line[data-hypothesis] {
+	background:
+		linear-gradient(var(--tint-color), var(--tint-color)) var(--tint-from) 100% / 100% 2px no-repeat,
+		linear-gradient(to right, transparent var(--tint-from), var(--tint) var(--tint-from));
+}
