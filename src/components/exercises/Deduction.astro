@@ -5,6 +5,8 @@
 // corrige al momento y se dice la primera línea que falla y por qué (ver src/logic/deduction.js).
 // La tarjeta común (toolkit) pone el resto.
 import { RULE_GROUPS } from '../../logic/deduction.js';
+import { parse } from '../../logic/formula.js';
+import { argumentSymbols } from '../../logic/symbols.js';
 
 interface Props {
 	exercise: any;
@@ -26,6 +28,18 @@ const groups = (exercise.reglas as (keyof typeof RULE_GROUPS)[]).map((group) => 
 
 const symbols = ['¬', '∧', '∨', '→', '↔', ...(predicates ? ['∀', '∃'] : []), '(', ')', ...(predicates ? [','] : [])];
 
+// Filas de símbolos: de entrada, solo los del razonamiento; con «Añadir» se ponen más (un átomo, o una
+// variable o constante). Los predicados se insertan con su paréntesis: `P(`.
+const own = argumentSymbols([...premises, conclusion].map((text) => parse(text, 'estricto', { predicates })));
+const rows = predicates
+	? [
+			{ kind: 'predicate', label: t('logica.deduction.symbols.predicates'), items: own.predicates },
+			{ kind: 'variable', label: t('logica.deduction.symbols.variables'), items: own.variables },
+			{ kind: 'constant', label: t('logica.deduction.symbols.constants'), items: own.constants },
+		]
+	: [{ kind: 'atom', label: t('logica.formula.atoms'), items: own.atoms }];
+const addable = predicates ? ['variable', 'constant'] : ['atom'];
+
 const codes = [
 	'empty', 'formula', 'missing-rule', 'unknown-rule', 'rule-not-allowed', 'depth', 'hypothesis-outside', 'depth-jump',
 	'open-without-hypothesis', 'refs-format', 'ref-order', 'ref-closed', 'ref-range', 'refs-count', 'premise-inside',
@@ -44,6 +58,7 @@ const messages = {
 	outdent: t('logica.deduction.outdent'),
 	remove: t('logica.deduction.remove'),
 	choose: t('logica.deduction.choose'),
+	added: t('logica.deduction.symbols.added'),
 	...Object.fromEntries(['0-0', '1-0', '2-0', '0-1', '1-2'].map((key) => [`uses.${key}`, t(`logica.deduction.uses.${key}`)])),
 };
 ---
@@ -72,8 +87,47 @@ const messages = {
 
 	<p class="logica-deduction-hint">{t('logica.deduction.hint')}</p>
 
-	<div class="logica-deduction-toolbar" role="group" aria-label={t('logica.formula.symbols')}>
-		{symbols.map((symbol) => <button type="button" data-insert={symbol}>{symbol}</button>)}
+	<div class="logica-deduction-toolbar">
+		<div class="logica-deduction-keys" role="group" aria-label={t('logica.formula.symbols')}>
+			{symbols.map((symbol) => <button type="button" data-insert={symbol}>{symbol}</button>)}
+			<span class="logica-deduction-edit" role="group" aria-label={t('logica.formula.edit')}>
+				<button type="button" data-edit="back" title={t('logica.deduction.symbols.back')}>
+					<span aria-hidden="true">⌫</span> {t('logica.formula.backShort')}
+				</button>
+				<button type="button" data-edit="clear" title={t('logica.deduction.symbols.clear')}>{t('logica.formula.clear')}</button>
+			</span>
+		</div>
+		<div class="logica-deduction-own">
+			{
+				addable.length === 1 ? (
+					<button type="button" class="logica-deduction-adder" data-add={addable[0]}>
+						+ {t('logica.deduction.symbols.add')}
+					</button>
+				) : (
+					<details class="logica-deduction-adder">
+						<summary>+ {t('logica.deduction.symbols.add')}</summary>
+						<span class="logica-deduction-adder-menu">
+							{addable.map((kind) => (
+								<button type="button" data-add={kind}>{t(`logica.deduction.symbols.add.${kind}`)}</button>
+							))}
+						</span>
+					</details>
+				)
+			}
+			{
+				rows.map((row) => (
+					<span class="logica-deduction-row" role="group" aria-label={row.label} data-kind={row.kind}>
+						<span class="logica-deduction-row-label">{row.label}</span>
+						{row.items.map((item) => (
+							<button type="button" data-insert={row.kind === 'predicate' ? `${item}(` : item}>
+								{item}
+							</button>
+						))}
+					</span>
+				))
+			}
+			<span class="logica-deduction-added" aria-live="polite"></span>
+		</div>
 	</div>
 
 	<template class="logica-deduction-rules">
@@ -100,7 +154,8 @@ const messages = {
 	import { subdeductionColors } from '../../logic/subdeductions.js';
 	import { parse, FormulaError } from '../../logic/formula.js';
 	import { loadConvention } from '../../scripts/convention.js';
-	import { insertAt } from '../../scripts/formula-feedback.js';
+	import { deleteCharBefore, insertAt } from '../../scripts/formula-feedback.js';
+	import { nextSymbol } from '../../logic/symbols.js';
 
 	type Row = { depth: number; formula: string; rule: string; refs: string; fixed?: boolean };
 
@@ -116,9 +171,16 @@ const messages = {
 		connectedCallback() {
 			this.render([...this.premiseRows(), { depth: 0, formula: '', rule: '', refs: '' }]);
 			this.querySelector('.logica-deduction-add')?.addEventListener('click', () => this.addAfter(this.list.children.length - 1));
-			this.querySelectorAll<HTMLButtonElement>('.logica-deduction-toolbar button').forEach((button) => {
-				button.addEventListener('mousedown', (event) => event.preventDefault());
-				button.addEventListener('click', () => this.insert(button.dataset.insert ?? ''));
+			// Los botones no quitan el foco del campo en el que se escribe.
+			this.querySelector('.logica-deduction-toolbar')?.addEventListener('mousedown', (event) => {
+				if ((event.target as HTMLElement).closest('button, summary')) event.preventDefault();
+			});
+			this.querySelector('.logica-deduction-toolbar')?.addEventListener('click', (event) => {
+				const button = (event.target as HTMLElement).closest('button');
+				if (!button) return;
+				if (button.dataset.insert !== undefined) this.insert(button.dataset.insert);
+				else if (button.dataset.edit) this.edit(button.dataset.edit);
+				else if (button.dataset.add) this.addSymbol(button.dataset.add as 'atom' | 'variable' | 'constant');
 			});
 			this.addEventListener('input', () => this.show('', ''));
 		}
@@ -278,12 +340,52 @@ const messages = {
 			this.show('', '');
 		}
 
-		insert(symbol: string) {
-			const input = this.focused;
+		/** Borrar (un carácter) o Borrar todo (la línea en la que se escribe), sin teclado. */
+		edit(action: string) {
+			const input = this.target();
 			if (!input || input.readOnly) return;
 			const start = input.selectionStart ?? input.value.length;
 			const end = input.selectionEnd ?? start;
-			const result = insertAt(input.value, start, end, symbol);
+			const result = action === 'clear' ? { text: '', cursor: 0 } : deleteCharBefore(input.value, start, end);
+			input.value = result.text;
+			input.focus();
+			input.setSelectionRange(result.cursor, result.cursor);
+			this.validate(input);
+			this.show('', '');
+		}
+
+		/** Añade a su fila la siguiente letra libre de una clase (átomo, variable o constante). */
+		addSymbol(kind: 'atom' | 'variable' | 'constant') {
+			const used = [...this.querySelectorAll<HTMLElement>('.logica-deduction-row button')].map((button) =>
+				(button.textContent ?? '').trim(),
+			);
+			const symbol = nextSymbol(kind, used);
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.dataset.insert = symbol;
+			button.textContent = symbol;
+			button.classList.add('csp-appear');
+			this.querySelector(`.logica-deduction-row[data-kind="${kind}"]`)?.append(button);
+			(this.querySelector('.logica-deduction-adder') as HTMLDetailsElement | null)?.removeAttribute('open');
+			(this.querySelector('.logica-deduction-added') as HTMLElement).textContent = this.messages.added.replace('{symbol}', symbol);
+			this.target()?.focus();
+		}
+
+		/** Campo en el que escriben los botones: el último usado o, si no, la última línea editable. */
+		target() {
+			if (this.focused?.isConnected) return this.focused;
+			const editable = [...this.list.querySelectorAll<HTMLInputElement>('.logica-deduction-formula')].filter((input) => !input.readOnly);
+			return editable.at(-1) ?? null;
+		}
+
+		insert(symbol: string) {
+			const input = this.target();
+			if (!input || input.readOnly) return;
+			const start = input.selectionStart ?? input.value.length;
+			const end = input.selectionEnd ?? start;
+			// La variable de un cuantificador lleva un espacio detrás, para que se lea `∀u A(u)`.
+			const afterQuantifier = /^[u-z]\d*$/.test(symbol) && /[∀∃]$/.test(input.value.slice(0, start));
+			const result = insertAt(input.value, start, end, afterQuantifier ? `${symbol} ` : symbol);
 			input.value = result.text;
 			input.focus();
 			input.setSelectionRange(result.cursor, result.cursor);
@@ -395,7 +497,83 @@ const messages = {
 		background: var(--sl-color-bg);
 	}
 
-	.logica-deduction-toolbar button,
+	.logica-deduction-keys,
+	.logica-deduction-own,
+	.logica-deduction-row,
+	.logica-deduction-edit,
+	.logica-deduction-adder-menu {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.375rem;
+	}
+
+	.logica-deduction-toolbar {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	/* Borrar, a la derecha: si no cabe, baja de línea. */
+	.logica-deduction-edit {
+		margin-inline-start: auto;
+	}
+
+	.logica-deduction-row {
+		padding-inline-start: 0.5rem;
+		border-inline-start: 1px solid var(--sl-color-gray-5);
+	}
+
+	.logica-deduction-row-label {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+
+	.logica-deduction-adder {
+		position: relative;
+	}
+
+	.logica-deduction-adder summary,
+	button.logica-deduction-adder {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.5rem;
+		padding: 0 0.75rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-text-accent);
+		background: transparent;
+		border: 1px dashed var(--sl-color-text-accent);
+		border-radius: 0.5rem;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.logica-deduction-adder summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.logica-deduction-adder-menu {
+		position: absolute;
+		inset-block-start: calc(100% + 0.25rem);
+		inset-inline-start: 0;
+		z-index: 2;
+		flex-wrap: nowrap;
+		padding: 0.375rem;
+		background: var(--sl-color-bg-nav);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		box-shadow: var(--sl-shadow-md);
+	}
+
+	.logica-deduction-added {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	/* :global: los botones que pone «Añadir» se crean en el navegador, sin los atributos de estilo. */
+	.logica-deduction-toolbar :global(button),
 	.logica-deduction-lines :global(.logica-deduction-actions button) {
 		min-width: 2.5rem;
 		min-height: 2.5rem;
@@ -408,7 +586,7 @@ const messages = {
 		cursor: pointer;
 	}
 
-	.logica-deduction-toolbar button:hover,
+	.logica-deduction-toolbar :global(button:hover),
 	.logica-deduction-lines :global(.logica-deduction-actions button:hover) {
 		border-color: var(--sl-color-text-accent);
 	}
