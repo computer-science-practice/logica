@@ -27,8 +27,8 @@ opciones:
     es: Tiene que valer para todos.
     en: It has to hold for all.
 - texto:
-    es: '`P(a) → P(b) → P(c)`'
-    en: '`P(a) → P(b) → P(c)`'
+    es: '`P(a) → (P(b) → P(c))`'
+    en: '`P(a) → (P(b) → P(c))`'
   porque:
     es: No hay implicaciones.
     en: There are no implications.
