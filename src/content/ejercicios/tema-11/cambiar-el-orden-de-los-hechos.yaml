@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- consulta
+- programacion-logica
+enunciado:
+  es: Si se cambia el orden de los hechos de un programa sin reglas, ¿qué cambia en las respuestas a una consulta?
+  en: If the order of the facts of a program without rules is changed, what changes in the answers to a query?
+opciones:
+- texto:
+    es: Solo el orden en que salen.
+    en: Only the order they come out in.
+  correcta: true
+  porque:
+    es: Se encuentran las mismas, recorridas en otro orden.
+    en: The same ones are found, gone through in another order.
+- texto:
+    es: Nada en absoluto.
+    en: Nothing at all.
+  porque:
+    es: El orden de las respuestas sí cambia.
+    en: The order of the answers does change.
+- texto:
+    es: Salen otras respuestas.
+    en: Other answers come out.
+  porque:
+    es: 'Los hechos son los mismos: las respuestas también.'
+    en: 'The facts are the same: so are the answers.'
+- texto:
+    es: La consulta deja de terminar.
+    en: The query stops ending.
+  porque:
+    es: Con hechos solos siempre termina.
+    en: With facts alone it always ends.
+pistas:
+- es: Prolog recorre las cláusulas de arriba abajo.
+  en: Prolog goes through the clauses from top to bottom.
+explicacion:
+  es: Para la lógica, el orden no importa; para Prolog, decide el orden de las respuestas.
+  en: For logic, the order does not matter; for Prolog, it decides the order of the answers.

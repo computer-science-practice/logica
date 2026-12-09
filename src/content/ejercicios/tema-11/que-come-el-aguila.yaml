@@ -1,0 +1,22 @@
+tipo: consulta
+dificultad: baja
+conceptos:
+- consulta
+- hecho
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  come(zorro, conejo).
+  come(conejo, hierba).
+  come(aguila, zorro).
+  come(aguila, conejo).
+consulta: come(aguila, X)
+pistas:
+- es: 'Busca los hechos que encajan con la consulta: mismo predicado y las constantes en el mismo sitio.'
+  en: 'Look for the facts that match the query: the same predicate and the constants in the same place.'
+- es: 'Prolog recorre los hechos de arriba abajo: las respuestas salen en ese orden.'
+  en: 'Prolog goes through the facts from top to bottom: the answers come out in that order.'
+explicacion:
+  es: 'El águila aparece en dos hechos, primero con el zorro y después con el conejo: `X = zorro`; `X = conejo`.'
+  en: 'The eagle appears in two facts, first with the fox and then with the rabbit: `X = zorro`; `X = conejo`.'

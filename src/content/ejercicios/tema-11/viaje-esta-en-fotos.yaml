@@ -1,0 +1,19 @@
+tipo: consulta
+dificultad: baja
+conceptos:
+- consulta
+- hecho
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  dentro(documentos, inicio).
+  dentro(fotos, documentos).
+  dentro(viaje, fotos).
+consulta: dentro(viaje, fotos)
+pistas:
+- es: Sin variables, la respuesta es sí o no.
+  en: Without variables, the answer is yes or no.
+explicacion:
+  es: 'Es el tercer hecho tal cual: sí.'
+  en: 'It is the third fact as it is: yes.'

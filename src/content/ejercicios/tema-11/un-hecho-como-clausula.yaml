@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clausula-de-horn
+- hecho
+enunciado:
+  es: Como cláusula, ¿cuántos literales positivos y negativos tiene un hecho como `vegetal(patata).`?
+  en: As a clause, how many positive and negative literals does a fact such as `vegetal(patata).` have?
+opciones:
+- texto:
+    es: Un positivo y ninguno negativo.
+    en: One positive and no negative.
+  correcta: true
+  porque:
+    es: Es la cláusula `V(p)`.
+    en: It is the clause `V(p)`.
+- texto:
+    es: Ninguno positivo y uno negativo.
+    en: No positive and one negative.
+  porque:
+    es: Eso sería `¬V(p)`, una consulta negada.
+    en: That would be `¬V(p)`, a negated query.
+- texto:
+    es: Uno de cada.
+    en: One of each.
+  porque:
+    es: Eso sería una regla con un objetivo en el cuerpo.
+    en: That would be a rule with one goal in the body.
+- texto:
+    es: Dos positivos.
+    en: Two positive.
+  porque:
+    es: Solo hay un predicado.
+    en: There is only one predicate.
+pistas:
+- es: Escríbelo como fórmula.
+  en: Write it as a formula.
+explicacion:
+  es: 'Un hecho es una cláusula con un único literal, positivo: una cláusula de Horn.'
+  en: 'A fact is a clause with a single literal, positive: a Horn clause.'

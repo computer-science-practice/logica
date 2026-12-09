@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hecho
+enunciado:
+  es: ¿Cómo acaba cada hecho o regla en Prolog?
+  en: How does every fact or rule end in Prolog?
+opciones:
+- texto:
+    es: Con un punto.
+    en: With a full stop.
+  correcta: true
+  porque:
+    es: 'Sí: `toca(ana, piano).`'
+    en: 'Yes: `toca(ana, piano).`'
+- texto:
+    es: Con punto y coma.
+    en: With a semicolon.
+  porque:
+    es: El punto y coma no cierra cláusulas.
+    en: The semicolon does not close clauses.
+- texto:
+    es: Con un salto de línea, sin nada más.
+    en: With a line break, nothing else.
+  porque:
+    es: Hace falta el punto; el salto de línea da igual.
+    en: The full stop is needed; the line break does not matter.
+- texto:
+    es: Con `:-`.
+    en: With `:-`.
+  porque:
+    es: '`:-` separa la cabeza del cuerpo de una regla.'
+    en: '`:-` separates the head of a rule from its body.'
+pistas:
+- es: Mira cualquier hecho del temario.
+  en: Look at any fact in the syllabus.
+explicacion:
+  es: Cada cláusula acaba en punto.
+  en: Every clause ends with a full stop.

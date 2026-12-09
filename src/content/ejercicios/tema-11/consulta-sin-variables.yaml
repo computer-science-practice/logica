@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- consulta
+enunciado:
+  es: ¿Qué responde Prolog a una consulta sin variables?
+  en: What does Prolog answer to a query without variables?
+opciones:
+- texto:
+    es: Sí o no.
+    en: Yes or no.
+  correcta: true
+  porque:
+    es: No hay valores que dar.
+    en: There are no values to give.
+- texto:
+    es: Una lista de valores.
+    en: A list of values.
+  porque:
+    es: Los valores son para las variables, y no hay.
+    en: Values are for variables, and there are none.
+- texto:
+    es: Siempre sí.
+    en: Always yes.
+  porque:
+    es: Si no lo puede demostrar, dice que no.
+    en: If it cannot prove it, it says no.
+- texto:
+    es: 'Nada: hace falta alguna variable.'
+    en: 'Nothing: some variable is needed.'
+  porque:
+    es: Se pueden preguntar cosas concretas.
+    en: Specific things can be asked.
+pistas:
+- es: Piensa en `?- toca(ana, piano).`
+  en: Think of `?- toca(ana, piano).`
+explicacion:
+  es: Sin variables, Prolog responde sí o no.
+  en: Without variables, Prolog answers yes or no.

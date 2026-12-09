@@ -1,0 +1,26 @@
+tipo: programa
+dificultad: baja
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `seguido(X)`: X es seguido si alguien le sigue.'
+  en: 'Define `seguido(X)`: X is followed if someone follows them.'
+programa: |
+  sigue(eva, pau).
+  sigue(pau, eva).
+  sigue(pau, ines).
+  sigue(ines, teo).
+pruebas:
+- seguido(teo)
+- seguido(eva)
+- seguido(X)
+solucion: |
+  seguido(X) :- sigue(_, X).
+pistas:
+- es: 'Una regla: `cabeza :- cuerpo.`, con la condición en el cuerpo.'
+  en: 'A rule: `head :- body.`, with the condition in the body.'
+- es: En `sigue(A, B)`, A sigue a B.
+  en: In `sigue(A, B)`, A follows B.
+explicacion:
+  es: '`seguido(X) :- sigue(_, X).`'
+  en: '`seguido(X) :- sigue(_, X).`'

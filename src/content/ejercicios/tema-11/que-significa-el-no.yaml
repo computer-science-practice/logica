@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- consulta
+enunciado:
+  es: El programa solo habla de la cocina y Prolog responde «no» a `?- habla(nora, ingles).` ¿Qué quiere decir?
+  en: The program only talks about cooking and Prolog answers «no» to `?- habla(nora, ingles).` What does it mean?
+opciones:
+- texto:
+    es: Que no lo puede demostrar con lo que dice el programa.
+    en: That it cannot prove it with what the program says.
+  correcta: true
+  porque:
+    es: Un «no» es «no lo sé deducir».
+    en: A «no» is «I cannot deduce it».
+- texto:
+    es: Que Nora no habla inglés.
+    en: That Nora does not speak English.
+  porque:
+    es: El programa no dice nada de eso.
+    en: The program says nothing about it.
+- texto:
+    es: Que la consulta tiene un error.
+    en: That the query has an error.
+  porque:
+    es: Con un error no respondería «no».
+    en: With an error it would not answer «no».
+- texto:
+    es: Que hay que añadir un punto y coma.
+    en: That a semicolon must be added.
+  porque:
+    es: La consulta está bien escrita.
+    en: The query is well written.
+pistas:
+- es: ¿Qué sabe Prolog de idiomas en ese programa?
+  en: What does Prolog know about languages in that program?
+explicacion:
+  es: «No» significa que no se puede demostrar con el programa, no que sea falso.
+  en: «No» means that it cannot be proved from the program, not that it is false.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regla-prolog
+enunciado:
+  es: En `vegetariano(X) :- plato(X), sin_carne(X).`, ¿cuál es la cabeza?
+  en: In `vegetariano(X) :- plato(X), sin_carne(X).`, which is the head?
+opciones:
+- texto:
+    es: '`vegetariano(X)`'
+    en: '`vegetariano(X)`'
+  correcta: true
+  porque:
+    es: Lo que va antes de `:-`.
+    en: What comes before `:-`.
+- texto:
+    es: '`plato(X), sin_carne(X)`'
+    en: '`plato(X), sin_carne(X)`'
+  porque:
+    es: Eso es el cuerpo.
+    en: That is the body.
+- texto:
+    es: '`plato(X)`'
+    en: '`plato(X)`'
+  porque:
+    es: Es el primer objetivo del cuerpo.
+    en: It is the first goal of the body.
+- texto:
+    es: '`sin_carne(X)`'
+    en: '`sin_carne(X)`'
+  porque:
+    es: Es el último objetivo del cuerpo.
+    en: It is the last goal of the body.
+pistas:
+- es: La cabeza es lo que se concluye.
+  en: The head is what is concluded.
+explicacion:
+  es: La cabeza va a la izquierda de `:-`; el cuerpo, a la derecha.
+  en: The head is on the left of `:-`; the body, on the right.

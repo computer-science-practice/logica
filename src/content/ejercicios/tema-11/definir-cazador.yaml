@@ -1,0 +1,26 @@
+tipo: programa
+dificultad: baja
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `cazador(X)`: X es cazador si come algún animal (o planta).'
+  en: 'Define `cazador(X)`: X is a hunter if it eats some animal (or plant).'
+programa: |
+  come(zorro, conejo).
+  come(conejo, hierba).
+  come(aguila, zorro).
+  come(aguila, conejo).
+pruebas:
+- cazador(zorro)
+- cazador(hierba)
+- cazador(X)
+solucion: |
+  cazador(X) :- come(X, _).
+pistas:
+- es: 'Una regla: `cabeza :- cuerpo.`, con la condición en el cuerpo.'
+  en: 'A rule: `head :- body.`, with the condition in the body.'
+- es: Lo que no importa se puede escribir como `_`.
+  en: What does not matter can be written as `_`.
+explicacion:
+  es: '`cazador(X) :- come(X, _).`'
+  en: '`cazador(X) :- come(X, _).`'

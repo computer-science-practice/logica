@@ -1,0 +1,25 @@
+tipo: consulta
+dificultad: baja
+conceptos:
+- consulta
+- hecho
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  lleva(tortilla, huevo).
+  lleva(tortilla, patata).
+  lleva(flan, huevo).
+  lleva(flan, leche).
+  lleva(gazpacho, tomate).
+  vegetal(patata).
+  vegetal(tomate).
+consulta: lleva(X, huevo)
+pistas:
+- es: 'Busca los hechos que encajan con la consulta: mismo predicado y las constantes en el mismo sitio.'
+  en: 'Look for the facts that match the query: the same predicate and the constants in the same place.'
+- es: 'Prolog recorre los hechos de arriba abajo: las respuestas salen en ese orden.'
+  en: 'Prolog goes through the facts from top to bottom: the answers come out in that order.'
+explicacion:
+  es: 'Llevan huevo la tortilla y el flan, en el orden del programa: `X = tortilla`; `X = flan`.'
+  en: 'The tortilla and the flan contain egg, in the order of the program: `X = tortilla`; `X = flan`.'

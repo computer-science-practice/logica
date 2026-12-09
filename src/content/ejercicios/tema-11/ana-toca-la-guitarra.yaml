@@ -1,0 +1,21 @@
+tipo: consulta
+dificultad: baja
+conceptos:
+- consulta
+- hecho
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  toca(ana, piano).
+  toca(ana, guitarra).
+  toca(luis, bateria).
+  toca(marta, guitarra).
+  toca(sergio, violin).
+consulta: toca(ana, guitarra)
+pistas:
+- es: Sin variables, la respuesta es sí o no.
+  en: Without variables, the answer is yes or no.
+explicacion:
+  es: 'El segundo hecho es justo `toca(ana, guitarra)`: sí.'
+  en: 'The second fact is exactly `toca(ana, guitarra)`: yes.'

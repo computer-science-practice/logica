@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- resolucion-de-prolog
+enunciado:
+  es: Con la consulta `?- toca(X, guitarra), toca(X, piano).`, ¿qué objetivo intenta resolver Prolog primero?
+  en: With the query `?- toca(X, guitarra), toca(X, piano).`, which goal does Prolog try to solve first?
+opciones:
+- texto:
+    es: '`toca(X, guitarra)`, el de la izquierda.'
+    en: '`toca(X, guitarra)`, the leftmost one.'
+  correcta: true
+  porque:
+    es: Siempre el primero de la lista.
+    en: Always the first in the list.
+- texto:
+    es: '`toca(X, piano)`, el de la derecha.'
+    en: '`toca(X, piano)`, the rightmost one.'
+  porque:
+    es: Va de izquierda a derecha.
+    en: It goes from left to right.
+- texto:
+    es: Los dos a la vez.
+    en: Both at once.
+  porque:
+    es: Resuelve un objetivo en cada paso.
+    en: It solves one goal at each step.
+- texto:
+    es: El que tenga menos soluciones.
+    en: The one with fewer solutions.
+  porque:
+    es: 'No elige: sigue un orden fijo.'
+    en: 'It does not choose: it follows a fixed order.'
+pistas:
+- es: El orden de Prolog es siempre el mismo.
+  en: Prolog's order is always the same.
+explicacion:
+  es: Prolog resuelve siempre el primer objetivo de la lista.
+  en: Prolog always solves the first goal of the list.

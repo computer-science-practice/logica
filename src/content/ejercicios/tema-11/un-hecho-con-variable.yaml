@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hecho
+enunciado:
+  es: ¿Qué dice el hecho `lleva(Plato, sal).`?
+  en: What does the fact `lleva(Plato, sal).` say?
+opciones:
+- texto:
+    es: Que todos los platos (todo, en realidad) llevan sal.
+    en: That every dish (everything, in fact) has salt.
+  correcta: true
+  porque:
+    es: '`Plato` es una variable: vale para cualquier cosa.'
+    en: '`Plato` is a variable: it holds for anything.'
+- texto:
+    es: Que el plato llamado «plato» lleva sal.
+    en: That the dish called «plato» has salt.
+  porque:
+    es: Eso sería `plato`, en minúscula.
+    en: That would be `plato`, in lowercase.
+- texto:
+    es: Que algún plato lleva sal.
+    en: That some dish has salt.
+  porque:
+    es: Las variables de un hecho son universales.
+    en: The variables of a fact are universal.
+- texto:
+    es: 'Nada: un hecho no puede tener variables.'
+    en: 'Nothing: a fact cannot have variables.'
+  porque:
+    es: Puede, pero entonces vale para todo.
+    en: It can, but then it holds for everything.
+pistas:
+- es: ¿`Plato` es una constante o una variable?
+  en: Is `Plato` a constant or a variable?
+explicacion:
+  es: 'Una variable en un hecho está cuantificada universalmente: `∀x L(x, s)`.'
+  en: 'A variable in a fact is universally quantified: `∀x L(x, s)`.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hecho
+enunciado:
+  es: ¿Cuál de estas líneas es un hecho bien escrito?
+  en: Which of these lines is a well-written fact?
+opciones:
+- texto:
+    es: '`come(zorro, conejo).`'
+    en: '`come(zorro, conejo).`'
+  correcta: true
+  porque:
+    es: Predicado y constantes en minúscula, y punto al final.
+    en: Predicate and constants in lowercase, and a full stop at the end.
+- texto:
+    es: '`come(Zorro, conejo).`'
+    en: '`come(Zorro, conejo).`'
+  porque:
+    es: '`Zorro` es una variable: diría que todo come conejo.'
+    en: '`Zorro` is a variable: it would say that everything eats rabbit.'
+- texto:
+    es: '`come(zorro, conejo)`'
+    en: '`come(zorro, conejo)`'
+  porque:
+    es: Falta el punto.
+    en: The full stop is missing.
+- texto:
+    es: '`Come(zorro, conejo).`'
+    en: '`Come(zorro, conejo).`'
+  porque:
+    es: Los predicados empiezan por minúscula.
+    en: Predicates start with a lowercase letter.
+pistas:
+- es: Mira las mayúsculas y el final.
+  en: Look at the capital letters and the end.
+explicacion:
+  es: Predicados y constantes en minúscula, variables en mayúscula y punto al final.
+  en: Predicates and constants in lowercase, variables in uppercase and a full stop at the end.

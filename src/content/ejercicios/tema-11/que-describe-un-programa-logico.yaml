@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- programacion-logica
+enunciado:
+  es: ¿Qué escribe quien programa en programación lógica?
+  en: What does someone who programs in logic programming write?
+opciones:
+- texto:
+    es: Lo que es verdad en un mundo (hechos y reglas); las respuestas las busca el ordenador.
+    en: What is true in a world (facts and rules); the computer looks for the answers.
+  correcta: true
+  porque:
+    es: 'Es la idea: describir, no dar órdenes.'
+    en: 'That is the idea: describing, not giving orders.'
+- texto:
+    es: La lista de pasos que tiene que seguir el ordenador, uno detrás de otro.
+    en: The list of steps the computer must follow, one after another.
+  porque:
+    es: Eso es la programación de siempre, con órdenes.
+    en: That is ordinary programming, with orders.
+- texto:
+    es: Una tabla de verdad con todas las respuestas posibles.
+    en: A truth table with every possible answer.
+  porque:
+    es: 'Las respuestas no se escriben: se deducen.'
+    en: 'The answers are not written: they are deduced.'
+- texto:
+    es: Solo las preguntas; los datos los pone el ordenador.
+    en: Only the questions; the computer supplies the data.
+  porque:
+    es: Los datos (hechos y reglas) son justo lo que se escribe.
+    en: The data (facts and rules) is exactly what is written.
+pistas:
+- es: Piensa en «describir» frente a «dar órdenes».
+  en: Think of «describing» versus «giving orders».
+explicacion:
+  es: El programa describe; el ordenador busca las respuestas por resolución.
+  en: The program describes; the computer looks for the answers by resolution.

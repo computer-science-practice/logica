@@ -1,0 +1,40 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- clausula-de-horn
+- regla-prolog
+enunciado:
+  es: Escribe como fórmula la cláusula de Prolog, con el diccionario.
+  en: Write the Prolog clause as a formula, with the dictionary.
+predicados: true
+diccionario:
+- atomo: T(x, y)
+  significado:
+    es: x toca y
+    en: x plays y
+- atomo: M(x)
+  significado:
+    es: x es músico
+    en: x is a musician
+- atomo: a
+  significado:
+    es: ana
+    en: ana
+- atomo: p
+  significado:
+    es: piano
+    en: piano
+frases:
+- texto:
+    es: '`musico(X) :- toca(X, Y).`'
+    en: '`musico(X) :- toca(X, Y).`'
+  solucion: ∀x ∀y (T(x, y) → M(x))
+pistas:
+- es: Una regla `cabeza :- cuerpo.` es `∀… (cuerpo → cabeza)`.
+  en: A rule `head :- body.` is `∀… (body → head)`.
+- es: Las dos variables, `X` e `Y`, llevan su `∀`.
+  en: Both variables, `X` and `Y`, get their `∀`.
+explicacion:
+  es: 'Se formaliza como `∀x ∀y (T(x, y) → M(x))`. También vale `∀x (∃y T(x, y) → M(x))`: quien toca algo es músico.'
+  en: 'It is formalised as `∀x ∀y (T(x, y) → M(x))`. `∀x (∃y T(x, y) → M(x))` is also fine: whoever plays something
+    is a musician.'

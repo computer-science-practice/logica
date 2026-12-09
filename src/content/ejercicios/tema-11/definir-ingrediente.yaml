@@ -1,0 +1,29 @@
+tipo: programa
+dificultad: baja
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `ingrediente(X)`: X es un ingrediente si va en algún plato.'
+  en: 'Define `ingrediente(X)`: X is an ingredient if it goes in some dish.'
+programa: |
+  lleva(tortilla, huevo).
+  lleva(tortilla, patata).
+  lleva(flan, huevo).
+  lleva(flan, leche).
+  lleva(gazpacho, tomate).
+  vegetal(patata).
+  vegetal(tomate).
+pruebas:
+- ingrediente(leche)
+- ingrediente(flan)
+- ingrediente(X)
+solucion: |
+  ingrediente(X) :- lleva(_, X).
+pistas:
+- es: 'Una regla: `cabeza :- cuerpo.`, con la condición en el cuerpo.'
+  en: 'A rule: `head :- body.`, with the condition in the body.'
+- es: En `lleva(Plato, Ingrediente)`, el ingrediente es el segundo.
+  en: In `lleva(Dish, Ingredient)`, the ingredient is the second.
+explicacion:
+  es: '`ingrediente(X) :- lleva(_, X).`'
+  en: '`ingrediente(X) :- lleva(_, X).`'

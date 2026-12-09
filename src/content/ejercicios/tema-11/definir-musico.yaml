@@ -1,0 +1,28 @@
+tipo: programa
+dificultad: baja
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `musico(X)`: X es músico si toca algún instrumento.'
+  en: 'Define `musico(X)`: X is a musician if they play some instrument.'
+programa: |
+  toca(ana, piano).
+  toca(ana, guitarra).
+  toca(luis, bateria).
+  toca(marta, guitarra).
+  toca(sergio, violin).
+pruebas:
+- musico(ana)
+- musico(sergio)
+- musico(pepe)
+- musico(X)
+solucion: |
+  musico(X) :- toca(X, _).
+pistas:
+- es: 'Una regla: `cabeza :- cuerpo.`, con la condición en el cuerpo.'
+  en: 'A rule: `head :- body.`, with the condition in the body.'
+- es: Lo que no importa se puede escribir como `_`.
+  en: What does not matter can be written as `_`.
+explicacion:
+  es: '`musico(X) :- toca(X, _).` Quien toca algo es músico; qué toque da igual.'
+  en: '`musico(X) :- toca(X, _).` Whoever plays something is a musician; what they play does not matter.'

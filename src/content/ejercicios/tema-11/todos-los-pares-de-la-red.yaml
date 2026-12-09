@@ -1,0 +1,24 @@
+tipo: consulta
+dificultad: baja
+conceptos:
+- consulta
+- hecho
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  sigue(eva, pau).
+  sigue(pau, eva).
+  sigue(pau, ines).
+  sigue(ines, teo).
+consulta: sigue(X, Y)
+pistas:
+- es: Con las dos variables libres, encajan todos los hechos.
+  en: With both variables free, every fact matches.
+- es: 'Prolog recorre los hechos de arriba abajo: las respuestas salen en ese orden.'
+  en: 'Prolog goes through the facts from top to bottom: the answers come out in that order.'
+explicacion:
+  es: 'Cada hecho da una respuesta, en orden: `X = eva, Y = pau`; `X = pau, Y = eva`; `X = pau, Y = ines`; `X =
+    ines, Y = teo`.'
+  en: 'Each fact gives an answer, in order: `X = eva, Y = pau`; `X = pau, Y = eva`; `X = pau, Y = ines`; `X = ines,
+    Y = teo`.'

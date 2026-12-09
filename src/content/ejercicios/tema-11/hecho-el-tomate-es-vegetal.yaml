@@ -1,0 +1,41 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- clausula-de-horn
+- hecho
+enunciado:
+  es: Escribe como fórmula la cláusula de Prolog, con el diccionario.
+  en: Write the Prolog clause as a formula, with the dictionary.
+predicados: true
+diccionario:
+- atomo: L(x, y)
+  significado:
+    es: x lleva y
+    en: x contains y
+- atomo: D(x)
+  significado:
+    es: x es dulce
+    en: x is sweet
+- atomo: V(x)
+  significado:
+    es: x es vegetal
+    en: x is a vegetable
+- atomo: a
+  significado:
+    es: azucar
+    en: azucar
+- atomo: t
+  significado:
+    es: tomate
+    en: tomate
+frases:
+- texto:
+    es: '`vegetal(tomate).`'
+    en: '`vegetal(tomate).`'
+  solucion: V(t)
+pistas:
+- es: Un hecho es una fórmula atómica.
+  en: A fact is an atomic formula.
+explicacion:
+  es: Se formaliza como `V(t)`.
+  en: It is formalised as `V(t)`.

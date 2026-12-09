@@ -1,0 +1,22 @@
+tipo: consulta
+dificultad: baja
+conceptos:
+- consulta
+- hecho
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  come(zorro, conejo).
+  come(conejo, hierba).
+  come(aguila, zorro).
+  come(aguila, conejo).
+consulta: come(zorro, Algo)
+pistas:
+- es: '`Algo` empieza por mayúscula: es una variable.'
+  en: '`Algo` starts with an uppercase letter: it is a variable.'
+- es: 'Busca los hechos que encajan con la consulta: mismo predicado y las constantes en el mismo sitio.'
+  en: 'Look for the facts that match the query: the same predicate and the constants in the same place.'
+explicacion:
+  es: '`Algo` es una variable como `X`; el zorro solo come conejo: `Algo = conejo`.'
+  en: '`Algo` is a variable like `X`; the fox only eats rabbit: `Algo = conejo`.'

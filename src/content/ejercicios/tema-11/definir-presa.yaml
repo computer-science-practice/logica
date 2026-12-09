@@ -1,0 +1,26 @@
+tipo: programa
+dificultad: baja
+conceptos:
+- regla-prolog
+enunciado:
+  es: 'Define `presa(X)`: X es una presa si algún animal se lo come.'
+  en: 'Define `presa(X)`: X is a prey if some animal eats it.'
+programa: |
+  come(zorro, conejo).
+  come(conejo, hierba).
+  come(aguila, zorro).
+  come(aguila, conejo).
+pruebas:
+- presa(conejo)
+- presa(aguila)
+- presa(X)
+solucion: |
+  presa(X) :- come(_, X).
+pistas:
+- es: 'Una regla: `cabeza :- cuerpo.`, con la condición en el cuerpo.'
+  en: 'A rule: `head :- body.`, with the condition in the body.'
+- es: En `come(A, B)`, quien es comido es `B`.
+  en: In `come(A, B)`, the one eaten is `B`.
+explicacion:
+  es: '`presa(X) :- come(_, X).` La presa va en el segundo argumento.'
+  en: '`presa(X) :- come(_, X).` The prey goes in the second argument.'

@@ -1,0 +1,23 @@
+tipo: consulta
+dificultad: baja
+conceptos:
+- consulta
+- hecho
+enunciado:
+  es: ¿Qué responde Prolog a la consulta? Si tiene variables, da todas las respuestas en el orden en que salen.
+  en: What does Prolog answer to the query? If it has variables, give every answer in the order they come out.
+programa: |
+  lleva(tortilla, huevo).
+  lleva(tortilla, patata).
+  lleva(flan, huevo).
+  lleva(flan, leche).
+  lleva(gazpacho, tomate).
+  vegetal(patata).
+  vegetal(tomate).
+consulta: vegetal(huevo)
+pistas:
+- es: Sin variables, la respuesta es sí o no.
+  en: Without variables, the answer is yes or no.
+explicacion:
+  es: 'Los hechos de `vegetal` son la patata y el tomate; del huevo no se dice nada: no.'
+  en: 'The `vegetal` facts are potato and tomato; nothing is said about egg: no.'

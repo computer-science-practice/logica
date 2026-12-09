@@ -1,0 +1,37 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- clausula-de-horn
+- hecho
+enunciado:
+  es: Escribe como fórmula la cláusula de Prolog, con el diccionario.
+  en: Write the Prolog clause as a formula, with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x come y
+    en: x eats y
+- atomo: P(x)
+  significado:
+    es: x es una presa
+    en: x is a prey
+- atomo: c
+  significado:
+    es: conejo
+    en: conejo
+- atomo: f
+  significado:
+    es: zorro
+    en: zorro
+frases:
+- texto:
+    es: '`come(zorro, conejo).`'
+    en: '`come(zorro, conejo).`'
+  solucion: C(f, c)
+pistas:
+- es: Un hecho es una fórmula atómica.
+  en: A fact is an atomic formula.
+explicacion:
+  es: 'Se formaliza como `C(f, c)`. El orden de los argumentos se respeta: primero quien come.'
+  en: 'It is formalised as `C(f, c)`. The order of the arguments is kept: the eater comes first.'

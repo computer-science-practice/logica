@@ -1,0 +1,24 @@
+tipo: programa
+dificultad: baja
+conceptos:
+- hecho
+enunciado:
+  es: Escribe hechos `capital(Ciudad, Pais)` para que Madrid sea la capital de España (`espana`) y Lisboa (`lisboa`)
+    la de Portugal (`portugal`).
+  en: Write `capital(City, Country)` facts so that Madrid is the capital of Spain (`espana`) and Lisbon (`lisboa`)
+    that of Portugal (`portugal`).
+pruebas:
+- capital(madrid, espana)
+- capital(lisboa, portugal)
+- capital(X, Y)
+solucion: |
+  capital(madrid, espana).
+  capital(lisboa, portugal).
+pistas:
+- es: Un hecho por línea, en minúscula y con punto.
+  en: One fact per line, in lowercase and with a full stop.
+- es: Primero la ciudad y después el país.
+  en: First the city and then the country.
+explicacion:
+  es: '`capital(madrid, espana).` y `capital(lisboa, portugal).`'
+  en: '`capital(madrid, espana).` and `capital(lisboa, portugal).`'

@@ -1,0 +1,39 @@
+tipo: formalizacion
+dificultad: baja
+conceptos:
+- clausula-de-horn
+- regla-prolog
+enunciado:
+  es: Escribe como fórmula la cláusula de Prolog, con el diccionario.
+  en: Write the Prolog clause as a formula, with the dictionary.
+predicados: true
+diccionario:
+- atomo: C(x, y)
+  significado:
+    es: x come y
+    en: x eats y
+- atomo: P(x)
+  significado:
+    es: x es una presa
+    en: x is a prey
+- atomo: c
+  significado:
+    es: conejo
+    en: conejo
+- atomo: f
+  significado:
+    es: zorro
+    en: zorro
+frases:
+- texto:
+    es: '`presa(Y) :- come(X, Y).`'
+    en: '`presa(Y) :- come(X, Y).`'
+  solucion: ∀x ∀y (C(x, y) → P(y))
+pistas:
+- es: Una regla `cabeza :- cuerpo.` es `∀… (cuerpo → cabeza)`.
+  en: A rule `head :- body.` is `∀… (body → head)`.
+- es: La presa es el segundo argumento de `come`.
+  en: The prey is the second argument of `come`.
+explicacion:
+  es: Se formaliza como `∀x ∀y (C(x, y) → P(y))`.
+  en: It is formalised as `∀x ∀y (C(x, y) → P(y))`.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- consulta
+enunciado:
+  es: ¿Cuál de estas palabras es una variable en Prolog?
+  en: Which of these words is a variable in Prolog?
+opciones:
+- texto:
+    es: '`Ciudad`'
+    en: '`Ciudad`'
+  correcta: true
+  porque:
+    es: Empieza por mayúscula.
+    en: It starts with an uppercase letter.
+- texto:
+    es: '`ciudad`'
+    en: '`ciudad`'
+  porque:
+    es: 'Empieza por minúscula: es una constante (o un predicado).'
+    en: 'It starts with a lowercase letter: it is a constant (or a predicate).'
+- texto:
+    es: '`madrid`'
+    en: '`madrid`'
+  porque:
+    es: Es una constante.
+    en: It is a constant.
+- texto:
+    es: '`ciudad_X`'
+    en: '`ciudad_X`'
+  porque:
+    es: Lo que cuenta es la primera letra, y es minúscula.
+    en: What counts is the first letter, and it is lowercase.
+pistas:
+- es: Fíjate en la primera letra.
+  en: Look at the first letter.
+explicacion:
+  es: Las variables empiezan por mayúscula o por `_`; las constantes y los predicados, por minúscula.
+  en: Variables start with an uppercase letter or `_`; constants and predicates, with a lowercase letter.

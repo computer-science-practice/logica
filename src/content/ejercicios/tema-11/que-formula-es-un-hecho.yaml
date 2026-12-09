@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hecho
+enunciado:
+  es: Como fórmula, ¿qué es un hecho como `vegetal(tomate).`?
+  en: As a formula, what is a fact such as `vegetal(tomate).`?
+opciones:
+- texto:
+    es: 'Una fórmula atómica: `V(t)`.'
+    en: 'An atomic formula: `V(t)`.'
+  correcta: true
+  porque:
+    es: Un predicado con sus argumentos.
+    en: A predicate with its arguments.
+- texto:
+    es: Una implicación.
+    en: An implication.
+  porque:
+    es: Las implicaciones son las reglas.
+    en: Implications are the rules.
+- texto:
+    es: Una fórmula con un `∃`.
+    en: A formula with `∃`.
+  porque:
+    es: 'No tiene variables: no hace falta cuantificador.'
+    en: 'It has no variables: no quantifier is needed.'
+- texto:
+    es: Una negación.
+    en: A negation.
+  porque:
+    es: Afirma algo, no lo niega.
+    en: It asserts something, it does not deny it.
+pistas:
+- es: Un hecho se cumple sin condiciones.
+  en: A fact holds unconditionally.
+explicacion:
+  es: 'Un hecho es una fórmula atómica; con el diccionario `V(x)`: «x es vegetal», `t`: tomate, es `V(t)`.'
+  en: 'A fact is an atomic formula; with the dictionary `V(x)`: «x is a vegetable», `t`: tomato, it is `V(t)`.'
