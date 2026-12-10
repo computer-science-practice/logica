@@ -19,6 +19,30 @@ Web: https://computer-science-practice.github.io/logica/
 
 Todo está en español y en inglés. El español es la versión de referencia.
 
+## Temario
+
+Once temas en tres bloques:
+
+**Lógica de enunciados**
+
+1. [Lenguaje y formalización](https://computer-science-practice.github.io/logica/temario/tema-1/)
+2. [Tablas de verdad](https://computer-science-practice.github.io/logica/temario/tema-2/)
+3. [Deducción natural](https://computer-science-practice.github.io/logica/temario/tema-3/)
+4. [Formas normales](https://computer-science-practice.github.io/logica/temario/tema-4/)
+5. [Resolución](https://computer-science-practice.github.io/logica/temario/tema-5/)
+
+**Lógica de predicados**
+
+6. [Lenguaje y formalización de predicados](https://computer-science-practice.github.io/logica/temario/tema-6/)
+7. [Interpretaciones y contraejemplos](https://computer-science-practice.github.io/logica/temario/tema-7/)
+8. [Deducción natural con cuantificadores](https://computer-science-practice.github.io/logica/temario/tema-8/)
+9. [Forma normal de Skolem](https://computer-science-practice.github.io/logica/temario/tema-9/)
+10. [Resolución y unificación](https://computer-science-practice.github.io/logica/temario/tema-10/)
+
+**Programación lógica**
+
+11. [Programación lógica](https://computer-science-practice.github.io/logica/temario/tema-11/)
+
 ## Estructura
 
 ```
@@ -29,16 +53,6 @@ astro.config.mjs         ← configuración de la asignatura
 
 La configuración común, el encabezado, el pie y el despliegue vienen del repositorio
 compartido [toolkit](https://github.com/computer-science-practice/toolkit).
-
-## Trabajar en local
-
-Requiere Node.js 22.23 o posterior.
-
-```sh
-npm install
-npm run dev       # servidor local con recarga automática
-npm run build     # compila la web en dist/
-```
 
 ## Despliegue
 
