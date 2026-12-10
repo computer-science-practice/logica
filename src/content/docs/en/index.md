@@ -16,7 +16,7 @@ This content follows the curricula of Spanish universities.
 - **Concepts**: one card per definition, law or rule. Linked terms in the text open a small
   window with the definition, without leaving the page.
 - **Summary**: each topic on one page, for revision.
-- **Exercises**: 140 per topic, at easy, medium and hard level, with hints and instant checking.
+- **Exercises**: 140 to 150 per topic, at easy, medium and hard level, with hints and instant checking.
   Each topic also has an exam.
 - **[Final exam](examen-final/)**: ten intermediate and hard questions from the topics you
   choose, without knowing which topic each one comes from.
