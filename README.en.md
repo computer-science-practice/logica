@@ -15,6 +15,7 @@ Website: https://computer-science-practice.github.io/logica/en/
 | Exercises | Interactive exercises linked to the concepts they practise. |
 | Final exam | Ten random questions from the topics you choose. |
 | Resources | Videos, open notes and external tools. |
+| References | Where the material comes from, with the subject's bibliography. |
 
 Everything is available in Spanish and English. Spanish is the reference version.
 

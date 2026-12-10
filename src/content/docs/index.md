@@ -19,6 +19,7 @@ de conceptos, resúmenes y ejercicios que se corrigen al momento.
 - **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
   elijas, sin saber de cuál es cada una.
 - **Recursos**: enlaces externos útiles.
+- **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 
 ## Los temas
 
