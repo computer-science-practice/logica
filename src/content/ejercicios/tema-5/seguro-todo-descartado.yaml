@@ -1,0 +1,36 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-del-literal-puro
+- metodo-de-resolucion
+enunciado:
+  es: Aplicando la regla del literal puro una y otra vez se descartan todas las cláusulas. ¿Es válido el razonamiento?
+  en: Applying the pure literal rule again and again, every clause is discarded. Is the argument valid?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Sin cláusulas no se puede llegar a ■.
+    en: With no clauses, ■ cannot be reached.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: 'Las cláusulas descartadas nunca llevan a ■, y no queda ninguna más: no se llega a ■.'
+    en: 'Discarded clauses never lead to ■, and none are left: ■ is not reached.'
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: no queda ningún camino posible hacia ■.'
+    en: 'It is known: there is no possible path to ■ left.'
+pistas:
+- es: ¿Qué queda para resolver?
+  en: What is left to resolve?
+explicacion:
+  es: Seguro que no. Las cláusulas con un [[regla-del-literal-puro|literal puro]] no pueden llevar a ■; si todas
+    lo tienen, no se llega a ■ y el razonamiento no es válido.
+  en: Definitely not. Clauses with a [[regla-del-literal-puro|pure literal]] cannot lead to ■; if all of them have
+    one, ■ is not reached and the argument is not valid.

@@ -1,0 +1,38 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-de-resolucion
+- clausula-vacia
+enunciado:
+  es: Al aplicar resolución a las cláusulas de las premisas y de la conclusión negada se llega a ■. ¿Es válido el
+    razonamiento?
+  en: Applying resolution to the clauses of the premises and of the negated conclusion, ■ is reached. Is the argument
+    valid?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: Llegar a ■ demuestra que premisas y conclusión negada no pueden ser V a la vez.
+    en: Reaching ■ shows that the premises and the negated conclusion cannot be T together.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: ■ es justo la señal de que el razonamiento es válido.
+    en: ■ is precisely the sign that the argument is valid.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: el método está hecho para responder eso.'
+    en: 'It is known: the method is made to answer exactly that.'
+pistas:
+- es: ¿Qué significa ■?
+  en: What does ■ mean?
+explicacion:
+  es: 'Seguro que sí. Llegar a la [[clausula-vacia|cláusula vacía]] muestra que las premisas con la conclusión negada
+    son inconsistentes: no hay contraejemplo.'
+  en: 'Definitely yes. Reaching the [[clausula-vacia|empty clause]] shows that the premises with the negated conclusion
+    are inconsistent: there is no counterexample.'

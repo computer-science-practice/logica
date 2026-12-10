@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-de-resolucion
+enunciado:
+  es: Se han hecho todas las resoluciones posibles sin llegar a ■. ¿Es válido el razonamiento?
+  en: Every possible resolution has been done without reaching ■. Is the argument valid?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Sin ■ no hay contradicción, y sin contradicción hay contraejemplo.
+    en: Without ■ there is no contradiction, and without a contradiction there is a counterexample.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: En resolución, agotar todas las posibilidades sin ■ demuestra que no es válido.
+    en: In resolution, exhausting every possibility without ■ proves it is not valid.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: A diferencia de la deducción natural, aquí no encontrar la contradicción tras probarlo todo sí decide.
+    en: Unlike natural deduction, here not finding the contradiction after trying everything does decide.
+pistas:
+- es: ¿En qué se diferencia de no encontrar una demostración por deducción natural?
+  en: How is this different from not finding a natural deduction proof?
+explicacion:
+  es: Seguro que no. Con el [[metodo-de-resolucion|método de resolución]], si se agotan todas las posibilidades
+    sin ■, el razonamiento no es válido.
+  en: Definitely not. With the [[metodo-de-resolucion|resolution method]], if every possibility is exhausted without
+    ■, the argument is not valid.
