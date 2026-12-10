@@ -1,0 +1,38 @@
+tipo: test
+dificultad: alta
+conceptos:
+- enunciado-contingente
+- razonamiento-valido
+- contraejemplo
+enunciado:
+  es: '`A` es un enunciado contingente. ¿Es válido el razonamiento `A ∴ ¬A`?'
+  en: '`A` is a contingent statement. Is the argument `A ∴ ¬A` valid?'
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: 'En una fila con `A` V, la conclusión `¬A` es F: es un contraejemplo.'
+    en: 'In a row with `A` T, the conclusion `¬A` is F: it is a counterexample.'
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: Como es contingente, hay alguna fila con `A` V, y en ella `¬A` es F.
+    en: Since it is contingent, there is some row with `A` T, and in it `¬A` is F.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe sin ver `A`: contingente garantiza una fila con `A` V.'
+    en: 'It is known without seeing `A`: contingent guarantees a row with `A` T.'
+pistas:
+- es: Contingente quiere decir que hay filas V y filas F. ¿Qué pasa en una fila V?
+  en: Contingent means there are T rows and F rows. What happens in a T row?
+explicacion:
+  es: 'Seguro que no. Un [[enunciado-contingente|enunciado contingente]] tiene alguna fila V; en ella la premisa
+    es V y la conclusión `¬A`, F: es un [[contraejemplo]]. (Si `A` fuera una antinomia, en cambio, sí sería válido.)'
+  en: 'Definitely not. A [[enunciado-contingente|contingent statement]] has some T row; in it the premise is T and
+    the conclusion `¬A` is F: it is a [[contraejemplo|counterexample]]. (If `A` were a contradiction, on the other
+    hand, it would be valid.)'

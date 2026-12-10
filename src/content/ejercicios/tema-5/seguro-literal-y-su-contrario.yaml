@@ -1,0 +1,34 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-de-resolucion
+- regla-de-resolucion
+enunciado:
+  es: Entre las cláusulas de un razonamiento están `P` y `¬P`. ¿Es válido el razonamiento?
+  en: Among the clauses of an argument are `P` and `¬P`. Is the argument valid?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: Resolver `P` con `¬P` da ■ directamente.
+    en: Resolving `P` with `¬P` gives ■ straight away.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: Con esas dos cláusulas se llega a ■ en un paso.
+    en: With those two clauses ■ is reached in one step.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: No hace falta ver las demás cláusulas.
+    en: There is no need to see the other clauses.
+pistas:
+- es: ¿Qué sale de resolver esas dos cláusulas?
+  en: What comes out of resolving those two clauses?
+explicacion:
+  es: Seguro que sí. La [[regla-de-resolucion|regla de resolución]] aplicada a `P` y `¬P` da ■.
+  en: Definitely yes. The [[regla-de-resolucion|resolution rule]] applied to `P` and `¬P` gives ■.

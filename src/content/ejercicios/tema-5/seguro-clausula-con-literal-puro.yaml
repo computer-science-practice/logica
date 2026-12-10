@@ -1,0 +1,36 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-del-literal-puro
+- clausula-vacia
+enunciado:
+  es: Una cláusula tiene un literal puro. ¿Puede formar parte del camino que lleva a ■?
+  en: A clause has a pure literal. Can it be part of the path that leads to ■?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Ese literal no se puede eliminar nunca, así que todo lo que salga de la cláusula lo lleva.
+    en: That literal can never be removed, so everything that comes from the clause carries it.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: 'Su contrario no aparece en ninguna cláusula: el literal sigue en cada resolvente, y ■ no tiene literales.'
+    en: 'Its opposite appears in no clause: the literal stays in every resolvent, and ■ has no literals.'
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: por eso la regla permite descartarla.'
+    en: 'It is known: that is why the rule allows discarding it.'
+pistas:
+- es: ¿Con qué se podría eliminar ese literal?
+  en: What could that literal be eliminated with?
+explicacion:
+  es: Seguro que no. Por la [[regla-del-literal-puro|regla del literal puro]], ese literal no se elimina nunca y
+    estaría en todo lo que salga de la cláusula; ■ no tiene ninguno.
+  en: Definitely not. By the [[regla-del-literal-puro|pure literal rule]], that literal is never removed and would
+    be in everything that comes from the clause; ■ has none.

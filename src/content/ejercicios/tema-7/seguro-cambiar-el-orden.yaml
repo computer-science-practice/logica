@@ -1,0 +1,36 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: En una interpretación con dominio `D = {1, 2}`, `∀x ∃y R(x, y)` es V. ¿Es V `∃y ∀x R(x, y)`?
+  en: In an interpretation with domain `D = {1, 2}`, `∀x ∃y R(x, y)` is T. Is `∃y ∀x R(x, y)` T?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Con `R(1, 1)` y `R(2, 2)` V y lo demás F, la primera es V y la segunda F.
+    en: With `R(1, 1)` and `R(2, 2)` T and the rest F, the first is T and the second F.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: Con `R` V para todos los pares, las dos son V.
+    en: With `R` T for every pair, both are T.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  correcta: true
+  porque:
+    es: Que cada `x` tenga su `y` no obliga a que haya una `y` común para todos.
+    en: Each `x` having its own `y` does not force a single `y` for all of them.
+pistas:
+- es: Busca una interpretación en la que cada objeto esté relacionado solo consigo mismo.
+  en: Look for an interpretation where each object is related only to itself.
+explicacion:
+  es: No se puede saber. En la primera, cada `x` puede tener una `y` distinta; la segunda pide la misma `y` para
+    todos. Con `R(1, 1)` y `R(2, 2)` V y lo demás F, la primera es V y la segunda F; con todo V, las dos son V.
+  en: It cannot be known. In the first, each `x` may have a different `y`; the second needs the same `y` for all.
+    With `R(1, 1)` and `R(2, 2)` T and the rest F, the first is T and the second F; with everything T, both are
+    T.

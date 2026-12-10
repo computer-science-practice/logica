@@ -14,7 +14,7 @@ de conceptos, resúmenes y ejercicios que se corrigen al momento.
 - **Conceptos**: una ficha por definición, ley o regla. Los términos enlazados del texto abren
   una ventanita con la definición, sin salir de la página.
 - **Resumen**: cada tema en una página, para repasar.
-- **Ejercicios**: 140 por tema, de nivel fácil, medio y difícil, con pistas y corrección al
+- **Ejercicios**: entre 140 y 150 por tema, de nivel fácil, medio y difícil, con pistas y corrección al
   momento. Cada tema tiene además un examen.
 - **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
   elijas, sin saber de cuál es cada una.

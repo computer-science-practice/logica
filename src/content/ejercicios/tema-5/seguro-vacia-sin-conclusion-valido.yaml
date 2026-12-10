@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-de-resolucion
+- premisas-inconsistentes
+- razonamiento-valido
+enunciado:
+  es: Se llega a ■ sin usar ninguna cláusula de la conclusión negada. ¿Es válido el razonamiento?
+  en: ■ is reached without using any clause of the negated conclusion. Is the argument valid?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: Las premisas son inconsistentes, y con premisas inconsistentes el razonamiento es válido.
+    en: The premises are inconsistent, and with inconsistent premises the argument is valid.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: ■ demuestra validez, haya intervenido la conclusión o no.
+    en: ■ proves validity, whether the conclusion took part or not.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: Se sabe, aunque sea por un motivo especial.
+    en: It is known, even if for a special reason.
+pistas:
+- es: ¿Qué se sabe de las premisas?
+  en: What is known about the premises?
+explicacion:
+  es: 'Seguro que sí, por un motivo especial: las premisas son [[premisas-inconsistentes|inconsistentes]], así que
+    no hay contraejemplo posible.'
+  en: 'Definitely yes, for a special reason: the premises are [[premisas-inconsistentes|inconsistent]], so no counterexample
+    is possible.'

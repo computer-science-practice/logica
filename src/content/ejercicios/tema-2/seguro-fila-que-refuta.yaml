@@ -1,0 +1,37 @@
+tipo: test
+dificultad: media
+conceptos:
+- razonamiento-valido
+- contraejemplo
+enunciado:
+  es: En la tabla de verdad de un razonamiento hay una fila con todas las premisas V y la conclusión F. ¿Es válido
+    el razonamiento?
+  en: In the truth table of an argument there is a row with every premise T and the conclusion F. Is the argument
+    valid?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Esa fila es justo lo que un razonamiento válido no puede tener.
+    en: That row is exactly what a valid argument cannot have.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: Esa fila es un contraejemplo, y con uno basta.
+    en: That row is a counterexample, and one is enough.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: un solo contraejemplo decide.'
+    en: 'It is known: a single counterexample decides it.'
+pistas:
+- es: ¿Cómo se llama una fila así?
+  en: What is a row like that called?
+explicacion:
+  es: Seguro que no. Esa fila es un [[contraejemplo]], y basta uno para que el razonamiento no sea válido.
+  en: Definitely not. That row is a [[contraejemplo|counterexample]], and one is enough for the argument not to
+    be valid.

@@ -1,0 +1,36 @@
+tipo: test
+dificultad: alta
+conceptos:
+- unificacion
+- algoritmo-de-unificacion
+enunciado:
+  es: ¿Se pueden unificar `P(x, f(x))` y `P(f(y), y)`?
+  en: Can `P(x, f(x))` and `P(f(y), y)` be unified?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Tras `x/f(y)` habría que igualar `f(f(y))` con `y`, que está dentro.
+    en: After `x/f(y)`, `f(f(y))` would have to be matched with `y`, which is inside it.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: Después del primer paso, `y` tendría que valer un término que contiene `y`.
+    en: After the first step, `y` would have to be a term that contains `y`.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: el algoritmo falla en el segundo argumento.'
+    en: 'It is known: the algorithm fails on the second argument.'
+pistas:
+- es: Aplica `x/f(y)` a las dos fórmulas y compara el segundo argumento.
+  en: Apply `x/f(y)` to both formulas and compare the second argument.
+explicacion:
+  es: 'Seguro que no. Con `x/f(y)` quedan `P(f(y), f(f(y)))` y `P(f(y), y)`: habría que cambiar `y` por `f(f(y))`,
+    que la contiene ([[algoritmo-de-unificacion|algoritmo de unificación]]).'
+  en: 'Definitely not. With `x/f(y)` you get `P(f(y), f(f(y)))` and `P(f(y), y)`: `y` would have to be replaced
+    by `f(f(y))`, which contains it ([[algoritmo-de-unificacion|unification algorithm]]).'

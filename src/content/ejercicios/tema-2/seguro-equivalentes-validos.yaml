@@ -1,0 +1,36 @@
+tipo: test
+dificultad: media
+conceptos:
+- enunciados-equivalentes
+- razonamiento-valido
+enunciado:
+  es: '`A` y `B` son equivalentes. ¿Es válido el razonamiento `A ∴ B`?'
+  en: '`A` and `B` are equivalent. Is the argument `A ∴ B` valid?'
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: 'Tienen el mismo valor en todas las filas: cuando `A` es V, `B` también.'
+    en: 'They have the same value in every row: whenever `A` is T, so is `B`.'
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: Un contraejemplo tendría `A` V y `B` F, y eso no pasa nunca.
+    en: A counterexample would have `A` T and `B` F, and that never happens.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe sin ver las fórmulas: la equivalencia basta.'
+    en: 'It is known without seeing the formulas: equivalence is enough.'
+pistas:
+- es: ¿Puede haber una fila con `A` V y `B` F?
+  en: Can there be a row with `A` T and `B` F?
+explicacion:
+  es: Seguro que sí. [[enunciados-equivalentes|Equivalentes]] quiere decir que tienen la misma columna, así que
+    nunca está `A` V con `B` F.
+  en: Definitely yes. [[enunciados-equivalentes|Equivalent]] means they have the same column, so `A` is never T
+    while `B` is F.

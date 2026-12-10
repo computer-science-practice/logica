@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-de-resolucion
+- premisas-inconsistentes
+enunciado:
+  es: Se llega a ■ usando solo cláusulas de las premisas, sin ninguna de la conclusión negada. ¿Hay alguna interpretación
+    que haga V todas las premisas?
+  en: ■ is reached using only clauses of the premises, none from the negated conclusion. Is there any interpretation
+    that makes every premise T?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Si la hubiera, las cláusulas de las premisas serían V a la vez y no se podría llegar a ■ solo con ellas.
+    en: If there were one, the clauses of the premises would be T together and ■ could not be reached with them
+      alone.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: Llegar a ■ solo con las premisas demuestra que son inconsistentes.
+    en: Reaching ■ with the premises alone shows they are inconsistent.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: ■ sin la conclusión dice algo de las premisas solas.'
+    en: 'It is known: ■ without the conclusion says something about the premises alone.'
+pistas:
+- es: ¿Qué dice ■ del conjunto de cláusulas que se ha usado?
+  en: What does ■ say about the set of clauses that was used?
+explicacion:
+  es: 'Seguro que no. ■ demuestra que las cláusulas usadas no pueden ser V a la vez, y son solo las de las premisas:
+    son [[premisas-inconsistentes|inconsistentes]].'
+  en: 'Definitely not. ■ shows that the clauses used cannot be T together, and they are only those of the premises:
+    they are [[premisas-inconsistentes|inconsistent]].'

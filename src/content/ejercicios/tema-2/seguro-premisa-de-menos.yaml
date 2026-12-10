@@ -1,0 +1,36 @@
+tipo: test
+dificultad: alta
+conceptos:
+- razonamiento-valido
+- contraejemplo
+enunciado:
+  es: Un razonamiento no es válido. Se le quita una de sus premisas. ¿Es válido el razonamiento que queda?
+  en: An argument is not valid. One of its premises is removed. Is the remaining argument valid?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: 'Quitar premisas no elimina contraejemplos: los facilita.'
+    en: 'Removing premises does not get rid of counterexamples: it makes them easier.'
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: 'El contraejemplo de antes sigue sirviendo: las premisas que quedan siguen siendo V y la conclusión F.'
+    en: 'The old counterexample still works: the remaining premises are still T and the conclusion F.'
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: el contraejemplo que había vale también ahora.'
+    en: 'It is known: the counterexample there was still works now.'
+pistas:
+- es: ¿Qué pasa con el contraejemplo del razonamiento original?
+  en: What happens to the counterexample of the original argument?
+explicacion:
+  es: Seguro que no. El [[contraejemplo]] del original hace V todas sus premisas, también las que quedan, y F la
+    conclusión, que no ha cambiado.
+  en: Definitely not. The [[contraejemplo|counterexample]] to the original makes all its premises T, including the
+    remaining ones, and the conclusion F, which has not changed.

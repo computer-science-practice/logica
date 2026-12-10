@@ -1,0 +1,36 @@
+tipo: test
+dificultad: alta
+conceptos:
+- razonamiento-valido
+- enunciados-equivalentes
+enunciado:
+  es: El razonamiento `A ∴ B` es válido. ¿Son equivalentes `A` y `B`?
+  en: The argument `A ∴ B` is valid. Are `A` and `B` equivalent?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: 'No siempre: `P ∧ Q ∴ P` es válido y `P ∧ Q` no equivale a `P`.'
+    en: 'Not always: `P ∧ Q ∴ P` is valid and `P ∧ Q` is not equivalent to `P`.'
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: 'A veces sí lo son: `P ∴ ¬¬P` es válido y son equivalentes.'
+    en: 'Sometimes they are: `P ∴ ¬¬P` is valid and they are equivalent.'
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  correcta: true
+  porque:
+    es: Válido solo dice que `B` es V cuando `A` lo es; no dice nada de cuando `A` es F.
+    en: Valid only says that `B` is T whenever `A` is; it says nothing about when `A` is F.
+pistas:
+- es: 'Busca un caso de cada: válido y equivalentes, válido y no equivalentes.'
+  en: 'Look for one case of each: valid and equivalent, valid and not equivalent.'
+explicacion:
+  es: No se puede saber. La validez solo mira las filas con `A` V. `P ∧ Q ∴ P` es válido sin que sean [[enunciados-equivalentes|equivalentes]];
+    `P ∴ ¬¬P` es válido y sí lo son.
+  en: It cannot be known. Validity only looks at the rows where `A` is T. `P ∧ Q ∴ P` is valid without them being
+    [[enunciados-equivalentes|equivalent]]; `P ∴ ¬¬P` is valid and they are.

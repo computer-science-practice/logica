@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+enunciado:
+  es: 'Se lleva mucho rato aplicando resolución en predicados: salen términos cada vez más largos (`f(a)`, `f(f(a))`,
+    …) sin llegar a ■ ni a un bloqueo. ¿Es válido el razonamiento?'
+  en: 'Resolution in predicate logic has been running for a long time: longer and longer terms appear (`f(a)`, `f(f(a))`,
+    …) without reaching ■ or getting stuck. Is the argument valid?'
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Si no es válido, la búsqueda puede no acabar nunca, y eso es justo lo que parece.
+    en: If it is not valid, the search may never end, which is exactly what this looks like.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: Si es válido, una búsqueda ordenada acabará encontrando ■, quizá más adelante.
+    en: If it is valid, an ordered search will eventually find ■, perhaps later on.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  correcta: true
+  porque:
+    es: Mientras no se llegue a ■ ni se agote la búsqueda, no hay respuesta.
+    en: As long as ■ is not reached and the search is not exhausted, there is no answer.
+pistas:
+- es: ¿Puede no terminar la resolución con predicados?
+  en: Can resolution with predicates fail to terminate?
+explicacion:
+  es: 'No se puede saber. Con predicados la [[resolucion-en-predicados|resolución]] puede no terminar: si es válido,
+    aparecerá ■; si no, puede que la búsqueda siga para siempre.'
+  en: 'It cannot be known. With predicates, [[resolucion-en-predicados|resolution]] may not terminate: if the argument
+    is valid, ■ will appear; if not, the search may go on forever.'

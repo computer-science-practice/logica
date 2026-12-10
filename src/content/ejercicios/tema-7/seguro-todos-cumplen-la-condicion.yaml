@@ -1,0 +1,35 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: En una interpretación con dominio `D = {1, 2}`, `∀x (P(x) → Q(x))` es V y `P(2)` es V. ¿Es V `Q(2)`?
+  en: In an interpretation with domain `D = {1, 2}`, `∀x (P(x) → Q(x))` is T and `P(2)` is T. Is `Q(2)` T?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: '`P(2) → Q(2)` es una parte de la conjunción, así que es V; con `P(2)` V, `Q(2)` también.'
+    en: '`P(2) → Q(2)` is part of the conjunction, so it is T; with `P(2)` T, so is `Q(2)`.'
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: Si `Q(2)` fuera F, `P(2) → Q(2)` sería F y el `∀` también.
+    en: If `Q(2)` were F, `P(2) → Q(2)` would be F and so would the `∀`.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: no hace falta saber nada de `P(1)` ni de `Q(1)`.'
+    en: 'It is known: nothing about `P(1)` or `Q(1)` is needed.'
+pistas:
+- es: Despliega el `∀` y quédate con la parte del 2.
+  en: Expand the `∀` and keep the part about 2.
+explicacion:
+  es: Seguro que sí. `∀x (P(x) → Q(x))` es `(P(1) → Q(1)) ∧ (P(2) → Q(2))`. La segunda parte es V y `P(2)` es V,
+    así que `Q(2)` es V.
+  en: Definitely yes. `∀x (P(x) → Q(x))` is `(P(1) → Q(1)) ∧ (P(2) → Q(2))`. The second part is T and `P(2)` is
+    T, so `Q(2)` is T.

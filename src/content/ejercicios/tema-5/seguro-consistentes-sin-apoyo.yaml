@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- conjunto-de-apoyo
+- premisas-inconsistentes
+enunciado:
+  es: Las premisas de un razonamiento son consistentes. ¿Se puede llegar a ■ sin usar ninguna cláusula del conjunto
+    de apoyo?
+  en: The premises of an argument are consistent. Can ■ be reached without using any clause of the set of support?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Solo con las premisas, ■ querría decir que son inconsistentes, y no lo son.
+    en: With the premises alone, ■ would mean they are inconsistent, and they are not.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: 'La contradicción no puede salir solo de unas premisas consistentes: la conclusión negada tiene que intervenir.'
+    en: 'The contradiction cannot come from consistent premises alone: the negated conclusion has to take part.'
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: es la razón de ser de la estrategia del conjunto de apoyo.'
+    en: 'It is known: it is the whole point of the set-of-support strategy.'
+pistas:
+- es: ¿Qué demostraría ■ si solo se usan las premisas?
+  en: What would ■ prove if only the premises were used?
+explicacion:
+  es: 'Seguro que no. Si las premisas son consistentes, ■ necesita alguna cláusula de la conclusión negada: por
+    eso conviene empezar por el [[conjunto-de-apoyo|conjunto de apoyo]].'
+  en: 'Definitely not. If the premises are consistent, ■ needs some clause of the negated conclusion: that is why
+    it pays to start with the [[conjunto-de-apoyo|set of support]].'

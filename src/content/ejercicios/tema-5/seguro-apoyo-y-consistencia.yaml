@@ -1,0 +1,38 @@
+tipo: test
+dificultad: alta
+conceptos:
+- conjunto-de-apoyo
+- premisas-inconsistentes
+enunciado:
+  es: Empezando por el conjunto de apoyo se llega a ■. ¿Son consistentes las premisas?
+  en: Starting with the set of support, ■ is reached. Are the premises consistent?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Premisas inconsistentes también pueden llevar a ■ empezando por la conclusión negada.
+    en: Inconsistent premises can also lead to ■ starting from the negated conclusion.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: 'Lo normal es que lo sean: la conclusión negada suele ser la que produce la contradicción.'
+    en: 'Usually they are: the negated conclusion is normally what produces the contradiction.'
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  correcta: true
+  porque:
+    es: '■ dice que el razonamiento es válido, no por qué: puede que la contradicción venga solo de las premisas.'
+    en: '■ says the argument is valid, not why: the contradiction may come from the premises alone.'
+pistas:
+- es: 'Piensa en `P ∧ Q, ¬P ∴ Q`: ¿se puede empezar por `¬Q` y llegar a ■?'
+  en: 'Think of `P ∧ Q, ¬P ∴ Q`: can you start with `¬Q` and reach ■?'
+explicacion:
+  es: 'No se puede saber. Llegar a ■ desde el [[conjunto-de-apoyo|conjunto de apoyo]] demuestra que es válido, pero
+    no si las premisas son consistentes: en `P ∧ Q, ¬P ∴ Q` las premisas son inconsistentes y aun así `¬Q` con `Q`
+    da ■ a la primera.'
+  en: 'It cannot be known. Reaching ■ from the [[conjunto-de-apoyo|set of support]] proves validity, but not whether
+    the premises are consistent: in `P ∧ Q, ¬P ∴ Q` the premises are inconsistent and still `¬Q` with `Q` gives
+    ■ at once.'

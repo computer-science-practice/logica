@@ -1,0 +1,36 @@
+tipo: test
+dificultad: alta
+conceptos:
+- unificacion
+- algoritmo-de-unificacion
+enunciado:
+  es: ¿Se pueden unificar `P(x, x)` y `P(a, b)`, con `a` y `b` constantes distintas?
+  en: Can `P(x, x)` and `P(a, b)` be unified, with `a` and `b` different constants?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Tras `x/a`, la primera queda `P(a, a)`, que no es `P(a, b)`.
+    en: After `x/a`, the first becomes `P(a, a)`, which is not `P(a, b)`.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: La misma `x` tendría que valer `a` y `b` a la vez.
+    en: The same `x` would have to be both `a` and `b`.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: el segundo argumento choca después del primer paso.'
+    en: 'It is known: the second argument clashes after the first step.'
+pistas:
+- es: Aplica el primer paso del algoritmo y mira el segundo argumento.
+  en: Apply the first step of the algorithm and look at the second argument.
+explicacion:
+  es: Seguro que no. El [[algoritmo-de-unificacion|algoritmo]] da `x/a` con el primer argumento; entonces el segundo
+    compara `a` con `b`, dos constantes distintas.
+  en: Definitely not. The [[algoritmo-de-unificacion|algorithm]] gives `x/a` from the first argument; then the second
+    compares `a` with `b`, two different constants.

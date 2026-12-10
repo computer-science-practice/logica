@@ -1,0 +1,36 @@
+tipo: test
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- razonamiento-valido
+enunciado:
+  es: Un razonamiento con predicados es válido. ¿Acaba encontrando ■ una búsqueda ordenada por resolución?
+  en: A predicate argument is valid. Does an ordered resolution search eventually find ■?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: Si el razonamiento es válido, una búsqueda ordenada acaba encontrando ■.
+    en: If the argument is valid, an ordered search eventually finds ■.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: Lo que puede no acabar es la búsqueda de un razonamiento que no es válido.
+    en: What may not end is the search for an argument that is not valid.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: la limitación de la resolución está en el otro caso.'
+    en: 'It is known: the limitation of resolution is in the other case.'
+pistas:
+- es: ¿En qué caso puede no terminar la resolución?
+  en: In which case can resolution fail to terminate?
+explicacion:
+  es: Seguro que sí. Con un razonamiento válido, una búsqueda ordenada de la [[resolucion-en-predicados|resolución]]
+    acaba en ■; solo puede no terminar cuando no es válido.
+  en: Definitely yes. With a valid argument, an ordered [[resolucion-en-predicados|resolution]] search ends in ■;
+    it can only fail to terminate when the argument is not valid.

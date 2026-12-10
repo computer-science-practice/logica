@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-de-subsuncion
+- metodo-de-resolucion
+enunciado:
+  es: Antes de empezar se descarta una cláusula por la regla de subsunción. ¿Puede cambiar eso la respuesta sobre
+    si el razonamiento es válido?
+  en: Before starting, a clause is discarded by the subsumption rule. Can that change the answer about whether the
+    argument is valid?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: 'La cláusula corta exige al menos lo mismo que la larga: todo lo que se consiga con la larga se consigue
+      con la corta.'
+    en: 'The short clause demands at least as much as the long one: anything achieved with the long one is achieved
+      with the short one.'
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: 'La cláusula descartada sobra: lo que se pueda hacer con ella se hace con la que la subsume.'
+    en: 'The discarded clause is redundant: whatever can be done with it is done with the clause that subsumes it.'
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: la regla solo quita cláusulas que no hacen falta.'
+    en: 'It is known: the rule only removes clauses that are not needed.'
+pistas:
+- es: ¿Qué tiene la cláusula que se queda respecto a la descartada?
+  en: How does the remaining clause compare with the discarded one?
+explicacion:
+  es: Seguro que no. Por la [[regla-de-subsuncion|regla de subsunción]] solo se descarta una cláusula que contiene
+    a otra más corta; la corta hace todo su trabajo.
+  en: Definitely not. The [[regla-de-subsuncion|subsumption rule]] only discards a clause that contains a shorter
+    one; the short one does all its work.

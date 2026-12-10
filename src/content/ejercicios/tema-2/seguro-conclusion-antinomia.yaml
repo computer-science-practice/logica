@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- razonamiento-valido
+- antinomia
+- premisas-inconsistentes
+enunciado:
+  es: Un razonamiento es válido y su conclusión es una antinomia. ¿Hay alguna interpretación que haga V todas las
+    premisas?
+  en: An argument is valid and its conclusion is a contradiction. Is there any interpretation that makes every premise
+    T?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: En esa interpretación la conclusión sería F (es una antinomia) y tendríamos un contraejemplo.
+    en: In that interpretation the conclusion would be F (it is a contradiction) and we would have a counterexample.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: Si la hubiera, sería un contraejemplo; como es válido, las premisas son inconsistentes.
+    en: If there were one, it would be a counterexample; since the argument is valid, the premises are inconsistent.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: la validez y la antinomia juntas lo deciden.'
+    en: 'It is known: validity and the contradiction together decide it.'
+pistas:
+- es: ¿Cuánto vale la conclusión en esa interpretación?
+  en: What is the value of the conclusion in that interpretation?
+explicacion:
+  es: 'Seguro que no. La conclusión es F siempre, así que una interpretación con las premisas V sería un [[contraejemplo]].
+    Como el razonamiento es válido, no la hay: las premisas son [[premisas-inconsistentes|inconsistentes]].'
+  en: 'Definitely not. The conclusion is always F, so an interpretation with the premises T would be a [[contraejemplo|counterexample]].
+    Since the argument is valid, there is none: the premises are [[premisas-inconsistentes|inconsistent]].'
