@@ -18,6 +18,30 @@ Website: https://computer-science-practice.github.io/logica/en/
 
 Everything is available in Spanish and English. Spanish is the reference version.
 
+## Syllabus
+
+Eleven topics in three blocks:
+
+**Propositional logic**
+
+1. [Language and formalisation](https://computer-science-practice.github.io/logica/en/temario/tema-1/)
+2. [Truth tables](https://computer-science-practice.github.io/logica/en/temario/tema-2/)
+3. [Natural deduction](https://computer-science-practice.github.io/logica/en/temario/tema-3/)
+4. [Normal forms](https://computer-science-practice.github.io/logica/en/temario/tema-4/)
+5. [Resolution](https://computer-science-practice.github.io/logica/en/temario/tema-5/)
+
+**Predicate logic**
+
+6. [Predicate language and formalisation](https://computer-science-practice.github.io/logica/en/temario/tema-6/)
+7. [Interpretations and counterexamples](https://computer-science-practice.github.io/logica/en/temario/tema-7/)
+8. [Natural deduction with quantifiers](https://computer-science-practice.github.io/logica/en/temario/tema-8/)
+9. [Skolem normal form](https://computer-science-practice.github.io/logica/en/temario/tema-9/)
+10. [Resolution and unification](https://computer-science-practice.github.io/logica/en/temario/tema-10/)
+
+**Logic programming**
+
+11. [Logic programming](https://computer-science-practice.github.io/logica/en/temario/tema-11/)
+
 ## Structure
 
 ```
@@ -28,16 +52,6 @@ astro.config.mjs         ← course configuration
 
 The shared configuration, header, footer and deployment come from the shared
 [toolkit](https://github.com/computer-science-practice/toolkit) repository.
-
-## Working locally
-
-Requires Node.js 22.23 or later.
-
-```sh
-npm install
-npm run dev       # local server with live reload
-npm run build     # builds the site into dist/
-```
 
 ## Deployment
 
