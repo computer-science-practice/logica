@@ -3,9 +3,9 @@ dificultad: alta
 conceptos:
 - formalizacion-con-cuantificadores
 enunciado:
-  es: ¿Cuántos cuantificadores hacen falta para formalizar «Ningún estudiante admira a todos los profesores»? Responde
+  es: ¿Cuántos cuantificadores hacen falta para formalizar "Ningún estudiante admira a todos los profesores"? Responde
     con un número.
-  en: How many quantifiers are needed to formalise «No student admires every teacher»? Answer with a number.
+  en: How many quantifiers are needed to formalise "No student admires every teacher"? Answer with a number.
 respuestas:
   es:
   - '2'

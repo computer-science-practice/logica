@@ -1,13 +1,13 @@
 nombre: { es: "Condición necesaria", en: "Necessary condition" }
 tipo: definicion
 definicion:
-  es: "A es necesaria para B cuando sin A no puede pasar B. Se formaliza B → A (o, igual, ¬A → ¬B). Suele aparecer como «solo si A, B», «B solo si A», «para B hace falta A»."
-  en: "A is necessary for B when B cannot happen without A. It is formalised B → A (or, equally, ¬A → ¬B). It usually appears as «only if A, B», «B only if A», «B requires A»."
+  es: "A es necesaria para B cuando sin A no puede pasar B. Se formaliza B → A (o, igual, ¬A → ¬B). Suele aparecer como \"solo si A, B\", \"B solo si A\", \"para B hace falta A\"."
+  en: "A is necessary for B when B cannot happen without A. It is formalised B → A (or, equally, ¬A → ¬B). It usually appears as \"only if A, B\", \"B only if A\", \"B requires A\"."
 formula: "B → A"
 ejemplo:
-  es: "«Solo si tengo entrada, entro al concierto»: con E: «Tengo entrada» y C: «Entro al concierto», tener entrada es necesario para entrar, así que se formaliza C → E (o ¬E → ¬C)."
-  en: "«Only if I have a ticket do I get into the concert»: with T: «I have a ticket» and C: «I get into the concert», having a ticket is necessary to get in, so it is formalised C → T (or ¬T → ¬C)."
+  es: "\"Solo si tengo entrada, entro al concierto\": con E: \"Tengo entrada\" y C: \"Entro al concierto\", tener entrada es necesario para entrar, así que se formaliza C → E (o ¬E → ¬C)."
+  en: "\"Only if I have a ticket do I get into the concert\": with T: \"I have a ticket\" and C: \"I get into the concert\", having a ticket is necessary to get in, so it is formalised C → T (or ¬T → ¬C)."
 relacionados: [implicacion, condicion-suficiente, bicondicional]
 errores:
-  - es: "Formalizar «solo si A, B» como A → B. «Solo si» da la vuelta a la flecha: B → A."
-    en: "Formalising «only if A, B» as A → B. «Only if» turns the arrow around: B → A."
+  - es: "Formalizar \"solo si A, B\" como A → B. \"Solo si\" da la vuelta a la flecha: B → A."
+    en: "Formalising \"only if A, B\" as A → B. \"Only if\" turns the arrow around: B → A."

@@ -18,8 +18,8 @@ diccionario:
     en: I drink coffee in the afternoon
 frases:
 - texto:
-    es: «Duermo bien si y solo si no tomo café por la tarde».
-    en: «I sleep well if and only if I do not drink coffee in the afternoon».
+    es: '"Duermo bien si y solo si no tomo café por la tarde".'
+    en: '"I sleep well if and only if I do not drink coffee in the afternoon".'
   solucion: D ↔ ¬C
 pistas:
 - es: Una de las dos partes está negada.

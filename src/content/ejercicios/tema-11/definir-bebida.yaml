@@ -19,8 +19,8 @@ solucion: |
   bebida(X) :- fria(X).
   bebida(X) :- caliente(X).
 pistas:
-- es: Un «o» son dos reglas con la misma cabeza.
-  en: An «or» is two rules with the same head.
+- es: Un "o" son dos reglas con la misma cabeza.
+  en: An "or" is two rules with the same head.
 explicacion:
   es: '`bebida(X) :- fria(X).` y `bebida(X) :- caliente(X).`'
   en: '`bebida(X) :- fria(X).` and `bebida(X) :- caliente(X).`'

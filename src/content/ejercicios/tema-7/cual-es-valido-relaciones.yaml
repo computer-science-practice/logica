@@ -4,9 +4,9 @@ conceptos:
 - razonamiento-valido
 - cuantificador-universal
 enunciado:
-  es: 'Con `S`: «`A` es simétrica» y `T`: «`A` es transitiva» (escritas con cuantificadores), ¿cuál de estos razonamientos
+  es: 'Con `S`: "`A` es simétrica" y `T`: "`A` es transitiva" (escritas con cuantificadores), ¿cuál de estos razonamientos
     es válido?'
-  en: 'With `S`: «`A` is symmetric» and `T`: «`A` is transitive» (written with quantifiers), which of these arguments
+  en: 'With `S`: "`A` is symmetric" and `T`: "`A` is transitive" (written with quantifiers), which of these arguments
     is valid?'
 opciones:
 - texto:

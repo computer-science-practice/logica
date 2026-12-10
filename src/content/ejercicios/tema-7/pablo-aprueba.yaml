@@ -6,10 +6,10 @@ conceptos:
 - cuantificador-universal
 - constante
 enunciado:
-  es: '«Todos los que estudian aprueban. Pablo aprueba. Por tanto, Pablo estudia.» Con `E(x)`: «x estudia», `A(x)`:
-    «x aprueba» y `a`: Pablo, construye un contraejemplo.'
-  en: '«Everyone who studies passes. Pablo passes. Therefore, Pablo studies.» With `E(x)`: «x studies», `A(x)`:
-    «x passes» and `a`: Pablo, build a counterexample.'
+  es: '"Todos los que estudian aprueban. Pablo aprueba. Por tanto, Pablo estudia." Con `E(x)`: "x estudia", `A(x)`:
+    "x aprueba" y `a`: Pablo, construye un contraejemplo.'
+  en: '"Everyone who studies passes. Pablo passes. Therefore, Pablo studies." With `E(x)`: "x studies", `A(x)`:
+    "x passes" and `a`: Pablo, build a counterexample.'
 premisas:
 - ∀x (E(x) → A(x))
 - A(a)

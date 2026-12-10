@@ -32,6 +32,6 @@ pistas:
   en: In which rows does `(P ∨ Q) → R` fail?
 explicacion:
   es: '`(P ∨ Q) → R` falla cuando `R` es F y `P` o `Q` es V, que es justo cuando falla `P → R` o `Q → R`: es equivalente
-    a la «y» de las dos implicaciones.'
+    a la "y" de las dos implicaciones.'
   en: '`(P ∨ Q) → R` fails when `R` is F and `P` or `Q` is T, which is exactly when `P → R` or `Q → R` fails: it
-    is equivalent to the «and» of both implications.'
+    is equivalent to the "and" of both implications.'

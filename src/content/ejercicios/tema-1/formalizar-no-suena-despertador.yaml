@@ -23,12 +23,12 @@ diccionario:
     en: I miss the train
 frases:
 - texto:
-    es: «Si no suena el despertador, llego tarde y pierdo el tren».
-    en: «If the alarm does not go off, I arrive late and I miss the train».
+    es: '"Si no suena el despertador, llego tarde y pierdo el tren".'
+    en: '"If the alarm does not go off, I arrive late and I miss the train".'
   solucion: ¬D → (T ∧ P)
 pistas:
-- es: Lo que viene después de la coma son dos cosas unidas por «y».
-  en: What follows the comma is two things joined by «and».
+- es: Lo que viene después de la coma son dos cosas unidas por "y".
+  en: What follows the comma is two things joined by "and".
 explicacion:
   es: 'La condición es `¬D` y lo que provoca es una [[conjuncion|conjunción]]: `¬D → (T ∧ P)`.'
   en: 'The condition is `¬D` and what it brings about is a [[conjuncion|conjunction]]: `¬D → (T ∧ P)`.'

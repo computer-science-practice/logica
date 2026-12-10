@@ -7,8 +7,8 @@ enunciado:
   en: You want to formalise sentences about people and books with a single domain. What do you need?
 opciones:
 - texto:
-    es: 'Predicados para distinguirlos, como `P(x)`: «x es una persona» y `L(x)`: «x es un libro».'
-    en: 'Predicates to tell them apart, such as `P(x)`: «x is a person» and `L(x)`: «x is a book».'
+    es: 'Predicados para distinguirlos, como `P(x)`: "x es una persona" y `L(x)`: "x es un libro".'
+    en: 'Predicates to tell them apart, such as `P(x)`: "x is a person" and `L(x)`: "x is a book".'
   correcta: true
   porque:
     es: El dominio tiene los dos tipos de objetos.
@@ -23,14 +23,14 @@ opciones:
     es: Nada especial.
     en: Nothing special.
   porque:
-    es: «Todos leen» hablaría también de los libros.
-    en: «Everybody reads» would also talk about books.
+    es: '"Todos leen" hablaría también de los libros.'
+    en: '"Everybody reads" would also talk about books.'
 - texto:
     es: Usar solo constantes.
     en: Use only constants.
   porque:
-    es: Las frases con «todos» necesitan variables.
-    en: Sentences with «all» need variables.
+    es: Las frases con "todos" necesitan variables.
+    en: Sentences with "all" need variables.
 pistas:
 - es: ¿Qué diría `∀x Lee(x)` si en el dominio hay libros?
   en: What would `∀x Reads(x)` say if there are books in the domain?

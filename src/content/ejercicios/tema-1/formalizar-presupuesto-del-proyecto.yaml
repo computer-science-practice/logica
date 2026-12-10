@@ -27,8 +27,8 @@ diccionario:
     en: We extend the deadline
 frases:
 - texto:
-    es: «Si el jefe aprueba el presupuesto, el proyecto solo sigue si contratamos a alguien o alargamos el plazo».
-    en: «If the boss approves the budget, the project only continues if we hire someone or extend the deadline».
+    es: '"Si el jefe aprueba el presupuesto, el proyecto solo sigue si contratamos a alguien o alargamos el plazo".'
+    en: '"If the boss approves the budget, the project only continues if we hire someone or extend the deadline".'
   solucion: J → (S → (C ∨ A))
 pistas:
 - es: Busca primero la condición que abarca toda la frase.

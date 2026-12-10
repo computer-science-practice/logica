@@ -12,8 +12,8 @@ solucion: P
 pistas:
 - es: Ya está en FNC, pero se puede simplificar mucho.
   en: It is already in CNF, but it can be simplified a lot.
-- es: Si exiges `P`, exigir además «`P` o `Q`» no añade nada.
-  en: If you require `P`, also requiring «`P` or `Q`» adds nothing.
+- es: Si exiges `P`, exigir además "`P` o `Q`" no añade nada.
+  en: If you require `P`, also requiring "`P` or `Q`" adds nothing.
 explicacion:
   es: Por absorción, `P ∧ (P ∨ Q) ≡ P`. También valía la propia `P ∧ (P ∨ Q)`, que ya es una FNC.
   en: By absorption, `P ∧ (P ∨ Q) ≡ P`. `P ∧ (P ∨ Q)` itself was also accepted, since it is already a CNF.

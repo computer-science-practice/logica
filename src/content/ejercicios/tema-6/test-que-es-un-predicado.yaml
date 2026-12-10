@@ -3,8 +3,8 @@ dificultad: baja
 conceptos:
 - predicado
 enunciado:
-  es: '¿Qué es un predicado como `I(x)`: «x es informático»?'
-  en: 'What is a predicate such as `I(x)`: «x is a computer scientist»?'
+  es: '¿Qué es un predicado como `I(x)`: "x es informático"?'
+  en: 'What is a predicate such as `I(x)`: "x is a computer scientist"?'
 opciones:
 - texto:
     es: Un enunciado con huecos, que es V o F cuando se llenan.
@@ -32,8 +32,8 @@ opciones:
     es: Los cuantificadores son `∀` y `∃`.
     en: The quantifiers are `∀` and `∃`.
 pistas:
-- es: ¿Es verdadero «x es informático»?
-  en: Is «x is a computer scientist» true?
+- es: ¿Es verdadero "x es informático"?
+  en: Is "x is a computer scientist" true?
 explicacion:
   es: Un [[predicado|predicado]] expresa una propiedad o una relación; con los huecos llenos es un enunciado.
   en: A [[predicado|predicate]] expresses a property or a relation; with the gaps filled it is a statement.

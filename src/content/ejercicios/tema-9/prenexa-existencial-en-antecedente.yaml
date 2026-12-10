@@ -35,5 +35,5 @@ pistas:
 - es: 'Quita primero la flecha: un cuantificador en el antecedente queda negado.'
   en: 'Remove the arrow first: a quantifier in the antecedent ends up negated.'
 explicacion:
-  es: «Si alguien es `P`, entonces `Q(a)`» es «para todo `x`, si `x` es `P`, `Q(a)`».
-  en: «If someone is `P`, then `Q(a)`» is «for every `x`, if `x` is `P`, `Q(a)`».
+  es: '"Si alguien es `P`, entonces `Q(a)`" es "para todo `x`, si `x` es `P`, `Q(a)`".'
+  en: '"If someone is `P`, then `Q(a)`" is "for every `x`, if `x` is `P`, `Q(a)`".'

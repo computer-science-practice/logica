@@ -4,16 +4,16 @@ conceptos:
 - formalizacion-con-cuantificadores
 - negacion
 enunciado:
-  es: ¿Cuál formaliza «Ningún estudiante suspende»?
-  en: Which one formalises «No student fails»?
+  es: ¿Cuál formaliza "Ningún estudiante suspende"?
+  en: Which one formalises "No student fails"?
 opciones:
 - texto:
     es: '`¬∃x (E(x) ∧ S(x))`'
     en: '`¬∃x (E(x) ∧ S(x))`'
   correcta: true
   porque:
-    es: «No hay ningún estudiante que suspenda».
-    en: «There is no student who fails».
+    es: '"No hay ningún estudiante que suspenda".'
+    en: '"There is no student who fails".'
 - texto:
     es: '`∃x (E(x) ∧ ¬S(x))`'
     en: '`∃x (E(x) ∧ ¬S(x))`'
@@ -33,8 +33,8 @@ opciones:
     es: Dice que todo es un estudiante que no suspende.
     en: It says everything is a student who does not fail.
 pistas:
-- es: «Ningún» niega que exista alguno.
-  en: «No» denies that any exists.
+- es: '"Ningún" niega que exista alguno.'
+  en: '"No" denies that any exists.'
 explicacion:
   es: Equivale a `∀x (E(x) → ¬S(x))`.
   en: It is equivalent to `∀x (E(x) → ¬S(x))`.

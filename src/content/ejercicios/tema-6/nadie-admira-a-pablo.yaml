@@ -39,8 +39,8 @@ frases:
     en: Nobody admires Pablo.
   solucion: ¬∃x A(x, b)
 pistas:
-- es: «No hay nadie que admire a Pablo».
-  en: «There is nobody who admires Pablo».
+- es: '"No hay nadie que admire a Pablo".'
+  en: '"There is nobody who admires Pablo".'
 explicacion:
   es: Se formaliza como `¬∃x A(x, b)`. También vale `∀x ¬A(x, b)`.
   en: It is formalised as `¬∃x A(x, b)`. `∀x ¬A(x, b)` is also correct.

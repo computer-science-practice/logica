@@ -29,8 +29,8 @@ From `∀x A(x)` you can write `A(t)` with any term `t`:
 
 Every `x` bound by that quantifier is replaced with the same term.
 
-The argument from topic 6, «All computer scientists can program. Laura is a computer scientist.
-So Laura can program», is proved like this:
+The argument from topic 6, "All computer scientists can program. Laura is a computer scientist.
+So Laura can program", is proved like this:
 
 ```deduccion
 (1) ∀x (I(x) → P(x))   P
@@ -47,15 +47,15 @@ Line 3 picks the constant `a` because it is the one that lets us use line 2.
 
 **Universal quantifier introduction (I∀).** If we have proved something about an object `u`
 without assuming anything special about it, it holds for all: from `A(u)` you can write
-`∀x A(x)`. It is what we do in mathematics when we say «let `n` be any number…» and, at the end,
-«since `n` was arbitrary, it holds for all».
+`∀x A(x)`. It is what we do in mathematics when we say "let `n` be any number…" and, at the end,
+"since `n` was arbitrary, it holds for all".
 
 The key is that `u` really is **arbitrary**. That is why the rule has conditions:
 
 1. `u` **must not appear in the hypothesis** of an open subdeduction. If we have assumed
    something about `u`, it is no longer just any object.
 2. **Every** occurrence of `u` is replaced with `x`.
-3. The chosen `x` must not be «captured»: it cannot already appear free in the formula.
+3. The chosen `x` must not be "captured": it cannot already appear free in the formula.
 4. `u` cannot come from a `∀` whose scope contained an `∃` that has been eliminated (we see this
    below, under restrictions).
 
@@ -80,7 +80,7 @@ The key is that `u` really is **arbitrary**. That is why the rule has conditions
 (3) P(u) → ∀x P(x)   I→ 1-2
 ```
 
-This would «prove» that, if one number is even, they all are.
+This would "prove" that, if one number is even, they all are.
 
 </Explica>
 
@@ -90,7 +90,7 @@ This would «prove» that, if one number is even, they all are.
 
 **Existential quantifier introduction (I∃).** If a specific object satisfies something, then some
 object does. From `A(t)` you can write `∃x A(x)`, with `t` a constant or a free variable. For
-example, from «Laura can program», `P(a)`, follows «someone can program», `∃x P(x)`.
+example, from "Laura can program", `P(a)`, follows "someone can program", `∃x P(x)`.
 
 Since the domain is never empty, you can get from a universal to an existential:
 
@@ -109,7 +109,7 @@ it a name: from `∃x A(x)` we write `A(a)`. The condition is that the constant 
 it cannot have appeared earlier in the deduction. If it already named someone, we would be
 assuming that the object satisfying `A` is precisely that one, and we do not know that.
 
-**Example.** «Everyone who studies passes. Someone has studied. So someone has passed»:
+**Example.** "Everyone who studies passes. Someone has studied. So someone has passed":
 `∀x (E(x) → A(x)), ∃x E(x) ⊢ ∃x A(x)`.
 
 ```deduccion
@@ -131,8 +131,8 @@ universal, with that same constant. The other way round would not work: if line 
 
 There are two more errors the rules must avoid.
 
-**Dependencies between quantifiers.** «Everyone knows someone» does not imply «there is someone
-everyone knows». This deduction would «prove» it:
+**Dependencies between quantifiers.** "Everyone knows someone" does not imply "there is someone
+everyone knows". This deduction would "prove" it:
 
 ```deduccion
 (1) ∀x ∃y C(x, y)   P
@@ -171,11 +171,11 @@ proved. The most useful are these.
 **De Morgan for quantifiers.** Negating a quantifier is equivalent to switching it for the other
 one and negating what follows:
 
-- `¬∀x A(x) ⊣⊢ ∃x ¬A(x)`: «not everyone passes» is «someone does not pass».
-- `¬∃x A(x) ⊣⊢ ∀x ¬A(x)`: «nobody passes» is «everyone fails» (everyone satisfies «not passing»).
+- `¬∀x A(x) ⊣⊢ ∃x ¬A(x)`: "not everyone passes" is "someone does not pass".
+- `¬∃x A(x) ⊣⊢ ∀x ¬A(x)`: "nobody passes" is "everyone fails" (everyone satisfies "not passing").
 
 They are the quantifier version of [[leyes-de-morgan|De Morgan's laws]], and they make sense in
-the same way: the universal is a giant «and» and the existential, a giant «or». One direction of
+the same way: the universal is a giant "and" and the existential, a giant "or". One direction of
 the second is proved like this (`¬∃x P(x) ⊢ ∀x ¬P(x)`):
 
 ```deduccion
@@ -190,7 +190,7 @@ the second is proved like this (`¬∃x P(x) ⊢ ∀x ¬P(x)`):
 The I∀ in line 6 is correct: it is applied outside the subdeduction, once the hypothesis `P(u)` is
 closed.
 
-With De Morgan we can see why, in topic 6, «no student fails» could be written in two ways:
+With De Morgan we can see why, in topic 6, "no student fails" could be written in two ways:
 
 ```text
 ¬∃x (E(x) ∧ S(x))

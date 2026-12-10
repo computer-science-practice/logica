@@ -26,12 +26,12 @@ diccionario:
     en: I take the cap
 frases:
 - texto:
-    es: «Si llueve, cojo el paraguas, y si hace sol, la gorra».
-    en: «If it is raining, I take the umbrella, and if it is sunny, the cap».
+    es: '"Si llueve, cojo el paraguas, y si hace sol, la gorra".'
+    en: '"If it is raining, I take the umbrella, and if it is sunny, the cap".'
   solucion: (L → P) ∧ (S → G)
 pistas:
-- es: 'La segunda parte omite el verbo: «si hace sol, cojo la gorra».'
-  en: 'The second part leaves out the verb: «if it is sunny, I take the cap».'
+- es: 'La segunda parte omite el verbo: "si hace sol, cojo la gorra".'
+  en: 'The second part leaves out the verb: "if it is sunny, I take the cap".'
 explicacion:
   es: 'Dos condicionales unidos por [[conjuncion|conjunción]]: `(L → P) ∧ (S → G)`.'
   en: 'Two conditionals joined by [[conjuncion|conjunction]]: `(L → P) ∧ (S → G)`.'

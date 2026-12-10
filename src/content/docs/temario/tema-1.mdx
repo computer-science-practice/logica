@@ -39,12 +39,12 @@ discutirlas: la pregunta no es si son ciertas, sino qué se sigue de ellas.
 <Explica concepto="conclusion">
 
 La frase a la que se quiere llegar es la **conclusión**. En el lenguaje natural suele venir
-anunciada por expresiones como «por tanto», «así que», «en consecuencia» o «de ahí que», aunque a
+anunciada por expresiones como "por tanto", "así que", "en consecuencia" o "de ahí que", aunque a
 veces no hay ninguna y se sobreentiende. Esas expresiones no forman parte de la conclusión: solo
 marcan dónde empieza.
 
 Al formalizar, las premisas se separan con comas y la conclusión se escribe tras el símbolo `∴`
-(«por tanto»):
+("por tanto"):
 
 `A₁, A₂, …, Aₙ ∴ B`
 
@@ -60,10 +60,10 @@ sabemos si de verdad se sigue de las premisas. Comprobarlo es el trabajo de los 
 El castellano sirve para casi todo, pero precisamente por su riqueza es mal instrumento para
 analizar razonamientos. Unos ejemplos:
 
-- «De postre hay fruta **o** yogur»: ¿se pueden tomar los dos? Depende del restaurante.
-- «Se casaron **y** tuvieron hijos» no dice lo mismo que «Tuvieron hijos y se casaron», aunque la
-  «y» sea la misma.
-- «Vi a tu hermano con prismáticos»: ¿quién tenía los prismáticos?
+- "De postre hay fruta **o** yogur": ¿se pueden tomar los dos? Depende del restaurante.
+- "Se casaron **y** tuvieron hijos" no dice lo mismo que "Tuvieron hijos y se casaron", aunque la
+  "y" sea la misma.
+- "Vi a tu hermano con prismáticos": ¿quién tenía los prismáticos?
 
 La lógica usa un **lenguaje formal**: un lenguaje artificial con unos pocos símbolos y unas
 reglas fijas para combinarlos, en el que cada expresión tiene **una sola lectura**. El más
@@ -80,9 +80,9 @@ proposicional). Sus piezas son los átomos y las conectivas.
 No todo se puede formalizar. El lenguaje de enunciados solo trabaja con **frases
 declarativas**: aquellas de las que tiene sentido preguntarse si son verdaderas o falsas.
 
-- «El museo cierra los lunes» es declarativa (puede ser verdad o no).
-- «¿Cierra el museo los lunes?» es una pregunta: no es verdadera ni falsa.
-- «¡Cierra el museo!» es una orden, y «¡Ojalá cierre el museo!», un deseo: tampoco.
+- "El museo cierra los lunes" es declarativa (puede ser verdad o no).
+- "¿Cierra el museo los lunes?" es una pregunta: no es verdadera ni falsa.
+- "¡Cierra el museo!" es una orden, y "¡Ojalá cierre el museo!", un deseo: tampoco.
 
 </Explica>
 
@@ -92,8 +92,8 @@ Un **átomo** formaliza una frase declarativa que no se descompone en otras más
 escribe con una letra mayúscula. La costumbre es usar P, Q, R, S…, pero también vale cualquier
 letra que recuerde la frase, porque así se lee mejor:
 
-- L: «Llueve».
-- C: «Me quedo en casa».
+- L: "Llueve".
+- C: "Me quedo en casa".
 
 Las letras A, B, C… en mayúscula se reservan para hablar de **enunciados cualesquiera**, no
 necesariamente atómicos, como en las fórmulas de las fichas (`A ∧ B`). El contexto deja claro en
@@ -101,14 +101,14 @@ cada caso de qué se habla.
 
 Tres consejos al elegir los átomos:
 
-1. **Sin conectivas dentro.** El átomo es la frase sin «no», «y», «o», «si»…: para «Si llueve,
-   no salgo», los átomos son L: «Llueve» y S: «Salgo», no «si llueve» ni «no salgo».
-2. **En positivo.** El sentido negativo lo pone la [[negacion|negación]]: «No salgo» es `¬S`.
-3. **Mismo significado, mismo átomo.** «Voy al gimnasio» y «Hago deporte en el gimnasio» se
+1. **Sin conectivas dentro.** El átomo es la frase sin "no", "y", "o", "si"…: para "Si llueve,
+   no salgo", los átomos son L: "Llueve" y S: "Salgo", no "si llueve" ni "no salgo".
+2. **En positivo.** El sentido negativo lo pone la [[negacion|negación]]: "No salgo" es `¬S`.
+3. **Mismo significado, mismo átomo.** "Voy al gimnasio" y "Hago deporte en el gimnasio" se
    pueden formalizar con el mismo átomo si en el texto significan lo mismo.
 
 Además, una frase que gramaticalmente no es simple puede tratarse como átomo si no hace falta
-separarla. Si en todo el texto «estudia y practica» va siempre junto, puede ser un solo átomo.
+separarla. Si en todo el texto "estudia y practica" va siempre junto, puede ser un solo átomo.
 
 </Explica>
 
@@ -117,7 +117,7 @@ separarla. Si en todo el texto «estudia y practica» va siempre junto, puede se
 <Explica concepto="conectiva">
 
 Las **conectivas** construyen frases más complejas a partir de otras más simples. Son las
-versiones formales de «no», «y», «o», «si… entonces…» y «si y solo si»:
+versiones formales de "no", "y", "o", "si… entonces…" y "si y solo si":
 
 | Símbolo | Nombre | Se lee | Algunas formas en castellano |
 |:-:|---|---|---|
@@ -136,8 +136,8 @@ justo lo que se busca.
 
 ### Negación
 
-`¬A` dice que **no pasa** A. Es la única conectiva que actúa sobre un solo enunciado. «No es
-cierto que haga frío» y «No hace frío» se formalizan igual: `¬F`.
+`¬A` dice que **no pasa** A. Es la única conectiva que actúa sobre un solo enunciado. "No es
+cierto que haga frío" y "No hace frío" se formalizan igual: `¬F`.
 
 </Explica>
 
@@ -145,9 +145,9 @@ cierto que haga frío» y «No hace frío» se formalizan igual: `¬F`.
 
 ### Conjunción
 
-`A ∧ B` dice que **pasan las dos cosas**. Además de «y», la expresan «pero», «aunque», «sin
-embargo», «además» o una simple coma. «Es caro, pero lo compro» se formaliza `C ∧ K`, con C:
-«Es caro» y K: «Lo compro»: el contraste que aporta «pero» se pierde al formalizar.
+`A ∧ B` dice que **pasan las dos cosas**. Además de "y", la expresan "pero", "aunque", "sin
+embargo", "además" o una simple coma. "Es caro, pero lo compro" se formaliza `C ∧ K`, con C:
+"Es caro" y K: "Lo compro": el contraste que aporta "pero" se pierde al formalizar.
 
 </Explica>
 
@@ -156,7 +156,7 @@ embargo», «además» o una simple coma. «Es caro, pero lo compro» se formali
 ### Disyunción
 
 `A ∨ B` dice que **pasa al menos una** de las dos cosas, y no descarta que pasen las dos. Es la
-«o» inclusiva. Mientras el texto no diga lo contrario, toda «o» se formaliza así.
+"o" inclusiva. Mientras el texto no diga lo contrario, toda "o" se formaliza así.
 
 </Explica>
 
@@ -164,14 +164,14 @@ embargo», «además» o una simple coma. «Es caro, pero lo compro» se formali
 
 ### Disyunción exclusiva
 
-A veces la «o» sí excluye que pasen las dos cosas: «o lo uno o lo otro, pero no los dos». En este
-curso no hay una conectiva propia para eso; se escribe con las que ya tenemos: «pasa al menos
-una ([[disyuncion|disyunción]]) y no pasan las dos»:
+A veces la "o" sí excluye que pasen las dos cosas: "o lo uno o lo otro, pero no los dos". En este
+curso no hay una conectiva propia para eso; se escribe con las que ya tenemos: "pasa al menos
+una ([[disyuncion|disyunción]]) y no pasan las dos":
 
 `(A ∨ B) ∧ ¬(A ∧ B)`
 
-Solo se usa cuando el texto lo dice claramente («pero no las dos cosas», «o bien… o bien…», «una
-de dos»).
+Solo se usa cuando el texto lo dice claramente ("pero no las dos cosas", "o bien… o bien…", "una
+de dos").
 
 </Explica>
 
@@ -189,7 +189,7 @@ en [condiciones suficientes y necesarias](#condiciones-suficientes-y-necesarias)
 
 ### Bicondicional
 
-`A ↔ B` dice que A y B **van siempre juntas**: «A si y solo si B». Equivale a dos implicaciones,
+`A ↔ B` dice que A y B **van siempre juntas**: "A si y solo si B". Equivale a dos implicaciones,
 una en cada sentido:
 
 `(A → B) ∧ (B → A)`
@@ -264,23 +264,23 @@ traducción, se pierden matices; lo importante es conservar la estructura. Los p
 
 1. **Elegir los átomos.** Leer el texto entero, encontrar las frases declarativas simples y dar
    a cada una una letra (siguiendo los consejos sobre [[atomo|átomos]]).
-2. **Encontrar las conectivas**, también las que no se ven: una coma puede ser una «y» o un
-   «entonces».
+2. **Encontrar las conectivas**, también las que no se ven: una coma puede ser una "y" o un
+   "entonces".
 3. **Escribir la fórmula**, sustituyendo cada conectiva del castellano por la suya y poniendo
    los paréntesis según la estructura de la frase.
 
-**Ejemplo.** «Si hace sol y no trabajo, voy a la playa.»
+**Ejemplo.** "Si hace sol y no trabajo, voy a la playa."
 
-1. Átomos: S: «Hace sol»; T: «Trabajo»; P: «Voy a la playa».
-2. Conectivas: «si… (entonces)…», «y», «no».
+1. Átomos: S: "Hace sol"; T: "Trabajo"; P: "Voy a la playa".
+2. Conectivas: "si… (entonces)…", "y", "no".
 3. Fórmula: `(S ∧ ¬T) → P`.
 
 Algunas cosas en las que fijarse:
 
-- **La puntuación cuenta.** «Estudio y repaso, si tengo tiempo» es `T → (E ∧ R)`; «Estudio, y
-  repaso si tengo tiempo» es `E ∧ (T → R)`. La coma decide qué abarca la condición.
-- **Formaliza lo que dice el texto, no lo que sabes.** En «Si sube la gasolina, viajo menos; si
-  baja, viajo más», se puede tomar «baja» como un átomo nuevo o como «no sube» (`¬S`). Las dos
+- **La puntuación cuenta.** "Estudio y repaso, si tengo tiempo" es `T → (E ∧ R)`; "Estudio, y
+  repaso si tengo tiempo" es `E ∧ (T → R)`. La coma decide qué abarca la condición.
+- **Formaliza lo que dice el texto, no lo que sabes.** En "Si sube la gasolina, viajo menos; si
+  baja, viajo más", se puede tomar "baja" como un átomo nuevo o como "no sube" (`¬S`). Las dos
   opciones son defendibles, pero la segunda añade algo que el texto no dice (que el precio no
   pueda quedarse igual). Si se interpreta, que sea a propósito.
 - **Cuidado con la implicación.** Es la fuente de la mayoría de los errores, y por eso tiene su
@@ -303,11 +303,11 @@ A es **suficiente** para B cuando **basta** con que pase A para que pase B. Se f
 
 Suele aparecer así:
 
-- «**Si** A, (entonces) B» — «Si apruebo, lo celebro».
-- «B **si** A» — «Lo celebro si apruebo».
-- «**Cuando** A, B» — «Cuando hace frío, enciendo la calefacción».
-- «**Siempre que** A, B» — «Siempre que viajo, pierdo algo».
-- «**Basta con que** A **para que** B».
+- "**Si** A, (entonces) B" — "Si apruebo, lo celebro".
+- "B **si** A" — "Lo celebro si apruebo".
+- "**Cuando** A, B" — "Cuando hace frío, enciendo la calefacción".
+- "**Siempre que** A, B" — "Siempre que viajo, pierdo algo".
+- "**Basta con que** A **para que** B".
 
 Todas dicen que, si se da A, seguro que se da B. **No** dicen que B necesite a A: puedo
 celebrar algo aunque no apruebe.
@@ -327,15 +327,15 @@ que son equivalentes:
 
 Suele aparecer así:
 
-- «B **solo si** A» — «Entro al concierto solo si tengo entrada».
-- «**Solo** A…», «**Solo cuando** A, B» — «Solo cuando hay luna llena sale el lobo».
-- «**Para** B **hace falta** (es necesario, hay que) A» — «Para aprobar hace falta estudiar».
+- "B **solo si** A" — "Entro al concierto solo si tengo entrada".
+- "**Solo** A…", "**Solo cuando** A, B" — "Solo cuando hay luna llena sale el lobo".
+- "**Para** B **hace falta** (es necesario, hay que) A" — "Para aprobar hace falta estudiar".
 
-**Ejemplo.** «Para aprobar hace falta estudiar», con A: «Apruebo» y E: «Estudio»: estudiar es
+**Ejemplo.** "Para aprobar hace falta estudiar", con A: "Apruebo" y E: "Estudio": estudiar es
 necesario para aprobar, así que se formaliza `A → E` (o `¬E → ¬A`). Escribir `E → A` sería decir
 que estudiar garantiza el aprobado, que no es lo que dice la frase.
 
-Cuando una condición es **necesaria y suficiente** a la vez («A si y solo si B»), se juntan las
+Cuando una condición es **necesaria y suficiente** a la vez ("A si y solo si B"), se juntan las
 dos: eso es el [[bicondicional|bicondicional]].
 
 </Explica>
@@ -344,7 +344,7 @@ dos: eso es el [[bicondicional|bicondicional]].
 
 `A → B` solo dice que no se da A sin B. En particular:
 
-- **No habla de causas.** «Cuando saco el paraguas, llueve» se formaliza `P → L` (sacar el
+- **No habla de causas.** "Cuando saco el paraguas, llueve" se formaliza `P → L` (sacar el
   paraguas basta para saber que llueve), aunque la causa sea la contraria.
 - **No habla de tiempo.** El antecedente no tiene por qué ocurrir antes que el consecuente.
 
@@ -356,36 +356,36 @@ Las frases largas, con varias condiciones, se atacan **por partes**: se busca la
 principal, se formaliza cada trozo por separado y al final se juntan. Es la misma idea que
 resolver un problema grande dividiéndolo en problemas pequeños.
 
-**Ejemplo 1.** «Si el proyecto tiene presupuesto y el equipo no está saturado, lo terminamos a
-tiempo siempre que el cliente responda rápido.»
+**Ejemplo 1.** "Si el proyecto tiene presupuesto y el equipo no está saturado, lo terminamos a
+tiempo siempre que el cliente responda rápido."
 
-Átomos: P: «El proyecto tiene presupuesto»; S: «El equipo está saturado»; T: «Terminamos el
-proyecto a tiempo»; C: «El cliente responde rápido».
+Átomos: P: "El proyecto tiene presupuesto"; S: "El equipo está saturado"; T: "Terminamos el
+proyecto a tiempo"; C: "El cliente responde rápido".
 
-- Conectiva principal: «si X, Y», una [[condicion-suficiente|condición suficiente]]: `X → Y`.
-- X: «el proyecto tiene presupuesto y el equipo no está saturado»: `P ∧ ¬S`.
-- Y: «lo terminamos a tiempo siempre que el cliente responda rápido», otra condición
+- Conectiva principal: "si X, Y", una [[condicion-suficiente|condición suficiente]]: `X → Y`.
+- X: "el proyecto tiene presupuesto y el equipo no está saturado": `P ∧ ¬S`.
+- Y: "lo terminamos a tiempo siempre que el cliente responda rápido", otra condición
   suficiente: `C → T`.
 - Juntándolo: `(P ∧ ¬S) → (C → T)`.
 
-**Ejemplo 2.** «Para que el equipo gane la liga es necesario que, si se lesiona el capitán, el
-suplente esté en forma.»
+**Ejemplo 2.** "Para que el equipo gane la liga es necesario que, si se lesiona el capitán, el
+suplente esté en forma."
 
-Átomos: G: «El equipo gana la liga»; L: «El capitán se lesiona»; F: «El suplente está en forma».
+Átomos: G: "El equipo gana la liga"; L: "El capitán se lesiona"; F: "El suplente está en forma".
 
-- Conectiva principal: «para Y es necesario X», una
+- Conectiva principal: "para Y es necesario X", una
   [[condicion-necesaria|condición necesaria]]: `Y → X`.
-- Y: «el equipo gana la liga»: `G`.
-- X: «si se lesiona el capitán, el suplente está en forma»: `L → F`.
+- Y: "el equipo gana la liga": `G`.
+- X: "si se lesiona el capitán, el suplente está en forma": `L → F`.
 - Juntándolo: `G → (L → F)`.
 
-**Ejemplo 3.** «No hace falta tener coche para vivir en el pueblo, si hay autobús.»
+**Ejemplo 3.** "No hace falta tener coche para vivir en el pueblo, si hay autobús."
 
-Átomos: K: «Tengo coche»; V: «Vivo en el pueblo»; B: «Hay autobús».
+Átomos: K: "Tengo coche"; V: "Vivo en el pueblo"; B: "Hay autobús".
 
-- Conectiva principal: «X, si Y», condición suficiente: `Y → X`, con Y: `B`.
-- X es la **negación** de una condición necesaria: «no (para vivir en el pueblo hace falta
-  coche)». La condición necesaria se formaliza `V → K`, así que X es `¬(V → K)`.
+- Conectiva principal: "X, si Y", condición suficiente: `Y → X`, con Y: `B`.
+- X es la **negación** de una condición necesaria: "no (para vivir en el pueblo hace falta
+  coche)". La condición necesaria se formaliza `V → K`, así que X es `¬(V → K)`.
 - Juntándolo: `B → ¬(V → K)`.
 
 ## Formalizar un razonamiento
@@ -394,13 +394,13 @@ Para formalizar un [[razonamiento|razonamiento]] entero se hace lo mismo con cad
 átomos en todo el texto**, y se escribe el resultado con comas entre las premisas y `∴` antes de
 la conclusión.
 
-**Ejemplo.** «Si llueve, el partido se suspende. Si el partido se suspende, se devuelven las
-entradas. No se han devuelto las entradas. Por tanto, no ha llovido.»
+**Ejemplo.** "Si llueve, el partido se suspende. Si el partido se suspende, se devuelven las
+entradas. No se han devuelto las entradas. Por tanto, no ha llovido."
 
-Átomos: L: «Llueve»; S: «El partido se suspende»; D: «Se devuelven las entradas».
+Átomos: L: "Llueve"; S: "El partido se suspende"; D: "Se devuelven las entradas".
 
 `L → S, S → D, ¬D ∴ ¬L`
 
-«Por tanto» no forma parte de ningún átomo: solo marca dónde empieza la
+"Por tanto" no forma parte de ningún átomo: solo marca dónde empieza la
 [[conclusion|conclusión]]. Si este razonamiento es válido o no es otra pregunta, y es la que
 responden los temas siguientes.

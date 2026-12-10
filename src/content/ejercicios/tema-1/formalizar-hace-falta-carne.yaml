@@ -17,12 +17,12 @@ diccionario:
     en: I have a licence
 frases:
 - texto:
-    es: «Para conducir hace falta tener carné».
-    en: «Driving requires having a licence».
+    es: '"Para conducir hace falta tener carné".'
+    en: '"Driving requires having a licence".'
   solucion: C → K
 pistas:
-- es: '«Para B hace falta A»: A es necesaria para B.'
-  en: '«B requires A»: A is necessary for B.'
+- es: '"Para B hace falta A": A es necesaria para B.'
+  en: '"B requires A": A is necessary for B.'
 - es: Una condición necesaria A para B se escribe `B → A`.
   en: A necessary condition A for B is written `B → A`.
 explicacion:

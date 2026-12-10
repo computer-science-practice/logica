@@ -33,8 +33,8 @@ opciones:
     es: Eso es `∃x ¬Q(x)`.
     en: That is `∃x ¬Q(x)`.
 pistas:
-- es: «Existe» = «a, o b».
-  en: «There exists» = «a, or b».
+- es: '"Existe" = "a, o b".'
+  en: '"There exists" = "a, or b".'
 explicacion:
-  es: 'El existencial es una «o» gigante: `Q(a) ∨ Q(b)`.'
-  en: 'The existential is a giant «or»: `Q(a) ∨ Q(b)`.'
+  es: 'El existencial es una "o" gigante: `Q(a) ∨ Q(b)`.'
+  en: 'The existential is a giant "or": `Q(a) ∨ Q(b)`.'

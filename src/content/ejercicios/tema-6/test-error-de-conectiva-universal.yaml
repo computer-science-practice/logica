@@ -3,8 +3,8 @@ dificultad: baja
 conceptos:
 - formalizacion-con-cuantificadores
 enunciado:
-  es: '¿Qué dice `∀x (E(x) ∧ T(x))`, con `E(x)`: «x es estudiante» y `T(x)`: «x trabaja»?'
-  en: 'What does `∀x (E(x) ∧ T(x))` say, with `E(x)`: «x is a student» and `T(x)`: «x works»?'
+  es: '¿Qué dice `∀x (E(x) ∧ T(x))`, con `E(x)`: "x es estudiante" y `T(x)`: "x trabaja"?'
+  en: 'What does `∀x (E(x) ∧ T(x))` say, with `E(x)`: "x is a student" and `T(x)`: "x works"?'
 opciones:
 - texto:
     es: Que todo es un estudiante que trabaja.
@@ -32,8 +32,8 @@ opciones:
     es: No hay ninguna negación.
     en: There is no negation.
 pistas:
-- es: 'Lee la fórmula tal cual: «para todo x, x es estudiante y x trabaja».'
-  en: 'Read it literally: «for every x, x is a student and x works».'
+- es: 'Lee la fórmula tal cual: "para todo x, x es estudiante y x trabaja".'
+  en: 'Read it literally: "for every x, x is a student and x works".'
 explicacion:
   es: 'Cambiar `→` por `∧` con `∀` es el error más típico: la fórmula habla de todo el dominio.'
   en: 'Replacing `→` with `∧` under `∀` is the most typical mistake: the formula speaks of the whole domain.'

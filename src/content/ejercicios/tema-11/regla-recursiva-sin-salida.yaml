@@ -10,8 +10,8 @@ enunciado:
     exit rule, what does `?- llega(sol, X).` answer?
 opciones:
 - texto:
-    es: '«no»: ningún camino termina en un hecho de `llega`.'
-    en: '«no»: no path ends in a `llega` fact.'
+    es: '"no": ningún camino termina en un hecho de `llega`.'
+    en: '"no": no path ends in a `llega` fact.'
   correcta: true
   porque:
     es: Siempre queda un `llega` pendiente, y al final de cada línea falla.
@@ -38,5 +38,5 @@ pistas:
 - es: ¿Cómo se podría quitar el último `llega` pendiente?
   en: How could the last pending `llega` be removed?
 explicacion:
-  es: 'Sin la regla de salida, la recursión no tiene dónde acabar con éxito: la respuesta es «no».'
-  en: 'Without the exit rule, the recursion has nowhere to end successfully: the answer is «no».'
+  es: 'Sin la regla de salida, la recursión no tiene dónde acabar con éxito: la respuesta es "no".'
+  en: 'Without the exit rule, the recursion has nowhere to end successfully: the answer is "no".'

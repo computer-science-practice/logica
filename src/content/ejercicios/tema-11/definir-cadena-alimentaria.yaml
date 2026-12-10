@@ -17,8 +17,8 @@ pruebas:
 solucion: |
   come_indirecto(X, Y) :- come(X, Z), come(Z, Y).
 pistas:
-- es: La coma del cuerpo es «y».
-  en: The comma in the body is «and».
+- es: La coma del cuerpo es "y".
+  en: The comma in the body is "and".
 - es: Hace falta un animal intermedio.
   en: An intermediate animal is needed.
 explicacion:

@@ -3,8 +3,8 @@ dificultad: media
 conceptos:
 - formalizacion-con-cuantificadores
 enunciado:
-  es: ¿Cuál formaliza «Algún profesor es estudiante»?
-  en: Which one formalises «Some teacher is a student»?
+  es: ¿Cuál formaliza "Algún profesor es estudiante"?
+  en: Which one formalises "Some teacher is a student"?
 opciones:
 - texto:
     es: '`∃x (P(x) ∧ E(x))`'

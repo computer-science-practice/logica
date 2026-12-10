@@ -41,8 +41,8 @@ frases:
 pistas:
 - es: Formaliza primero la parte de dentro como una propiedad de `x` y después ponle el cuantificador de fuera.
   en: First formalise the inner part as a property of `x` and then add the outer quantifier.
-- es: «Una función con errores» es existencial dentro de la selección.
-  en: «A function with bugs» is existential inside the selection.
+- es: '"Una función con errores" es existencial dentro de la selección.'
+  en: '"A function with bugs" is existential inside the selection.'
 explicacion:
   es: Se formaliza como `∀x ((F(x) ∧ ∃y (F(y) ∧ E(y) ∧ U(x, y))) → E(x))`. También vale `∀x ∀y ((F(x) ∧ F(y) ∧ E(y)
     ∧ U(x, y)) → E(x))`.

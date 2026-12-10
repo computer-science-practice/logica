@@ -6,8 +6,8 @@ conceptos:
 - implicacion
 - disyuncion
 enunciado:
-  es: ¿Es válido «Si llueve o nieva, se suspende el partido. Se ha suspendido el partido. Así que ha llovido»?
-  en: Is «If it rains or snows, the match is called off. The match has been called off. So it has rained» valid?
+  es: ¿Es válido "Si llueve o nieva, se suspende el partido. Se ha suspendido el partido. Así que ha llovido"?
+  en: Is "If it rains or snows, the match is called off. The match has been called off. So it has rained" valid?
 opciones:
 - texto:
     es: 'No: el partido pudo suspenderse porque nevó, sin llover.'

@@ -39,8 +39,8 @@ frases:
     en: Whoever admires Laura also admires Pablo.
   solucion: ∀x (A(x, a) → A(x, b))
 pistas:
-- es: 'Es universal: «para todo el que admire a Laura…».'
-  en: 'It is universal: «for anyone who admires Laura…».'
+- es: 'Es universal: "para todo el que admire a Laura…".'
+  en: 'It is universal: "for anyone who admires Laura…".'
 explicacion:
   es: Se formaliza como `∀x (A(x, a) → A(x, b))`.
   en: It is formalised as `∀x (A(x, a) → A(x, b))`.

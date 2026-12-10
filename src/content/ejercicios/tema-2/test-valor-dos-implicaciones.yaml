@@ -24,5 +24,5 @@ pistas:
 - es: Calcula las dos implicaciones.
   en: Work out both implications.
 explicacion:
-  es: '`P → Q` = V y `Q → R` = F, así que la «y» es F.'
-  en: '`P → Q` = T and `Q → R` = F, so the «and» is F.'
+  es: '`P → Q` = V y `Q → R` = F, así que la "y" es F.'
+  en: '`P → Q` = T and `Q → R` = F, so the "and" is F.'

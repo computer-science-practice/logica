@@ -39,8 +39,8 @@ frases:
     en: Cats and dogs sleep a lot.
   solucion: ∀x ((G(x) ∨ P(x)) → D(x))
 pistas:
-- es: 'Ojo con la «y»: ningún animal es gato y perro a la vez.'
-  en: 'Careful with «and»: no animal is both a cat and a dog.'
+- es: 'Ojo con la "y": ningún animal es gato y perro a la vez.'
+  en: 'Careful with "and": no animal is both a cat and a dog.'
 - es: Lo que duerme mucho es cualquier animal que sea gato o perro.
   en: What sleeps a lot is any animal that is a cat or a dog.
 explicacion:

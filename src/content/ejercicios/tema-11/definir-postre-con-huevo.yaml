@@ -22,8 +22,8 @@ pruebas:
 solucion: |
   postre_con_huevo(X) :- postre(X), lleva(X, huevo).
 pistas:
-- es: La coma del cuerpo es «y».
-  en: The comma in the body is «and».
+- es: La coma del cuerpo es "y".
+  en: The comma in the body is "and".
 - es: '`huevo` es una constante.'
   en: '`huevo` is a constant.'
 explicacion:

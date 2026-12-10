@@ -39,7 +39,7 @@ pistas:
 - es: 'La recursión no cambia nada: el predicado de la cabeza también puede estar en el cuerpo.'
   en: 'Recursion changes nothing: the head''s predicate can also be in the body.'
 explicacion:
-  es: '«`llega(X, Y) :- conecta(X, Y).`»: `∀x ∀y (C(x, y) → L(x, y))`. «`llega(X, Y) :- conecta(X, Z), llega(Z,
-    Y).`»: `∀x ∀y ∀z (C(x, z) ∧ L(z, y) → L(x, y))`.'
-  en: '«`llega(X, Y) :- conecta(X, Y).`»: `∀x ∀y (C(x, y) → L(x, y))`. «`llega(X, Y) :- conecta(X, Z), llega(Z,
-    Y).`»: `∀x ∀y ∀z (C(x, z) ∧ L(z, y) → L(x, y))`.'
+  es: '"`llega(X, Y) :- conecta(X, Y).`": `∀x ∀y (C(x, y) → L(x, y))`. "`llega(X, Y) :- conecta(X, Z), llega(Z,
+    Y).`": `∀x ∀y ∀z (C(x, z) ∧ L(z, y) → L(x, y))`.'
+  en: '"`llega(X, Y) :- conecta(X, Y).`": `∀x ∀y (C(x, y) → L(x, y))`. "`llega(X, Y) :- conecta(X, Z), llega(Z,
+    Y).`": `∀x ∀y ∀z (C(x, z) ∧ L(z, y) → L(x, y))`.'

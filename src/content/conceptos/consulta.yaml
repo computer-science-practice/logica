@@ -9,5 +9,5 @@ ejemplo:
 alias: { es: ["objetivo", "pregunta"], en: ["goal", "question"] }
 relacionados: [programacion-logica, resolucion-de-prolog, razonamiento-valido]
 errores:
-  - es: "Entender un «no» como «es falso». Prolog dice «no» cuando no puede demostrarlo con lo que sabe del programa."
-    en: "Taking a «no» to mean «it is false». Prolog says «no» when it cannot prove it from what it knows about the program."
+  - es: "Entender un \"no\" como \"es falso\". Prolog dice \"no\" cuando no puede demostrarlo con lo que sabe del programa."
+    en: "Taking a \"no\" to mean \"it is false\". Prolog says \"no\" when it cannot prove it from what it knows about the program."

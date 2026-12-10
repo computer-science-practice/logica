@@ -4,8 +4,8 @@ conceptos:
 - condicion-necesaria
 - condicion-suficiente
 enunciado:
-  es: En «Para que haya fuego hace falta oxígeno», ¿qué es el oxígeno para el fuego?
-  en: In «For there to be fire, oxygen is needed», what is oxygen for fire?
+  es: En "Para que haya fuego hace falta oxígeno", ¿qué es el oxígeno para el fuego?
+  en: In "For there to be fire, oxygen is needed", what is oxygen for fire?
 opciones:
 - texto:
     es: Una condición necesaria.
@@ -30,5 +30,5 @@ pistas:
 - es: ¿Basta con que haya oxígeno para que haya fuego?
   en: Is oxygen enough for there to be fire?
 explicacion:
-  es: '«Hace falta» marca una [[condicion-necesaria|condición necesaria]]: si hay fuego, hay oxígeno.'
-  en: '«Is needed» marks a [[condicion-necesaria|necessary condition]]: if there is fire, there is oxygen.'
+  es: '"Hace falta" marca una [[condicion-necesaria|condición necesaria]]: si hay fuego, hay oxígeno.'
+  en: '"Is needed" marks a [[condicion-necesaria|necessary condition]]: if there is fire, there is oxygen.'

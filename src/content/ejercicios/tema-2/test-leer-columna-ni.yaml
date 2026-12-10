@@ -28,8 +28,8 @@ opciones:
     es: Esa es V en tres filas.
     en: That one is T in three rows.
 pistas:
-- es: «Ni `P` ni `Q`».
-  en: «Neither `P` nor `Q`».
+- es: '"Ni `P` ni `Q`".'
+  en: '"Neither `P` nor `Q`".'
 explicacion:
   es: '`¬P ∧ ¬Q` solo es V en la última fila.'
   en: '`¬P ∧ ¬Q` is only T in the last row.'

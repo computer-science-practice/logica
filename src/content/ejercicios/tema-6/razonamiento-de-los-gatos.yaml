@@ -52,7 +52,7 @@ pistas:
 - es: Cada frase es una fórmula cerrada por separado.
   en: Each sentence is a separate closed formula.
 explicacion:
-  es: '«Los gatos maúllan.»: `∀x (G(x) → M(x))`. «Ningún perro maúlla.»: `∀x (P(x) → ¬M(x))`. «Por tanto, ningún
-    gato es un perro.»: `∀x (G(x) → ¬P(x))`.'
-  en: '«Cats meow.»: `∀x (G(x) → M(x))`. «No dog meows.»: `∀x (P(x) → ¬M(x))`. «Therefore, no cat is a dog.»: `∀x
+  es: '"Los gatos maúllan.": `∀x (G(x) → M(x))`. "Ningún perro maúlla.": `∀x (P(x) → ¬M(x))`. "Por tanto, ningún
+    gato es un perro.": `∀x (G(x) → ¬P(x))`.'
+  en: '"Cats meow.": `∀x (G(x) → M(x))`. "No dog meows.": `∀x (P(x) → ¬M(x))`. "Therefore, no cat is a dog.": `∀x
     (G(x) → ¬P(x))`.'

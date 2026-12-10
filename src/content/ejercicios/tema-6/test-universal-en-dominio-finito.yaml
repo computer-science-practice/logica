@@ -12,8 +12,8 @@ opciones:
     en: '`P(a) ∧ P(b) ∧ P(c)`'
   correcta: true
   porque:
-    es: El universal es una «y» gigante.
-    en: The universal is a giant «and».
+    es: El universal es una "y" gigante.
+    en: The universal is a giant "and".
 - texto:
     es: '`P(a) ∨ P(b) ∨ P(c)`'
     en: '`P(a) ∨ P(b) ∨ P(c)`'
@@ -33,8 +33,8 @@ opciones:
     es: No hay implicaciones.
     en: There are no implications.
 pistas:
-- es: «Para todo» = «para a, y para b, y para c».
-  en: «For all» = «for a, and for b, and for c».
+- es: '"Para todo" = "para a, y para b, y para c".'
+  en: '"For all" = "for a, and for b, and for c".'
 explicacion:
   es: En un dominio finito, `∀` es una conjunción y `∃` una disyunción.
   en: In a finite domain, `∀` is a conjunction and `∃` a disjunction.

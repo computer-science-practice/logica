@@ -12,8 +12,8 @@ premisas:
 - P
 conclusion: ¬Q
 pistas:
-- es: La «o» es inclusiva.
-  en: The «or» is inclusive.
+- es: La "o" es inclusiva.
+  en: The "or" is inclusive.
 explicacion:
   es: 'No es válido: la interpretación {P = V, Q = V} hace verdaderas las premisas y falsa la conclusión. Es un
     [[contraejemplo]] (puede haber otros).'

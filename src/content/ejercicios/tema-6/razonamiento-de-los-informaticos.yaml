@@ -52,8 +52,8 @@ pistas:
 - es: Cada frase es una fórmula cerrada por separado.
   en: Each sentence is a separate closed formula.
 explicacion:
-  es: '«Todos los estudiantes de informática programan.»: `∀x ((E(x) ∧ I(x)) → P(x))`. «Ningún estudiante que programa
-    suspende.»: `∀x ((E(x) ∧ P(x)) → ¬S(x))`. «Por tanto, ningún estudiante de informática suspende.»: `∀x ((E(x)
+  es: '"Todos los estudiantes de informática programan.": `∀x ((E(x) ∧ I(x)) → P(x))`. "Ningún estudiante que programa
+    suspende.": `∀x ((E(x) ∧ P(x)) → ¬S(x))`. "Por tanto, ningún estudiante de informática suspende.": `∀x ((E(x)
     ∧ I(x)) → ¬S(x))`.'
-  en: '«All computer science students program.»: `∀x ((E(x) ∧ I(x)) → P(x))`. «No student who programs fails.»:
-    `∀x ((E(x) ∧ P(x)) → ¬S(x))`. «Therefore, no computer science student fails.»: `∀x ((E(x) ∧ I(x)) → ¬S(x))`.'
+  en: '"All computer science students program.": `∀x ((E(x) ∧ I(x)) → P(x))`. "No student who programs fails.":
+    `∀x ((E(x) ∧ P(x)) → ¬S(x))`. "Therefore, no computer science student fails.": `∀x ((E(x) ∧ I(x)) → ¬S(x))`.'

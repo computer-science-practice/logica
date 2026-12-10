@@ -5,25 +5,25 @@ conceptos:
 - condicion-suficiente
 - condicion-necesaria
 enunciado:
-  es: Si es verdad que «Si llueve, el suelo se moja», ¿qué se puede asegurar?
-  en: If «If it rains, the ground gets wet» is true, what can be guaranteed?
+  es: Si es verdad que "Si llueve, el suelo se moja", ¿qué se puede asegurar?
+  en: If "If it rains, the ground gets wet" is true, what can be guaranteed?
 opciones:
 - texto:
-    es: «Si el suelo no está mojado, no ha llovido».
-    en: «If the ground is not wet, it has not rained».
+    es: '"Si el suelo no está mojado, no ha llovido".'
+    en: '"If the ground is not wet, it has not rained".'
   correcta: true
   porque:
     es: 'Mojarse es necesario para que llueva: sin suelo mojado, no hay lluvia.'
     en: 'Getting wet is necessary for rain: no wet ground, no rain.'
 - texto:
-    es: «Si el suelo está mojado, ha llovido».
-    en: «If the ground is wet, it has rained».
+    es: '"Si el suelo está mojado, ha llovido".'
+    en: '"If the ground is wet, it has rained".'
   porque:
     es: Puede estar mojado por otra cosa, como el riego.
     en: It may be wet for another reason, such as watering.
 - texto:
-    es: «Si no llueve, el suelo no se moja».
-    en: «If it does not rain, the ground does not get wet».
+    es: '"Si no llueve, el suelo no se moja".'
+    en: '"If it does not rain, the ground does not get wet".'
   porque:
     es: La frase no dice nada de lo que pasa cuando no llueve.
     en: The sentence says nothing about what happens when it does not rain.

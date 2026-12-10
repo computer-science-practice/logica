@@ -10,7 +10,7 @@ sidebar:
 
 - Un [[razonamiento]] parte de unas [[premisa|premisas]] y llega a una [[conclusion|conclusión]].
 - A la lógica le importa si el paso es legítimo, no si las frases son ciertas en el mundo.
-- Forma: `A₁, …, Aₙ ∴ B`. «Por tanto», «así que»… solo marcan la conclusión.
+- Forma: `A₁, …, Aₙ ∴ B`. "Por tanto", "así que"… solo marcan la conclusión.
 
 ## Lenguaje de enunciados
 
@@ -52,5 +52,5 @@ sidebar:
 | [[condicion-necesaria\|Necesaria]]: sin A no hay B | B solo si A · solo cuando A · para B hace falta A | `B → A` o `¬A → ¬B` |
 | Necesaria y suficiente | A si y solo si B | `A ↔ B` |
 
-- «Solo si» da la vuelta a la flecha.
+- "Solo si" da la vuelta a la flecha.
 - `→` no habla de causas ni de tiempo.

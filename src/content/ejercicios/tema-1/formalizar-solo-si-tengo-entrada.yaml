@@ -18,12 +18,12 @@ diccionario:
     en: I have a ticket
 frases:
 - texto:
-    es: «Solo entro al concierto si tengo entrada».
-    en: «I get into the concert only if I have a ticket».
+    es: '"Solo entro al concierto si tengo entrada".'
+    en: '"I get into the concert only if I have a ticket".'
   solucion: C → E
 pistas:
-- es: «Solo si» marca lo que no puede faltar.
-  en: «Only if» marks what cannot be missing.
+- es: '"Solo si" marca lo que no puede faltar.'
+  en: '"Only if" marks what cannot be missing.'
 explicacion:
   es: 'Tener entrada es [[condicion-necesaria|necesario]] para entrar: si entro, es que tengo entrada, `C → E`.'
   en: 'Having a ticket is [[condicion-necesaria|necessary]] to get in: if I get in, I have a ticket, `C → E`.'

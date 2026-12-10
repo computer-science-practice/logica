@@ -4,8 +4,8 @@ conceptos:
 - implicacion
 - valor-de-verdad
 enunciado:
-  es: 'Prometo: «Si apruebas, te invito a cenar». No apruebas, pero te invito igual. ¿He incumplido la promesa?'
-  en: 'I promise: «If you pass, I will take you out to dinner». You do not pass, but I take you out anyway. Have
+  es: 'Prometo: "Si apruebas, te invito a cenar". No apruebas, pero te invito igual. ¿He incumplido la promesa?'
+  en: 'I promise: "If you pass, I will take you out to dinner". You do not pass, but I take you out anyway. Have
     I broken the promise?'
 opciones:
 - texto:

@@ -1,8 +1,8 @@
 nombre: { es: "Disyunción exclusiva", en: "Exclusive disjunction" }
 tipo: definicion
 definicion:
-  es: "«O lo uno o lo otro, pero no los dos». No tiene conectiva propia en este curso: se formaliza como (A ∨ B) ∧ ¬(A ∧ B)."
-  en: "«One or the other, but not both». It has no connective of its own in this course: it is formalised as (A ∨ B) ∧ ¬(A ∧ B)."
+  es: "\"O lo uno o lo otro, pero no los dos\". No tiene conectiva propia en este curso: se formaliza como (A ∨ B) ∧ ¬(A ∧ B)."
+  en: "\"One or the other, but not both\". It has no connective of its own in this course: it is formalised as (A ∨ B) ∧ ¬(A ∧ B)."
 formula: "(A ∨ B) ∧ ¬(A ∧ B)"
 alias: { es: ["o exclusiva", "xor"], en: ["exclusive or", "xor"] }
 relacionados: [disyuncion, conjuncion, negacion]

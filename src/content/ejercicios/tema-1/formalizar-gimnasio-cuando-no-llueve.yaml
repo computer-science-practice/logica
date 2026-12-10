@@ -18,12 +18,12 @@ diccionario:
     en: It is raining
 frases:
 - texto:
-    es: «Voy al gimnasio cuando no llueve».
-    en: «I go to the gym when it is not raining».
+    es: '"Voy al gimnasio cuando no llueve".'
+    en: '"I go to the gym when it is not raining".'
   solucion: ¬L → G
 pistas:
-- es: 'La condición va al final: «cuando no llueve».'
-  en: 'The condition comes at the end: «when it is not raining».'
+- es: 'La condición va al final: "cuando no llueve".'
+  en: 'The condition comes at the end: "when it is not raining".'
 explicacion:
-  es: '«Cuando» introduce la condición aunque vaya detrás: que no llueva basta para ir al gimnasio, `¬L → G`.'
-  en: '«When» introduces the condition even if it comes last: not raining is enough to go to the gym, `¬L → G`.'
+  es: '"Cuando" introduce la condición aunque vaya detrás: que no llueva basta para ir al gimnasio, `¬L → G`.'
+  en: '"When" introduces the condition even if it comes last: not raining is enough to go to the gym, `¬L → G`.'

@@ -23,12 +23,12 @@ diccionario:
     en: I call the tow truck
 frases:
 - texto:
-    es: «Si el coche no arranca, hace falta llamar a la grúa para llegar al trabajo».
-    en: «If the car does not start, I need to call the tow truck to get to work».
+    es: '"Si el coche no arranca, hace falta llamar a la grúa para llegar al trabajo".'
+    en: '"If the car does not start, I need to call the tow truck to get to work".'
   solucion: ¬A → (T → G)
 pistas:
-- es: Fuera, «si el coche no arranca»; dentro, una condición necesaria.
-  en: Outside, «if the car does not start»; inside, a necessary condition.
+- es: Fuera, "si el coche no arranca"; dentro, una condición necesaria.
+  en: Outside, "if the car does not start"; inside, a necessary condition.
 explicacion:
   es: 'Si no arranca, llamar a la grúa es [[condicion-necesaria|necesario]] para llegar: `¬A → (T → G)`.'
   en: 'If it does not start, calling the tow truck is [[condicion-necesaria|necessary]] to get there: `¬A → (T →

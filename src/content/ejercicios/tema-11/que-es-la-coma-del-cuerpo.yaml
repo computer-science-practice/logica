@@ -7,18 +7,18 @@ enunciado:
   en: In the body of a rule, what does the comma mean?
 opciones:
 - texto:
-    es: '«y»: tienen que cumplirse todos los objetivos.'
-    en: '«and»: every goal must hold.'
+    es: '"y": tienen que cumplirse todos los objetivos.'
+    en: '"and": every goal must hold.'
   correcta: true
   porque:
     es: Es una conjunción.
     en: It is a conjunction.
 - texto:
-    es: '«o»: basta con uno.'
-    en: '«or»: one is enough.'
+    es: '"o": basta con uno.'
+    en: '"or": one is enough.'
   porque:
-    es: Para «o» se escriben dos reglas.
-    en: For «or», two rules are written.
+    es: Para "o" se escriben dos reglas.
+    en: For "or", two rules are written.
 - texto:
     es: Solo separa, no significa nada.
     en: It only separates, it means nothing.
@@ -26,14 +26,14 @@ opciones:
     es: 'Sí significa algo: conjunción.'
     en: 'It does mean something: conjunction.'
 - texto:
-    es: '«si»: el segundo objetivo depende del primero.'
-    en: '«if»: the second goal depends on the first.'
+    es: '"si": el segundo objetivo depende del primero.'
+    en: '"if": the second goal depends on the first.'
   porque:
-    es: «si» es `:-`.
-    en: «If» is `:-`.
+    es: '"si" es `:-`.'
+    en: '"If" is `:-`.'
 pistas:
 - es: Piensa en `requiere(X, Z), necesita(Z, Y)`.
   en: Think of `requiere(X, Z), necesita(Z, Y)`.
 explicacion:
-  es: 'La coma es «y»: el cuerpo se cumple si se cumplen todos sus objetivos.'
-  en: 'The comma is «and»: the body holds if all its goals hold.'
+  es: 'La coma es "y": el cuerpo se cumple si se cumplen todos sus objetivos.'
+  en: 'The comma is "and": the body holds if all its goals hold.'

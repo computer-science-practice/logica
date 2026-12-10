@@ -13,8 +13,8 @@ opciones:
     en: '`¬∃x (E(x) ∧ S(x))`'
   correcta: true
   porque:
-    es: Las dos dicen «ningún estudiante suspende».
-    en: Both say «no student fails».
+    es: Las dos dicen "ningún estudiante suspende".
+    en: Both say "no student fails".
 - texto:
     es: '`¬∀x (E(x) → S(x))`'
     en: '`¬∀x (E(x) → S(x))`'
@@ -34,8 +34,8 @@ opciones:
     es: Habla de los que no son estudiantes.
     en: It talks about non-students.
 pistas:
-- es: Las dos formas de decir «ningún».
-  en: The two ways of saying «no».
+- es: Las dos formas de decir "ningún".
+  en: The two ways of saying "no".
 explicacion:
-  es: Las dos formalizan «ningún estudiante suspende»; en el tema 8 se demuestra que son equivalentes.
-  en: Both formalise «no student fails»; topic 8 proves they are equivalent.
+  es: Las dos formalizan "ningún estudiante suspende"; en el tema 8 se demuestra que son equivalentes.
+  en: Both formalise "no student fails"; topic 8 proves they are equivalent.

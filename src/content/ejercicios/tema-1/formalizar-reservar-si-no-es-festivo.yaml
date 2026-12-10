@@ -23,12 +23,12 @@ diccionario:
     en: I book a table
 frases:
 - texto:
-    es: «Cuando no es festivo, hace falta reservar para cenar en ese restaurante».
-    en: «When it is not a holiday, you need to book to have dinner at that restaurant».
+    es: '"Cuando no es festivo, hace falta reservar para cenar en ese restaurante".'
+    en: '"When it is not a holiday, you need to book to have dinner at that restaurant".'
   solucion: ¬F → (C → R)
 pistas:
-- es: Primero la condición de fuera, «cuando no es festivo»; dentro, una condición necesaria.
-  en: First the outer condition, «when it is not a holiday»; inside, a necessary condition.
+- es: Primero la condición de fuera, "cuando no es festivo"; dentro, una condición necesaria.
+  en: First the outer condition, "when it is not a holiday"; inside, a necessary condition.
 explicacion:
   es: 'Fuera hay una implicación con `¬F`; dentro, reservar es [[condicion-necesaria|necesario]] para cenar: `¬F
     → (C → R)`.'

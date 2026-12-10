@@ -4,9 +4,9 @@ conceptos:
 - condicion-necesaria
 - conjuncion
 enunciado:
-  es: 'Con A: «Apruebo», E: «Estudio» y S: «Asisto a clase», ¿cómo se formaliza «Para aprobar hace falta estudiar
-    y asistir a clase»?'
-  en: 'With P: «I pass», S: «I study» and C: «I attend class», how is «To pass you need to study and attend class»
+  es: 'Con A: "Apruebo", E: "Estudio" y S: "Asisto a clase", ¿cómo se formaliza "Para aprobar hace falta estudiar
+    y asistir a clase"?'
+  en: 'With P: "I pass", S: "I study" and C: "I attend class", how is "To pass you need to study and attend class"
     formalised?'
 opciones:
 - texto:

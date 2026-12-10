@@ -22,12 +22,12 @@ diccionario:
     en: I have the harbour permit
 frases:
 - texto:
-    es: «Cuando hay tormenta, para salir a navegar es necesario el permiso del puerto».
-    en: «When there is a storm, the harbour permit is necessary to go sailing».
+    es: '"Cuando hay tormenta, para salir a navegar es necesario el permiso del puerto".'
+    en: '"When there is a storm, the harbour permit is necessary to go sailing".'
   solucion: T → (N → P)
 pistas:
-- es: Fuera, «cuando hay tormenta»; dentro, una condición necesaria.
-  en: Outside, «when there is a storm»; inside, a necessary condition.
+- es: Fuera, "cuando hay tormenta"; dentro, una condición necesaria.
+  en: Outside, "when there is a storm"; inside, a necessary condition.
 explicacion:
   es: 'Con tormenta, el permiso es [[condicion-necesaria|necesario]] para navegar: `T → (N → P)`.'
   en: 'In a storm, the permit is [[condicion-necesaria|necessary]] to sail: `T → (N → P)`.'

@@ -2,12 +2,12 @@ tipo: test
 dificultad: media
 conceptos: [implicacion, condicion-suficiente]
 enunciado:
-  es: "Con H: «Hay humo» y F: «Hay fuego», ¿cómo se formaliza «Cuando hay humo, hay fuego»?"
-  en: "With S: «There is smoke» and F: «There is fire», how is «When there is smoke, there is fire» formalised?"
+  es: "Con H: \"Hay humo\" y F: \"Hay fuego\", ¿cómo se formaliza \"Cuando hay humo, hay fuego\"?"
+  en: "With S: \"There is smoke\" and F: \"There is fire\", how is \"When there is smoke, there is fire\" formalised?"
 opciones:
   - texto: { es: "`H → F`", en: "`S → F`" }
     correcta: true
-    porque: { es: "«Cuando A, B» es una condición suficiente: ver humo basta para saber que hay fuego.", en: "«When A, B» is a sufficient condition: seeing smoke is enough to know there is fire." }
+    porque: { es: "\"Cuando A, B\" es una condición suficiente: ver humo basta para saber que hay fuego.", en: "\"When A, B\" is a sufficient condition: seeing smoke is enough to know there is fire." }
   - texto: { es: "`F → H`", en: "`F → S`" }
     porque: { es: "Es la causa real (el fuego produce humo), pero la frase no habla de causas.", en: "That is the real cause (fire produces smoke), but the sentence is not about causes." }
   - texto: { es: "`H ∧ F`", en: "`S ∧ F`" }
@@ -16,5 +16,5 @@ pistas:
   - es: "Olvida qué causa qué: ¿qué dice la frase que basta para qué?"
     en: "Forget what causes what: what does the sentence say is enough for what?"
 explicacion:
-  es: "La [[implicacion|implicación]] no habla de causas: «Cuando H, F» se formaliza `H → F` aunque el fuego sea la causa del humo. Pensar en la causa lleva a dar la vuelta a la flecha."
-  en: "[[implicacion|Implication]] says nothing about causes: «When S, F» is formalised `S → F` even though fire causes smoke. Thinking about the cause leads to turning the arrow around."
+  es: "La [[implicacion|implicación]] no habla de causas: \"Cuando H, F\" se formaliza `H → F` aunque el fuego sea la causa del humo. Pensar en la causa lleva a dar la vuelta a la flecha."
+  en: "[[implicacion|Implication]] says nothing about causes: \"When S, F\" is formalised `S → F` even though fire causes smoke. Thinking about the cause leads to turning the arrow around."

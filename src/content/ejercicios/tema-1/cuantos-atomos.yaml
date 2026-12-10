@@ -2,14 +2,14 @@ tipo: respuesta-corta
 dificultad: media
 conceptos: [atomo, formalizacion]
 enunciado:
-  es: "¿Cuántos átomos distintos hacen falta para formalizar este texto? «Si Ana viene, Luis no viene. Si Luis no viene, la reunión se aplaza. Ana ha venido, así que la reunión se aplaza.» Responde con un número."
-  en: "How many different atoms are needed to formalise this text? «If Ana comes, Luis does not come. If Luis does not come, the meeting is postponed. Ana has come, so the meeting is postponed.» Answer with a number."
+  es: "¿Cuántos átomos distintos hacen falta para formalizar este texto? \"Si Ana viene, Luis no viene. Si Luis no viene, la reunión se aplaza. Ana ha venido, así que la reunión se aplaza.\" Responde con un número."
+  en: "How many different atoms are needed to formalise this text? \"If Ana comes, Luis does not come. If Luis does not come, the meeting is postponed. Ana has come, so the meeting is postponed.\" Answer with a number."
 respuestas: { es: ["3", "tres"], en: ["3", "three"] }
 pistas:
-  - es: "«Luis no viene» no es un átomo nuevo: es la negación de otro."
-    en: "«Luis does not come» is not a new atom: it is the negation of another one."
-  - es: "«Ana viene» y «Ana ha venido» dicen lo mismo."
-    en: "«Ana comes» and «Ana has come» say the same thing."
+  - es: "\"Luis no viene\" no es un átomo nuevo: es la negación de otro."
+    en: "\"Luis does not come\" is not a new atom: it is the negation of another one."
+  - es: "\"Ana viene\" y \"Ana ha venido\" dicen lo mismo."
+    en: "\"Ana comes\" and \"Ana has come\" say the same thing."
 explicacion:
-  es: "Bastan tres [[atomo|átomos]]: A: «Ana viene», L: «Luis viene» y R: «La reunión se aplaza». El razonamiento queda `A → ¬L, ¬L → R, A ∴ R`."
-  en: "Three [[atomo|atoms]] are enough: A: «Ana comes», L: «Luis comes» and M: «The meeting is postponed». The argument becomes `A → ¬L, ¬L → M, A ∴ M`."
+  es: "Bastan tres [[atomo|átomos]]: A: \"Ana viene\", L: \"Luis viene\" y R: \"La reunión se aplaza\". El razonamiento queda `A → ¬L, ¬L → R, A ∴ R`."
+  en: "Three [[atomo|atoms]] are enough: A: \"Ana comes\", L: \"Luis comes\" and M: \"The meeting is postponed\". The argument becomes `A → ¬L, ¬L → M, A ∴ M`."

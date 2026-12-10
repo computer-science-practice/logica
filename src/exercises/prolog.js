@@ -75,7 +75,7 @@ export function programProblem(exercise) {
 	try {
 		const check = checkProgram(exercise.programa, exercise.solucion, exercise.solucion, exercise.pruebas);
 		if (check.result === 'error') return `La solución no se lee: ${check.error.message}`;
-		if (check.result === 'loop') return `Con la solución, «${check.query}» no termina.`;
+		if (check.result === 'loop') return `Con la solución, "${check.query}" no termina.`;
 		// Sin escribir nada, alguna prueba tiene que fallar: si no, el ejercicio no comprueba nada.
 		const empty = exercise.pruebas.every((test) => {
 			const without = ask(exercise.programa || 'sin_nada_que_ver.', test);

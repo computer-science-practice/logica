@@ -7,10 +7,10 @@ conceptos:
 - cuantificador-existencial
 - constante
 enunciado:
-  es: '«Laura conoce a todos los que conocen a Pablo. Pablo conoce a alguien. Por tanto, Laura conoce a Pablo.»
-    Con `C(x, y)`: «x conoce a y», `a`: Laura y `b`: Pablo, construye un contraejemplo.'
-  en: '«Laura knows everyone who knows Pablo. Pablo knows somebody. Therefore, Laura knows Pablo.» With `C(x, y)`:
-    «x knows y», `a`: Laura and `b`: Pablo, build a counterexample.'
+  es: '"Laura conoce a todos los que conocen a Pablo. Pablo conoce a alguien. Por tanto, Laura conoce a Pablo."
+    Con `C(x, y)`: "x conoce a y", `a`: Laura y `b`: Pablo, construye un contraejemplo.'
+  en: '"Laura knows everyone who knows Pablo. Pablo knows somebody. Therefore, Laura knows Pablo." With `C(x, y)`:
+    "x knows y", `a`: Laura and `b`: Pablo, build a counterexample.'
 premisas:
 - ∀x (C(x, b) → C(a, x))
 - ∃x C(b, x)

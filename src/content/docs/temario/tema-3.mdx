@@ -10,8 +10,8 @@ import Explica from '@computer-science-practice/toolkit/components/Explica.astro
 
 En el tema 2 comprobamos la validez con tablas de verdad. Funciona siempre, pero crece muy
 deprisa: con 10 átomos la tabla tiene 1024 filas. Además, no se parece a cómo razonamos: nadie
-piensa «probemos todas las combinaciones». Lo que hacemos es avanzar paso a paso: «si pasa esto
-y esto otro, entonces…».
+piensa "probemos todas las combinaciones". Lo que hacemos es avanzar paso a paso: "si pasa esto
+y esto otro, entonces…".
 
 Este tema formaliza esa forma de razonar. Una **demostración** es una cadena de pasos pequeños,
 cada uno justificado por una regla aceptada de antemano. Si la cadena llega de las premisas a la
@@ -22,8 +22,8 @@ conclusión, el razonamiento es válido.
 <Explica concepto="deduccion-natural">
 
 La **deducción natural** es un método para construir demostraciones. Se llama así porque sus
-reglas copian formas de razonar que usamos sin pensar, como «si sé que A implica B y sé que A,
-entonces sé B».
+reglas copian formas de razonar que usamos sin pensar, como "si sé que A implica B y sé que A,
+entonces sé B".
 
 Tiene nueve reglas básicas. Ocho van por parejas, una pareja por conectiva (`∧`, `∨`, `→` y `¬`):
 
@@ -85,8 +85,8 @@ que un razonamiento **no** es válido seguimos necesitando un
 
 <Explica concepto="subdeduccion">
 
-A veces conviene **suponer** algo que no tenemos para ver adónde lleva: «supongamos que llueve;
-entonces…». En una demostración, eso se hace abriendo una **subdeducción**: un bloque sangrado
+A veces conviene **suponer** algo que no tenemos para ver adónde lleva: "supongamos que llueve;
+entonces…". En una demostración, eso se hace abriendo una **subdeducción**: un bloque sangrado
 que empieza con el enunciado supuesto, la **hipótesis**, marcada con **H**. Aquí marcamos el
 sangrado con una barra vertical:
 
@@ -143,7 +143,7 @@ Con las dos se demuestra, por ejemplo, que el orden de una conjunción no import
 <Explica concepto="introduccion-de-la-disyuncion">
 
 **Introducción de la disyunción (I∨).** Si tenemos `A`, podemos escribir `A ∨ B` con **cualquier**
-`B`. Parece raro, pero es correcto: si `A` es verdadero, «`A` o lo que sea» también lo es.
+`B`. Parece raro, pero es correcto: si `A` es verdadero, "`A` o lo que sea" también lo es.
 
 ```deduccion
 (1) P ∧ Q   P
@@ -160,8 +160,8 @@ de las dos, pero no cuál. Si conseguimos llegar a la misma conclusión `C` en l
 entonces `C` es segura. En la demostración se abren dos subdeducciones: una con hipótesis `A` que
 llega a `C` y otra con hipótesis `B` que también llega a `C`. Al cerrarlas, se escribe `C`.
 
-Por ejemplo, «Iré en tren o en autobús. Si voy en tren, llego tarde. Si voy en autobús, llego
-tarde. Por tanto, llego tarde» (`P ∨ Q, P → R, Q → R ⊢ R`):
+Por ejemplo, "Iré en tren o en autobús. Si voy en tren, llego tarde. Si voy en autobús, llego
+tarde. Por tanto, llego tarde" (`P ∨ Q, P → R, Q → R ⊢ R`):
 
 ```deduccion
 (1) P ∨ Q   P
@@ -193,7 +193,7 @@ escribir `B`. Es la regla más usada. Ojo con el orden: de `A → B` y `B` **no*
 
 **Introducción de la implicación (I→).** Para demostrar `A → B` se supone `A` y se intenta
 llegar a `B`. Si se consigue, se cierra la subdeducción y se escribe `A → B` fuera. Es lo que
-hacemos al razonar «supongamos que A; entonces… y por tanto B».
+hacemos al razonar "supongamos que A; entonces… y por tanto B".
 
 Por ejemplo, `P → Q ⊢ (P ∧ R) → Q`:
 
@@ -206,7 +206,7 @@ Por ejemplo, `P → Q ⊢ (P ∧ R) → Q`:
 ```
 
 `Q` se ha obtenido dentro de la subdeducción, así que fuera no se puede usar. `(P ∧ R) → Q` sí,
-porque ya no depende de la hipótesis: dice «**si** pasa `P ∧ R`, pasa `Q`».
+porque ya no depende de la hipótesis: dice "**si** pasa `P ∧ R`, pasa `Q`".
 
 </Explica>
 
@@ -219,8 +219,8 @@ porque ya no depende de la hipótesis: dice «**si** pasa `P ∧ R`, pasa `Q`».
 subdeducción. Si se encuentra, la hipótesis es insostenible: se cierra la subdeducción y se
 escribe `¬A`.
 
-Por ejemplo, «Si hay luz, el interruptor está encendido. El interruptor no está encendido. Por
-tanto, no hay luz» (`P → Q, ¬Q ⊢ ¬P`):
+Por ejemplo, "Si hay luz, el interruptor está encendido. El interruptor no está encendido. Por
+tanto, no hay luz" (`P → Q, ¬Q ⊢ ¬P`):
 
 ```deduccion
 (1) P → Q   P
@@ -457,9 +457,9 @@ absurdo.
 
 <Explica concepto="contrarreciproco">
 
-El **contrarrecíproco** (`A → B ⊣⊢ ¬B → ¬A`) ya apareció en el tema 1: «solo si» se puede
-escribir de dos formas, y las dos dicen lo mismo. «Si llueve, me mojo» equivale a «si no me
-mojo, no llueve». No hay que confundirlo con la recíproca, `B → A`, que dice otra cosa.
+El **contrarrecíproco** (`A → B ⊣⊢ ¬B → ¬A`) ya apareció en el tema 1: "solo si" se puede
+escribir de dos formas, y las dos dicen lo mismo. "Si llueve, me mojo" equivale a "si no me
+mojo, no llueve". No hay que confundirlo con la recíproca, `B → A`, que dice otra cosa.
 
 </Explica>
 
@@ -468,10 +468,10 @@ mojo, no llueve». No hay que confundirlo con la recíproca, `B → A`, que dice
 Las **leyes de De Morgan** dicen cómo negar una conjunción o una disyunción: se niegan las partes
 **y se cambia la conectiva**.
 
-- `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B`: «no es verdad que llueva y haga frío» equivale a «no llueve o no hace
-  frío».
-- `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B`: «no es verdad que vaya al cine o al teatro» equivale a «no voy al cine
-  y no voy al teatro».
+- `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B`: "no es verdad que llueva y haga frío" equivale a "no llueve o no hace
+  frío".
+- `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B`: "no es verdad que vaya al cine o al teatro" equivale a "no voy al cine
+  y no voy al teatro".
 
 </Explica>
 

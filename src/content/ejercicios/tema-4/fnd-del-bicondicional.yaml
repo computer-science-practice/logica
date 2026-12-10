@@ -20,6 +20,6 @@ pistas:
   en: Conjunctions with a literal and its negation are `⊥` and can be dropped.
 explicacion:
   es: 'Desde `(¬P ∨ Q) ∧ (¬Q ∨ P)`, al distribuir salen `(¬P ∧ ¬Q) ∨ (¬P ∧ P) ∨ (Q ∧ ¬Q) ∨ (Q ∧ P)`. Las dos del
-    medio son `⊥`, y queda `(P ∧ Q) ∨ (¬P ∧ ¬Q)`: «los dos verdaderos o los dos falsos».'
+    medio son `⊥`, y queda `(P ∧ Q) ∨ (¬P ∧ ¬Q)`: "los dos verdaderos o los dos falsos".'
   en: 'From `(¬P ∨ Q) ∧ (¬Q ∨ P)`, distributing gives `(¬P ∧ ¬Q) ∨ (¬P ∧ P) ∨ (Q ∧ ¬Q) ∨ (Q ∧ P)`. The middle two
-    are `⊥`, leaving `(P ∧ Q) ∨ (¬P ∧ ¬Q)`: «both true or both false».'
+    are `⊥`, leaving `(P ∧ Q) ∨ (¬P ∧ ¬Q)`: "both true or both false".'

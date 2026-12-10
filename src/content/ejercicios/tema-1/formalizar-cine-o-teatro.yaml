@@ -17,13 +17,13 @@ diccionario:
     en: I go to the theatre
 frases:
 - texto:
-    es: «Esta noche voy al cine o al teatro».
-    en: «Tonight I go to the cinema or to the theatre».
+    es: '"Esta noche voy al cine o al teatro".'
+    en: '"Tonight I go to the cinema or to the theatre".'
   solucion: C ∨ T
 pistas:
 - es: ¿Dice el texto que no puedan pasar las dos cosas?
   en: Does the text say both things cannot happen?
 explicacion:
-  es: 'Nada dice que no pueda ir a los dos sitios, así que la «o» es inclusiva: [[disyuncion|disyunción]], `C ∨
+  es: 'Nada dice que no pueda ir a los dos sitios, así que la "o" es inclusiva: [[disyuncion|disyunción]], `C ∨
     T`.'
-  en: 'Nothing says I cannot go to both, so the «or» is inclusive: [[disyuncion|disjunction]], `C ∨ T`.'
+  en: 'Nothing says I cannot go to both, so the "or" is inclusive: [[disyuncion|disjunction]], `C ∨ T`.'

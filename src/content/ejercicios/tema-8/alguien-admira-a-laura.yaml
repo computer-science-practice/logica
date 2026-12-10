@@ -6,11 +6,11 @@ conceptos:
 - introduccion-del-cuantificador-existencial
 - constante
 enunciado:
-  es: '«Todos los que conocen a Laura la admiran. Pablo conoce a todo el mundo. Por tanto, alguien admira a Laura.»
-    Con `C(x, y)`: «x conoce a y», `A(x, y)`: «x admira a y», `a`: Laura y `b`: Pablo, demuestra el razonamiento
+  es: '"Todos los que conocen a Laura la admiran. Pablo conoce a todo el mundo. Por tanto, alguien admira a Laura."
+    Con `C(x, y)`: "x conoce a y", `A(x, y)`: "x admira a y", `a`: Laura y `b`: Pablo, demuestra el razonamiento
     con las reglas básicas y las de los cuantificadores.'
-  en: '«Everyone who knows Laura admires her. Pablo knows everybody. Therefore, somebody admires Laura.» With `C(x,
-    y)`: «x knows y», `A(x, y)`: «x admires y», `a`: Laura and `b`: Pablo, prove the argument with the basic rules
+  en: '"Everyone who knows Laura admires her. Pablo knows everybody. Therefore, somebody admires Laura." With `C(x,
+    y)`: "x knows y", `A(x, y)`: "x admires y", `a`: Laura and `b`: Pablo, prove the argument with the basic rules
     and the quantifier rules.'
 premisas:
 - ∀x (C(x, a) → A(x, a))

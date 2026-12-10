@@ -46,5 +46,5 @@ pistas:
 - es: Un hecho es atómico; una regla, una implicación.
   en: A fact is atomic; a rule, an implication.
 explicacion:
-  es: '«`lleva(flan, huevo).`»: `L(f, h)`. «`postre(X) :- lleva(X, huevo).`»: `∀x (L(x, h) → P(x))`.'
-  en: '«`lleva(flan, huevo).`»: `L(f, h)`. «`postre(X) :- lleva(X, huevo).`»: `∀x (L(x, h) → P(x))`.'
+  es: '"`lleva(flan, huevo).`": `L(f, h)`. "`postre(X) :- lleva(X, huevo).`": `∀x (L(x, h) → P(x))`.'
+  en: '"`lleva(flan, huevo).`": `L(f, h)`. "`postre(X) :- lleva(X, huevo).`": `∀x (L(x, h) → P(x))`.'

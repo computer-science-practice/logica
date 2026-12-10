@@ -5,8 +5,8 @@ definicion:
   en: "Negating a conjunction is equivalent to the disjunction of the negations, and negating a disjunction, to the conjunction of the negations."
 formula: "¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B   ¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B"
 ejemplo:
-  es: "«No es cierto que llueva y haga frío» equivale a «no llueve o no hace frío»."
-  en: "«It is not true that it is raining and cold» is equivalent to «it is not raining or it is not cold»."
+  es: "\"No es cierto que llueva y haga frío\" equivale a \"no llueve o no hace frío\"."
+  en: "\"It is not true that it is raining and cold\" is equivalent to \"it is not raining or it is not cold\"."
 alias: { es: ["De Morgan"], en: ["De Morgan"] }
 relacionados: [equivalencia-deductiva, negacion, conjuncion, disyuncion]
 errores:

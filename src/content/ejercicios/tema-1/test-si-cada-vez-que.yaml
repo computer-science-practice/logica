@@ -3,18 +3,18 @@ dificultad: alta
 conceptos:
 - implicacion
 enunciado:
-  es: 'Con L: «Llueve», M: «Me mojo» y P: «Llevo paraguas», ¿cómo se formaliza «Si cada vez que llueve me mojo,
-    llevaré paraguas»?'
-  en: 'With R: «It rains», W: «I get wet» and U: «I carry an umbrella», how is «If every time it rains I get wet,
-    I will carry an umbrella» formalised?'
+  es: 'Con L: "Llueve", M: "Me mojo" y P: "Llevo paraguas", ¿cómo se formaliza "Si cada vez que llueve me mojo,
+    llevaré paraguas"?'
+  en: 'With R: "It rains", W: "I get wet" and U: "I carry an umbrella", how is "If every time it rains I get wet,
+    I will carry an umbrella" formalised?'
 opciones:
 - texto:
     es: '`(L → M) → P`'
     en: '`(R → W) → U`'
   correcta: true
   porque:
-    es: La condición es «cada vez que llueve me mojo».
-    en: The condition is «every time it rains I get wet».
+    es: La condición es "cada vez que llueve me mojo".
+    en: The condition is "every time it rains I get wet".
 - texto:
     es: '`L → (M → P)`'
     en: '`R → (W → U)`'

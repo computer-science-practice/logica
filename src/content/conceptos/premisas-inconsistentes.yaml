@@ -9,5 +9,5 @@ ejemplo:
 alias: { es: ["inconsistencia", "premisas contradictorias", "consistencia"], en: ["inconsistency", "contradictory premises", "consistency"] }
 relacionados: [razonamiento-valido, contraejemplo, antinomia]
 errores:
-  - es: "Pensar que un razonamiento así no es válido porque la conclusión «no tiene que ver». Sin filas con las premisas verdaderas no puede haber contraejemplo."
-    en: "Thinking such an argument is not valid because the conclusion «has nothing to do with it». With no rows where the premises are true there can be no counterexample."
+  - es: "Pensar que un razonamiento así no es válido porque la conclusión \"no tiene que ver\". Sin filas con las premisas verdaderas no puede haber contraejemplo."
+    en: "Thinking such an argument is not valid because the conclusion \"has nothing to do with it\". With no rows where the premises are true there can be no counterexample."

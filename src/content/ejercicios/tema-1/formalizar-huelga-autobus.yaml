@@ -27,12 +27,12 @@ diccionario:
     en: I walk
 frases:
 - texto:
-    es: «Si hay huelga y no funciona el metro, cojo el autobús o voy a pie».
-    en: «If there is a strike and the underground is not running, I take the bus or I walk».
+    es: '"Si hay huelga y no funciona el metro, cojo el autobús o voy a pie".'
+    en: '"If there is a strike and the underground is not running, I take the bus or I walk".'
   solucion: (H ∧ ¬M) → (B ∨ P)
 pistas:
-- es: La condición tiene dos partes unidas por «y».
-  en: The condition has two parts joined by «and».
+- es: La condición tiene dos partes unidas por "y".
+  en: The condition has two parts joined by "and".
 explicacion:
   es: 'La condición es una conjunción y lo que garantiza es una disyunción: `(H ∧ ¬M) → (B ∨ P)`.'
   en: 'The condition is a conjunction and what it guarantees is a disjunction: `(H ∧ ¬M) → (B ∨ P)`.'

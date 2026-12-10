@@ -18,14 +18,14 @@ diccionario:
     en: I take part
 frases:
 - texto:
-    es: «Si basta con apuntarse para participar, me apunto».
-    en: «If signing up is enough to take part, I sign up».
+    es: '"Si basta con apuntarse para participar, me apunto".'
+    en: '"If signing up is enough to take part, I sign up".'
   solucion: (A → P) → A
 pistas:
 - es: 'La condición del principio es a su vez una implicación: va entre paréntesis.'
   en: 'The opening condition is itself an implication: it goes in brackets.'
 explicacion:
-  es: '«Basta con apuntarse para participar» es `A → P` ([[condicion-suficiente|suficiente]]), y es la condición:
+  es: '"Basta con apuntarse para participar" es `A → P` ([[condicion-suficiente|suficiente]]), y es la condición:
     `(A → P) → A`.'
-  en: '«Signing up is enough to take part» is `A → P` ([[condicion-suficiente|sufficient]]), and it is the condition:
+  en: '"Signing up is enough to take part" is `A → P` ([[condicion-suficiente|sufficient]]), and it is the condition:
     `(A → P) → A`.'

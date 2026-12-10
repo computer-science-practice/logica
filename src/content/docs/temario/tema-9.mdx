@@ -39,8 +39,8 @@ E∃ del tema 8: si algo existe, se le pone nombre. Pero hay que tener en cuenta
 1. Si el `∃` **no está en el ámbito de ningún `∀`**, su variable se cambia por una **constante
    nueva**. En `∃x P(x)` hay un objeto que cumple `P`; lo llamamos `a`: `P(a)`.
 2. Si está en el ámbito de **un `∀`**, se cambia por una **función nueva** de la variable de ese
-   `∀`. En `∀x ∃y M(x, y)` («cada persona tiene una madre»), la madre depende de la persona: `y`
-   se cambia por `f(x)`, «la madre de x», y queda `∀x M(x, f(x))`.
+   `∀`. En `∀x ∃y M(x, y)` ("cada persona tiene una madre"), la madre depende de la persona: `y`
+   se cambia por `f(x)`, "la madre de x", y queda `∀x M(x, f(x))`.
 3. Si está en el ámbito de **varios `∀`**, la función depende de todas sus variables: en
    `∀x ∀y ∃z S(x, y, z)`, `z` se cambia por `g(x, y)`.
 
@@ -81,7 +81,7 @@ obtiene con estos pasos, **en este orden**:
 7. **Pasar la matriz a FNC.**
 
 El orden importa. Si se eskolemiza antes del paso 4, en `¬∃x P(x)` se cambiaría `x` por una
-constante y quedaría `¬P(a)` («a no es P»). Pero la fórmula decía que **nadie** es `P`:
+constante y quedaría `¬P(a)` ("a no es P"). Pero la fórmula decía que **nadie** es `P`:
 `∀x ¬P(x)`. El `∃` negado era, en realidad, un `∀`.
 
 **Ejemplo 1.** `∀x (P(x) → ∃y Q(x, y))`:

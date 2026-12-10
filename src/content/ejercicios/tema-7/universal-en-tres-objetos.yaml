@@ -32,8 +32,8 @@ opciones:
     es: Faltan los demás objetos.
     en: The other objects are missing.
 pistas:
-- es: «Todos» es «el 1, y el 2, y el 3».
-  en: «All» is «1, and 2, and 3».
+- es: '"Todos" es "el 1, y el 2, y el 3".'
+  en: '"All" is "1, and 2, and 3".'
 explicacion:
   es: '`∀` se convierte en una conjunción con un término por objeto.'
   en: '`∀` becomes a conjunction with one term per object.'

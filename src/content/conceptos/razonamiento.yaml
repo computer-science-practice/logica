@@ -5,7 +5,7 @@ definicion:
   en: "A sequence of sentences in which accepting the first ones (the premises) is meant to force us to accept the last one (the conclusion)."
 formula: "A₁, …, Aₙ ∴ B"
 ejemplo:
-  es: "«Si el tren llega tarde, pierdo el enlace. No he perdido el enlace. Por tanto, el tren no ha llegado tarde.»"
-  en: "«If the train is late, I miss the connection. I have not missed the connection. So the train was not late.»"
+  es: "\"Si el tren llega tarde, pierdo el enlace. No he perdido el enlace. Por tanto, el tren no ha llegado tarde.\""
+  en: "\"If the train is late, I miss the connection. I have not missed the connection. So the train was not late.\""
 alias: { es: ["argumento", "inferencia"], en: ["reasoning", "inference"] }
 relacionados: [premisa, conclusion, formalizacion]

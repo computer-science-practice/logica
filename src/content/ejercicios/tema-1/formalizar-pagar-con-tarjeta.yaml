@@ -23,8 +23,8 @@ diccionario:
     en: I have credit
 frases:
 - texto:
-    es: «Para pagar con tarjeta hace falta tener saldo o crédito».
-    en: «To pay by card you need funds or credit».
+    es: '"Para pagar con tarjeta hace falta tener saldo o crédito".'
+    en: '"To pay by card you need funds or credit".'
   solucion: P → (S ∨ C)
 pistas:
 - es: Lo necesario es una de dos cosas.

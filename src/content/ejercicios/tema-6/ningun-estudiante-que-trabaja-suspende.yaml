@@ -41,8 +41,8 @@ frases:
 pistas:
 - es: Primero, ¿de quién se habla? Esa es la selección.
   en: First, who is being talked about? That is the selection.
-- es: «Ningún…» = «todos los… no».
-  en: «No…» = «every… does not».
+- es: '"Ningún…" = "todos los… no".'
+  en: '"No…" = "every… does not".'
 explicacion:
   es: Se formaliza como `∀x ((E(x) ∧ T(x)) → ¬S(x))`.
   en: It is formalised as `∀x ((E(x) ∧ T(x)) → ¬S(x))`.

@@ -2,21 +2,21 @@ tipo: test
 dificultad: baja
 conceptos: [conjuncion]
 enunciado:
-  es: "Con E: «Está cansada» y S: «Sigue estudiando», ¿cómo se formaliza «Está cansada, pero sigue estudiando»?"
-  en: "With T: «She is tired» and S: «She keeps studying», how is «She is tired, but she keeps studying» formalised?"
+  es: "Con E: \"Está cansada\" y S: \"Sigue estudiando\", ¿cómo se formaliza \"Está cansada, pero sigue estudiando\"?"
+  en: "With T: \"She is tired\" and S: \"She keeps studying\", how is \"She is tired, but she keeps studying\" formalised?"
 opciones:
   - texto: { es: "`E ∧ S`", en: "`T ∧ S`" }
     correcta: true
-    porque: { es: "«Pero» afirma las dos cosas: es una conjunción.", en: "«But» asserts both things: it is a conjunction." }
+    porque: { es: "\"Pero\" afirma las dos cosas: es una conjunción.", en: "\"But\" asserts both things: it is a conjunction." }
   - texto: { es: "`E ∨ S`", en: "`T ∨ S`" }
     porque: { es: "La frase no dice que pase al menos una, sino que pasan las dos.", en: "The sentence does not say that at least one holds, but that both do." }
   - texto: { es: "`E ∧ ¬S`", en: "`T ∧ ¬S`" }
-    porque: { es: "El contraste de «pero» no es una negación: sigue estudiando.", en: "The contrast in «but» is not a negation: she does keep studying." }
+    porque: { es: "El contraste de \"pero\" no es una negación: sigue estudiando.", en: "The contrast in \"but\" is not a negation: she does keep studying." }
   - texto: { es: "`E → S`", en: "`T → S`" }
     porque: { es: "No hay ninguna condición: la frase afirma los dos hechos.", en: "There is no condition: the sentence asserts both facts." }
 pistas:
   - es: "¿La frase afirma que pasan las dos cosas?"
     en: "Does the sentence assert that both things happen?"
 explicacion:
-  es: "«Pero», «aunque» o «sin embargo» añaden un contraste que la lógica no recoge: se formalizan como una [[conjuncion|conjunción]], `E ∧ S`."
-  en: "«But», «although» or «however» add a contrast that logic does not capture: they are formalised as a [[conjuncion|conjunction]], `T ∧ S`."
+  es: "\"Pero\", \"aunque\" o \"sin embargo\" añaden un contraste que la lógica no recoge: se formalizan como una [[conjuncion|conjunción]], `E ∧ S`."
+  en: "\"But\", \"although\" or \"however\" add a contrast that logic does not capture: they are formalised as a [[conjuncion|conjunction]], `T ∧ S`."

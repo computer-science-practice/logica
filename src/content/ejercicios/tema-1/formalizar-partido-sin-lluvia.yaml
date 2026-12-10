@@ -19,8 +19,8 @@ diccionario:
     en: It is raining
 frases:
 - texto:
-    es: «El partido solo se juega si no llueve».
-    en: «The match is only played if it is not raining».
+    es: '"El partido solo se juega si no llueve".'
+    en: '"The match is only played if it is not raining".'
   solucion: J → ¬L
 pistas:
 - es: Lo necesario aquí es una negación.

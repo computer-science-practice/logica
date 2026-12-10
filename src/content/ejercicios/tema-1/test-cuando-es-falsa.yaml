@@ -4,8 +4,8 @@ conceptos:
 - condicion-necesaria
 - implicacion
 enunciado:
-  es: 'Con V: «Voy» e I: «Me invitan», la frase «Solo voy si me invitan» es `V → I`. ¿En qué caso es **falsa**?'
-  en: 'With G: «I go» and I: «I am invited», the sentence «I only go if I am invited» is `G → I`. In which case
+  es: 'Con V: "Voy" e I: "Me invitan", la frase "Solo voy si me invitan" es `V → I`. ¿En qué caso es **falsa**?'
+  en: 'With G: "I go" and I: "I am invited", the sentence "I only go if I am invited" is `G → I`. In which case
     is it **false**?'
 opciones:
 - texto:

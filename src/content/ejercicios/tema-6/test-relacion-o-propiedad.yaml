@@ -3,8 +3,8 @@ dificultad: baja
 conceptos:
 - predicado
 enunciado:
-  es: ¿Cuántos argumentos tiene el predicado de «x es más alto que y»?
-  en: How many arguments does the predicate «x is taller than y» have?
+  es: ¿Cuántos argumentos tiene el predicado de "x es más alto que y"?
+  en: How many arguments does the predicate "x is taller than y" have?
 opciones:
 - texto:
     es: 'Dos: es una relación.'

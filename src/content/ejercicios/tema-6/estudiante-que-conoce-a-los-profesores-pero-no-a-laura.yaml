@@ -42,8 +42,8 @@ frases:
 pistas:
 - es: Formaliza primero la parte de dentro como una propiedad de `x` y después ponle el cuantificador de fuera.
   en: First formalise the inner part as a property of `x` and then add the outer quantifier.
-- es: «Pero» es una conjunción.
-  en: «But» is a conjunction.
+- es: '"Pero" es una conjunción.'
+  en: '"But" is a conjunction.'
 explicacion:
   es: Se formaliza como `∃x (E(x) ∧ ∀y (P(y) → C(x, y)) ∧ ¬C(x, a))`.
   en: It is formalised as `∃x (E(x) ∧ ∀y (P(y) → C(x, y)) ∧ ¬C(x, a))`.

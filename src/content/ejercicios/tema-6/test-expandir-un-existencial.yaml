@@ -32,8 +32,8 @@ opciones:
     es: Mezcla objetos.
     en: It mixes objects.
 pistas:
-- es: El existencial es una «o», y cada término usa un solo objeto.
-  en: The existential is an «or», and each term uses a single object.
+- es: El existencial es una "o", y cada término usa un solo objeto.
+  en: The existential is an "or", and each term uses a single object.
 explicacion:
   es: Se sustituye `x` por cada objeto y se unen con `∨`.
   en: '`x` is replaced by each object and joined with `∨`.'

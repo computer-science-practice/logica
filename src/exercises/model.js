@@ -19,7 +19,7 @@ export const modelExercise = z
 		...exerciseFields,
 		premisas: z.array(z.string().min(1)).min(1),
 		conclusion: z.string().min(1),
-		/** Un contraejemplo: tamaño del dominio, tuplas verdaderas de cada predicado («1» o «1,2») y constantes. */
+		/** Un contraejemplo: tamaño del dominio, tuplas verdaderas de cada predicado ("1" o "1,2") y constantes. */
 		solucion: z
 			.object({
 				dominio: z.number().int().min(1).max(MAX_DOMAIN),

@@ -27,20 +27,20 @@ diccionario:
     en: There is budget
 frases:
 - texto:
-    es: «Si suben las ventas, contratamos, siempre que el jefe lo apruebe».
-    en: «If sales go up, we hire, provided the boss approves it».
+    es: '"Si suben las ventas, contratamos, siempre que el jefe lo apruebe".'
+    en: '"If sales go up, we hire, provided the boss approves it".'
   solucion: J → (V → C)
 - texto:
-    es: «Solo contratamos si hay presupuesto».
-    en: «We only hire if there is budget».
+    es: '"Solo contratamos si hay presupuesto".'
+    en: '"We only hire if there is budget".'
   solucion: C → P
 - texto:
-    es: «Si no suben las ventas, no hay presupuesto ni aprobación del jefe».
-    en: «If sales do not go up, there is neither budget nor approval from the boss».
+    es: '"Si no suben las ventas, no hay presupuesto ni aprobación del jefe".'
+    en: '"If sales do not go up, there is neither budget nor approval from the boss".'
   solucion: ¬V → (¬P ∧ ¬J)
 - texto:
-    es: «Que suban las ventas no es suficiente para contratar».
-    en: «Sales going up is not enough to hire».
+    es: '"Que suban las ventas no es suficiente para contratar".'
+    en: '"Sales going up is not enough to hire".'
   solucion: ¬(V → C)
 pistas:
 - es: Cada frase se formaliza por separado, con los mismos átomos.

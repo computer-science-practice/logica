@@ -8,8 +8,8 @@ sidebar:
 
 ## Why it is needed
 
-- Atoms are closed boxes: «All computer scientists program. Laura is a computer scientist. Laura
-  programs» cannot be validated with statements. Predicates look inside the sentences.
+- Atoms are closed boxes: "All computer scientists program. Laura is a computer scientist. Laura
+  programs" cannot be validated with statements. Predicates look inside the sentences.
 
 ## Pieces
 

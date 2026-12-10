@@ -11,8 +11,8 @@ opciones:
     en: Yes.
   correcta: true
   porque:
-    es: Una «o» de «o»s se puede reordenar.
-    en: An «or» of «or»s can be rearranged.
+    es: Una "o" de "o"s se puede reordenar.
+    en: An "or" of "or"s can be rearranged.
 - texto:
     es: 'No: la primera dice más.'
     en: 'No: the first says more.'
@@ -32,8 +32,8 @@ opciones:
     es: Siempre.
     en: Always.
 pistas:
-- es: El existencial es una gran «o».
-  en: The existential is a big «or».
+- es: El existencial es una gran "o".
+  en: The existential is a big "or".
 explicacion:
   es: '`∃` se reparte sobre `∨`.'
   en: '`∃` distributes over `∨`.'

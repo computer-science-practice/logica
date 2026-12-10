@@ -23,8 +23,8 @@ diccionario:
     en: I tidy my room
 frases:
 - texto:
-    es: «Solo cuando termino los deberes y recojo la habitación juego a la consola».
-    en: «Only when I finish my homework and tidy my room do I play video games».
+    es: '"Solo cuando termino los deberes y recojo la habitación juego a la consola".'
+    en: '"Only when I finish my homework and tidy my room do I play video games".'
   solucion: J → (D ∧ H)
 pistas:
 - es: Lo necesario son dos cosas a la vez.

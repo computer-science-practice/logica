@@ -18,16 +18,16 @@ sidebar:
 - Predicates and constants in **lowercase** (`requiere`, `compiladores`); variables in
   **uppercase** or starting with `_` (`X`, `Asignatura`). Every clause ends with a **full stop**.
 - [[hecho|Fact]]: `requiere(compiladores, algoritmos).` It holds unconditionally.
-- [[regla-prolog|Rule]]: `head :- body.` `:-` is «if» (an implication written backwards) and the
-  comma in the body is «and».
+- [[regla-prolog|Rule]]: `head :- body.` `:-` is "if" (an implication written backwards) and the
+  comma in the body is "and".
 - [[consulta|Query]]: `?- requiere(compiladores, X).` Without variables, yes or no; with variables,
-  the values that satisfy it, in order. «No» = it cannot be proved from the program.
+  the values that satisfy it, in order. "No" = it cannot be proved from the program.
 
 ## As logic
 
 - Fact → atomic formula: `R(c, a)`.
 - Rule → `∀… (body → head)`: `necesita(X, Y) :- requiere(X, Z), necesita(Z, Y).` is
-  `∀x ∀y ∀z (R(x, z) ∧ N(z, y) → N(x, y))`. A variable that is only in the body reads «some».
+  `∀x ∀y ∀z (R(x, z) ∧ N(z, y) → N(x, y))`. A variable that is only in the body reads "some".
 - Query → conclusion to be proved; Prolog negates it and looks for ■.
 - [[clausula-de-horn|Horn clauses]]: at most one positive literal. Facts, rules and the negated
   query are Horn clauses; `T(x) ∨ P(x)` cannot be written in Prolog.

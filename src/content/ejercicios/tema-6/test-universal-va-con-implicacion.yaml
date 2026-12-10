@@ -3,8 +3,8 @@ dificultad: baja
 conceptos:
 - formalizacion-con-cuantificadores
 enunciado:
-  es: '¿Cuál formaliza «Todos los gatos maúllan», con `G(x)`: «x es un gato» y `M(x)`: «x maúlla»?'
-  en: 'Which one formalises «All cats meow», with `G(x)`: «x is a cat» and `M(x)`: «x meows»?'
+  es: '¿Cuál formaliza "Todos los gatos maúllan", con `G(x)`: "x es un gato" y `M(x)`: "x maúlla"?'
+  en: 'Which one formalises "All cats meow", with `G(x)`: "x is a cat" and `M(x)`: "x meows"?'
 opciones:
 - texto:
     es: '`∀x (G(x) → M(x))`'

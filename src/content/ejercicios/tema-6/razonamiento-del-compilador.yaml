@@ -52,7 +52,7 @@ pistas:
 - es: Cada frase es una fórmula cerrada por separado.
   en: Each sentence is a separate closed formula.
 explicacion:
-  es: '«Todos los programas que usan el compilador compilan.»: `∀x ((P(x) ∧ U(x, a)) → C(x))`. «Algún programa usa
-    el compilador.»: `∃x (P(x) ∧ U(x, a))`. «Por tanto, algún programa compila.»: `∃x (P(x) ∧ C(x))`.'
-  en: '«Every program that uses the compiler compiles.»: `∀x ((P(x) ∧ U(x, a)) → C(x))`. «Some program uses the
-    compiler.»: `∃x (P(x) ∧ U(x, a))`. «Therefore, some program compiles.»: `∃x (P(x) ∧ C(x))`.'
+  es: '"Todos los programas que usan el compilador compilan.": `∀x ((P(x) ∧ U(x, a)) → C(x))`. "Algún programa usa
+    el compilador.": `∃x (P(x) ∧ U(x, a))`. "Por tanto, algún programa compila.": `∃x (P(x) ∧ C(x))`.'
+  en: '"Every program that uses the compiler compiles.": `∀x ((P(x) ∧ U(x, a)) → C(x))`. "Some program uses the
+    compiler.": `∃x (P(x) ∧ U(x, a))`. "Therefore, some program compiles.": `∃x (P(x) ∧ C(x))`.'

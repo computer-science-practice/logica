@@ -35,5 +35,5 @@ pistas:
 - es: '`¬∀` es `∃¬`, y `¬(A → B)` es `A ∧ ¬B`.'
   en: '`¬∀` is `∃¬`, and `¬(A → B)` is `A ∧ ¬B`.'
 explicacion:
-  es: «No todos los `P` son `Q`» es «algún `P` no es `Q`».
-  en: «Not all `P` are `Q`» is «some `P` is not `Q`».
+  es: '"No todos los `P` son `Q`" es "algún `P` no es `Q`".'
+  en: '"Not all `P` are `Q`" is "some `P` is not `Q`".'

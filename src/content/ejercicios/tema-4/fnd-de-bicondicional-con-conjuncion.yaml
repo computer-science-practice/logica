@@ -12,8 +12,8 @@ formula: P ↔ (Q ∧ R)
 forma: fnd
 solucion: (P ∧ Q ∧ R) ∨ (¬P ∧ ¬Q) ∨ (¬P ∧ ¬R)
 pistas:
-- es: Un bicondicional es «los dos lados verdaderos o los dos falsos».
-  en: A biconditional means «both sides true or both false».
+- es: Un bicondicional es "los dos lados verdaderos o los dos falsos".
+  en: A biconditional means "both sides true or both false".
 explicacion:
   es: '`P ↔ (Q ∧ R) ≡ (P ∧ Q ∧ R) ∨ (¬P ∧ ¬(Q ∧ R))`, y `¬P ∧ (¬Q ∨ ¬R) ≡ (¬P ∧ ¬Q) ∨ (¬P ∧ ¬R)`.'
   en: '`P ↔ (Q ∧ R) ≡ (P ∧ Q ∧ R) ∨ (¬P ∧ ¬(Q ∧ R))`, and `¬P ∧ (¬Q ∨ ¬R) ≡ (¬P ∧ ¬Q) ∨ (¬P ∧ ¬R)`.'

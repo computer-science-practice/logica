@@ -38,12 +38,12 @@ frases:
     en: If a cat is black, it meows.
   solucion: ∀x ((G(x) ∧ N(x)) → M(x))
 pistas:
-- es: 'Ese «un» no es «alguno»: habla de cualquier gato.'
-  en: 'That «a» does not mean «some»: it speaks of any cat.'
-- es: El «lo» de «maúlla» se refiere al mismo gato.
-  en: The «it» in «it meows» refers to the same cat.
+- es: 'Ese "un" no es "alguno": habla de cualquier gato.'
+  en: 'That "a" does not mean "some": it speaks of any cat.'
+- es: El "lo" de "maúlla" se refiere al mismo gato.
+  en: The "it" in "it meows" refers to the same cat.
 explicacion:
-  es: Se formaliza como `∀x ((G(x) ∧ N(x)) → M(x))`. Es lo mismo que «Los gatos negros maúllan». `∃x (G(x) ∧ N(x))
+  es: Se formaliza como `∀x ((G(x) ∧ N(x)) → M(x))`. Es lo mismo que "Los gatos negros maúllan". `∃x (G(x) ∧ N(x))
     → M(x)` deja una `x` libre.
-  en: It is formalised as `∀x ((G(x) ∧ N(x)) → M(x))`. It is the same as «Black cats meow». `∃x (G(x) ∧ N(x)) →
+  en: It is formalised as `∀x ((G(x) ∧ N(x)) → M(x))`. It is the same as "Black cats meow". `∃x (G(x) ∧ N(x)) →
     M(x)` leaves an `x` free.

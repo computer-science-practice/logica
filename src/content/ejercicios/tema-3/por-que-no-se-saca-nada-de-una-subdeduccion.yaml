@@ -35,5 +35,5 @@ pistas:
 - es: ¿Qué pasaría si la hipótesis fuera falsa?
   en: What would happen if the hypothesis were false?
 explicacion:
-  es: Lo de dentro solo vale si la hipótesis es verdadera. Usarlo fuera permitiría «demostrar» cosas falsas.
-  en: What is inside only holds if the hypothesis is true. Using it outside would let us «prove» false things.
+  es: Lo de dentro solo vale si la hipótesis es verdadera. Usarlo fuera permitiría "demostrar" cosas falsas.
+  en: What is inside only holds if the hypothesis is true. Using it outside would let us "prove" false things.

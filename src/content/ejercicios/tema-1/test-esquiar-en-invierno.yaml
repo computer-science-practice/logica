@@ -4,10 +4,10 @@ conceptos:
 - condicion-necesaria
 - implicacion
 enunciado:
-  es: 'Con I: «Es invierno», E: «Esquío» y N: «Hay nieve», ¿qué fórmulas formalizan «Si es invierno, para esquiar
-    hace falta nieve»? Puede haber más de una.'
-  en: 'With W: «It is winter», S: «I ski» and N: «There is snow», which formulas formalise «If it is winter, snow
-    is needed to ski»? There may be more than one.'
+  es: 'Con I: "Es invierno", E: "Esquío" y N: "Hay nieve", ¿qué fórmulas formalizan "Si es invierno, para esquiar
+    hace falta nieve"? Puede haber más de una.'
+  en: 'With W: "It is winter", S: "I ski" and N: "There is snow", which formulas formalise "If it is winter, snow
+    is needed to ski"? There may be more than one.'
 opciones:
 - texto:
     es: '`I → (E → N)`'
@@ -33,11 +33,11 @@ opciones:
     es: '`(I → E) → N`'
     en: '`(W → S) → N`'
   porque:
-    es: La condición no es una regla «si es invierno, esquío».
-    en: The condition is not a rule «if it is winter, I ski».
+    es: La condición no es una regla "si es invierno, esquío".
+    en: The condition is not a rule "if it is winter, I ski".
 pistas:
-- es: Primero la condición de fuera; dentro, «para B hace falta A» es `B → A`.
-  en: First the outer condition; inside, «for B, A is needed» is `B → A`.
+- es: Primero la condición de fuera; dentro, "para B hace falta A" es `B → A`.
+  en: First the outer condition; inside, "for B, A is needed" is `B → A`.
 explicacion:
   es: '`I → (E → N)`, o su equivalente `(I ∧ E) → N`.'
   en: '`W → (S → N)`, or its equivalent `(W ∧ S) → N`.'

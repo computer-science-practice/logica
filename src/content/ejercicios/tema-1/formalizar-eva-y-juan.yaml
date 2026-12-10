@@ -23,12 +23,12 @@ diccionario:
     en: The meeting is postponed
 frases:
 - texto:
-    es: «Si Eva viene, Juan no viene, y si Juan no viene, la reunión se aplaza».
-    en: «If Eva comes, Juan does not come, and if Juan does not come, the meeting is postponed».
+    es: '"Si Eva viene, Juan no viene, y si Juan no viene, la reunión se aplaza".'
+    en: '"If Eva comes, Juan does not come, and if Juan does not come, the meeting is postponed".'
   solucion: (E → ¬J) ∧ (¬J → A)
 pistas:
-- es: Separa los dos condicionales por la «y» del medio.
-  en: Split the two conditionals at the «and» in the middle.
+- es: Separa los dos condicionales por la "y" del medio.
+  en: Split the two conditionals at the "and" in the middle.
 explicacion:
   es: 'Dos condicionales unidos por [[conjuncion|conjunción]]: `(E → ¬J) ∧ (¬J → A)`.'
   en: 'Two conditionals joined by [[conjuncion|conjunction]]: `(E → ¬J) ∧ (¬J → A)`.'

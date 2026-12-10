@@ -4,10 +4,10 @@ conceptos:
 - implicacion
 - conjuncion
 enunciado:
-  es: 'Con E: «Estudio», A: «Apruebo» y F: «El examen es fácil», ¿qué fórmulas formalizan «Si estudio, apruebo,
-    cuando el examen es fácil»? Puede haber más de una.'
-  en: 'With S: «I study», P: «I pass» and E: «The exam is easy», which formulas formalise «If I study, I pass, when
-    the exam is easy»? There may be more than one.'
+  es: 'Con E: "Estudio", A: "Apruebo" y F: "El examen es fácil", ¿qué fórmulas formalizan "Si estudio, apruebo,
+    cuando el examen es fácil"? Puede haber más de una.'
+  en: 'With S: "I study", P: "I pass" and E: "The exam is easy", which formulas formalise "If I study, I pass, when
+    the exam is easy"? There may be more than one.'
 opciones:
 - texto:
     es: '`F → (E → A)`'
@@ -36,8 +36,8 @@ opciones:
     es: Eso pone como condición una regla que la frase no dice.
     en: That makes a rule the sentence does not state into the condition.
 pistas:
-- es: «Cuando…» al final funciona como un «si» que abarca todo.
-  en: «When…» at the end works like an «if» covering everything.
+- es: '"Cuando…" al final funciona como un "si" que abarca todo.'
+  en: '"When…" at the end works like an "if" covering everything.'
 explicacion:
   es: '`F → (E → A)` y `(F ∧ E) → A` son equivalentes; las dos valen.'
   en: '`E → (S → P)` and `(E ∧ S) → P` are equivalent; both are right.'

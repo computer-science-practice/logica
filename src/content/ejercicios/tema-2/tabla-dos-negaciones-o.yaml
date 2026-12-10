@@ -10,8 +10,8 @@ enunciado:
 formula: ¬P ∨ ¬Q
 columnas: todas
 pistas:
-- es: Calcula `¬P` y `¬Q` antes de la «o».
-  en: Work out `¬P` and `¬Q` before the «or».
+- es: Calcula `¬P` y `¬Q` antes de la "o".
+  en: Work out `¬P` and `¬Q` before the "or".
 explicacion:
   es: '`¬P ∨ ¬Q` solo es F cuando las dos negaciones lo son: la primera fila. Es la misma columna que `¬(P ∧ Q)`.'
   en: '`¬P ∨ ¬Q` is only F when both negations are: the first row. It is the same column as `¬(P ∧ Q)`.'

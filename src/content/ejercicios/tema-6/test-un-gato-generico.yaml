@@ -3,8 +3,8 @@ dificultad: alta
 conceptos:
 - formalizacion-con-cuantificadores
 enunciado:
-  es: ¿Cuál formaliza «Si un gato es negro, maúlla»?
-  en: Which one formalises «If a cat is black, it meows»?
+  es: ¿Cuál formaliza "Si un gato es negro, maúlla"?
+  en: Which one formalises "If a cat is black, it meows"?
 opciones:
 - texto:
     es: '`∀x ((G(x) ∧ N(x)) → M(x))`'
@@ -32,8 +32,8 @@ opciones:
     es: El que maúlla podría ser otro.
     en: The one who meows could be another.
 pistas:
-- es: ¿De qué gato habla «un gato»?
-  en: Which cat does «a cat» refer to?
+- es: ¿De qué gato habla "un gato"?
+  en: Which cat does "a cat" refer to?
 explicacion:
-  es: El «un» genérico es universal.
-  en: The generic «a» is universal.
+  es: El "un" genérico es universal.
+  en: The generic "a" is universal.

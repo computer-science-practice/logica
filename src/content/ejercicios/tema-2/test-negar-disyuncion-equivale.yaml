@@ -24,5 +24,5 @@ pistas:
 - es: ¿En qué filas es V `¬(P ∨ Q)`?
   en: In which rows is `¬(P ∨ Q)` T?
 explicacion:
-  es: 'Negar una «o» es negar las dos partes: `¬P ∧ ¬Q`.'
-  en: 'Negating an «or» is negating both parts: `¬P ∧ ¬Q`.'
+  es: 'Negar una "o" es negar las dos partes: `¬P ∧ ¬Q`.'
+  en: 'Negating an "or" is negating both parts: `¬P ∧ ¬Q`.'

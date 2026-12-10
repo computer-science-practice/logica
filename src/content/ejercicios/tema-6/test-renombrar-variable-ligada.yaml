@@ -11,8 +11,8 @@ opciones:
     en: 'No: the name of a bound variable does not matter.'
   correcta: true
   porque:
-    es: Las dos dicen «todo cumple P».
-    en: Both say «everything satisfies P».
+    es: Las dos dicen "todo cumple P".
+    en: Both say "everything satisfies P".
 - texto:
     es: 'Sí: son variables distintas.'
     en: 'Yes: they are different variables.'

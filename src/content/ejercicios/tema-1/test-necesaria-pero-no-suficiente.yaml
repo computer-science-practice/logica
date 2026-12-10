@@ -5,9 +5,9 @@ conceptos:
 - condicion-suficiente
 - negacion
 enunciado:
-  es: 'Con F: «Hay fuego» y O: «Hay oxígeno», ¿cómo se formaliza «El oxígeno es necesario, pero no suficiente, para
-    que haya fuego»?'
-  en: 'With F: «There is fire» and O: «There is oxygen», how is «Oxygen is necessary, but not sufficient, for fire»
+  es: 'Con F: "Hay fuego" y O: "Hay oxígeno", ¿cómo se formaliza "El oxígeno es necesario, pero no suficiente, para
+    que haya fuego"?'
+  en: 'With F: "There is fire" and O: "There is oxygen", how is "Oxygen is necessary, but not sufficient, for fire"
     formalised?'
 opciones:
 - texto:
@@ -30,8 +30,8 @@ opciones:
     es: Tiene los papeles cambiados.
     en: It has the roles swapped.
 pistas:
-- es: Separa la parte «necesario» de la parte «no suficiente».
-  en: Split the «necessary» part from the «not sufficient» part.
+- es: Separa la parte "necesario" de la parte "no suficiente".
+  en: Split the "necessary" part from the "not sufficient" part.
 explicacion:
   es: 'Una [[condicion-necesaria|condición necesaria]] que no es [[condicion-suficiente|suficiente]]: `(F → O) ∧
     ¬(O → F)`.'

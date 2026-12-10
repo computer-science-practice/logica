@@ -39,8 +39,8 @@ topic 8: if something exists, give it a name. But we must take into account what
 1. If the `∃` is **not in the scope of any `∀`**, its variable is replaced by a **new constant**.
    In `∃x P(x)` there is an object satisfying `P`; we call it `a`: `P(a)`.
 2. If it is in the scope of **one `∀`**, it is replaced by a **new function** of that `∀`'s
-   variable. In `∀x ∃y M(x, y)` («every person has a mother»), the mother depends on the person:
-   `y` is replaced with `f(x)`, «the mother of x», giving `∀x M(x, f(x))`.
+   variable. In `∀x ∃y M(x, y)` ("every person has a mother"), the mother depends on the person:
+   `y` is replaced with `f(x)`, "the mother of x", giving `∀x M(x, f(x))`.
 3. If it is in the scope of **several `∀`**, the function depends on all their variables: in
    `∀x ∀y ∃z S(x, y, z)`, `z` is replaced with `g(x, y)`.
 
@@ -81,7 +81,7 @@ these steps, **in this order**:
 7. **Put the matrix in CNF.**
 
 The order matters. If you skolemise before step 4, in `¬∃x P(x)` the `x` would be replaced by a
-constant, giving `¬P(a)` («a is not P»). But the formula said that **nobody** is `P`: `∀x ¬P(x)`.
+constant, giving `¬P(a)` ("a is not P"). But the formula said that **nobody** is `P`: `∀x ¬P(x)`.
 The negated `∃` was really a `∀`.
 
 **Example 1.** `∀x (P(x) → ∃y Q(x, y))`:

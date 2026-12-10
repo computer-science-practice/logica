@@ -1,6 +1,6 @@
 ---
 title: 'Topic 6. Predicate language and formalisation'
-description: Why propositional logic is not enough, predicates, domain, constants and variables, quantifiers, scope, free and bound variables, and how to formalise sentences with «all» and «some».
+description: Why propositional logic is not enough, predicates, domain, constants and variables, quantifiers, scope, free and bound variables, and how to formalise sentences with "all" and "some".
 sidebar:
   label: '6. Predicate language'
   order: 6
@@ -13,12 +13,12 @@ We now start the second part of the course. Look at this argument:
 > All computer scientists can program. Laura is a computer scientist. So Laura can program.
 
 It is clearly valid. But, with what we know so far, we can only formalise it with three different
-atoms (`P`: «all computer scientists can program», `Q`: «Laura is a computer scientist», `R`:
-«Laura can program»), and `P, Q ∴ R` is **not** valid: \{P = T, Q = T, R = F\} is a
+atoms (`P`: "all computer scientists can program", `Q`: "Laura is a computer scientist", `R`:
+"Laura can program"), and `P, Q ∴ R` is **not** valid: \{P = T, Q = T, R = F\} is a
 counterexample.
 
 The problem is that atoms are closed boxes. The validity of this argument depends on what is
-**inside** the sentences: that «Laura» is one of the «computer scientists» the first one talks
+**inside** the sentences: that "Laura" is one of the "computer scientists" the first one talks
 about. **Predicate logic** opens those boxes. It extends the propositional language (everything
 seen so far still holds) with pieces for talking about **objects**, their **properties** and
 **how many** have them.
@@ -27,13 +27,13 @@ seen so far still holds) with pieces for talking about **objects**, their **prop
 
 <Explica concepto="predicado">
 
-A **predicate** is like a statement with gaps. «x is a computer scientist» is neither true nor
+A **predicate** is like a statement with gaps. "x is a computer scientist" is neither true nor
 false until we know who `x` is; when we fill the gap with someone specific, it is. It is written
 with a capital letter and the variables in brackets:
 
-- `I(x)`: «x is a computer scientist». With one gap, it expresses a **property**.
-- `A(x, y)`: «x admires y». With two gaps, it expresses a **relation** between two objects.
-- `B(x, y, z)`: «x is between y and z». There can be relations of three or more.
+- `I(x)`: "x is a computer scientist". With one gap, it expresses a **property**.
+- `A(x, y)`: "x admires y". With two gaps, it expresses a **relation** between two objects.
+- `B(x, y, z)`: "x is between y and z". There can be relations of three or more.
 
 The order of the variables matters: `A(x, y)` and `A(y, x)` say different things (my admiring
 you does not mean you admire me).
@@ -47,7 +47,7 @@ variables take their values from it. It is required to be **non-empty**: there i
 one object.
 
 Choosing the domain well simplifies the formalisation. If we only talk about people, we can take
-people as the domain and save ourselves a predicate «x is a person». If we talk about people and
+people as the domain and save ourselves a predicate "x is a person". If we talk about people and
 books, the domain must include both, and a predicate will be needed to tell them apart.
 
 </Explica>
@@ -55,8 +55,8 @@ books, the domain must include both, and a predicate will be needed to tell them
 <Explica concepto="constante">
 
 A **constant** is the name of a specific object of the domain. It is written with lowercase letters
-from the start of the alphabet (`a`, `b`, `c`…). With `a`: «Laura», `I(a)` formalises «Laura is
-a computer scientist», and now it is a statement: true or false.
+from the start of the alphabet (`a`, `b`, `c`…). With `a`: "Laura", `I(a)` formalises "Laura is
+a computer scientist", and now it is a statement: true or false.
 
 </Explica>
 
@@ -82,7 +82,7 @@ about **all** or **some** of them we need quantifiers.
 <Explica concepto="cuantificador-universal">
 
 The **universal quantifier** `∀` says that something holds for **every** object of the domain.
-`∀x I(x)` reads «for all x, x is a computer scientist»: the whole domain is made of computer
+`∀x I(x)` reads "for all x, x is a computer scientist": the whole domain is made of computer
 scientists.
 
 </Explica>
@@ -90,8 +90,8 @@ scientists.
 <Explica concepto="cuantificador-existencial">
 
 The **existential quantifier** `∃` says that something holds for **at least one**. `∃x I(x)` reads
-«there is an x that is a computer scientist» or, more naturally, «there is some computer
-scientist». It does not say how many: one, several or all.
+"there is an x that is a computer scientist" or, more naturally, "there is some computer
+scientist". It does not say how many: one, several or all.
 
 </Explica>
 
@@ -100,7 +100,7 @@ A useful way of understanding them: if the domain were finite, say \{a, b, c\}, 
 - `∀x P(x)` would say the same as `P(a) ∧ P(b) ∧ P(c)`;
 - `∃x P(x)` would say the same as `P(a) ∨ P(b) ∨ P(c)`.
 
-The universal is a giant «and» and the existential, a giant «or». With infinite domains (the
+The universal is a giant "and" and the existential, a giant "or". With infinite domains (the
 natural numbers, for example) they cannot be written out like that, which is why quantifiers are
 needed. This idea will be the key to topic 7.
 
@@ -146,9 +146,9 @@ Another example: in `∃y A(x, y)`, the `y` is bound and the `x` is free.
 <Explica concepto="formula-cerrada">
 
 A formula with no free variables is **closed**; if it has any, it is **open**. The difference
-matters a lot: an open formula, such as `∃y A(x, y)` («x admires someone»), is neither true nor
-false until we know who `x` is. A closed one, such as `∀x ∃y A(x, y)` («everyone admires
-someone»), is.
+matters a lot: an open formula, such as `∃y A(x, y)` ("x admires someone"), is neither true nor
+false until we know who `x` is. A closed one, such as `∀x ∃y A(x, y)` ("everyone admires
+someone"), is.
 
 That is why formalising a sentence must **always give a closed formula**. A free variable in a
 formalisation points to a mistake.
@@ -161,15 +161,15 @@ To formalise a text with predicates:
 
 1. **Choose the domain**: which objects is it about?
 2. **Define the atomic predicates**: the simplest properties and relations that appear, each one
-   with its meaning (`I(x)`: «x is a computer scientist»).
-3. **Name the specific objects** with constants (`a`: «Laura»).
+   with its meaning (`I(x)`: "x is a computer scientist").
+3. **Name the specific objects** with constants (`a`: "Laura").
 4. **Formalise each sentence** with those predicates, the connectives and the quantifiers, until
    you have a closed formula.
 
 <Explica concepto="formalizacion-con-cuantificadores">
 
-Sentences with «all», «the…», «anyone who…» have a **universal** sense; those with «some»,
-«there are…», «someone…», an **existential** sense. To formalise them it helps to ask two
+Sentences with "all", "the…", "anyone who…" have a **universal** sense; those with "some",
+"there are…", "someone…", an **existential** sense. To formalise them it helps to ask two
 questions:
 
 1. Whom is it about? That is the **selection**.
@@ -179,8 +179,8 @@ Then one of these two patterns is used:
 
 | Sense | Pattern | Example |
 |---|---|---|
-| Universal | `∀x (selection(x) → properties(x))` | «Students work»: `∀x (E(x) → T(x))` |
-| Existential | `∃x (selection(x) ∧ properties(x))` | «Some students work»: `∃x (E(x) ∧ T(x))` |
+| Universal | `∀x (selection(x) → properties(x))` | "Students work": `∀x (E(x) → T(x))` |
+| Existential | `∃x (selection(x) ∧ properties(x))` | "Some students work": `∃x (E(x) ∧ T(x))` |
 
 Mind the connective: **`∀` goes with `→` and `∃` goes with `∧`**. Swapping them is the most
 typical mistake, and it changes the meaning completely:
@@ -191,8 +191,8 @@ typical mistake, and it changes the meaning completely:
 
 </Explica>
 
-More examples, with `E(x)`: «x is a student», `I(x)`: «x studies computer science», `P(x)`: «x
-programs», `S(x)`: «x fails» and `A(x)`: «x passes»:
+More examples, with `E(x)`: "x is a student", `I(x)`: "x studies computer science", `P(x)`: "x
+programs", `S(x)`: "x fails" and `A(x)`: "x passes":
 
 | Sentence | Formalisation |
 |---|---|
@@ -206,15 +206,15 @@ programs», `S(x)`: «x fails» and `A(x)`: «x passes»:
 
 Some remarks:
 
-- The selection can have several conditions: «computer science students» is `E(x) ∧ I(x)`.
-- «No» and «not all» can each be written in two ways. In topic 8 we will see that they are
+- The selection can have several conditions: "computer science students" is `E(x) ∧ I(x)`.
+- "No" and "not all" can each be written in two ways. In topic 8 we will see that they are
   equivalent.
-- «Only students program» is a [[condicion-necesaria|necessary condition]], as in topic 1: being
+- "Only students program" is a [[condicion-necesaria|necessary condition]], as in topic 1: being
   a student is necessary to program.
-- If the sentence does not say whom it is about («everyone», «someone»), the selection is the
+- If the sentence does not say whom it is about ("everyone", "someone"), the selection is the
   whole domain and the left-hand part is not needed.
 
-**Relations and several quantifiers.** With `A(x, y)`: «x admires y» and `a`: «Laura»:
+**Relations and several quantifiers.** With `A(x, y)`: "x admires y" and `a`: "Laura":
 
 | Sentence | Formalisation |
 |---|---|
@@ -228,19 +228,19 @@ The **order of quantifiers matters**. `∀x ∃y A(x, y)` says each person admir
 different one for each. `∃y ∀x A(x, y)` says there is one and the same person whom everyone
 admires. The second is much stronger.
 
-**The argument from the beginning.** With people as the domain, `I(x)`: «x is a computer
-scientist», `P(x)`: «x can program» and `a`: «Laura»:
+**The argument from the beginning.** With people as the domain, `I(x)`: "x is a computer
+scientist", `P(x)`: "x can program" and `a`: "Laura":
 
 ```text
 ∀x (I(x) → P(x)), I(a) ∴ P(a)
 ```
 
-Now the link between «computer scientists» and «Laura» is in plain sight. In topic 7 we will see
+Now the link between "computer scientists" and "Laura" is in plain sight. In topic 7 we will see
 what it means for an argument like this to be valid, and in topic 8, how to prove it.
 
 ## Practice
 
-- With `G(x)`: «x is a cat», `N(x)`: «x is black» and `M(x)`: «x meows», formalise «All black
-  cats meow» and «Some cats are not black».
+- With `G(x)`: "x is a cat", `N(x)`: "x is black" and `M(x)`: "x meows", formalise "All black
+  cats meow" and "Some cats are not black".
 - Point out the free variables of `∀x (P(x) → ∃y R(x, y)) ∧ Q(y)`. Is it a closed formula?
-- With `C(x, y)`: «x knows y», formalise «Nobody knows everyone».
+- With `C(x, y)`: "x knows y", formalise "Nobody knows everyone".

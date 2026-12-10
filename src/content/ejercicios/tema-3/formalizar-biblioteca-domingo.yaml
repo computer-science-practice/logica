@@ -20,23 +20,23 @@ diccionario:
     en: The library is closed
 frases:
 - texto:
-    es: «Si es domingo, la biblioteca está cerrada».
-    en: «If it is Sunday, the library is closed».
+    es: '"Si es domingo, la biblioteca está cerrada".'
+    en: '"If it is Sunday, the library is closed".'
   rol: premisa
   solucion: D → C
 - texto:
-    es: «Hoy es domingo».
-    en: «Today is Sunday».
+    es: '"Hoy es domingo".'
+    en: '"Today is Sunday".'
   rol: premisa
   solucion: D
 - texto:
-    es: «Así que la biblioteca está cerrada».
-    en: «So the library is closed».
+    es: '"Así que la biblioteca está cerrada".'
+    en: '"So the library is closed".'
   rol: conclusion
   solucion: C
 pistas:
-- es: «Así que» señala la conclusión.
-  en: «So» marks the conclusion.
+- es: '"Así que" señala la conclusión.'
+  en: '"So" marks the conclusion.'
 explicacion:
   es: 'El [[razonamiento]] queda `D → C, D ∴ C`. Se demuestra con una sola regla: E→ (modus ponens).'
   en: 'The [[razonamiento|argument]] becomes `D → C, D ∴ C`. It is proved with a single rule: E→ (modus ponens).'

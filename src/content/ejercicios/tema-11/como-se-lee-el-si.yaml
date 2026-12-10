@@ -7,27 +7,27 @@ enunciado:
   en: In `musico(X) :- toca(X, Y).`, how is `:-` read?
 opciones:
 - texto:
-    es: '«si»: X es músico si toca algo.'
-    en: '«if»: X is a musician if they play something.'
+    es: '"si": X es músico si toca algo.'
+    en: '"if": X is a musician if they play something.'
   correcta: true
   porque:
     es: Es una implicación escrita al revés.
     en: It is an implication written backwards.
 - texto:
-    es: '«entonces»: si X es músico, toca algo.'
-    en: '«then»: if X is a musician, they play something.'
+    es: '"entonces": si X es músico, toca algo.'
+    en: '"then": if X is a musician, they play something.'
   porque:
     es: 'Es al revés: lo de la derecha es la condición.'
     en: 'It is the other way round: the right-hand side is the condition.'
 - texto:
-    es: '«y»: X es músico y toca algo.'
-    en: '«and»: X is a musician and plays something.'
+    es: '"y": X es músico y toca algo.'
+    en: '"and": X is a musician and plays something.'
   porque:
-    es: El «y» es la coma.
-    en: «And» is the comma.
+    es: El "y" es la coma.
+    en: '"And" is the comma.'
 - texto:
-    es: '«o»: X es músico o toca algo.'
-    en: '«or»: X is a musician or plays something.'
+    es: '"o": X es músico o toca algo.'
+    en: '"or": X is a musician or plays something.'
   porque:
     es: No es una disyunción.
     en: It is not a disjunction.
@@ -35,5 +35,5 @@ pistas:
 - es: La cabeza es lo que se concluye.
   en: The head is what is concluded.
 explicacion:
-  es: '`:-` es «si»: `cabeza :- cuerpo` equivale a `cuerpo → cabeza`.'
-  en: '`:-` is «if»: `head :- body` amounts to `body → head`.'
+  es: '`:-` es "si": `cabeza :- cuerpo` equivale a `cuerpo → cabeza`.'
+  en: '`:-` is "if": `head :- body` amounts to `body → head`.'

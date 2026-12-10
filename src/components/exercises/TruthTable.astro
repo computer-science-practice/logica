@@ -22,8 +22,8 @@ const labels = layout.columns.map((column, c) =>
 );
 // Las cabeceras largas pueden partirse en varias líneas para que la tabla quepa sin barra de
 // desplazamiento, pero solo antes de una conectiva y nunca dentro de un paréntesis sin otros
-// paréntesis dentro, como «(P ∨ Q)»: esos espacios pasan a ser fijos. Las cabeceras sin
-// paréntesis, como «P ∨ Q», no se parten.
+// paréntesis dentro, como "(P ∨ Q)": esos espacios pasan a ser fijos. Las cabeceras sin
+// paréntesis, como "P ∨ Q", no se parten.
 const NBSP = '\u00a0';
 const breakable = (label: string) =>
 	label.includes('(')

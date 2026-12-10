@@ -8,21 +8,21 @@ enunciado:
   en: In which of these sentences is A a **sufficient** condition for B?
 opciones:
 - texto:
-    es: «Basta con que A para que B».
-    en: «A is enough for B».
+    es: '"Basta con que A para que B".'
+    en: '"A is enough for B".'
   correcta: true
   porque:
-    es: '«Basta» es justo suficiente: `A → B`.'
-    en: '«Enough» is exactly sufficient: `A → B`.'
+    es: '"Basta" es justo suficiente: `A → B`.'
+    en: '"Enough" is exactly sufficient: `A → B`.'
 - texto:
-    es: «Solo si A, B».
-    en: «Only if A, B».
+    es: '"Solo si A, B".'
+    en: '"Only if A, B".'
   porque:
     es: 'Ahí A es necesaria: `B → A`.'
     en: 'There A is necessary: `B → A`.'
 - texto:
-    es: «Para B hace falta A».
-    en: «For B, A is needed».
+    es: '"Para B hace falta A".'
+    en: '"For B, A is needed".'
   porque:
     es: 'Ahí A es necesaria: `B → A`.'
     en: 'There A is necessary: `B → A`.'
@@ -30,7 +30,7 @@ pistas:
 - es: ¿En cuál basta A para que pase B?
   en: In which one is A enough for B to happen?
 explicacion:
-  es: «Basta», «si» o «siempre que» marcan una [[condicion-suficiente|condición suficiente]]; «solo si» y «hace
-    falta», una [[condicion-necesaria|necesaria]].
-  en: «Enough», «if» or «whenever» mark a [[condicion-suficiente|sufficient condition]]; «only if» and «is needed»,
-    a [[condicion-necesaria|necessary]] one.
+  es: '"Basta", "si" o "siempre que" marcan una [[condicion-suficiente|condición suficiente]]; "solo si" y "hace
+    falta", una [[condicion-necesaria|necesaria]].'
+  en: '"Enough", "if" or "whenever" mark a [[condicion-suficiente|sufficient condition]]; "only if" and "is needed",
+    a [[condicion-necesaria|necessary]] one.'

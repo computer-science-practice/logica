@@ -4,8 +4,8 @@ conceptos:
 - cuantificador-universal
 - cuantificador-existencial
 enunciado:
-  es: 'Con `A(x, y)`: «x admira a y», ¿qué dice `∃y ∀x A(x, y)`?'
-  en: 'With `A(x, y)`: «x admires y», what does `∃y ∀x A(x, y)` say?'
+  es: 'Con `A(x, y)`: "x admira a y", ¿qué dice `∃y ∀x A(x, y)`?'
+  en: 'With `A(x, y)`: "x admires y", what does `∃y ∀x A(x, y)` say?'
 opciones:
 - texto:
     es: Hay alguien a quien todos admiran.

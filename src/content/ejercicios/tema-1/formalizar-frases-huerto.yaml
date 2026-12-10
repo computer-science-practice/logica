@@ -30,26 +30,26 @@ diccionario:
     en: It is hot
 frases:
 - texto:
-    es: «Si no llueve, riego el huerto, siempre que haga calor».
-    en: «If it does not rain, I water the garden, provided it is hot».
+    es: '"Si no llueve, riego el huerto, siempre que haga calor".'
+    en: '"If it does not rain, I water the garden, provided it is hot".'
   solucion: H → (¬L → R)
 - texto:
-    es: «Solo cosecho si he sembrado y, además, he regado o ha llovido».
-    en: «I only harvest if I have sown and, besides, I have watered or it has rained».
+    es: '"Solo cosecho si he sembrado y, además, he regado o ha llovido".'
+    en: '"I only harvest if I have sown and, besides, I have watered or it has rained".'
   solucion: C → (S ∧ (R ∨ L))
 - texto:
-    es: «Cuando hace calor, hace falta regar para cosechar».
-    en: «When it is hot, watering is needed to harvest».
+    es: '"Cuando hace calor, hace falta regar para cosechar".'
+    en: '"When it is hot, watering is needed to harvest".'
   solucion: H → (C → R)
 - texto:
-    es: «Ni riego ni siembro cuando llueve».
-    en: «I neither water nor sow when it rains».
+    es: '"Ni riego ni siembro cuando llueve".'
+    en: '"I neither water nor sow when it rains".'
   solucion: L → (¬R ∧ ¬S)
 pistas:
 - es: Cada frase se formaliza por separado, con los mismos átomos.
   en: Each sentence is formalised separately, with the same atoms.
 explicacion:
-  es: «Siempre que» al final abarca la frase entera; «solo si» y «hace falta» marcan [[condicion-necesaria|condiciones
-    necesarias]]; «ni… ni…» es una conjunción de negaciones.
-  en: «Provided» at the end covers the whole sentence; «only if» and «is needed» mark [[condicion-necesaria|necessary
-    conditions]]; «neither… nor…» is a conjunction of negations.
+  es: '"Siempre que" al final abarca la frase entera; "solo si" y "hace falta" marcan [[condicion-necesaria|condiciones
+    necesarias]]; "ni… ni…" es una conjunción de negaciones.'
+  en: '"Provided" at the end covers the whole sentence; "only if" and "is needed" mark [[condicion-necesaria|necessary
+    conditions]]; "neither… nor…" is a conjunction of negations.'

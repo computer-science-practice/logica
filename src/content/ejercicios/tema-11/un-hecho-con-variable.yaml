@@ -14,8 +14,8 @@ opciones:
     es: '`Plato` es una variable: vale para cualquier cosa.'
     en: '`Plato` is a variable: it holds for anything.'
 - texto:
-    es: Que el plato llamado «plato» lleva sal.
-    en: That the dish called «plato» has salt.
+    es: Que el plato llamado "plato" lleva sal.
+    en: That the dish called "plato" has salt.
   porque:
     es: Eso sería `plato`, en minúscula.
     en: That would be `plato`, in lowercase.

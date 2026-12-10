@@ -1,6 +1,6 @@
 ---
 title: 'Tema 6. Lenguaje y formalización de predicados'
-description: Por qué no basta la lógica de enunciados, predicados, dominio, constantes y variables, cuantificadores, ámbito, variables libres y ligadas, y cómo formalizar frases con «todos» y «algunos».
+description: Por qué no basta la lógica de enunciados, predicados, dominio, constantes y variables, cuantificadores, ámbito, variables libres y ligadas, y cómo formalizar frases con "todos" y "algunos".
 sidebar:
   label: '6. Lenguaje de predicados'
   order: 6
@@ -13,12 +13,12 @@ Empezamos la segunda parte de la asignatura. Fíjate en este razonamiento:
 > Todos los informáticos saben programar. Laura es informática. Por tanto, Laura sabe programar.
 
 Está claro que es válido. Pero, con lo que sabemos hasta ahora, solo podemos formalizarlo con tres
-átomos distintos (`P`: «todos los informáticos saben programar», `Q`: «Laura es informática»,
-`R`: «Laura sabe programar»), y `P, Q ∴ R` **no** es válido: \{P = V, Q = V, R = F\} es un
+átomos distintos (`P`: "todos los informáticos saben programar", `Q`: "Laura es informática",
+`R`: "Laura sabe programar"), y `P, Q ∴ R` **no** es válido: \{P = V, Q = V, R = F\} es un
 contraejemplo.
 
 El problema es que los átomos son cajas cerradas. La validez de este razonamiento depende de lo
-que hay **dentro** de las frases: que «Laura» es uno de los «informáticos» de los que habla la
+que hay **dentro** de las frases: que "Laura" es uno de los "informáticos" de los que habla la
 primera. La **lógica de predicados** abre esas cajas. Amplía el lenguaje de enunciados (todo lo
 visto sigue valiendo) con piezas para hablar de **objetos**, de sus **propiedades** y de
 **cuántos** las cumplen.
@@ -27,13 +27,13 @@ visto sigue valiendo) con piezas para hablar de **objetos**, de sus **propiedade
 
 <Explica concepto="predicado">
 
-Un **predicado** es como un enunciado con huecos. «x es informático» no es verdadero ni falso
+Un **predicado** es como un enunciado con huecos. "x es informático" no es verdadero ni falso
 mientras no sepamos quién es `x`; cuando llenamos el hueco con alguien concreto, sí lo es. Se
 escribe con una letra mayúscula y las variables entre paréntesis:
 
-- `I(x)`: «x es informático». Con un hueco, expresa una **propiedad**.
-- `A(x, y)`: «x admira a y». Con dos huecos, expresa una **relación** entre dos objetos.
-- `E(x, y, z)`: «x está entre y y z». Puede haber relaciones de tres o más.
+- `I(x)`: "x es informático". Con un hueco, expresa una **propiedad**.
+- `A(x, y)`: "x admira a y". Con dos huecos, expresa una **relación** entre dos objetos.
+- `E(x, y, z)`: "x está entre y y z". Puede haber relaciones de tres o más.
 
 El orden de las variables importa: `A(x, y)` y `A(y, x)` dicen cosas distintas (que yo te admire
 no significa que tú me admires).
@@ -47,7 +47,7 @@ variables toman sus valores de él. Se exige que **no esté vacío**: siempre ha
 objeto.
 
 Elegir bien el dominio simplifica la formalización. Si solo hablamos de personas, podemos tomar
-como dominio las personas y nos ahorramos un predicado «x es una persona». Si hablamos de
+como dominio las personas y nos ahorramos un predicado "x es una persona". Si hablamos de
 personas y de libros, el dominio tiene que incluir los dos, y hará falta un predicado para
 distinguirlos.
 
@@ -56,8 +56,8 @@ distinguirlos.
 <Explica concepto="constante">
 
 Una **constante** es el nombre de un objeto concreto del dominio. Se escribe con letras minúsculas
-del principio del alfabeto (`a`, `b`, `c`…). Con `a`: «Laura», `I(a)` formaliza «Laura es
-informática», y ahora sí es un enunciado: verdadero o falso.
+del principio del alfabeto (`a`, `b`, `c`…). Con `a`: "Laura", `I(a)` formaliza "Laura es
+informática", y ahora sí es un enunciado: verdadero o falso.
 
 </Explica>
 
@@ -83,14 +83,14 @@ Con predicados y constantes ya podemos decir cosas de objetos concretos. Para de
 <Explica concepto="cuantificador-universal">
 
 El **cuantificador universal** `∀` dice que algo vale para **todos** los objetos del dominio.
-`∀x I(x)` se lee «para todo x, x es informático»: todo el dominio está formado por informáticos.
+`∀x I(x)` se lee "para todo x, x es informático": todo el dominio está formado por informáticos.
 
 </Explica>
 
 <Explica concepto="cuantificador-existencial">
 
 El **cuantificador existencial** `∃` dice que algo vale para **al menos uno**. `∃x I(x)` se lee
-«existe un x que es informático» o, más natural, «hay algún informático». No dice cuántos: uno,
+"existe un x que es informático" o, más natural, "hay algún informático". No dice cuántos: uno,
 varios o todos.
 
 </Explica>
@@ -100,7 +100,7 @@ Una forma útil de entenderlos: si el dominio fuera finito, por ejemplo \{a, b, 
 - `∀x P(x)` diría lo mismo que `P(a) ∧ P(b) ∧ P(c)`;
 - `∃x P(x)` diría lo mismo que `P(a) ∨ P(b) ∨ P(c)`.
 
-El universal es una «y» gigante y el existencial, una «o» gigante. Con dominios infinitos (los
+El universal es una "y" gigante y el existencial, una "o" gigante. Con dominios infinitos (los
 números naturales, por ejemplo) no se pueden escribir así, y por eso hacen falta los
 cuantificadores. Esta idea será la clave del tema 7.
 
@@ -147,9 +147,9 @@ Otro ejemplo: en `∃y A(x, y)`, la `y` está ligada y la `x` es libre.
 <Explica concepto="formula-cerrada">
 
 Una fórmula sin variables libres es **cerrada**; si tiene alguna, es **abierta**. La diferencia
-importa mucho: una fórmula abierta, como `∃y A(x, y)` («x admira a alguien»), no es ni verdadera
-ni falsa hasta saber quién es `x`. Una cerrada, como `∀x ∃y A(x, y)` («todo el mundo admira a
-alguien»), sí lo es.
+importa mucho: una fórmula abierta, como `∃y A(x, y)` ("x admira a alguien"), no es ni verdadera
+ni falsa hasta saber quién es `x`. Una cerrada, como `∀x ∃y A(x, y)` ("todo el mundo admira a
+alguien"), sí lo es.
 
 Por eso, al formalizar una frase el resultado tiene que ser **siempre una fórmula cerrada**. Una
 variable libre en una formalización indica un error.
@@ -162,15 +162,15 @@ Para formalizar un texto con predicados:
 
 1. **Elegir el dominio**: ¿de qué objetos se habla?
 2. **Definir los predicados atómicos**: las propiedades y relaciones más simples que aparecen,
-   cada una con su significado (`I(x)`: «x es informático»).
-3. **Poner nombre a los objetos concretos** con constantes (`a`: «Laura»).
+   cada una con su significado (`I(x)`: "x es informático").
+3. **Poner nombre a los objetos concretos** con constantes (`a`: "Laura").
 4. **Formalizar cada frase** con esos predicados, las conectivas y los cuantificadores, hasta
    tener una fórmula cerrada.
 
 <Explica concepto="formalizacion-con-cuantificadores">
 
-Las frases con «todos», «los…», «cualquiera que…» tienen sentido **universal**; las de «algunos»,
-«hay…», «alguien…», sentido **existencial**. Para formalizarlas ayuda hacerse dos preguntas:
+Las frases con "todos", "los…", "cualquiera que…" tienen sentido **universal**; las de "algunos",
+"hay…", "alguien…", sentido **existencial**. Para formalizarlas ayuda hacerse dos preguntas:
 
 1. ¿De quién se habla? Es la **selección**.
 2. ¿Qué se dice de ellos? Son las **propiedades de la selección**.
@@ -179,8 +179,8 @@ Y se usa uno de estos dos patrones:
 
 | Sentido | Patrón | Ejemplo |
 |---|---|---|
-| Universal | `∀x (selección(x) → propiedades(x))` | «Los estudiantes trabajan»: `∀x (E(x) → T(x))` |
-| Existencial | `∃x (selección(x) ∧ propiedades(x))` | «Algunos estudiantes trabajan»: `∃x (E(x) ∧ T(x))` |
+| Universal | `∀x (selección(x) → propiedades(x))` | "Los estudiantes trabajan": `∀x (E(x) → T(x))` |
+| Existencial | `∃x (selección(x) ∧ propiedades(x))` | "Algunos estudiantes trabajan": `∃x (E(x) ∧ T(x))` |
 
 Fíjate en la conectiva: **`∀` va con `→` y `∃` va con `∧`**. Cambiarlas es el error más típico, y
 cambia por completo el significado:
@@ -191,8 +191,8 @@ cambia por completo el significado:
 
 </Explica>
 
-Más ejemplos, con `E(x)`: «x es estudiante», `I(x)`: «x estudia informática», `P(x)`: «x programa»,
-`S(x)`: «x suspende» y `A(x)`: «x aprueba»:
+Más ejemplos, con `E(x)`: "x es estudiante", `I(x)`: "x estudia informática", `P(x)`: "x programa",
+`S(x)`: "x suspende" y `A(x)`: "x aprueba":
 
 | Frase | Formalización |
 |---|---|
@@ -206,15 +206,15 @@ Más ejemplos, con `E(x)`: «x es estudiante», `I(x)`: «x estudia informática
 
 Algunas observaciones:
 
-- La selección puede tener varias condiciones: «estudiantes de informática» es `E(x) ∧ I(x)`.
-- «Ningún» y «no todos» se pueden escribir de dos formas cada uno. En el tema 8 veremos que son
+- La selección puede tener varias condiciones: "estudiantes de informática" es `E(x) ∧ I(x)`.
+- "Ningún" y "no todos" se pueden escribir de dos formas cada uno. En el tema 8 veremos que son
   equivalentes.
-- «Solo los estudiantes programan» es una [[condicion-necesaria|condición necesaria]], como en el
+- "Solo los estudiantes programan" es una [[condicion-necesaria|condición necesaria]], como en el
   tema 1: ser estudiante es necesario para programar.
-- Si la frase no concreta de quién habla («todo el mundo», «hay quien»), la selección es todo
+- Si la frase no concreta de quién habla ("todo el mundo", "hay quien"), la selección es todo
   el dominio y no hace falta la parte de la izquierda.
 
-**Relaciones y varios cuantificadores.** Con `A(x, y)`: «x admira a y» y `a`: «Laura»:
+**Relaciones y varios cuantificadores.** Con `A(x, y)`: "x admira a y" y `a`: "Laura":
 
 | Frase | Formalización |
 |---|---|
@@ -228,19 +228,19 @@ El **orden de los cuantificadores importa**. `∀x ∃y A(x, y)` dice que cada p
 alguien, quizá distinto para cada una. `∃y ∀x A(x, y)` dice que hay una misma persona a la que
 admiran todas. La segunda es mucho más fuerte.
 
-**El razonamiento del principio.** Con el dominio de las personas, `I(x)`: «x es informático»,
-`P(x)`: «x sabe programar» y `a`: «Laura»:
+**El razonamiento del principio.** Con el dominio de las personas, `I(x)`: "x es informático",
+`P(x)`: "x sabe programar" y `a`: "Laura":
 
 ```text
 ∀x (I(x) → P(x)), I(a) ∴ P(a)
 ```
 
-Ahora la conexión entre «los informáticos» y «Laura» queda a la vista. En el tema 7 veremos qué
+Ahora la conexión entre "los informáticos" y "Laura" queda a la vista. En el tema 7 veremos qué
 significa que un razonamiento así sea válido, y en el tema 8, cómo demostrarlo.
 
 ## Para practicar
 
-- Con `G(x)`: «x es un gato», `N(x)`: «x es negro» y `M(x)`: «x maúlla», formaliza «Todos los gatos
-  negros maúllan» y «Algunos gatos no son negros».
+- Con `G(x)`: "x es un gato", `N(x)`: "x es negro" y `M(x)`: "x maúlla", formaliza "Todos los gatos
+  negros maúllan" y "Algunos gatos no son negros".
 - Señala las variables libres de `∀x (P(x) → ∃y R(x, y)) ∧ Q(y)`. ¿Es una fórmula cerrada?
-- Con `C(x, y)`: «x conoce a y», formaliza «Nadie conoce a todo el mundo».
+- Con `C(x, y)`: "x conoce a y", formaliza "Nadie conoce a todo el mundo".

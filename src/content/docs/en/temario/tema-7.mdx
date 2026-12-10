@@ -81,16 +81,16 @@ constants and other variables stay as they are.
 ∃x Q(x, a)  →  Q(1, 2) ∨ Q(2, 2)  →  T ∨ F  =  T
 ```
 
-**Example 2.** With `D = {1, 2}` and `A(x, y)`: «x admires y», take this interpretation: each one
+**Example 2.** With `D = {1, 2}` and `A(x, y)`: "x admires y", take this interpretation: each one
 admires themselves and nobody else.
 
 | `A(1, 1)` | `A(1, 2)` | `A(2, 1)` | `A(2, 2)` |
 |:-:|:-:|:-:|:-:|
 | T | F | F | T |
 
-- `∀x ∃y A(x, y)` («everyone admires someone») is
+- `∀x ∃y A(x, y)` ("everyone admires someone") is
   `(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))` = `(T ∨ F) ∧ (F ∨ T)` = **T**.
-- `∃y ∀x A(x, y)` («there is someone everyone admires») is
+- `∃y ∀x A(x, y)` ("there is someone everyone admires") is
   `(A(1, 1) ∧ A(2, 1)) ∨ (A(1, 2) ∧ A(2, 2))` = `(T ∧ F) ∨ (F ∧ T)` = **F**.
 
 The same interpretation gives different values: proof that the order of quantifiers matters.
@@ -117,7 +117,7 @@ It helps to remember what each quantifier requires:
 | True | `A` is T with **every** object | With **some** object |
 | False | With **some** object it is F | With **every** object it is F |
 
-**Example 3.** «Everyone who studies passes. Someone has passed. So someone has studied»:
+**Example 3.** "Everyone who studies passes. Someone has passed. So someone has studied":
 `∀x (E(x) → A(x)), ∃x A(x) ∴ ∃x E(x)`.
 
 - With a single object, `D = {1}`. For the conclusion to be F, `E(1)` = F.
@@ -126,8 +126,8 @@ It helps to remember what each quantifier requires:
 
 Premises T and conclusion F: it is not valid. Someone may pass without studying.
 
-**Example 4.** «There are students who work. There are students who go out at night. So there are
-students who work and go out at night»:
+**Example 4.** "There are students who work. There are students who go out at night. So there are
+students who work and go out at night":
 `∃x (E(x) ∧ T(x)), ∃x (E(x) ∧ N(x)) ∴ ∃x (E(x) ∧ T(x) ∧ N(x))`.
 
 With a single object there is no counterexample: the premises force that object to work and go out

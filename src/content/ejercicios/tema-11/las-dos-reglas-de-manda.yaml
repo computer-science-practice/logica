@@ -36,10 +36,10 @@ frases:
 pistas:
 - es: Una regla `cabeza :- cuerpo.` es `∀… (cuerpo → cabeza)`.
   en: A rule `head :- body.` is `∀… (body → head)`.
-- es: '`Z` solo está en el cuerpo: «algún jefe intermedio».'
-  en: '`Z` is only in the body: «some boss in between».'
+- es: '`Z` solo está en el cuerpo: "algún jefe intermedio".'
+  en: '`Z` is only in the body: "some boss in between".'
 explicacion:
-  es: '«`manda(X, Y) :- jefe(X, Y).`»: `∀x ∀y (J(x, y) → M(x, y))`. «`manda(X, Y) :- jefe(X, Z), manda(Z, Y).`»:
+  es: '"`manda(X, Y) :- jefe(X, Y).`": `∀x ∀y (J(x, y) → M(x, y))`. "`manda(X, Y) :- jefe(X, Z), manda(Z, Y).`":
     `∀x ∀y ∀z (J(x, z) ∧ M(z, y) → M(x, y))`.'
-  en: '«`manda(X, Y) :- jefe(X, Y).`»: `∀x ∀y (J(x, y) → M(x, y))`. «`manda(X, Y) :- jefe(X, Z), manda(Z, Y).`»:
+  en: '"`manda(X, Y) :- jefe(X, Y).`": `∀x ∀y (J(x, y) → M(x, y))`. "`manda(X, Y) :- jefe(X, Z), manda(Z, Y).`":
     `∀x ∀y ∀z (J(x, z) ∧ M(z, y) → M(x, y))`.'

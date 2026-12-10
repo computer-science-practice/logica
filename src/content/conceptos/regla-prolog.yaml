@@ -10,7 +10,7 @@ ejemplo:
 alias: { es: ["regla", "cabeza", "cuerpo", "regla recursiva"], en: ["rule", "head", "body", "recursive rule"] }
 relacionados: [hecho, clausula-de-horn, implicacion, cuantificador-universal]
 errores:
-  - es: "Leer :- como «entonces». Va al revés: «la cabeza se cumple si se cumple el cuerpo»."
-    en: "Reading :- as «then». It goes the other way: «the head holds if the body holds»."
-  - es: "Leer la coma como «o». En el cuerpo, la coma es una conjunción: hacen falta todos los objetivos."
-    en: "Reading the comma as «or». In the body, the comma is a conjunction: all the goals are needed."
+  - es: "Leer :- como \"entonces\". Va al revés: \"la cabeza se cumple si se cumple el cuerpo\"."
+    en: "Reading :- as \"then\". It goes the other way: \"the head holds if the body holds\"."
+  - es: "Leer la coma como \"o\". En el cuerpo, la coma es una conjunción: hacen falta todos los objetivos."
+    en: "Reading the comma as \"or\". In the body, the comma is a conjunction: all the goals are needed."

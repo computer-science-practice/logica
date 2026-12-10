@@ -18,21 +18,21 @@ Here you will only see the core of Prolog, the part that connects with logic: fa
 queries, and how it answers them. Prolog has much more (lists, arithmetic, the cut…), but that is a
 programming course, not a logic one.
 
-The examples use Spanish words for the predicates and constants (`requiere` means «requires»,
-`necesita` means «needs»), as in the Spanish version of this page.
+The examples use Spanish words for the predicates and constants (`requiere` means "requires",
+`necesita` means "needs"), as in the Spanish version of this page.
 
 ## Describing instead of giving orders
 
 <Explica concepto="programacion-logica">
 
-In almost every language, a program is a list of orders: «do this, then this, repeat until…». In
+In almost every language, a program is a list of orders: "do this, then this, repeat until…". In
 **logic programming**, the program **describes** what is true in a small world, and the work of
 looking for answers is done by the computer, by resolution.
 
 Throughout the topic we will use a concrete world: the courses of a degree and which ones must be
-passed before taking others. For example, «Compilers requires Algorithms». With a few sentences
-like that, Prolog will be able to answer questions nobody has written for it, such as «what do I
-need to have passed, directly or indirectly, to take Compilers?».
+passed before taking others. For example, "Compilers requires Algorithms". With a few sentences
+like that, Prolog will be able to answer questions nobody has written for it, such as "what do I
+need to have passed, directly or indirectly, to take Compilers?".
 
 There is a warning worth keeping in mind from the start: for logic, the order in which the premises
 are written does not matter; for Prolog, it does. Prolog tries the clauses from top to bottom, so
@@ -58,10 +58,10 @@ Two writing conventions that are compulsory in Prolog:
   Whole words can be used, with `_` if needed: `le_gusta`.
 - **Variables** start with an **uppercase** letter (or with `_`): `X`, `Asignatura`.
 
-So `requiere(compiladores, Algo).` would not say «Compilers requires Algo», but «Compilers requires
-everything», because `Algo` is a variable. Watch the capital letters.
+So `requiere(compiladores, Algo).` would not say "Compilers requires Algo", but "Compilers requires
+everything", because `Algo` is a variable. Watch the capital letters.
 
-As a formula, a fact is an atomic formula. With the dictionary `R(x, y)`: «x requires y», `c`:
+As a formula, a fact is an atomic formula. With the dictionary `R(x, y)`: "x requires y", `c`:
 Compilers and `a`: Algorithms, the first fact is `R(c, a)`.
 
 </Explica>
@@ -86,8 +86,8 @@ X = algoritmos ;
 X = logica.
 ```
 
-A «no» from Prolog does not mean «it is false», but «I cannot prove it with what I know». If the
-program says nothing about Physics, `?- requiere(fisica, matematicas).` answers «no», even if it
+A "no" from Prolog does not mean "it is false", but "I cannot prove it with what I know". If the
+program says nothing about Physics, `?- requiere(fisica, matematicas).` answers "no", even if it
 were true in real life.
 
 Try it: change the query, or add facts to the program, and run it again.
@@ -117,23 +117,23 @@ something holds based on other things:
 necesita(X, Y) :- requiere(X, Y).
 ```
 
-It reads «X needs Y **if** X requires Y». The left part is the **head**; the right part, the
+It reads "X needs Y **if** X requires Y". The left part is the **head**; the right part, the
 **body**. The `:-` symbol is an implication written backwards: first what is concluded and then the
 condition.
 
-If the body has several goals, the **comma** means «and». This second rule says that you also need
+If the body has several goals, the **comma** means "and". This second rule says that you also need
 what the required courses need:
 
 ```text
 necesita(X, Y) :- requiere(X, Z), necesita(Z, Y).
 ```
 
-«X needs Y if X requires some Z and Z needs Y». Notice that the rule uses `necesita` in its own
+"X needs Y if X requires some Z and Z needs Y". Notice that the rule uses `necesita` in its own
 body: it is a **recursive rule**. It works because the first rule gives a case that depends on
 nothing else, and every step moves one link along the chain of requirements.
 
 In a rule, the variables stand for any object: the `X` and the `Y` in the head are universally
-quantified. The `Z`, which only appears in the body, can be read as «some Z», as you will see in the
+quantified. The `Z`, which only appears in the body, can be read as "some Z", as you will see in the
 next section.
 
 </Explica>
@@ -162,7 +162,7 @@ answers are the same, but they come out in another order.
 <Explica concepto="clausula-de-horn">
 
 Everything above can be written with the predicate logic of topics 6 to 10. With the dictionary
-`R(x, y)`: «x requires y», `N(x, y)`: «x needs y», `c`: Compilers and `m`: Mathematics:
+`R(x, y)`: "x requires y", `N(x, y)`: "x needs y", `c`: Compilers and `m`: Mathematics:
 
 | Prolog | Formula | Clause |
 |---|---|---|
@@ -171,12 +171,12 @@ Everything above can be written with the predicate logic of topics 6 to 10. With
 | `necesita(X, Y) :- requiere(X, Z), necesita(Z, Y).` | `∀x ∀y ∀z (R(x, z) ∧ N(z, y) → N(x, y))` | `¬R(x, z) ∨ ¬N(z, y) ∨ N(x, y)` |
 
 The second rule has `z` universally quantified together with the others. Since `z` does not appear
-in the head, it amounts to saying «if there is **some** z with R(x, z) and N(z, y), then N(x, y)»;
-that is why it is read «some Z».
+in the head, it amounts to saying "if there is **some** z with R(x, z) and N(z, y), then N(x, y)";
+that is why it is read "some Z".
 
 Look at the last column: each clause has **at most one positive literal** (the head). Clauses like
 that are called **Horn clauses**, and they are the only ones that can be written as Prolog facts or
-rules. A sentence such as «every course is theoretical or practical» would give the clause
+rules. A sentence such as "every course is theoretical or practical" would give the clause
 `T(x) ∨ P(x)`, with two positive literals, and it has no equivalent rule.
 
 A query is the **conclusion** to be proved. `?- necesita(compiladores, matematicas).` asks whether
@@ -223,7 +223,7 @@ It has reached ■, so it answers **yes**. The second row is interesting: the fi
 work, because Algorithms does not directly require Programming 1, and Prolog had to go back and try
 the next clause. That is backtracking.
 
-You can see this trace, and the trace of any other query, by pressing «See how it solves it» under
+You can see this trace, and the trace of any other query, by pressing "See how it solves it" under
 the answers:
 
 <Prolog
@@ -283,7 +283,7 @@ programs above.
 
 Two habits avoid almost all of these problems:
 
-- Put the cases that are not recursive first (the facts and the «exit» rules).
+- Put the cases that are not recursive first (the facts and the "exit" rules).
 - In recursive rules, put the goals that make progress (here, `requiere`) before the recursive
   call.
 

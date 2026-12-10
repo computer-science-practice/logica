@@ -19,12 +19,12 @@ diccionario:
     en: I get the job
 frases:
 - texto:
-    es: «Tener el título no basta para conseguir el puesto».
-    en: «Having the degree is not enough to get the job».
+    es: '"Tener el título no basta para conseguir el puesto".'
+    en: '"Having the degree is not enough to get the job".'
   solucion: ¬(T → P)
 pistas:
-- es: Formaliza primero la frase sin el «no» y después niégala entera.
-  en: First formalise the sentence without the «not» and then negate it as a whole.
+- es: Formaliza primero la frase sin el "no" y después niégala entera.
+  en: First formalise the sentence without the "not" and then negate it as a whole.
 explicacion:
-  es: '«Basta con el título para el puesto» sería `T → P`; la frase lo niega: `¬(T → P)`.'
-  en: '«The degree is enough for the job» would be `T → P`; the sentence denies it: `¬(T → P)`.'
+  es: '"Basta con el título para el puesto" sería `T → P`; la frase lo niega: `¬(T → P)`.'
+  en: '"The degree is enough for the job" would be `T → P`; the sentence denies it: `¬(T → P)`.'

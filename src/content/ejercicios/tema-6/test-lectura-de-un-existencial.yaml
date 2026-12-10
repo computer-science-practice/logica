@@ -32,8 +32,8 @@ opciones:
     es: Con uno basta.
     en: One is enough.
 pistas:
-- es: «Hay algún…»
-  en: «There is some…»
+- es: '"Hay algún…"'
+  en: '"There is some…"'
 explicacion:
-  es: El [[cuantificador-existencial|existencial]] dice «al menos uno».
-  en: The [[cuantificador-existencial|existential]] says «at least one».
+  es: El [[cuantificador-existencial|existencial]] dice "al menos uno".
+  en: The [[cuantificador-existencial|existential]] says "at least one".

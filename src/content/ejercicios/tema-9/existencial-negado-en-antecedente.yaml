@@ -36,6 +36,6 @@ pistas:
 - es: 'Quita primero la flecha: un cuantificador en el antecedente queda negado.'
   en: 'Remove the arrow first: a quantifier in the antecedent ends up negated.'
 explicacion:
-  es: '`∀x (∀y ¬A(x, y) ∨ P(x))`: «si alguien está relacionado con `x`» es «para todo `y`, o no está relacionado
-    o…».'
-  en: '`∀x (∀y ¬A(x, y) ∨ P(x))`: «if someone is related to `x`» is «for every `y`, either not related or…».'
+  es: '`∀x (∀y ¬A(x, y) ∨ P(x))`: "si alguien está relacionado con `x`" es "para todo `y`, o no está relacionado
+    o…".'
+  en: '`∀x (∀y ¬A(x, y) ∨ P(x))`: "if someone is related to `x`" is "for every `y`, either not related or…".'

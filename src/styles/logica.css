@@ -158,7 +158,7 @@
 		linear-gradient(to right, transparent var(--tint-from), var(--tint) var(--tint-from));
 }
 
-/* Prolog (tema 11): el «Pruébalo» del temario y los ejercicios de consulta y de programa
+/* Prolog (tema 11): el "Pruébalo" del temario y los ejercicios de consulta y de programa
    (src/components/Prolog.astro y src/components/exercises/Prolog*.astro). */
 .logica-prolog,
 .logica-prolog-exercise {

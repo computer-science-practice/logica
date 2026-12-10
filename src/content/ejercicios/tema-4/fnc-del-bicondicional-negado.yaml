@@ -17,6 +17,6 @@ pistas:
   en: Start from the DNF `(P ∧ ¬Q) ∨ (Q ∧ ¬P)` and distribute.
 explicacion:
   es: 'Al distribuir `(P ∧ ¬Q) ∨ (Q ∧ ¬P)` salen `(P ∨ Q) ∧ (P ∨ ¬P) ∧ (¬Q ∨ Q) ∧ (¬Q ∨ ¬P)`. Las dos del medio
-    son `⊤` y se quitan: `(P ∨ Q) ∧ (¬P ∨ ¬Q)`, «al menos uno, pero no los dos».'
+    son `⊤` y se quitan: `(P ∨ Q) ∧ (¬P ∨ ¬Q)`, "al menos uno, pero no los dos".'
   en: 'Distributing `(P ∧ ¬Q) ∨ (Q ∧ ¬P)` gives `(P ∨ Q) ∧ (P ∨ ¬P) ∧ (¬Q ∨ Q) ∧ (¬Q ∨ ¬P)`. The middle two are
-    `⊤` and are dropped: `(P ∨ Q) ∧ (¬P ∨ ¬Q)`, «at least one, but not both».'
+    `⊤` and are dropped: `(P ∨ Q) ∧ (¬P ∨ ¬Q)`, "at least one, but not both".'

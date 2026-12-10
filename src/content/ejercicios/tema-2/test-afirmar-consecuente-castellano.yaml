@@ -4,8 +4,8 @@ conceptos:
 - razonamiento-valido
 - contraejemplo
 enunciado:
-  es: ¿Es válido «Si llueve, me mojo. Me he mojado. Por tanto, ha llovido»?
-  en: Is «If it rains, I get wet. I got wet. So it rained» valid?
+  es: ¿Es válido "Si llueve, me mojo. Me he mojado. Por tanto, ha llovido"?
+  en: Is "If it rains, I get wet. I got wet. So it rained" valid?
 opciones:
 - texto:
     es: 'No: puedo mojarme sin que llueva.'

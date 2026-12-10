@@ -26,12 +26,12 @@ diccionario:
     en: I turn on the heating
 frases:
 - texto:
-    es: «Si hace calor, abro la ventana, y si hace frío, enciendo la calefacción».
-    en: «If it is hot, I open the window, and if it is cold, I turn on the heating».
+    es: '"Si hace calor, abro la ventana, y si hace frío, enciendo la calefacción".'
+    en: '"If it is hot, I open the window, and if it is cold, I turn on the heating".'
   solucion: (C → V) ∧ (F → K)
 pistas:
-- es: Son dos condicionales unidos por «y».
-  en: There are two conditionals joined by «and».
+- es: Son dos condicionales unidos por "y".
+  en: There are two conditionals joined by "and".
 explicacion:
   es: 'Cada condicional va entre paréntesis y la [[conjuncion|conjunción]] los une: `(C → V) ∧ (F → K)`.'
   en: 'Each conditional goes in brackets and the [[conjuncion|conjunction]] joins them: `(C → V) ∧ (F → K)`.'

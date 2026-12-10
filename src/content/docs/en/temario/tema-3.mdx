@@ -9,9 +9,9 @@ sidebar:
 import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
 
 In topic 2 we checked validity with truth tables. It always works, but it grows very fast: with
-10 atoms the table has 1024 rows. Besides, it is not how we reason: nobody thinks «let us try
-every combination». What we do is move forward step by step: «if this holds and that holds,
-then…».
+10 atoms the table has 1024 rows. Besides, it is not how we reason: nobody thinks "let us try
+every combination". What we do is move forward step by step: "if this holds and that holds,
+then…".
 
 This topic formalises that way of reasoning. A **proof** is a chain of small steps, each one
 justified by a rule accepted beforehand. If the chain leads from the premises to the conclusion,
@@ -22,8 +22,8 @@ the argument is valid.
 <Explica concepto="deduccion-natural">
 
 **Natural deduction** is a method for building proofs. It gets its name because its rules mirror
-ways of reasoning we use without thinking, such as «if I know that A implies B and I know A, then
-I know B».
+ways of reasoning we use without thinking, such as "if I know that A implies B and I know A, then
+I know B".
 
 It has nine basic rules. Eight come in pairs, one pair per connective (`∧`, `∨`, `→` and `¬`):
 
@@ -83,8 +83,8 @@ is **not** valid we still need a [[contraejemplo|counterexample]].
 
 <Explica concepto="subdeduccion">
 
-Sometimes it helps to **assume** something we do not have to see where it leads: «suppose it is
-raining; then…». In a proof, this is done by opening a **subdeduction**: an indented block that
+Sometimes it helps to **assume** something we do not have to see where it leads: "suppose it is
+raining; then…". In a proof, this is done by opening a **subdeduction**: an indented block that
 starts with the assumed statement, the **hypothesis**, marked **H**. Here we show the
 indentation with a vertical bar:
 
@@ -141,7 +141,7 @@ With both rules we can prove, for example, that the order of a conjunction does 
 <Explica concepto="introduccion-de-la-disyuncion">
 
 **Disjunction introduction (I∨).** If we have `A`, we can write `A ∨ B` with **any** `B`. It looks
-odd, but it is correct: if `A` is true, «`A` or whatever» is true too.
+odd, but it is correct: if `A` is true, "`A` or whatever" is true too.
 
 ```deduccion
 (1) P ∧ Q   P
@@ -158,8 +158,8 @@ holds, but not which. If we can reach the same conclusion `C` in both cases, the
 In the proof we open two subdeductions: one with hypothesis `A` that reaches `C` and another with
 hypothesis `B` that also reaches `C`. On closing them, we write `C`.
 
-For example, «I will go by train or by bus. If I go by train, I arrive late. If I go by bus, I
-arrive late. So I arrive late» (`P ∨ Q, P → R, Q → R ⊢ R`):
+For example, "I will go by train or by bus. If I go by train, I arrive late. If I go by bus, I
+arrive late. So I arrive late" (`P ∨ Q, P → R, Q → R ⊢ R`):
 
 ```deduccion
 (1) P ∨ Q   P
@@ -191,7 +191,7 @@ saw in topic 2 that this has a counterexample).
 
 **Implication introduction (I→).** To prove `A → B`, assume `A` and try to reach `B`. If you
 succeed, close the subdeduction and write `A → B` outside it. It is what we do when we reason
-«suppose A; then… and therefore B».
+"suppose A; then… and therefore B".
 
 For example, `P → Q ⊢ (P ∧ R) → Q`:
 
@@ -204,7 +204,7 @@ For example, `P → Q ⊢ (P ∧ R) → Q`:
 ```
 
 `Q` was obtained inside the subdeduction, so it cannot be used outside. `(P ∧ R) → Q` can,
-because it no longer depends on the hypothesis: it says «**if** `P ∧ R` holds, `Q` holds».
+because it no longer depends on the hypothesis: it says "**if** `P ∧ R` holds, `Q` holds".
 
 </Explica>
 
@@ -216,7 +216,7 @@ because it no longer depends on the hypothesis: it says «**if** `P ∧ R` holds
 for a **contradiction**: a statement `B` and its negation `¬B`, both inside the subdeduction. If
 you find one, the hypothesis is untenable: close the subdeduction and write `¬A`.
 
-For example, «If there is light, the switch is on. The switch is not on. So there is no light»
+For example, "If there is light, the switch is on. The switch is not on. So there is no light"
 (`P → Q, ¬Q ⊢ ¬P`):
 
 ```deduccion
@@ -452,9 +452,9 @@ statement. In one direction it is the E¬ rule; in the other it is proved by red
 
 <Explica concepto="contrarreciproco">
 
-The **contrapositive** (`A → B ⊣⊢ ¬B → ¬A`) already came up in topic 1: «only if» can be written
-in two ways, and both say the same. «If it rains, I get wet» is equivalent to «if I do not get
-wet, it does not rain». It must not be confused with the converse, `B → A`, which says something
+The **contrapositive** (`A → B ⊣⊢ ¬B → ¬A`) already came up in topic 1: "only if" can be written
+in two ways, and both say the same. "If it rains, I get wet" is equivalent to "if I do not get
+wet, it does not rain". It must not be confused with the converse, `B → A`, which says something
 else.
 
 </Explica>
@@ -464,10 +464,10 @@ else.
 **De Morgan's laws** say how to negate a conjunction or a disjunction: negate the parts **and
 switch the connective**.
 
-- `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B`: «it is not true that it is raining and cold» is equivalent to «it is not
-  raining or it is not cold».
-- `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B`: «it is not true that I go to the cinema or the theatre» is equivalent
-  to «I do not go to the cinema and I do not go to the theatre».
+- `¬(A ∧ B) ⊣⊢ ¬A ∨ ¬B`: "it is not true that it is raining and cold" is equivalent to "it is not
+  raining or it is not cold".
+- `¬(A ∨ B) ⊣⊢ ¬A ∧ ¬B`: "it is not true that I go to the cinema or the theatre" is equivalent
+  to "I do not go to the cinema and I do not go to the theatre".
 
 </Explica>
 

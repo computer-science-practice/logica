@@ -39,7 +39,7 @@ sidebar:
 - Tip: look only at the rows where the conclusion is F.
 - [[premisas-inconsistentes|Inconsistent premises]]: never T at once → no counterexample →
   valid, whatever the conclusion.
-- Valid is not «true conclusion»: it is «if the premises are T, so is the conclusion».
+- Valid is not "true conclusion": it is "if the premises are T, so is the conclusion".
 
 ## Equivalence
 

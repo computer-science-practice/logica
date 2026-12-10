@@ -16,7 +16,7 @@ test('símbolos de un razonamiento con predicados', () => {
 	assert.deepEqual(symbols, { atoms: [], predicates: ['I', 'P', 'R'], variables: ['x', 'y'], constants: ['a', 'b'] });
 });
 
-test('«Añadir» ofrece cada letra una vez y en la fila de su clase', () => {
+test('"Añadir" ofrece cada letra una vez y en la fila de su clase', () => {
 	const predicates = ADD_GROUPS.predicates.flatMap((group) => group.letters.map((letter) => [letter, group.row]));
 	assert.equal(new Set(predicates.map(([letter]) => letter)).size, predicates.length);
 	for (const [letter, row] of predicates) assert.equal(isVariableName(letter), row === 'variable', letter);

@@ -4,12 +4,12 @@ definicion:
   es: "Traducir un texto del lenguaje natural al lenguaje de la lógica: se eligen los átomos, se encuentran las conectivas (también las implícitas) y se escribe la fórmula."
   en: "Translating a text from natural language into the language of logic: choose the atoms, find the connectives (including implicit ones) and write the formula."
 ejemplo:
-  es: "«Si hace sol y no trabajo, voy a la playa», con S: «Hace sol», T: «Trabajo» y P: «Voy a la playa», se formaliza (S ∧ ¬T) → P."
-  en: "«If it is sunny and I am not working, I go to the beach», with S: «It is sunny», W: «I am working» and B: «I go to the beach», is formalised (S ∧ ¬W) → B."
+  es: "\"Si hace sol y no trabajo, voy a la playa\", con S: \"Hace sol\", T: \"Trabajo\" y P: \"Voy a la playa\", se formaliza (S ∧ ¬T) → P."
+  en: "\"If it is sunny and I am not working, I go to the beach\", with S: \"It is sunny\", W: \"I am working\" and B: \"I go to the beach\", is formalised (S ∧ ¬W) → B."
 alias: { es: ["formalizar", "simbolización", "traducción"], en: ["formalization", "symbolisation", "translation"] }
 relacionados: [atomo, conectiva, condicion-suficiente, condicion-necesaria, razonamiento]
 errores:
-  - es: "Añadir lo que uno sabe del tema en lugar de formalizar lo que dice el texto. Si se interpreta algo (por ejemplo, que «bajar» es «no subir»), que sea a propósito."
-    en: "Adding what one knows about the subject instead of formalising what the text says. If something is interpreted (for example, that «go down» means «not go up»), do it on purpose."
+  - es: "Añadir lo que uno sabe del tema en lugar de formalizar lo que dice el texto. Si se interpreta algo (por ejemplo, que \"bajar\" es \"no subir\"), que sea a propósito."
+    en: "Adding what one knows about the subject instead of formalising what the text says. If something is interpreted (for example, that \"go down\" means \"not go up\"), do it on purpose."
   - es: "Ignorar la puntuación: una coma puede cambiar dónde van los paréntesis."
     en: "Ignoring punctuation: a comma can change where the parentheses go."

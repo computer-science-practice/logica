@@ -40,8 +40,8 @@ frases:
     en: Nobody knows everybody.
   solucion: ¬∃x ∀y C(x, y)
 pistas:
-- es: «No hay nadie que conozca a todo el mundo».
-  en: «There is nobody who knows everybody».
+- es: '"No hay nadie que conozca a todo el mundo".'
+  en: '"There is nobody who knows everybody".'
 - es: Hacen falta dos cuantificadores, cada uno con su variable.
   en: Two quantifiers are needed, each with its own variable.
 explicacion:

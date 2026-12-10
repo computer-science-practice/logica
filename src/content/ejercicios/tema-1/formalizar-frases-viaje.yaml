@@ -31,20 +31,20 @@ diccionario:
     en: I take the train
 frases:
 - texto:
-    es: «Para viajar hacen falta el billete y el pasaporte».
-    en: «To travel you need the ticket and the passport».
+    es: '"Para viajar hacen falta el billete y el pasaporte".'
+    en: '"To travel you need the ticket and the passport".'
   solucion: V → (B ∧ P)
 - texto:
-    es: «Si hay huelga, solo viajo si cojo el tren».
-    en: «If there is a strike, I only travel if I take the train».
+    es: '"Si hay huelga, solo viajo si cojo el tren".'
+    en: '"If there is a strike, I only travel if I take the train".'
   solucion: H → (V → T)
 - texto:
-    es: «Cuando no hay huelga, viajo si tengo billete».
-    en: «When there is no strike, I travel if I have a ticket».
+    es: '"Cuando no hay huelga, viajo si tengo billete".'
+    en: '"When there is no strike, I travel if I have a ticket".'
   solucion: ¬H → (B → V)
 - texto:
-    es: «No cojo el tren cuando no hay huelga ni tengo billete».
-    en: «I do not take the train when there is no strike and I have no ticket».
+    es: '"No cojo el tren cuando no hay huelga ni tengo billete".'
+    en: '"I do not take the train when there is no strike and I have no ticket".'
   solucion: (¬H ∧ ¬B) → ¬T
 pistas:
 - es: Cada frase se formaliza por separado, con los mismos átomos.

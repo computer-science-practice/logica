@@ -32,8 +32,8 @@ opciones:
     es: Un teorema se demuestra sin premisas; la H solo se supone.
     en: A theorem is proved without premises; H is only assumed.
 pistas:
-- es: «Supongamos que…».
-  en: «Suppose that…».
+- es: '"Supongamos que…".'
+  en: '"Suppose that…".'
 explicacion:
   es: 'La H es una hipótesis: se supone para ver adónde lleva, y lo que depende de ella no se puede usar fuera de
     la subdeducción.'

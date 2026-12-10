@@ -27,6 +27,6 @@ pistas:
 - es: Elimina los universales con una variable, como `u`, para poder generalizar al final.
   en: Eliminate the universals with a variable, such as `u`, so you can generalise at the end.
 explicacion:
-  es: '«Los informáticos programan; quien programa no suspende; luego los informáticos no suspenden»: E∀, SH e I∀.'
-  en: '«Computer scientists program; whoever programs does not fail; so computer scientists do not fail»: E∀, SH
+  es: '"Los informáticos programan; quien programa no suspende; luego los informáticos no suspenden": E∀, SH e I∀.'
+  en: '"Computer scientists program; whoever programs does not fail; so computer scientists do not fail": E∀, SH
     and I∀.'

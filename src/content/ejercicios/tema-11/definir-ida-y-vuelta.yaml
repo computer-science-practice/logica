@@ -16,8 +16,8 @@ pruebas:
 solucion: |
   ida_y_vuelta(X, Y) :- tren(X, Y), tren(Y, X).
 pistas:
-- es: La coma del cuerpo es «y».
-  en: The comma in the body is «and».
+- es: La coma del cuerpo es "y".
+  en: The comma in the body is "and".
 explicacion:
   es: '`ida_y_vuelta(X, Y) :- tren(X, Y), tren(Y, X).`'
   en: '`ida_y_vuelta(X, Y) :- tren(X, Y), tren(Y, X).`'

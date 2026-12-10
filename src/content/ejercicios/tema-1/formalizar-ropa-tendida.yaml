@@ -18,8 +18,8 @@ diccionario:
     en: The washing on the line dries
 frases:
 - texto:
-    es: «Es necesario que haga sol para que se seque la ropa tendida».
-    en: «It needs to be sunny for the washing on the line to dry».
+    es: '"Es necesario que haga sol para que se seque la ropa tendida".'
+    en: '"It needs to be sunny for the washing on the line to dry".'
   solucion: T → S
 pistas:
 - es: ¿Qué es lo necesario y para qué?

@@ -8,22 +8,22 @@ enunciado:
   en: In which sentences is A a **necessary** condition for B? There may be more than one.
 opciones:
 - texto:
-    es: «Solo cuando A, B».
-    en: «Only when A, B».
+    es: '"Solo cuando A, B".'
+    en: '"Only when A, B".'
   correcta: true
   porque:
     es: 'B no se da sin A: `B → A`.'
     en: 'B does not happen without A: `B → A`.'
 - texto:
-    es: «Sin A no hay B».
-    en: «Without A there is no B».
+    es: '"Sin A no hay B".'
+    en: '"Without A there is no B".'
   correcta: true
   porque:
     es: Es `¬A → ¬B`, lo mismo que `B → A`.
     en: It is `¬A → ¬B`, the same as `B → A`.
 - texto:
-    es: «Siempre que A, B».
-    en: «Whenever A, B».
+    es: '"Siempre que A, B".'
+    en: '"Whenever A, B".'
   porque:
     es: 'Ahí A es suficiente: `A → B`.'
     en: 'There A is sufficient: `A → B`.'
@@ -31,6 +31,6 @@ pistas:
 - es: ¿En cuáles es imposible B sin A?
   en: In which ones is B impossible without A?
 explicacion:
-  es: «Solo cuando» y «sin… no» marcan una [[condicion-necesaria|condición necesaria]]; «siempre que», una [[condicion-suficiente|suficiente]].
-  en: «Only when» and «without… no» mark a [[condicion-necesaria|necessary condition]]; «whenever», a [[condicion-suficiente|sufficient]]
-    one.
+  es: '"Solo cuando" y "sin… no" marcan una [[condicion-necesaria|condición necesaria]]; "siempre que", una [[condicion-suficiente|suficiente]].'
+  en: '"Only when" and "without… no" mark a [[condicion-necesaria|necessary condition]]; "whenever", a [[condicion-suficiente|sufficient]]
+    one.'

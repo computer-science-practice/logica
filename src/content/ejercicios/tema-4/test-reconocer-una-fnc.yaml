@@ -32,8 +32,8 @@ opciones:
     es: Las formas normales no tienen `→`.
     en: Normal forms have no `→`.
 pistas:
-- es: 'FNC: «y» por fuera, «o» por dentro.'
-  en: 'CNF: «and» outside, «or» inside.'
+- es: 'FNC: "y" por fuera, "o" por dentro.'
+  en: 'CNF: "and" outside, "or" inside.'
 explicacion:
   es: Una [[forma-normal-conjuntiva|FNC]] es una conjunción de disyunciones de literales. Solo `(P ∨ ¬Q) ∧ R` tiene
     esa estructura.

@@ -20,8 +20,8 @@ pruebas:
 solucion: |
   refresca(X) :- bebida(X), fria(X).
 pistas:
-- es: La coma del cuerpo es «y».
-  en: The comma in the body is «and».
+- es: La coma del cuerpo es "y".
+  en: The comma in the body is "and".
 - es: El hielo es frío, pero no es una bebida.
   en: Ice is cold, but it is not a drink.
 explicacion:

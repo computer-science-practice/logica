@@ -32,8 +32,8 @@ opciones:
     es: Los datos (hechos y reglas) son justo lo que se escribe.
     en: The data (facts and rules) is exactly what is written.
 pistas:
-- es: Piensa en «describir» frente a «dar órdenes».
-  en: Think of «describing» versus «giving orders».
+- es: Piensa en "describir" frente a "dar órdenes".
+  en: Think of "describing" versus "giving orders".
 explicacion:
   es: El programa describe; el ordenador busca las respuestas por resolución.
   en: The program describes; the computer looks for the answers by resolution.

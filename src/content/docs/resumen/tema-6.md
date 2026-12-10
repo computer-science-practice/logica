@@ -8,8 +8,8 @@ sidebar:
 
 ## Por qué hace falta
 
-- Los átomos son cajas cerradas: «Todos los informáticos programan. Laura es informática. Laura
-  programa» no se puede validar con enunciados. Los predicados miran dentro de las frases.
+- Los átomos son cajas cerradas: "Todos los informáticos programan. Laura es informática. Laura
+  programa" no se puede validar con enunciados. Los predicados miran dentro de las frases.
 
 ## Piezas
 

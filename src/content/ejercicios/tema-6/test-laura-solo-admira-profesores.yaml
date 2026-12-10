@@ -4,8 +4,8 @@ conceptos:
 - condicion-necesaria
 - constante
 enunciado:
-  es: ¿Cuál formaliza «Laura solo admira a profesores»?
-  en: Which one formalises «Laura only admires teachers»?
+  es: ¿Cuál formaliza "Laura solo admira a profesores"?
+  en: Which one formalises "Laura only admires teachers"?
 opciones:
 - texto:
     es: '`∀x (A(a, x) → P(x))`'
@@ -33,8 +33,8 @@ opciones:
     es: Habla de quienes admiran a Laura.
     en: It talks about those who admire Laura.
 pistas:
-- es: «Solo» marca una condición necesaria.
-  en: «Only» marks a necessary condition.
+- es: '"Solo" marca una condición necesaria.'
+  en: '"Only" marks a necessary condition.'
 explicacion:
   es: Ser profesor es necesario para que Laura te admire.
   en: Being a teacher is necessary for Laura to admire you.

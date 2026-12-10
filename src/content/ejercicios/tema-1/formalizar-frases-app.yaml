@@ -31,20 +31,20 @@ diccionario:
     en: I provide support
 frases:
 - texto:
-    es: «Solo publico la app si pasa las pruebas y no hay errores».
-    en: «I only release the app if it passes the tests and there are no bugs».
+    es: '"Solo publico la app si pasa las pruebas y no hay errores".'
+    en: '"I only release the app if it passes the tests and there are no bugs".'
   solucion: A → (P ∧ ¬E)
 - texto:
-    es: «Si publico la app y los usuarios la descargan, doy soporte».
-    en: «If I release the app and users download it, I provide support».
+    es: '"Si publico la app y los usuarios la descargan, doy soporte".'
+    en: '"If I release the app and users download it, I provide support".'
   solucion: (A ∧ U) → D
 - texto:
-    es: «Cuando hay errores, no basta con pasar las pruebas para publicar».
-    en: «When there are bugs, passing the tests is not enough to release».
+    es: '"Cuando hay errores, no basta con pasar las pruebas para publicar".'
+    en: '"When there are bugs, passing the tests is not enough to release".'
   solucion: E → ¬(P → A)
 - texto:
-    es: «Si hay errores, para que los usuarios la descarguen hace falta dar soporte».
-    en: «If there are bugs, providing support is needed for users to download it».
+    es: '"Si hay errores, para que los usuarios la descarguen hace falta dar soporte".'
+    en: '"If there are bugs, providing support is needed for users to download it".'
   solucion: E → (U → D)
 pistas:
 - es: Cada frase se formaliza por separado, con los mismos átomos.

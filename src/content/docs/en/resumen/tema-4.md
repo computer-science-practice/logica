@@ -29,10 +29,10 @@ sidebar:
 ## Normal forms
 
 - [[literal|Literal]]: an atom or a negated atom.
-- [[forma-normal-conjuntiva|CNF]]: a conjunction of disjunctions of literals («and» outside,
-  «or» inside).
-- [[forma-normal-disyuntiva|DNF]]: a disjunction of conjunctions of literals («or» outside,
-  «and» inside).
+- [[forma-normal-conjuntiva|CNF]]: a conjunction of disjunctions of literals ("and" outside,
+  "or" inside).
+- [[forma-normal-disyuntiva|DNF]]: a disjunction of conjunctions of literals ("or" outside,
+  "and" inside).
 
 Steps for the CNF:
 

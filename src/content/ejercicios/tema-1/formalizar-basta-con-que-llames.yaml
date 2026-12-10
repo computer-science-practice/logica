@@ -17,12 +17,12 @@ diccionario:
     en: I come
 frases:
 - texto:
-    es: «Basta con que me llames para que vaya».
-    en: «All it takes is for you to call me and I will come».
+    es: '"Basta con que me llames para que vaya".'
+    en: '"All it takes is for you to call me and I will come".'
   solucion: L → V
 pistas:
-- es: «Basta con A para B» expresa una condición suficiente.
-  en: «A is all it takes for B» expresses a sufficient condition.
+- es: '"Basta con A para B" expresa una condición suficiente.'
+  en: '"A is all it takes for B" expresses a sufficient condition.'
 explicacion:
   es: 'Llamar es [[condicion-suficiente|suficiente]] para que vaya: `L → V`. No dice que sea la única forma de que
     vaya.'

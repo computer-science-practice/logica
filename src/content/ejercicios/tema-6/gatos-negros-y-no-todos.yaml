@@ -39,8 +39,8 @@ frases:
     en: All black cats sleep a lot, but not all cats sleep a lot.
   solucion: ∀x ((G(x) ∧ N(x)) → D(x)) ∧ ¬∀x (G(x) → D(x))
 pistas:
-- es: Son dos frases unidas por «pero», cada una con su cuantificador.
-  en: There are two sentences joined by «but», each with its quantifier.
+- es: Son dos frases unidas por "pero", cada una con su cuantificador.
+  en: There are two sentences joined by "but", each with its quantifier.
 explicacion:
   es: Se formaliza como `∀x ((G(x) ∧ N(x)) → D(x)) ∧ ¬∀x (G(x) → D(x))`.
   en: It is formalised as `∀x ((G(x) ∧ N(x)) → D(x)) ∧ ¬∀x (G(x) → D(x))`.

@@ -21,8 +21,8 @@ diccionario:
     en: I call the plumber
 frases:
 - texto:
-    es: «Si siempre que llueve se inunda el sótano, llamo al fontanero».
-    en: «If the basement floods whenever it rains, I call the plumber».
+    es: '"Si siempre que llueve se inunda el sótano, llamo al fontanero".'
+    en: '"If the basement floods whenever it rains, I call the plumber".'
   solucion: (L → I) → F
 pistas:
 - es: 'La condición del principio es a su vez una implicación: va entre paréntesis.'

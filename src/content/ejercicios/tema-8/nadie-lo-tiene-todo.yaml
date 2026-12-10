@@ -23,5 +23,5 @@ pistas:
 - es: 'De Morgan dos veces: la negación entra y cambia cada cuantificador.'
   en: 'De Morgan twice: the negation goes in and flips each quantifier.'
 explicacion:
-  es: «Nadie está relacionado con todos» es «cada uno tiene alguien con quien no lo está».
-  en: «Nobody is related to all» is «each has someone they are not related to».
+  es: '"Nadie está relacionado con todos" es "cada uno tiene alguien con quien no lo está".'
+  en: '"Nobody is related to all" is "each has someone they are not related to".'

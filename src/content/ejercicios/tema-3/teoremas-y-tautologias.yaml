@@ -33,8 +33,8 @@ opciones:
     es: La forma no decide si es teorema.
     en: The form does not decide whether it is a theorem.
 pistas:
-- es: Compara `⊢ A` con «`A` es verdadero en todas las filas».
-  en: Compare `⊢ A` with «`A` is true in every row».
+- es: Compara `⊢ A` con "`A` es verdadero en todas las filas".
+  en: Compare `⊢ A` with "`A` is true in every row".
 explicacion:
   es: Los teoremas son exactamente las [[tautologia|tautologías]].
   en: Theorems are exactly the [[tautologia|tautologies]].

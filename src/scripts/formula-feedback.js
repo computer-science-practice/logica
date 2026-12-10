@@ -110,7 +110,7 @@ export function insertAt(text, start, end, insert) {
 /**
  * Borra hacia atrás: la selección, si la hay, o la última pieza antes del cursor (un átomo
  * como `P1`, un símbolo como `∧` o `->`, o un carácter), junto con los espacios que la rodean.
- * Así el botón «Borrar» nunca deja medio símbolo.
+ * Así el botón "Borrar" nunca deja medio símbolo.
  * @param {string} text
  * @param {number} start
  * @param {number} end

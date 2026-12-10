@@ -9,5 +9,5 @@ ejemplo:
   en: "The rule aprueba(X) :- estudia(X). is the clause ¬E(x) ∨ A(x): a single positive literal."
 relacionados: [clausula, literal, hecho, regla-prolog]
 errores:
-  - es: "Pensar que una regla con dos literales positivos es de Horn. «a o b si c» no se puede escribir como una regla de Prolog."
-    en: "Thinking that a rule with two positive literals is a Horn clause. «a or b if c» cannot be written as a Prolog rule."
+  - es: "Pensar que una regla con dos literales positivos es de Horn. \"a o b si c\" no se puede escribir como una regla de Prolog."
+    en: "Thinking that a rule with two positive literals is a Horn clause. \"a or b if c\" cannot be written as a Prolog rule."

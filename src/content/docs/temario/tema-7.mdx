@@ -79,16 +79,16 @@ las constantes y las demás variables se quedan como están.
 ∃x Q(x, a)  →  Q(1, 2) ∨ Q(2, 2)  →  V ∨ F  =  V
 ```
 
-**Ejemplo 2.** Con `D = {1, 2}` y `A(x, y)`: «x admira a y», tomamos esta interpretación: cada uno
+**Ejemplo 2.** Con `D = {1, 2}` y `A(x, y)`: "x admira a y", tomamos esta interpretación: cada uno
 se admira a sí mismo y a nadie más.
 
 | `A(1, 1)` | `A(1, 2)` | `A(2, 1)` | `A(2, 2)` |
 |:-:|:-:|:-:|:-:|
 | V | F | F | V |
 
-- `∀x ∃y A(x, y)` («todo el mundo admira a alguien») vale
+- `∀x ∃y A(x, y)` ("todo el mundo admira a alguien") vale
   `(A(1, 1) ∨ A(1, 2)) ∧ (A(2, 1) ∨ A(2, 2))` = `(V ∨ F) ∧ (F ∨ V)` = **V**.
-- `∃y ∀x A(x, y)` («hay alguien a quien todos admiran») vale
+- `∃y ∀x A(x, y)` ("hay alguien a quien todos admiran") vale
   `(A(1, 1) ∧ A(2, 1)) ∨ (A(1, 2) ∧ A(2, 2))` = `(V ∧ F) ∨ (F ∧ V)` = **F**.
 
 La misma interpretación da valores distintos: es la prueba de que el orden de los cuantificadores
@@ -116,8 +116,8 @@ Conviene recordar qué exige cada cuantificador:
 | Verdadera | `A` vale V con **todos** los objetos | Con **alguno** |
 | Falsa | Con **alguno** vale F | Con **todos** vale F |
 
-**Ejemplo 3.** «Todos los que estudian aprueban. Alguien ha aprobado. Por tanto, alguien ha
-estudiado»: `∀x (E(x) → A(x)), ∃x A(x) ∴ ∃x E(x)`.
+**Ejemplo 3.** "Todos los que estudian aprueban. Alguien ha aprobado. Por tanto, alguien ha
+estudiado": `∀x (E(x) → A(x)), ∃x A(x) ∴ ∃x E(x)`.
 
 - Con un solo objeto, `D = {1}`. Para que la conclusión sea F, `E(1)` = F.
 - Para la segunda premisa, `A(1)` = V.
@@ -125,8 +125,8 @@ estudiado»: `∀x (E(x) → A(x)), ∃x A(x) ∴ ∃x E(x)`.
 
 Premisas V y conclusión F: no es válido. Alguien puede aprobar sin estudiar.
 
-**Ejemplo 4.** «Hay estudiantes que trabajan. Hay estudiantes que salen de noche. Por tanto, hay
-estudiantes que trabajan y salen de noche»:
+**Ejemplo 4.** "Hay estudiantes que trabajan. Hay estudiantes que salen de noche. Por tanto, hay
+estudiantes que trabajan y salen de noche":
 `∃x (E(x) ∧ T(x)), ∃x (E(x) ∧ N(x)) ∴ ∃x (E(x) ∧ T(x) ∧ N(x))`.
 
 Con un solo objeto no hay contraejemplo: las premisas obligan a que ese objeto trabaje y salga de
