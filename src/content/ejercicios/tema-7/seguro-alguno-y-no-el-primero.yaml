@@ -1,0 +1,33 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: En una interpretación con dominio `D = {1, 2}`, `∃x P(x)` es V y `P(1)` es F. ¿Es V `P(2)`?
+  en: In an interpretation with domain `D = {1, 2}`, `∃x P(x)` is T and `P(1)` is F. Is `P(2)` T?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: '`P(1) ∨ P(2)` es V y `P(1)` es F: tiene que ser `P(2)`.'
+    en: '`P(1) ∨ P(2)` is T and `P(1)` is F: it has to be `P(2)`.'
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: Si `P(2)` fuera F, `∃x P(x)` sería F.
+    en: If `P(2)` were F, `∃x P(x)` would be F.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: solo hay dos objetos y uno ya está descartado.'
+    en: 'It is known: there are only two objects and one is already ruled out.'
+pistas:
+- es: ¿Qué es `∃x P(x)` en este dominio?
+  en: What is `∃x P(x)` in this domain?
+explicacion:
+  es: Seguro que sí. `∃x P(x)` es `P(1) ∨ P(2)`; con `P(1)` F, la única forma de que sea V es que `P(2)` lo sea.
+  en: Definitely yes. `∃x P(x)` is `P(1) ∨ P(2)`; with `P(1)` F, the only way for it to be T is that `P(2)` is.

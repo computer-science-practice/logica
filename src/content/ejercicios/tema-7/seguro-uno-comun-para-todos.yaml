@@ -1,0 +1,35 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: En una interpretación con dominio `D = {1, 2}`, `∃y ∀x R(x, y)` es V. ¿Es V `∀x ∃y R(x, y)`?
+  en: In an interpretation with domain `D = {1, 2}`, `∃y ∀x R(x, y)` is T. Is `∀x ∃y R(x, y)` T?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: Si hay una `y` que sirve para todos los `x`, cada `x` tiene al menos esa.
+    en: If there is a `y` that works for every `x`, each `x` has at least that one.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: La `y` común sirve como `y` de cada `x`.
+    en: The common `y` serves as the `y` of each `x`.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: en este sentido el cambio de orden sí está permitido.'
+    en: 'It is known: in this direction the change of order is allowed.'
+pistas:
+- es: Si la `y` común es el 1, ¿qué `y` le toca al `x = 2`?
+  en: If the common `y` is 1, which `y` does `x = 2` get?
+explicacion:
+  es: Seguro que sí. Si, por ejemplo, `R(1, 1)` y `R(2, 1)` son V, cada `x` tiene una `y` (el 1). Al revés no siempre
+    funciona.
+  en: Definitely yes. If, for example, `R(1, 1)` and `R(2, 1)` are T, each `x` has a `y` (namely 1). The other way
+    round does not always work.

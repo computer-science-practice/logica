@@ -1,0 +1,38 @@
+tipo: test
+dificultad: media
+conceptos:
+- interpretacion-en-predicados
+- contraejemplo
+- razonamiento-valido
+enunciado:
+  es: Hay una interpretación con dominio `D = {1, 2, 3}` que hace V todas las premisas de un razonamiento y F su
+    conclusión. ¿Es válido el razonamiento?
+  en: There is an interpretation with domain `D = {1, 2, 3}` that makes every premise of an argument T and its conclusion
+    F. Is the argument valid?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Esa interpretación es un contraejemplo.
+    en: That interpretation is a counterexample.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: Un contraejemplo basta, sea cual sea el tamaño del dominio.
+    en: One counterexample is enough, whatever the size of the domain.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: para refutar sí basta una interpretación.'
+    en: 'It is known: one interpretation is enough to refute.'
+pistas:
+- es: ¿Qué es esa interpretación?
+  en: What is that interpretation?
+explicacion:
+  es: Seguro que no. Esa [[interpretacion-en-predicados|interpretación]] es un [[contraejemplo]], y con uno basta.
+  en: Definitely not. That [[interpretacion-en-predicados|interpretation]] is a [[contraejemplo|counterexample]],
+    and one is enough.

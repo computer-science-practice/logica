@@ -1,0 +1,36 @@
+tipo: test
+dificultad: media
+conceptos:
+- interpretacion-en-predicados
+- razonamiento-valido
+- contraejemplo
+enunciado:
+  es: Un razonamiento con predicados es válido. ¿Tiene algún contraejemplo con dominio `D = {1, 2}`?
+  en: A predicate argument is valid. Does it have any counterexample with domain `D = {1, 2}`?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Un contraejemplo, del dominio que sea, haría que no fuera válido.
+    en: A counterexample, with whatever domain, would make it not valid.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: Válido quiere decir que no tiene contraejemplo en ningún dominio, tampoco en uno de dos objetos.
+    en: Valid means it has no counterexample in any domain, two-object ones included.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: la validez ya lo descarta.'
+    en: 'It is known: validity already rules it out.'
+pistas:
+- es: ¿Qué quiere decir que un razonamiento es válido?
+  en: What does it mean for an argument to be valid?
+explicacion:
+  es: 'Seguro que no. Si fuera válido y tuviera un [[contraejemplo]], no sería válido: no lo tiene en ningún dominio.'
+  en: 'Definitely not. If it were valid and had a [[contraejemplo|counterexample]], it would not be valid: it has
+    none in any domain.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- interpretacion-en-predicados
+- contraejemplo
+- razonamiento-valido
+enunciado:
+  es: Se han probado todas las interpretaciones con dominio `D = {1, 2}` de un razonamiento con predicados y ninguna
+    es contraejemplo. ¿Es válido el razonamiento?
+  en: Every interpretation with domain `D = {1, 2}` of a predicate argument has been tried, and none is a counterexample.
+    Is the argument valid?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: 'Con predicados hay interpretaciones de dominios de todos los tamaños: una más grande podría ser contraejemplo.'
+    en: 'With predicates there are interpretations with domains of every size: a bigger one could be a counterexample.'
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: Tampoco se ha encontrado ningún contraejemplo.
+    en: No counterexample has been found either.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  correcta: true
+  porque:
+    es: 'No encontrar contraejemplo con dos objetos no garantiza nada: puede haberlo con más.'
+    en: 'Finding no counterexample with two objects guarantees nothing: there may be one with more.'
+pistas:
+- es: ¿Cuántas interpretaciones posibles hay con predicados?
+  en: How many possible interpretations are there with predicates?
+explicacion:
+  es: 'No se puede saber. Con predicados no se pueden probar todas las [[interpretacion-en-predicados|interpretaciones]]:
+    sirven para refutar, no para validar.'
+  en: 'It cannot be known. With predicates you cannot try every [[interpretacion-en-predicados|interpretation]]:
+    they are for refuting, not for validating.'

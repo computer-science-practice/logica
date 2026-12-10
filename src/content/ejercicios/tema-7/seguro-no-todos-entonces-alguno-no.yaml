@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: En una interpretación con dominio `D = {1, 2}`, `¬∀x P(x)` es V. ¿Es V `∃x ¬P(x)`?
+  en: In an interpretation with domain `D = {1, 2}`, `¬∀x P(x)` is T. Is `∃x ¬P(x)` T?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: '`¬(P(1) ∧ P(2))` es lo mismo que `¬P(1) ∨ ¬P(2)`.'
+    en: '`¬(P(1) ∧ P(2))` is the same as `¬P(1) ∨ ¬P(2)`.'
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: Si no son V las dos, alguna es F.
+    en: If they are not both T, one of them is F.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: las dos fórmulas desplegadas son equivalentes por De Morgan.'
+    en: 'It is known: once expanded, the two formulas are equivalent by De Morgan.'
+pistas:
+- es: Despliega las dos y compara.
+  en: Expand both and compare.
+explicacion:
+  es: Seguro que sí. Desplegadas, son `¬(P(1) ∧ P(2))` y `¬P(1) ∨ ¬P(2)`, equivalentes por [[leyes-de-morgan|De
+    Morgan]].
+  en: Definitely yes. Expanded, they are `¬(P(1) ∧ P(2))` and `¬P(1) ∨ ¬P(2)`, equivalent by [[leyes-de-morgan|De
+    Morgan]].

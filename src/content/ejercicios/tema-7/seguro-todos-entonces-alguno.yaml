@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantificadores-en-un-dominio-finito
+enunciado:
+  es: En una interpretación con dominio `D = {1, 2}`, `∀x P(x)` es V. ¿Es V `∃x P(x)`?
+  en: In an interpretation with domain `D = {1, 2}`, `∀x P(x)` is T. Is `∃x P(x)` T?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: '`∀x P(x)` es `P(1) ∧ P(2)`; si las dos son V, `P(1) ∨ P(2)` también.'
+    en: '`∀x P(x)` is `P(1) ∧ P(2)`; if both are T, `P(1) ∨ P(2)` is too.'
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: Si `P(1)` y `P(2)` son V, al menos una lo es.
+    en: If `P(1)` and `P(2)` are T, at least one of them is.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe sin conocer `P`: basta desplegar los cuantificadores.'
+    en: 'It is known without knowing `P`: expanding the quantifiers is enough.'
+pistas:
+- es: Escribe las dos fórmulas sin cuantificadores.
+  en: Write both formulas without quantifiers.
+explicacion:
+  es: Seguro que sí. En `D = {1, 2}`, `∀x P(x)` es `P(1) ∧ P(2)` y `∃x P(x)` es `P(1) ∨ P(2)` ([[cuantificadores-en-un-dominio-finito|cuantificadores
+    en un dominio finito]]).
+  en: Definitely yes. In `D = {1, 2}`, `∀x P(x)` is `P(1) ∧ P(2)` and `∃x P(x)` is `P(1) ∨ P(2)` ([[cuantificadores-en-un-dominio-finito|quantifiers
+    in a finite domain]]).
