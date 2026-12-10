@@ -21,6 +21,7 @@ This content follows the curricula of Spanish universities.
 - **[Final exam](examen-final/)**: ten intermediate and hard questions from the topics you
   choose, without knowing which topic each one comes from.
 - **Resources**: useful external links.
+- **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 
 ## The topics
 
