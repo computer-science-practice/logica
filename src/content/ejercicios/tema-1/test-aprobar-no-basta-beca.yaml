@@ -4,8 +4,8 @@ conceptos:
 - condicion-suficiente
 - negacion
 enunciado:
-  es: 'Con A: «Apruebo» y B: «Consigo la beca», ¿cómo se formaliza «Aprobar no basta para conseguir la beca»?'
-  en: 'With P: «I pass» and G: «I get the grant», how is «Passing is not enough to get the grant» formalised?'
+  es: 'Con A: "Apruebo" y B: "Consigo la beca", ¿cómo se formaliza "Aprobar no basta para conseguir la beca"?'
+  en: 'With P: "I pass" and G: "I get the grant", how is "Passing is not enough to get the grant" formalised?'
 opciones:
 - texto:
     es: '`¬(A → B)`'
@@ -27,8 +27,8 @@ opciones:
     es: Eso es que aprobar sea necesario, otra cosa.
     en: That says passing is necessary, which is something else.
 pistas:
-- es: «Basta» es suficiente; la frase lo niega entero.
-  en: «Enough» is sufficient; the sentence negates it as a whole.
+- es: '"Basta" es suficiente; la frase lo niega entero.'
+  en: '"Enough" is sufficient; the sentence negates it as a whole.'
 explicacion:
   es: 'Negar una [[condicion-suficiente|condición suficiente]]: `¬(A → B)`.'
   en: 'Negating a [[condicion-suficiente|sufficient condition]]: `¬(P → G)`.'

@@ -5,9 +5,9 @@ conceptos:
 - negacion
 - implicacion
 enunciado:
-  es: 'Con C: «Como aquí» y R: «Reservo», ¿qué fórmulas formalizan «No hace falta reservar para comer aquí»? Puede
+  es: 'Con C: "Como aquí" y R: "Reservo", ¿qué fórmulas formalizan "No hace falta reservar para comer aquí"? Puede
     haber más de una.'
-  en: 'With E: «I eat here» and B: «I book», which formulas formalise «Booking is not needed to eat here»? There
+  en: 'With E: "I eat here" and B: "I book", which formulas formalise "Booking is not needed to eat here"? There
     may be more than one.'
 opciones:
 - texto:
@@ -15,8 +15,8 @@ opciones:
     en: '`¬(E → B)`'
   correcta: true
   porque:
-    es: Niega la condición necesaria «para comer aquí hace falta reservar».
-    en: It negates the necessary condition «to eat here you need to book».
+    es: Niega la condición necesaria "para comer aquí hace falta reservar".
+    en: It negates the necessary condition "to eat here you need to book".
 - texto:
     es: '`C ∧ ¬R`'
     en: '`E ∧ ¬B`'

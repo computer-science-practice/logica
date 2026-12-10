@@ -29,8 +29,8 @@ sidebar:
 ## Formas normales
 
 - [[literal|Literal]]: átomo o átomo negado.
-- [[forma-normal-conjuntiva|FNC]]: conjunción de disyunciones de literales («y» fuera, «o» dentro).
-- [[forma-normal-disyuntiva|FND]]: disyunción de conjunciones de literales («o» fuera, «y» dentro).
+- [[forma-normal-conjuntiva|FNC]]: conjunción de disyunciones de literales ("y" fuera, "o" dentro).
+- [[forma-normal-disyuntiva|FND]]: disyunción de conjunciones de literales ("o" fuera, "y" dentro).
 
 Pasos para la FNC:
 

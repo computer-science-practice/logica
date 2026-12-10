@@ -27,8 +27,8 @@ diccionario:
     en: I buy dessert
 frases:
 - texto:
-    es: «Cuando hay invitados y es fin de semana, hace falta comprar postre para que la cena salga bien».
-    en: «When there are guests and it is the weekend, buying dessert is needed for dinner to go well».
+    es: '"Cuando hay invitados y es fin de semana, hace falta comprar postre para que la cena salga bien".'
+    en: '"When there are guests and it is the weekend, buying dessert is needed for dinner to go well".'
   solucion: (I ∧ F) → (C → P)
 pistas:
 - es: Busca primero la condición que abarca toda la frase.

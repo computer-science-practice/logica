@@ -3,8 +3,8 @@ dificultad: baja
 conceptos:
 - formalizacion-con-cuantificadores
 enunciado:
-  es: '¿Cuál formaliza «Algunos perros ladran», con `P(x)`: «x es un perro» y `L(x)`: «x ladra»?'
-  en: 'Which one formalises «Some dogs bark», with `P(x)`: «x is a dog» and `L(x)`: «x barks»?'
+  es: '¿Cuál formaliza "Algunos perros ladran", con `P(x)`: "x es un perro" y `L(x)`: "x ladra"?'
+  en: 'Which one formalises "Some dogs bark", with `P(x)`: "x is a dog" and `L(x)`: "x barks"?'
 opciones:
 - texto:
     es: '`∃x (P(x) ∧ L(x))`'

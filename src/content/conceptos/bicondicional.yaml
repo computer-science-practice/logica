@@ -1,8 +1,8 @@
 nombre: { es: "Bicondicional", en: "Biconditional" }
 tipo: definicion
 definicion:
-  es: "Conectiva ↔ que dice que dos enunciados van siempre juntos: A ↔ B es «A si y solo si B», lo mismo que (A → B) ∧ (B → A)."
-  en: "The connective ↔ that says two statements always go together: A ↔ B is «A if and only if B», the same as (A → B) ∧ (B → A)."
+  es: "Conectiva ↔ que dice que dos enunciados van siempre juntos: A ↔ B es \"A si y solo si B\", lo mismo que (A → B) ∧ (B → A)."
+  en: "The connective ↔ that says two statements always go together: A ↔ B is \"A if and only if B\", the same as (A → B) ∧ (B → A)."
 formula: "A ↔ B"
 alias: { es: ["si y solo si", "doble implicación", "condición necesaria y suficiente"], en: ["if and only if", "iff", "double implication", "necessary and sufficient condition"] }
 relacionados: [implicacion, condicion-suficiente, condicion-necesaria]

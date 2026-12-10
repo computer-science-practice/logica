@@ -27,8 +27,8 @@ diccionario:
     en: The test is positive
 frases:
 - texto:
-    es: «Si el paciente tiene fiebre y tos, el médico solo receta antibiótico cuando el análisis da positivo».
-    en: «If the patient has a fever and a cough, the doctor only prescribes antibiotics when the test is positive».
+    es: '"Si el paciente tiene fiebre y tos, el médico solo receta antibiótico cuando el análisis da positivo".'
+    en: '"If the patient has a fever and a cough, the doctor only prescribes antibiotics when the test is positive".'
   solucion: (F ∧ T) → (R → P)
 pistas:
 - es: Busca primero la condición que abarca toda la frase.

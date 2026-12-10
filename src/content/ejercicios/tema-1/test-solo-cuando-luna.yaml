@@ -3,10 +3,10 @@ dificultad: media
 conceptos:
 - condicion-necesaria
 enunciado:
-  es: 'Con M: «Hay luna llena» y L: «Sale el lobo», ¿qué fórmulas formalizan «Solo cuando hay luna llena sale el
-    lobo»?'
-  en: 'With M: «There is a full moon» and L: «The wolf comes out», which formulas formalise «Only when there is
-    a full moon does the wolf come out»?'
+  es: 'Con M: "Hay luna llena" y L: "Sale el lobo", ¿qué fórmulas formalizan "Solo cuando hay luna llena sale el
+    lobo"?'
+  en: 'With M: "There is a full moon" and L: "The wolf comes out", which formulas formalise "Only when there is
+    a full moon does the wolf come out"?'
 opciones:
 - texto:
     es: '`M → L`'
@@ -35,8 +35,8 @@ opciones:
     es: Equivale a `M → L`.
     en: It is equivalent to `M → L`.
 pistas:
-- es: «Solo cuando» marca una condición necesaria.
-  en: «Only when» marks a necessary condition.
+- es: '"Solo cuando" marca una condición necesaria.'
+  en: '"Only when" marks a necessary condition.'
 explicacion:
   es: 'La luna llena es [[condicion-necesaria|necesaria]] para que salga el lobo: `L → M`, o `¬M → ¬L`.'
   en: 'A full moon is [[condicion-necesaria|necessary]] for the wolf to come out: `L → M`, or `¬M → ¬L`.'

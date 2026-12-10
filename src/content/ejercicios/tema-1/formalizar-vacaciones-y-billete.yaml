@@ -27,14 +27,14 @@ diccionario:
     en: I get a ticket
 frases:
 - texto:
-    es: «Si tengo vacaciones y dinero, debo reservar pronto para conseguir billete».
-    en: «If I have holidays and money, I must book early to get a ticket».
+    es: '"Si tengo vacaciones y dinero, debo reservar pronto para conseguir billete".'
+    en: '"If I have holidays and money, I must book early to get a ticket".'
   solucion: (V ∧ D) → (B → R)
 pistas:
 - es: Busca primero la condición que abarca toda la frase.
   en: First find the condition that covers the whole sentence.
-- es: «Debo A para B» es `B → A`.
-  en: «I must A to B» is `B → A`.
+- es: '"Debo A para B" es `B → A`.'
+  en: '"I must A to B" is `B → A`.'
 explicacion:
   es: 'La condición de fuera es `V ∧ D`; dentro, reservar pronto es [[condicion-necesaria|necesario]] para conseguir
     billete: `(V ∧ D) → (B → R)`.'

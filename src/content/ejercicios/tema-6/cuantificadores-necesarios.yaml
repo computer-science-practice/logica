@@ -4,8 +4,8 @@ conceptos:
 - cuantificador-universal
 - cuantificador-existencial
 enunciado:
-  es: ¿Cuántos cuantificadores hacen falta para formalizar «Todo el mundo conoce a alguien»? Responde con un número.
-  en: How many quantifiers are needed to formalise «Everybody knows somebody»? Answer with a number.
+  es: ¿Cuántos cuantificadores hacen falta para formalizar "Todo el mundo conoce a alguien"? Responde con un número.
+  en: How many quantifiers are needed to formalise "Everybody knows somebody"? Answer with a number.
 respuestas:
   es:
   - '2'

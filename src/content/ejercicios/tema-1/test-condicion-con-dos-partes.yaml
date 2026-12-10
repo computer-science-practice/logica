@@ -27,8 +27,8 @@ opciones:
     es: Eso dice que cada una basta por sí sola.
     en: That says each one is enough on its own.
 pistas:
-- es: 'Lee las dos en voz alta: «si A y B, C».'
-  en: 'Read both aloud: «if A and B, C».'
+- es: 'Lee las dos en voz alta: "si A y B, C".'
+  en: 'Read both aloud: "if A and B, C".'
 explicacion:
-  es: '`(A ∧ B) → C` y `A → (B → C)` son equivalentes: por eso «si A, C, cuando B» admite las dos formas.'
-  en: '`(A ∧ B) → C` and `A → (B → C)` are equivalent: that is why «if A, C, when B» admits both forms.'
+  es: '`(A ∧ B) → C` y `A → (B → C)` son equivalentes: por eso "si A, C, cuando B" admite las dos formas.'
+  en: '`(A ∧ B) → C` and `A → (B → C)` are equivalent: that is why "if A, C, when B" admits both forms.'

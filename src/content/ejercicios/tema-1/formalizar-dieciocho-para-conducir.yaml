@@ -18,12 +18,12 @@ diccionario:
     en: I am 18
 frases:
 - texto:
-    es: «Hay que tener 18 años para conducir».
-    en: «You have to be 18 to drive».
+    es: '"Hay que tener 18 años para conducir".'
+    en: '"You have to be 18 to drive".'
   solucion: C → D
 pistas:
-- es: '«Hay que A para B»: A es necesaria para B.'
-  en: '«You have to A to B»: A is necessary for B.'
+- es: '"Hay que A para B": A es necesaria para B.'
+  en: '"You have to A to B": A is necessary for B.'
 explicacion:
   es: 'La edad es [[condicion-necesaria|necesaria]]: `C → D`. Al revés diría que con 18 años se conduce seguro.'
   en: 'The age is [[condicion-necesaria|necessary]]: `C → D`. The other way round would say that at 18 you definitely

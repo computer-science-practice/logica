@@ -7,10 +7,10 @@ conceptos:
 - introduccion-del-cuantificador-existencial
 - introduccion-del-cuantificador-universal
 enunciado:
-  es: 'Con `C(x)`: «x es un caballo», `A(x)`: «x es un animal» y `T(x, y)`: «x es la cabeza de y», demuestra que,
+  es: 'Con `C(x)`: "x es un caballo", `A(x)`: "x es un animal" y `T(x, y)`: "x es la cabeza de y", demuestra que,
     si los caballos son animales, toda cabeza de caballo es cabeza de algún animal. Usa las reglas básicas y las
     de los cuantificadores.'
-  en: 'With `C(x)`: «x is a horse», `A(x)`: «x is an animal» and `T(x, y)`: «x is the head of y», prove that, if
+  en: 'With `C(x)`: "x is a horse", `A(x)`: "x is an animal" and `T(x, y)`: "x is the head of y", prove that, if
     horses are animals, every head of a horse is the head of some animal. Use the basic rules and the quantifier
     rules.'
 premisas:
@@ -38,7 +38,7 @@ pistas:
 - es: Elimina primero el existencial, con una constante nueva.
   en: Eliminate the existential first, with a new constant.
 explicacion:
-  es: «Los caballos son animales; por tanto, la cabeza de un caballo es la cabeza de un animal». La I∀ final es
-    correcta porque la hipótesis con `u` ya está cerrada y `a` se quedó dentro.
-  en: «Horses are animals; therefore, the head of a horse is the head of an animal». The final I∀ is correct because
-    the hypothesis with `u` is closed and `a` stayed inside.
+  es: '"Los caballos son animales; por tanto, la cabeza de un caballo es la cabeza de un animal". La I∀ final es
+    correcta porque la hipótesis con `u` ya está cerrada y `a` se quedó dentro.'
+  en: '"Horses are animals; therefore, the head of a horse is the head of an animal". The final I∀ is correct because
+    the hypothesis with `u` is closed and `a` stayed inside.'

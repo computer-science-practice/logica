@@ -36,5 +36,5 @@ pistas:
 - es: 'El `∃` está dentro de un `∀`: su variable se cambia por una función de la variable del `∀`.'
   en: 'The `∃` is inside a `∀`: its variable is replaced with a function of the `∀` variable.'
 explicacion:
-  es: '`∀x M(x, f(x))`: «la madre de x».'
-  en: '`∀x M(x, f(x))`: «the mother of x».'
+  es: '`∀x M(x, f(x))`: "la madre de x".'
+  en: '`∀x M(x, f(x))`: "the mother of x".'

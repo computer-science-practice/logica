@@ -36,5 +36,5 @@ pistas:
 - es: Recuerda el contraejemplo del tema 7.
   en: Recall the counterexample from topic 7.
 explicacion:
-  es: La restricción de dependencias de I∀ es lo que impide «demostrarlo».
-  en: The I∀ dependency restriction is what prevents «proving» it.
+  es: La restricción de dependencias de I∀ es lo que impide "demostrarlo".
+  en: The I∀ dependency restriction is what prevents "proving" it.

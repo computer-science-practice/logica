@@ -19,18 +19,18 @@ diccionario:
     en: I drink tea
 frases:
 - texto:
-    es: «Por la mañana tomo café o té».
-    en: «In the morning I drink coffee or tea».
+    es: '"Por la mañana tomo café o té".'
+    en: '"In the morning I drink coffee or tea".'
   rol: premisa
   solucion: C ∨ T
 - texto:
-    es: «Hoy no he tomado café».
-    en: «Today I have not had coffee».
+    es: '"Hoy no he tomado café".'
+    en: '"Today I have not had coffee".'
   rol: premisa
   solucion: ¬C
 - texto:
-    es: «Luego he tomado té».
-    en: «So I have had tea».
+    es: '"Luego he tomado té".'
+    en: '"So I have had tea".'
   rol: conclusion
   solucion: T
 pistas:

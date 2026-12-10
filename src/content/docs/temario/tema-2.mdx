@@ -18,13 +18,13 @@ veremos otro camino, la deducción natural.
 
 <Explica concepto="valor-de-verdad">
 
-A la lógica no le interesa si «llueve» es verdad hoy en tu ciudad: eso lo dice la ventana, no la
+A la lógica no le interesa si "llueve" es verdad hoy en tu ciudad: eso lo dice la ventana, no la
 lógica. Lo que hace es **considerar todas las posibilidades**. Parte de una única suposición:
 cada átomo puede ser **verdadero (V)** o **falso (F)**, pero no las dos cosas a la vez. A eso se
 le llama su **valor de verdad**.
 
 La lógica que trabaja así se llama **clásica**. Hay otras lógicas que admiten más valores (por
-ejemplo, «desconocido»), pero quedan fuera de este curso.
+ejemplo, "desconocido"), pero quedan fuera de este curso.
 
 </Explica>
 
@@ -44,12 +44,12 @@ Leída por columnas:
 
 - `¬P` es lo contrario de `P`.
 - `P ∧ Q` solo es V cuando las dos son V.
-- `P ∨ Q` es V cuando alguna es V (también cuando lo son las dos: la «o» es inclusiva).
+- `P ∨ Q` es V cuando alguna es V (también cuando lo son las dos: la "o" es inclusiva).
 - `P ↔ Q` es V cuando las dos tienen el mismo valor.
 - `P → Q` solo es **F** en un caso: cuando `P` es V y `Q` es F.
 
-La implicación es la que más sorprende. Piensa en una promesa: «Si apruebas, te invito a
-cenar». La promesa solo se rompe si apruebas y no hay cena. Si no apruebas, cumplo tanto si te
+La implicación es la que más sorprende. Piensa en una promesa: "Si apruebas, te invito a
+cenar". La promesa solo se rompe si apruebas y no hay cena. Si no apruebas, cumplo tanto si te
 invito como si no: no he dicho nada de ese caso. Por eso `P → Q` es V siempre que `P` es F.
 Encaja con lo que vimos en el tema 1: `P → Q` solo dice que no se da `P` sin `Q`.
 
@@ -168,9 +168,9 @@ Para comprobarlo se hace una tabla con una columna por premisa y otra para la co
 buscan las filas en las que todas las premisas son V y se mira la conclusión en esas filas. El
 resto de filas no importa.
 
-**Ejemplo.** El razonamiento del tema 1: «Si llueve, el partido se suspende. Si el partido se
+**Ejemplo.** El razonamiento del tema 1: "Si llueve, el partido se suspende. Si el partido se
 suspende, se devuelven las entradas. No se han devuelto las entradas. Por tanto, no ha
-llovido.», formalizado `L → S, S → D, ¬D ∴ ¬L`.
+llovido.", formalizado `L → S, S → D, ¬D ∴ ¬L`.
 
 | L | S | D | `L → S` | `S → D` | `¬D` | `¬L` |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -203,7 +203,7 @@ conclusión. Es justo lo que un razonamiento válido no puede tener, así que:
 - Si hay **algún** contraejemplo, el razonamiento **no** es válido. Basta con uno.
 - Si **no** hay ninguno, es válido.
 
-**Ejemplo.** «Si llueve, el suelo se moja. El suelo está mojado. Por tanto, ha llovido.»
+**Ejemplo.** "Si llueve, el suelo se moja. El suelo está mojado. Por tanto, ha llovido."
 Formalizado: `L → M, M ∴ L`.
 
 | L | M | `L → M` | `M` | `L` |  |
@@ -271,8 +271,8 @@ La tabla lo confirma: `P → Q` y `¬Q → ¬P` son equivalentes; `Q → P`, no.
 En la segunda fila, `Q → P` vale V y `P → Q` vale F: una sola fila distinta basta para que no
 sean equivalentes.
 
-**Ejemplo 2.** En las frases con una condición al final, como «si estudio, apruebo, cuando el
-examen es fácil», decíamos que valen dos formas. Aquí se ve por qué: `(P ∧ Q) → R` y
+**Ejemplo 2.** En las frases con una condición al final, como "si estudio, apruebo, cuando el
+examen es fácil", decíamos que valen dos formas. Aquí se ve por qué: `(P ∧ Q) → R` y
 `P → (Q → R)` son equivalentes. En cambio, `(P → Q) → R` es otra cosa: difiere en dos filas.
 
 | P | Q | R | `(P ∧ Q) → R` | `P → (Q → R)` | `(P → Q) → R` |

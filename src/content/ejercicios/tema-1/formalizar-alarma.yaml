@@ -23,12 +23,12 @@ diccionario:
     en: We keep working
 frases:
 - texto:
-    es: «Si suena la alarma, salimos del edificio, pero si no suena, seguimos trabajando».
-    en: «If the alarm goes off, we leave the building, but if it does not, we keep working».
+    es: '"Si suena la alarma, salimos del edificio, pero si no suena, seguimos trabajando".'
+    en: '"If the alarm goes off, we leave the building, but if it does not, we keep working".'
   solucion: (A → S) ∧ (¬A → T)
 pistas:
-- es: «Pero» une dos condicionales, como una «y».
-  en: «But» joins two conditionals, like an «and».
+- es: '"Pero" une dos condicionales, como una "y".'
+  en: '"But" joins two conditionals, like an "and".'
 explicacion:
-  es: 'Dos condicionales unidos por «pero», que es una [[conjuncion|conjunción]]: `(A → S) ∧ (¬A → T)`.'
-  en: 'Two conditionals joined by «but», which is a [[conjuncion|conjunction]]: `(A → S) ∧ (¬A → T)`.'
+  es: 'Dos condicionales unidos por "pero", que es una [[conjuncion|conjunción]]: `(A → S) ∧ (¬A → T)`.'
+  en: 'Two conditionals joined by "but", which is a [[conjuncion|conjunction]]: `(A → S) ∧ (¬A → T)`.'

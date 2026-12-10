@@ -105,18 +105,18 @@ export function solutionProblem(solution, dictionary, { predicates = false } = {
 		formula = parse(solution, 'estricto', { predicates });
 	} catch (error) {
 		if (error instanceof FormulaError) {
-			return `la solución «${solution}» no se lee igual en todos los convenios o tiene un error: ${error.message}`;
+			return `la solución "${solution}" no se lee igual en todos los convenios o tiene un error: ${error.message}`;
 		}
 		throw error;
 	}
 	if (predicates) {
 		const unknown = unknownSymbols(formula, dictionary);
-		if (unknown.length > 0) return `la solución «${solution}» usa símbolos que no están en el diccionario: ${unknown.join(', ')}`;
+		if (unknown.length > 0) return `la solución "${solution}" usa símbolos que no están en el diccionario: ${unknown.join(', ')}`;
 		const free = [...freeVariables(formula)];
-		if (free.length > 0) return `la solución «${solution}» tiene variables libres: ${free.join(', ')}`;
+		if (free.length > 0) return `la solución "${solution}" tiene variables libres: ${free.join(', ')}`;
 		return null;
 	}
 	const unknown = atoms(formula).filter((name) => !dictionary.includes(name));
-	if (unknown.length > 0) return `la solución «${solution}» usa átomos que no están en el diccionario: ${unknown.join(', ')}`;
+	if (unknown.length > 0) return `la solución "${solution}" usa átomos que no están en el diccionario: ${unknown.join(', ')}`;
 	return null;
 }

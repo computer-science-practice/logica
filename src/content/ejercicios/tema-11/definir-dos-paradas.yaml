@@ -18,8 +18,8 @@ pruebas:
 solucion: |
   dos_paradas(X, Y) :- conecta(X, Z), conecta(Z, Y).
 pistas:
-- es: La coma del cuerpo es «y».
-  en: The comma in the body is «and».
+- es: La coma del cuerpo es "y".
+  en: The comma in the body is "and".
 - es: Hace falta una parada intermedia.
   en: An intermediate stop is needed.
 explicacion:

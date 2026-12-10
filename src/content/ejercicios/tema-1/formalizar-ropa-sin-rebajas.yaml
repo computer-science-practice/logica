@@ -23,12 +23,12 @@ diccionario:
     en: I need clothes
 frases:
 - texto:
-    es: «Si no hay rebajas, solo compro ropa cuando la necesito».
-    en: «If there are no sales, I only buy clothes when I need them».
+    es: '"Si no hay rebajas, solo compro ropa cuando la necesito".'
+    en: '"If there are no sales, I only buy clothes when I need them".'
   solucion: ¬R → (C → N)
 pistas:
-- es: Fuera, «si no hay rebajas»; dentro, un «solo cuando».
-  en: Outside, «if there are no sales»; inside, an «only when».
+- es: Fuera, "si no hay rebajas"; dentro, un "solo cuando".
+  en: Outside, "if there are no sales"; inside, an "only when".
 explicacion:
   es: 'Sin rebajas, necesitarla es [[condicion-necesaria|necesario]] para comprarla: `¬R → (C → N)`.'
   en: 'Without sales, needing them is [[condicion-necesaria|necessary]] to buy them: `¬R → (C → N)`.'

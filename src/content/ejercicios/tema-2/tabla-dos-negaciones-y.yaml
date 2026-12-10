@@ -10,8 +10,8 @@ enunciado:
 formula: ¬P ∧ ¬Q
 columnas: todas
 pistas:
-- es: Calcula `¬P` y `¬Q` antes de la «y».
-  en: Work out `¬P` and `¬Q` before the «and».
+- es: Calcula `¬P` y `¬Q` antes de la "y".
+  en: Work out `¬P` and `¬Q` before the "and".
 explicacion:
   es: '`¬P ∧ ¬Q` solo es V cuando las dos negaciones lo son: la última fila. Es la misma columna que `¬(P ∨ Q)`.'
   en: '`¬P ∧ ¬Q` is only T when both negations are: the last row. It is the same column as `¬(P ∨ Q)`.'

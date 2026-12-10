@@ -27,12 +27,12 @@ diccionario:
     en: It is raining
 frases:
 - texto:
-    es: «Si me llama Marta o me escribe Pablo, salgo esta tarde, cuando no llueve».
-    en: «If Marta calls me or Pablo texts me, I go out this afternoon, when it is not raining».
+    es: '"Si me llama Marta o me escribe Pablo, salgo esta tarde, cuando no llueve".'
+    en: '"If Marta calls me or Pablo texts me, I go out this afternoon, when it is not raining".'
   solucion: ¬L → ((M ∨ P) → S)
 pistas:
-- es: La condición del final, «cuando no llueve», afecta a toda la frase.
-  en: The final condition, «when it is not raining», applies to the whole sentence.
+- es: La condición del final, "cuando no llueve", afecta a toda la frase.
+  en: The final condition, "when it is not raining", applies to the whole sentence.
 explicacion:
   es: 'La condición del final abarca el resto: `¬L → ((M ∨ P) → S)`. También vale `(¬L ∧ (M ∨ P)) → S`, que es equivalente.'
   en: 'The final condition covers the rest: `¬L → ((M ∨ P) → S)`. `(¬L ∧ (M ∨ P)) → S`, which is equivalent, is

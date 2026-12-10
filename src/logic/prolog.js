@@ -326,7 +326,7 @@ function answerBindings(variables, substitution) {
  * sin fin no cuelgue la página.
  * @returns {Solution}
  *
- * Una consulta sin variables solo pregunta «¿sí o no?»: se para en el primer «sí».
+ * Una consulta sin variables solo pregunta "¿sí o no?": se para en el primer "sí".
  */
 export function solve(program, query, { maxSteps = 2000, maxAnswers = 50 } = {}) {
 	const variables = goalVariables(query);
@@ -456,7 +456,7 @@ function normalizeTerm(/** @type {string} */ text) {
  * @param {string} query
  * @param {boolean | string[][]} answer En una consulta sin variables, sí (true) o no (false). Con
  * variables, una fila por respuesta con el valor de cada variable, en el orden de `queryVariables`;
- * ninguna fila es «no».
+ * ninguna fila es "no".
  * @returns {QueryCheck}
  */
 export function checkQueryAnswer(program, query, answer) {
@@ -504,7 +504,7 @@ export function queryAnswers(program, query) {
  *   | { result: 'different'; query: string; variables: string[]; missing: string[][]; extra: string[][] }} ProgramCheck
  * `loop`: con lo escrito, una consulta no termina. `different`: una consulta no da las mismas
  * respuestas que la solución: las que faltan y las que sobran, con el valor de cada variable (en
- * una consulta sin variables, `[[]]` es «sí»).
+ * una consulta sin variables, `[[]]` es "sí").
  */
 
 /**

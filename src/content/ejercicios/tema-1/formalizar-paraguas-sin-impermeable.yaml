@@ -22,15 +22,15 @@ diccionario:
     en: I wear a raincoat
 frases:
 - texto:
-    es: «Cuando llueve, llevo paraguas pero no impermeable».
-    en: «When it rains, I take an umbrella but not a raincoat».
+    es: '"Cuando llueve, llevo paraguas pero no impermeable".'
+    en: '"When it rains, I take an umbrella but not a raincoat".'
   solucion: L → (P ∧ ¬I)
 pistas:
-- es: «Cuando A, B» es una condición suficiente.
-  en: «When A, B» is a sufficient condition.
-- es: 'Lo que pasa cuando llueve son dos cosas: «llevo paraguas» y «no llevo impermeable».'
-  en: 'What happens when it rains is two things: «I take an umbrella» and «I do not wear a raincoat».'
+- es: '"Cuando A, B" es una condición suficiente.'
+  en: '"When A, B" is a sufficient condition.'
+- es: 'Lo que pasa cuando llueve son dos cosas: "llevo paraguas" y "no llevo impermeable".'
+  en: 'What happens when it rains is two things: "I take an umbrella" and "I do not wear a raincoat".'
 explicacion:
-  es: 'La lluvia basta para las dos cosas, así que el consecuente es una conjunción: `L → (P ∧ ¬I)`. «Pero» es una
+  es: 'La lluvia basta para las dos cosas, así que el consecuente es una conjunción: `L → (P ∧ ¬I)`. "Pero" es una
     [[conjuncion|conjunción]].'
-  en: 'Rain is enough for both things, so the consequent is a conjunction: `L → (P ∧ ¬I)`. «But» is a [[conjuncion|conjunction]].'
+  en: 'Rain is enough for both things, so the consequent is a conjunction: `L → (P ∧ ¬I)`. "But" is a [[conjuncion|conjunction]].'

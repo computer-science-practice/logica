@@ -1,8 +1,8 @@
 nombre: { es: "Forma normal conjuntiva (FNC)", en: "Conjunctive normal form (CNF)" }
 tipo: definicion
 definicion:
-  es: "Un enunciado está en forma normal conjuntiva si es una conjunción de disyunciones de literales: «y» por fuera, «o» por dentro. Todo enunciado tiene una equivalente."
-  en: "A statement is in conjunctive normal form if it is a conjunction of disjunctions of literals: «and» outside, «or» inside. Every statement has an equivalent one."
+  es: "Un enunciado está en forma normal conjuntiva si es una conjunción de disyunciones de literales: \"y\" por fuera, \"o\" por dentro. Todo enunciado tiene una equivalente."
+  en: "A statement is in conjunctive normal form if it is a conjunction of disjunctions of literals: \"and\" outside, \"or\" inside. Every statement has an equivalent one."
 ejemplo:
   es: "(P ∨ ¬Q) ∧ (¬P ∨ R) ∧ Q"
   en: "(P ∨ ¬Q) ∧ (¬P ∨ R) ∧ Q"

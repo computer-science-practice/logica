@@ -17,5 +17,5 @@ pistas:
 - es: Aplica De Morgan a `¬(P ∨ Q)` y después distribuye.
   en: Apply De Morgan to `¬(P ∨ Q)` and then distribute.
 explicacion:
-  es: '`(P ∨ Q) → R ≡ (¬P ∧ ¬Q) ∨ R ≡ (¬P ∨ R) ∧ (¬Q ∨ R)`: «si `P`, entonces `R`; y si `Q`, entonces `R`».'
-  en: '`(P ∨ Q) → R ≡ (¬P ∧ ¬Q) ∨ R ≡ (¬P ∨ R) ∧ (¬Q ∨ R)`: «if `P` then `R`; and if `Q` then `R`».'
+  es: '`(P ∨ Q) → R ≡ (¬P ∧ ¬Q) ∨ R ≡ (¬P ∨ R) ∧ (¬Q ∨ R)`: "si `P`, entonces `R`; y si `Q`, entonces `R`".'
+  en: '`(P ∨ Q) → R ≡ (¬P ∧ ¬Q) ∨ R ≡ (¬P ∨ R) ∧ (¬Q ∨ R)`: "if `P` then `R`; and if `Q` then `R`".'

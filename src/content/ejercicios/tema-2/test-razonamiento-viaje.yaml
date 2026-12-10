@@ -5,8 +5,8 @@ conceptos:
 - contraejemplo
 - implicacion
 enunciado:
-  es: ¿Es válido «Si estudio, apruebo. Si apruebo, me voy de viaje. No me voy de viaje. Por tanto, no he estudiado»?
-  en: Is «If I study, I pass. If I pass, I go on a trip. I am not going on a trip. So I have not studied» valid?
+  es: ¿Es válido "Si estudio, apruebo. Si apruebo, me voy de viaje. No me voy de viaje. Por tanto, no he estudiado"?
+  en: Is "If I study, I pass. If I pass, I go on a trip. I am not going on a trip. So I have not studied" valid?
 opciones:
 - texto:
     es: 'Sí: si hubiera estudiado, habría aprobado y me iría de viaje.'

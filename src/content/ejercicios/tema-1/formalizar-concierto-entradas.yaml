@@ -23,8 +23,8 @@ diccionario:
     en: The sponsor arrives
 frases:
 - texto:
-    es: «Solo hay concierto si se venden todas las entradas o llega el patrocinador».
-    en: «The concert only goes ahead if all tickets are sold or the sponsor arrives».
+    es: '"Solo hay concierto si se venden todas las entradas o llega el patrocinador".'
+    en: '"The concert only goes ahead if all tickets are sold or the sponsor arrives".'
   solucion: C → (V ∨ P)
 pistas:
 - es: Lo necesario es una de dos cosas.

@@ -26,8 +26,8 @@ diccionario:
     en: I have time
 frases:
 - texto:
-    es: «Si para aprobar hace falta hacer las prácticas, solo me matriculo cuando tengo tiempo».
-    en: «If passing requires doing the assignments, I only enrol when I have time».
+    es: '"Si para aprobar hace falta hacer las prácticas, solo me matriculo cuando tengo tiempo".'
+    en: '"If passing requires doing the assignments, I only enrol when I have time".'
   solucion: (A → P) → (M → T)
 pistas:
 - es: 'La condición del principio es a su vez una implicación: va entre paréntesis.'

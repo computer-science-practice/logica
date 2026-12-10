@@ -17,8 +17,8 @@ pruebas:
 solucion: |
   mutuo(X, Y) :- sigue(X, Y), sigue(Y, X).
 pistas:
-- es: La coma del cuerpo es «y».
-  en: The comma in the body is «and».
+- es: La coma del cuerpo es "y".
+  en: The comma in the body is "and".
 explicacion:
   es: '`mutuo(X, Y) :- sigue(X, Y), sigue(Y, X).`'
   en: '`mutuo(X, Y) :- sigue(X, Y), sigue(Y, X).`'

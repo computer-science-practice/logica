@@ -41,8 +41,8 @@ frases:
 pistas:
 - es: Formaliza primero la parte de dentro como una propiedad de `x` y después ponle el cuantificador de fuera.
   en: First formalise the inner part as a property of `x` and then add the outer quantifier.
-- es: 'Por fuera es existencial: «hay un profesor que…».'
-  en: 'On the outside it is existential: «there is a teacher who…».'
+- es: 'Por fuera es existencial: "hay un profesor que…".'
+  en: 'On the outside it is existential: "there is a teacher who…".'
 explicacion:
   es: Se formaliza como `∃y (P(y) ∧ ∀x (E(x) → A(x, y)))`.
   en: It is formalised as `∃y (P(y) ∧ ∀x (E(x) → A(x, y)))`.

@@ -9,13 +9,13 @@ diccionario:
   - { atomo: I, significado: { es: "Me invitan", en: "I am invited" } }
   - { atomo: T, significado: { es: "Tengo que trabajar", en: "I have to work" } }
 frases:
-  - texto: { es: "«Solo iré a la fiesta si me invitan y no tengo que trabajar».", en: "«I will go to the party only if I am invited and I do not have to work»." }
+  - texto: { es: "\"Solo iré a la fiesta si me invitan y no tengo que trabajar\".", en: "\"I will go to the party only if I am invited and I do not have to work\"." }
     solucion: "F → (I ∧ ¬T)"
 pistas:
-  - es: "«Solo si» marca una condición necesaria. ¿Qué hace falta para qué?"
-    en: "«Only if» marks a necessary condition. What is needed for what?"
-  - es: "Lo necesario es «me invitan y no tengo que trabajar»; si voy a la fiesta, se cumple."
-    en: "What is needed is «I am invited and I do not have to work»; if I go to the party, it holds."
+  - es: "\"Solo si\" marca una condición necesaria. ¿Qué hace falta para qué?"
+    en: "\"Only if\" marks a necessary condition. What is needed for what?"
+  - es: "Lo necesario es \"me invitan y no tengo que trabajar\"; si voy a la fiesta, se cumple."
+    en: "What is needed is \"I am invited and I do not have to work\"; if I go to the party, it holds."
 explicacion:
   es: "Que me inviten y no tenga que trabajar es [[condicion-necesaria|necesario]] para ir: `F → (I ∧ ¬T)`, o lo que es lo mismo, `¬(I ∧ ¬T) → ¬F`. Escribir `(I ∧ ¬T) → F` sería decir que basta con eso para ir."
   en: "Being invited and not having to work is [[condicion-necesaria|necessary]] to go: `F → (I ∧ ¬T)`, or equivalently `¬(I ∧ ¬T) → ¬F`. Writing `(I ∧ ¬T) → F` would say that this is enough to go."

@@ -4,8 +4,8 @@ conceptos:
 - cuantificador-universal
 - cuantificador-existencial
 enunciado:
-  es: ¿Cuál formaliza «Todos los estudiantes conocen a algún profesor»?
-  en: Which one formalises «Every student knows some teacher»?
+  es: ¿Cuál formaliza "Todos los estudiantes conocen a algún profesor"?
+  en: Which one formalises "Every student knows some teacher"?
 opciones:
 - texto:
     es: '`∀x (E(x) → ∃y (P(y) ∧ C(x, y)))`'
@@ -36,5 +36,5 @@ pistas:
 - es: Dentro del patrón universal hay un patrón existencial.
   en: Inside the universal pattern there is an existential pattern.
 explicacion:
-  es: 'Las propiedades de cada estudiante son «conoce a algún profesor»: `∃y (P(y) ∧ C(x, y))`.'
-  en: 'The property of each student is «knows some teacher»: `∃y (P(y) ∧ C(x, y))`.'
+  es: 'Las propiedades de cada estudiante son "conoce a algún profesor": `∃y (P(y) ∧ C(x, y))`.'
+  en: 'The property of each student is "knows some teacher": `∃y (P(y) ∧ C(x, y))`.'

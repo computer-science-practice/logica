@@ -3,8 +3,8 @@ dificultad: media
 conceptos:
 - predicado
 enunciado:
-  es: ¿Cuántos argumentos necesita el predicado «x presta y a z»? Responde con un número.
-  en: How many arguments does the predicate «x lends y to z» need? Answer with a number.
+  es: ¿Cuántos argumentos necesita el predicado "x presta y a z"? Responde con un número.
+  en: How many arguments does the predicate "x lends y to z" need? Answer with a number.
 respuestas:
   es:
   - '3'

@@ -4,8 +4,8 @@ conceptos:
 - condicion-necesaria
 - implicacion
 enunciado:
-  es: 'Con C: «Cobro» y T: «Trabajo», ¿cómo se formaliza «Solo cobro si trabajo»?'
-  en: 'With P: «I get paid» and W: «I work», how is «I only get paid if I work» formalised?'
+  es: 'Con C: "Cobro" y T: "Trabajo", ¿cómo se formaliza "Solo cobro si trabajo"?'
+  en: 'With P: "I get paid" and W: "I work", how is "I only get paid if I work" formalised?'
 opciones:
 - texto:
     es: '`C → T`'
@@ -27,8 +27,8 @@ opciones:
     es: La frase no dice que trabajar baste.
     en: The sentence does not say working is enough.
 pistas:
-- es: Con «solo si», lo que va detrás es lo necesario.
-  en: With «only if», what follows is the necessary part.
+- es: Con "solo si", lo que va detrás es lo necesario.
+  en: With "only if", what follows is the necessary part.
 explicacion:
-  es: '«Solo A si B» hace de B una [[condicion-necesaria|condición necesaria]]: `C → T`.'
-  en: '«Only A if B» makes B a [[condicion-necesaria|necessary condition]]: `P → W`.'
+  es: '"Solo A si B" hace de B una [[condicion-necesaria|condición necesaria]]: `C → T`.'
+  en: '"Only A if B" makes B a [[condicion-necesaria|necessary condition]]: `P → W`.'

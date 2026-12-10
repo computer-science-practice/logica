@@ -23,8 +23,9 @@ diccionario:
     en: We hire someone
 frases:
 - texto:
-    es: «Si el proyecto se retrasa, hace falta contratar a alguien para entregarlo a tiempo, pero no basta con eso».
-    en: «If the project is delayed, hiring someone is needed to deliver it on time, but that is not enough».
+    es: '"Si el proyecto se retrasa, hace falta contratar a alguien para entregarlo a tiempo, pero no basta con
+      eso".'
+    en: '"If the project is delayed, hiring someone is needed to deliver it on time, but that is not enough".'
   solucion: R → ((E → C) ∧ ¬(C → E))
 pistas:
 - es: Busca primero la condición que abarca toda la frase.

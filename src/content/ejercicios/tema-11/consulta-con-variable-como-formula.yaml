@@ -33,8 +33,8 @@ frases:
 pistas:
 - es: Una consulta pregunta si hay valores para sus variables que la cumplen.
   en: A query asks whether there are values for its variables that satisfy it.
-- es: «¿Hay algún X…?» es un existencial.
-  en: «Is there some X…?» is an existential.
+- es: '"¿Hay algún X…?" es un existencial.'
+  en: '"Is there some X…?" is an existential.'
 explicacion:
   es: Se formaliza como `∃x L(s, x)`. Prolog la niega, `∀x ¬L(s, x)` (la cláusula `¬L(s, x)`), y busca ■; los valores
     de `x` en la refutación son las respuestas.

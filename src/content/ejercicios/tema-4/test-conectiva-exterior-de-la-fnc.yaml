@@ -11,8 +11,8 @@ opciones:
     en: '`∧`'
   correcta: true
   porque:
-    es: «Y» por fuera, «o» por dentro.
-    en: «And» outside, «or» inside.
+    es: '"Y" por fuera, "o" por dentro.'
+    en: '"And" outside, "or" inside.'
 - texto:
     es: '`∨`'
     en: '`∨`'

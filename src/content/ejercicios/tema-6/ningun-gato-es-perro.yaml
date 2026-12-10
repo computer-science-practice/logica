@@ -39,8 +39,8 @@ frases:
     en: No cat is a dog.
   solucion: ¬∃x (G(x) ∧ P(x))
 pistas:
-- es: «No hay ningún gato que sea perro».
-  en: «There is no cat that is a dog».
+- es: '"No hay ningún gato que sea perro".'
+  en: '"There is no cat that is a dog".'
 explicacion:
   es: Se formaliza como `¬∃x (G(x) ∧ P(x))`. También vale `∀x (G(x) → ¬P(x))`.
   en: It is formalised as `¬∃x (G(x) ∧ P(x))`. `∀x (G(x) → ¬P(x))` is also correct.

@@ -1,11 +1,11 @@
 nombre: { es: "Cuantificador universal", en: "Universal quantifier" }
 tipo: definicion
 definicion:
-  es: "Símbolo ∀ que indica que lo que sigue vale para todos los objetos del dominio. ∀x A(x) se lee «para todo x, A(x)»."
-  en: "The symbol ∀, indicating that what follows holds for every object of the domain. ∀x A(x) reads «for all x, A(x)»."
+  es: "Símbolo ∀ que indica que lo que sigue vale para todos los objetos del dominio. ∀x A(x) se lee \"para todo x, A(x)\"."
+  en: "The symbol ∀, indicating that what follows holds for every object of the domain. ∀x A(x) reads \"for all x, A(x)\"."
 formula: "∀x A(x)"
 alias: { es: ["para todo", "todos", "∀"], en: ["for all", "every", "∀"] }
 relacionados: [cuantificador-existencial, ambito, formalizacion-con-cuantificadores]
 errores:
-  - es: "Formalizar «todos los A son B» como ∀x (A(x) ∧ B(x)). Eso dice que todo es A y B; lo correcto es ∀x (A(x) → B(x))."
-    en: "Formalising «all A are B» as ∀x (A(x) ∧ B(x)). That says everything is A and B; the right one is ∀x (A(x) → B(x))."
+  - es: "Formalizar \"todos los A son B\" como ∀x (A(x) ∧ B(x)). Eso dice que todo es A y B; lo correcto es ∀x (A(x) → B(x))."
+    en: "Formalising \"all A are B\" as ∀x (A(x) ∧ B(x)). That says everything is A and B; the right one is ∀x (A(x) → B(x))."

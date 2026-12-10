@@ -29,8 +29,8 @@ opciones:
     es: Demostrar `A ∧ B` y negarlo
     en: Prove `A ∧ B` and negate it
   porque:
-    es: No hay regla que «niegue» una línea.
-    en: There is no rule that «negates» a line.
+    es: No hay regla que "niegue" una línea.
+    en: There is no rule that "negates" a line.
 pistas:
 - es: Mira la conectiva principal de la conclusión.
   en: Look at the main connective of the conclusion.

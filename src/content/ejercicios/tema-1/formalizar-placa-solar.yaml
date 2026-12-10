@@ -18,12 +18,12 @@ diccionario:
     en: There is light
 frases:
 - texto:
-    es: «La placa solar solo produce energía cuando hay luz».
-    en: «The solar panel only produces energy when there is light».
+    es: '"La placa solar solo produce energía cuando hay luz".'
+    en: '"The solar panel only produces energy when there is light".'
   solucion: P → L
 pistas:
-- es: «Solo cuando» funciona como «solo si».
-  en: «Only when» works like «only if».
+- es: '"Solo cuando" funciona como "solo si".'
+  en: '"Only when" works like "only if".'
 explicacion:
   es: 'La luz es [[condicion-necesaria|necesaria]]: si produce energía, hay luz, `P → L`. Escribir `L → P` diría
     que con luz siempre produce.'

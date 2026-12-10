@@ -17,12 +17,12 @@ diccionario:
     en: I go by bus
 frases:
 - texto:
-    es: «Iré en tren o en autobús, pero no en los dos».
-    en: «I will go by train or by bus, but not both».
+    es: '"Iré en tren o en autobús, pero no en los dos".'
+    en: '"I will go by train or by bus, but not both".'
   solucion: (T ∨ B) ∧ ¬(T ∧ B)
 pistas:
-- es: La frase dice «o» y además descarta que pasen las dos cosas.
-  en: The sentence says «or» and also rules out both happening.
+- es: La frase dice "o" y además descarta que pasen las dos cosas.
+  en: The sentence says "or" and also rules out both happening.
 explicacion:
   es: 'Es una [[disyuncion-exclusiva|disyunción exclusiva]]: una de las dos, pero no ambas, `(T ∨ B) ∧ ¬(T ∧ B)`.'
   en: 'It is an [[disyuncion-exclusiva|exclusive disjunction]]: one of the two, but not both, `(T ∨ B) ∧ ¬(T ∧ B)`.'

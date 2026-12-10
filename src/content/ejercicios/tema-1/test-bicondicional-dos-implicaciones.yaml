@@ -18,8 +18,8 @@ opciones:
     es: '`(A → B) ∨ (B → A)`'
     en: '`(A → B) ∨ (B → A)`'
   porque:
-    es: Con «o» bastaría uno de los dos sentidos.
-    en: With «or», one direction would be enough.
+    es: Con "o" bastaría uno de los dos sentidos.
+    en: With "or", one direction would be enough.
 - texto:
     es: '`A ∧ B`'
     en: '`A ∧ B`'
@@ -27,8 +27,8 @@ opciones:
     es: Eso afirma las dos; el bicondicional solo dice que van juntas.
     en: That asserts both; the biconditional only says they go together.
 pistas:
-- es: '«Si y solo si» son dos condiciones: «si» y «solo si».'
-  en: '«If and only if» is two conditions: «if» and «only if».'
+- es: '"Si y solo si" son dos condiciones: "si" y "solo si".'
+  en: '"If and only if" is two conditions: "if" and "only if".'
 explicacion:
   es: 'Un [[bicondicional]] equivale a dos implicaciones: `(A → B) ∧ (B → A)`.'
   en: 'A [[bicondicional|biconditional]] is equivalent to two implications: `(A → B) ∧ (B → A)`.'

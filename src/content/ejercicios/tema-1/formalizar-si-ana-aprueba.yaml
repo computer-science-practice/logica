@@ -22,8 +22,8 @@ diccionario:
     en: Ana celebrates with a trip
 frases:
 - texto:
-    es: «Si Ana aprueba, lo celebra con una cena o con un viaje».
-    en: «If Ana passes, she celebrates with a dinner or with a trip».
+    es: '"Si Ana aprueba, lo celebra con una cena o con un viaje".'
+    en: '"If Ana passes, she celebrates with a dinner or with a trip".'
   solucion: A → (C ∨ V)
 pistas:
 - es: Lo que garantiza la condición es una de dos cosas.

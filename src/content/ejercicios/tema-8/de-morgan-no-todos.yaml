@@ -11,20 +11,20 @@ opciones:
     en: '`∃x ¬P(x)`'
   correcta: true
   porque:
-    es: «No todos» es «alguno no».
-    en: «Not all» is «some not».
+    es: '"No todos" es "alguno no".'
+    en: '"Not all" is "some not".'
 - texto:
     es: '`∀x ¬P(x)`'
     en: '`∀x ¬P(x)`'
   porque:
-    es: Eso es «ninguno».
-    en: That is «none».
+    es: Eso es "ninguno".
+    en: That is "none".
 - texto:
     es: '`¬∃x P(x)`'
     en: '`¬∃x P(x)`'
   porque:
-    es: Eso es «ninguno».
-    en: That is «none».
+    es: Eso es "ninguno".
+    en: That is "none".
 - texto:
     es: '`∃x P(x)`'
     en: '`∃x P(x)`'

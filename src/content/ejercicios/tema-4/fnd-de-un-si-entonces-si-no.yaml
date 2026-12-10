@@ -20,6 +20,6 @@ pistas:
   en: One of the remaining conjunctions is redundant.
 explicacion:
   es: '`(¬P ∨ Q) ∧ (P ∨ R)` da `(¬P ∧ P) ∨ (¬P ∧ R) ∨ (Q ∧ P) ∨ (Q ∧ R)`. La primera es `⊥`, y `Q ∧ R` sobra: si
-    `Q` y `R` son verdaderos, alguna de las otras dos también lo es. «Si `P`, `Q`; si no, `R`.»'
+    `Q` y `R` son verdaderos, alguna de las otras dos también lo es. "Si `P`, `Q`; si no, `R`."'
   en: '`(¬P ∨ Q) ∧ (P ∨ R)` gives `(¬P ∧ P) ∨ (¬P ∧ R) ∨ (Q ∧ P) ∨ (Q ∧ R)`. The first is `⊥`, and `Q ∧ R` is redundant:
-    if `Q` and `R` are true, one of the other two is too. «If `P`, `Q`; otherwise `R`.»'
+    if `Q` and `R` are true, one of the other two is too. "If `P`, `Q`; otherwise `R`."'

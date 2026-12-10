@@ -18,8 +18,8 @@ diccionario:
     en: It is sunny
 frases:
 - texto:
-    es: «No es cierto que llueva y haga sol a la vez».
-    en: «It is not true that it is raining and sunny at the same time».
+    es: '"No es cierto que llueva y haga sol a la vez".'
+    en: '"It is not true that it is raining and sunny at the same time".'
   solucion: ¬(L ∧ S)
 pistas:
 - es: '¿Qué es lo que se niega: cada frase o las dos juntas?'

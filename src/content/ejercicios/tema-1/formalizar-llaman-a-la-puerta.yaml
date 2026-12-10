@@ -22,12 +22,12 @@ diccionario:
     en: The cat hides
 frases:
 - texto:
-    es: «Cuando llaman a la puerta, el perro ladra y el gato se esconde».
-    en: «When someone knocks at the door, the dog barks and the cat hides».
+    es: '"Cuando llaman a la puerta, el perro ladra y el gato se esconde".'
+    en: '"When someone knocks at the door, the dog barks and the cat hides".'
   solucion: P → (L ∧ G)
 pistas:
-- es: «Cuando» funciona como «si».
-  en: «When» works like «if».
+- es: '"Cuando" funciona como "si".'
+  en: '"When" works like "if".'
 explicacion:
-  es: '«Cuando» introduce la condición y las dos reacciones van juntas: `P → (L ∧ G)`.'
-  en: '«When» introduces the condition and both reactions go together: `P → (L ∧ G)`.'
+  es: '"Cuando" introduce la condición y las dos reacciones van juntas: `P → (L ∧ G)`.'
+  en: '"When" introduces the condition and both reactions go together: `P → (L ∧ G)`.'

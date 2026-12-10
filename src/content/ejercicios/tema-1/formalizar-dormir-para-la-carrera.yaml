@@ -27,8 +27,8 @@ diccionario:
     en: I sleep well
 frases:
 - texto:
-    es: «Si cuando entreno no me lesiono, para ganar la carrera hace falta dormir bien».
-    en: «If I do not get injured when I train, sleeping well is needed to win the race».
+    es: '"Si cuando entreno no me lesiono, para ganar la carrera hace falta dormir bien".'
+    en: '"If I do not get injured when I train, sleeping well is needed to win the race".'
   solucion: (E → ¬L) → (G → D)
 pistas:
 - es: 'La condición del principio es a su vez una implicación: va entre paréntesis.'

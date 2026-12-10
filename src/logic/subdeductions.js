@@ -34,7 +34,7 @@ export function subdeductionColors(rows) {
 	/** Identificadores de las subdeducciones abiertas, de fuera adentro. */
 	const openIds = /** @type {number[]} */ ([]);
 	let lastId = 0;
-	/** Color de la última subdeducción cerrada en cada nivel, mientras siga «al lado». */
+	/** Color de la última subdeducción cerrada en cada nivel, mientras siga "al lado". */
 	const closed = /** @type {(number | undefined)[]} */ ([]);
 	let next = 0;
 
@@ -65,7 +65,7 @@ export function subdeductionColors(rows) {
 			closed[open.length - 1] = /** @type {number} */ (open.pop());
 			openIds.pop();
 		}
-		// Solo cuenta como «al lado» la que se cerró en el mismo nivel de esta línea: las más
+		// Solo cuenta como "al lado" la que se cerró en el mismo nivel de esta línea: las más
 		// interiores quedan separadas por ella.
 		closed.length = Math.min(closed.length, depth);
 		// Si el nivel salta (una línea mal sangrada), sus barras también llevan color.

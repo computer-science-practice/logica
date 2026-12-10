@@ -14,8 +14,8 @@ premisas:
 - P
 conclusion: ¬Q
 pistas:
-- es: ¿Pueden ser verdaderas las dos partes de una «o»?
-  en: Can both parts of an «or» be true?
+- es: ¿Pueden ser verdaderas las dos partes de una "o"?
+  en: Can both parts of an "or" be true?
 explicacion:
-  es: 'No es válido: con `P` y `Q` verdaderas, las premisas se cumplen y `¬Q` es falsa. La «o» de la lógica es inclusiva.'
-  en: 'It is not valid: with `P` and `Q` true, the premises hold and `¬Q` is false. The «or» of logic is inclusive.'
+  es: 'No es válido: con `P` y `Q` verdaderas, las premisas se cumplen y `¬Q` es falsa. La "o" de la lógica es inclusiva.'
+  en: 'It is not valid: with `P` and `Q` true, the premises hold and `¬Q` is false. The "or" of logic is inclusive.'

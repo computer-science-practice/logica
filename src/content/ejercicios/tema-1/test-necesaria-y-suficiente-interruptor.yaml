@@ -5,9 +5,9 @@ conceptos:
 - condicion-necesaria
 - condicion-suficiente
 enunciado:
-  es: En «La luz se enciende si y solo si pulso el interruptor», ¿qué es pulsar el interruptor para que se encienda
+  es: En "La luz se enciende si y solo si pulso el interruptor", ¿qué es pulsar el interruptor para que se encienda
     la luz?
-  en: In «The light comes on if and only if I press the switch», what is pressing the switch for the light to come
+  en: In "The light comes on if and only if I press the switch", what is pressing the switch for the light to come
     on?
 opciones:
 - texto:
@@ -15,23 +15,23 @@ opciones:
     en: A necessary and sufficient condition.
   correcta: true
   porque:
-    es: «Si» da la suficiente y «solo si», la necesaria.
-    en: «If» gives the sufficient one and «only if», the necessary one.
+    es: '"Si" da la suficiente y "solo si", la necesaria.'
+    en: '"If" gives the sufficient one and "only if", the necessary one.'
 - texto:
     es: Solo una condición suficiente.
     en: Only a sufficient condition.
   porque:
-    es: Falta la parte de «solo si».
-    en: The «only if» part is missing.
+    es: Falta la parte de "solo si".
+    en: The "only if" part is missing.
 - texto:
     es: Solo una condición necesaria.
     en: Only a necessary condition.
   porque:
-    es: Falta la parte de «si».
-    en: The «if» part is missing.
+    es: Falta la parte de "si".
+    en: The "if" part is missing.
 pistas:
-- es: Separa «si» y «solo si».
-  en: Separate «if» and «only if».
+- es: Separa "si" y "solo si".
+  en: Separate "if" and "only if".
 explicacion:
-  es: '«Si y solo si» une las dos condiciones: es un [[bicondicional]].'
-  en: '«If and only if» joins both conditions: it is a [[bicondicional|biconditional]].'
+  es: '"Si y solo si" une las dos condiciones: es un [[bicondicional]].'
+  en: '"If and only if" joins both conditions: it is a [[bicondicional|biconditional]].'

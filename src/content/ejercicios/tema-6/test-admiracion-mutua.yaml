@@ -4,8 +4,8 @@ conceptos:
 - cuantificador-existencial
 - constante
 enunciado:
-  es: ¿Cuál formaliza «Laura admira a alguien que la admira»?
-  en: Which one formalises «Laura admires somebody who admires her»?
+  es: ¿Cuál formaliza "Laura admira a alguien que la admira"?
+  en: Which one formalises "Laura admires somebody who admires her"?
 opciones:
 - texto:
     es: '`∃x (A(a, x) ∧ A(x, a))`'

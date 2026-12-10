@@ -27,8 +27,8 @@ diccionario:
     en: You get a good grade
 frases:
 - texto:
-    es: «Solo si estudias y practicas, aprobarás con buena nota».
-    en: «Only if you study and practise will you pass with a good grade».
+    es: '"Solo si estudias y practicas, aprobarás con buena nota".'
+    en: '"Only if you study and practise will you pass with a good grade".'
   solucion: (A ∧ N) → (E ∧ P)
 pistas:
 - es: A los dos lados de la flecha hay una conjunción.

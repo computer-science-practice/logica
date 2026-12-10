@@ -12,14 +12,14 @@ opciones:
     en: T
   correcta: true
   porque:
-    es: 'La «o» de la lógica es inclusiva: admite las dos.'
-    en: 'The «or» of logic is inclusive: it allows both.'
+    es: 'La "o" de la lógica es inclusiva: admite las dos.'
+    en: 'The "or" of logic is inclusive: it allows both.'
 - texto:
     es: F
     en: F
   porque:
-    es: Eso sería una «o» exclusiva.
-    en: That would be an exclusive «or».
+    es: Eso sería una "o" exclusiva.
+    en: That would be an exclusive "or".
 pistas:
 - es: ¿Es inclusiva o exclusiva la `∨`?
   en: Is `∨` inclusive or exclusive?

@@ -3,8 +3,8 @@ dificultad: media
 conceptos:
 - formalizacion-con-cuantificadores
 enunciado:
-  es: En «Los gatos negros maúllan», ¿cuál es la selección?
-  en: In «Black cats meow», what is the selection?
+  es: En "Los gatos negros maúllan", ¿cuál es la selección?
+  en: In "Black cats meow", what is the selection?
 opciones:
 - texto:
     es: '`G(x) ∧ N(x)`'
@@ -17,8 +17,8 @@ opciones:
     es: '`G(x)`'
     en: '`G(x)`'
   porque:
-    es: Falta «negros».
-    en: «Black» is missing.
+    es: Falta "negros".
+    en: '"Black" is missing.'
 - texto:
     es: '`G(x) ∨ N(x)`'
     en: '`G(x) ∨ N(x)`'

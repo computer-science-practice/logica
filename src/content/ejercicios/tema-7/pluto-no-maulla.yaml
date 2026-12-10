@@ -6,9 +6,9 @@ conceptos:
 - cuantificador-universal
 - constante
 enunciado:
-  es: '«Ningún perro maúlla. Pluto no maúlla. Por tanto, Pluto es un perro.» Con `P(x)`: «x es un perro», `M(x)`:
-    «x maúlla» y `a`: Pluto, construye un contraejemplo.'
-  en: '«No dog meows. Pluto does not meow. Therefore, Pluto is a dog.» With `P(x)`: «x is a dog», `M(x)`: «x meows»
+  es: '"Ningún perro maúlla. Pluto no maúlla. Por tanto, Pluto es un perro." Con `P(x)`: "x es un perro", `M(x)`:
+    "x maúlla" y `a`: Pluto, construye un contraejemplo.'
+  en: '"No dog meows. Pluto does not meow. Therefore, Pluto is a dog." With `P(x)`: "x is a dog", `M(x)`: "x meows"
     and `a`: Pluto, build a counterexample.'
 premisas:
 - ∀x (P(x) → ¬M(x))

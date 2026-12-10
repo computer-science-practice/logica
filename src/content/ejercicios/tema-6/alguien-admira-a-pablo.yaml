@@ -39,8 +39,8 @@ frases:
     en: Somebody admires Pablo.
   solucion: ∃x A(x, b)
 pistas:
-- es: '«Alguien» sin más: no hace falta selección.'
-  en: '«Somebody» on its own: no selection is needed.'
+- es: '"Alguien" sin más: no hace falta selección.'
+  en: '"Somebody" on its own: no selection is needed.'
 explicacion:
   es: Se formaliza como `∃x A(x, b)`.
   en: It is formalised as `∃x A(x, b)`.

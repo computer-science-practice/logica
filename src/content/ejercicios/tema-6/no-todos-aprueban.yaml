@@ -39,8 +39,8 @@ frases:
     en: Not all students pass.
   solucion: ¬∀x (E(x) → A(x))
 pistas:
-- es: Es la negación de «todos los estudiantes aprueban».
-  en: It is the negation of «all students pass».
+- es: Es la negación de "todos los estudiantes aprueban".
+  en: It is the negation of "all students pass".
 explicacion:
-  es: 'Se formaliza como `¬∀x (E(x) → A(x))`. También vale `∃x (E(x) ∧ ¬A(x))`: «hay algún estudiante que no aprueba».'
-  en: 'It is formalised as `¬∀x (E(x) → A(x))`. `∃x (E(x) ∧ ¬A(x))` is also correct: «some student does not pass».'
+  es: 'Se formaliza como `¬∀x (E(x) → A(x))`. También vale `∃x (E(x) ∧ ¬A(x))`: "hay algún estudiante que no aprueba".'
+  en: 'It is formalised as `¬∀x (E(x) → A(x))`. `∃x (E(x) ∧ ¬A(x))` is also correct: "some student does not pass".'

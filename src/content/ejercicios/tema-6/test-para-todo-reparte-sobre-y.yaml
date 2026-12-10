@@ -32,8 +32,8 @@ opciones:
     es: El orden importa.
     en: The order matters.
 pistas:
-- es: Piensa en el universal como una gran «y».
-  en: Think of the universal as a big «and».
+- es: Piensa en el universal como una gran "y".
+  en: Think of the universal as a big "and".
 explicacion:
-  es: 'Una «y» de «y»s se puede reordenar: `∀` se reparte sobre `∧`, igual que `∃` sobre `∨`.'
-  en: 'An «and» of «and»s can be rearranged: `∀` distributes over `∧`, just as `∃` over `∨`.'
+  es: 'Una "y" de "y"s se puede reordenar: `∀` se reparte sobre `∧`, igual que `∃` sobre `∨`.'
+  en: 'An "and" of "and"s can be rearranged: `∀` distributes over `∧`, just as `∃` over `∨`.'

@@ -687,7 +687,7 @@ export function parseProof(text) {
 		.filter((row) => row.trim())
 		.map((row, index) => {
 			const match = /^\s*\((\d+)\)\s?((?:\s*│)*)\s*(.*?)\s{2,}(De Morgan|\S+)\s*(.*)$/.exec(row);
-			if (!match) throw new Error(`Línea ${index + 1} de la solución mal escrita: «${row}»`);
+			if (!match) throw new Error(`Línea ${index + 1} de la solución mal escrita: "${row}"`);
 			const [, number, bars, formula, rule, refs] = match;
 			if (Number(number) !== index + 1) throw new Error(`La línea ${index + 1} de la solución lleva el número ${number}.`);
 			return { depth: (bars.match(/│/g) ?? []).length, formula, rule, refs: refs.replace(/\s*✗\s*$/, '') };

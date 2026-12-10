@@ -4,8 +4,8 @@ conceptos:
 - condicion-necesaria
 - implicacion
 enunciado:
-  es: 'Con F: «Hay fiesta» y M: «Viene María», ¿cómo se formaliza «Solo si viene María hay fiesta»?'
-  en: 'With P: «There is a party» and M: «María comes», how is «Only if María comes is there a party» formalised?'
+  es: 'Con F: "Hay fiesta" y M: "Viene María", ¿cómo se formaliza "Solo si viene María hay fiesta"?'
+  en: 'With P: "There is a party" and M: "María comes", how is "Only if María comes is there a party" formalised?'
 opciones:
 - texto:
     es: '`F → M`'
@@ -27,8 +27,8 @@ opciones:
     es: La frase no afirma que haya fiesta.
     en: The sentence does not assert there is a party.
 pistas:
-- es: Que «solo si» vaya al principio no cambia lo que es necesario.
-  en: Putting «only if» first does not change what is necessary.
+- es: Que "solo si" vaya al principio no cambia lo que es necesario.
+  en: Putting "only if" first does not change what is necessary.
 explicacion:
   es: 'Que venga María es [[condicion-necesaria|necesario]] para la fiesta: `F → M`.'
   en: 'María coming is [[condicion-necesaria|necessary]] for the party: `P → M`.'

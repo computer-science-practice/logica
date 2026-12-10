@@ -33,8 +33,8 @@ frases:
 pistas:
 - es: Una consulta pregunta si hay valores para sus variables que la cumplen.
   en: A query asks whether there are values for its variables that satisfy it.
-- es: La coma de la consulta también es «y».
-  en: The comma in the query is also «and».
+- es: La coma de la consulta también es "y".
+  en: The comma in the query is also "and".
 explicacion:
   es: Se formaliza como `∃x (M(a, x) ∧ J(x, e))`.
   en: It is formalised as `∃x (M(a, x) ∧ J(x, e))`.

@@ -6,10 +6,10 @@ conceptos:
 - cuantificador-universal
 - cuantificador-existencial
 enunciado:
-  es: '«Todos los estudiantes admiran a algún profesor. Por tanto, hay un profesor al que admiran todos los estudiantes.»
-    Con `E(x)`: «x es estudiante», `P(x)`: «x es profesor» y `A(x, y)`: «x admira a y», construye un contraejemplo.'
-  en: '«Every student admires some teacher. Therefore, there is a teacher whom every student admires.» With `E(x)`:
-    «x is a student», `P(x)`: «x is a teacher» and `A(x, y)`: «x admires y», build a counterexample.'
+  es: '"Todos los estudiantes admiran a algún profesor. Por tanto, hay un profesor al que admiran todos los estudiantes."
+    Con `E(x)`: "x es estudiante", `P(x)`: "x es profesor" y `A(x, y)`: "x admira a y", construye un contraejemplo.'
+  en: '"Every student admires some teacher. Therefore, there is a teacher whom every student admires." With `E(x)`:
+    "x is a student", `P(x)`: "x is a teacher" and `A(x, y)`: "x admires y", build a counterexample.'
 premisas:
 - ∀x (E(x) → ∃y (P(y) ∧ A(x, y)))
 conclusion: ∃y (P(y) ∧ ∀x (E(x) → A(x, y)))

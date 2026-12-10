@@ -22,12 +22,12 @@ diccionario:
     en: I pass
 frases:
 - texto:
-    es: «Si mañana hay examen, debo repasar para aprobar».
-    en: «If there is an exam tomorrow, I must revise to pass».
+    es: '"Si mañana hay examen, debo repasar para aprobar".'
+    en: '"If there is an exam tomorrow, I must revise to pass".'
   solucion: X → (A → R)
 pistas:
-- es: Dentro de la condición hay un «debo A para B».
-  en: Inside the condition there is an «I must A to B».
+- es: Dentro de la condición hay un "debo A para B".
+  en: Inside the condition there is an "I must A to B".
 explicacion:
   es: 'La condición es `X`; lo que dice es que repasar es [[condicion-necesaria|necesario]] para aprobar: `X → (A
     → R)`.'

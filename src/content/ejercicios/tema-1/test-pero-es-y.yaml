@@ -3,16 +3,16 @@ dificultad: baja
 conceptos:
 - conjuncion
 enunciado:
-  es: 'Con C: «Es caro» y K: «Lo compro», ¿cómo se formaliza «Es caro, pero lo compro»?'
-  en: 'With E: «It is expensive» and B: «I buy it», how is «It is expensive, but I buy it» formalised?'
+  es: 'Con C: "Es caro" y K: "Lo compro", ¿cómo se formaliza "Es caro, pero lo compro"?'
+  en: 'With E: "It is expensive" and B: "I buy it", how is "It is expensive, but I buy it" formalised?'
 opciones:
 - texto:
     es: '`C ∧ K`'
     en: '`E ∧ B`'
   correcta: true
   porque:
-    es: «Pero» afirma las dos cosas.
-    en: «But» asserts both things.
+    es: '"Pero" afirma las dos cosas.'
+    en: '"But" asserts both things.'
 - texto:
     es: '`C → K`'
     en: '`E → B`'
@@ -29,5 +29,5 @@ pistas:
 - es: ¿Qué cosas afirma la frase?
   en: What does the sentence assert?
 explicacion:
-  es: '«Pero» expresa contraste, pero lógicamente es una [[conjuncion|conjunción]]: `C ∧ K`.'
-  en: '«But» expresses contrast, but logically it is a [[conjuncion|conjunction]]: `E ∧ B`.'
+  es: '"Pero" expresa contraste, pero lógicamente es una [[conjuncion|conjunción]]: `C ∧ K`.'
+  en: '"But" expresses contrast, but logically it is a [[conjuncion|conjunction]]: `E ∧ B`.'

@@ -17,12 +17,12 @@ diccionario:
     en: It is raining
 frases:
 - texto:
-    es: «Hace frío y llueve».
-    en: «It is cold and it is raining».
+    es: '"Hace frío y llueve".'
+    en: '"It is cold and it is raining".'
   solucion: F ∧ L
 pistas:
-- es: «Y» une dos frases que pasan a la vez.
-  en: «And» joins two sentences that hold at the same time.
+- es: '"Y" une dos frases que pasan a la vez.'
+  en: '"And" joins two sentences that hold at the same time.'
 explicacion:
   es: 'Las dos cosas pasan a la vez: es una [[conjuncion|conjunción]], `F ∧ L`.'
   en: 'Both things hold at once: it is a [[conjuncion|conjunction]], `F ∧ L`.'

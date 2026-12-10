@@ -20,8 +20,8 @@ diccionario:
     en: I have the licence
 frases:
 - texto:
-    es: «Aprobar el teórico es necesario, pero no suficiente, para tener el carné».
-    en: «Passing the theory test is necessary, but not sufficient, to have the licence».
+    es: '"Aprobar el teórico es necesario, pero no suficiente, para tener el carné".'
+    en: '"Passing the theory test is necessary, but not sufficient, to have the licence".'
   solucion: (C → T) ∧ ¬(T → C)
 pistas:
 - es: 'La frase dice dos cosas: que es necesario y que no es suficiente.'

@@ -3,8 +3,8 @@ dificultad: media
 conceptos:
 - cuantificador-universal
 enunciado:
-  es: 'Con `A(x, y)`: «x admira a y», ¿qué dice `∀x ∀y (A(x, y) → A(y, x))`?'
-  en: 'With `A(x, y)`: «x admires y», what does `∀x ∀y (A(x, y) → A(y, x))` say?'
+  es: 'Con `A(x, y)`: "x admira a y", ¿qué dice `∀x ∀y (A(x, y) → A(y, x))`?'
+  en: 'With `A(x, y)`: "x admires y", what does `∀x ∀y (A(x, y) → A(y, x))` say?'
 opciones:
 - texto:
     es: La admiración siempre es mutua.

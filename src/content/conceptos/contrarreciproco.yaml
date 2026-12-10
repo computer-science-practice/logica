@@ -5,8 +5,8 @@ definicion:
   en: "An implication is equivalent to the one that negates both its parts and swaps their order."
 formula: "A → B ⊣⊢ ¬B → ¬A"
 ejemplo:
-  es: "«Si llueve, me mojo» equivale a «si no me mojo, no llueve»."
-  en: "«If it rains, I get wet» is equivalent to «if I do not get wet, it does not rain»."
+  es: "\"Si llueve, me mojo\" equivale a \"si no me mojo, no llueve\"."
+  en: "\"If it rains, I get wet\" is equivalent to \"if I do not get wet, it does not rain\"."
 alias: { es: ["contraposición", "ley del contrarrecíproco"], en: ["contraposition", "law of contraposition"] }
 relacionados: [equivalencia-deductiva, implicacion, modus-tollens, condicion-necesaria]
 errores:

@@ -6,5 +6,5 @@ definicion:
 alias: { es: ["conclusión putativa"], en: ["putative conclusion"] }
 relacionados: [razonamiento, premisa]
 errores:
-  - es: "Incluir en un átomo las palabras que anuncian la conclusión («por tanto», «así que», «de ahí que»): no forman parte de ninguna frase, solo marcan dónde empieza la conclusión."
-    en: "Including in an atom the words that announce the conclusion («therefore», «so», «hence»): they are not part of any sentence, they only mark where the conclusion begins."
+  - es: "Incluir en un átomo las palabras que anuncian la conclusión (\"por tanto\", \"así que\", \"de ahí que\"): no forman parte de ninguna frase, solo marcan dónde empieza la conclusión."
+    en: "Including in an atom the words that announce the conclusion (\"therefore\", \"so\", \"hence\"): they are not part of any sentence, they only mark where the conclusion begins."

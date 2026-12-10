@@ -27,28 +27,28 @@ diccionario:
     en: I move to Seville
 frases:
 - texto:
-    es: «Si estudio Medicina, me mudo a Madrid».
-    en: «If I study Medicine, I move to Madrid».
+    es: '"Si estudio Medicina, me mudo a Madrid".'
+    en: '"If I study Medicine, I move to Madrid".'
   rol: premisa
   solucion: M → A
 - texto:
-    es: «Si estudio Derecho, me mudo a Sevilla».
-    en: «If I study Law, I move to Seville».
+    es: '"Si estudio Derecho, me mudo a Sevilla".'
+    en: '"If I study Law, I move to Seville".'
   rol: premisa
   solucion: D → S
 - texto:
-    es: «Estudiaré Medicina o Derecho».
-    en: «I will study Medicine or Law».
+    es: '"Estudiaré Medicina o Derecho".'
+    en: '"I will study Medicine or Law".'
   rol: premisa
   solucion: M ∨ D
 - texto:
-    es: «Por tanto, me mudaré a Madrid o a Sevilla».
-    en: «Therefore, I will move to Madrid or to Seville».
+    es: '"Por tanto, me mudaré a Madrid o a Sevilla".'
+    en: '"Therefore, I will move to Madrid or to Seville".'
   rol: conclusion
   solucion: A ∨ S
 pistas:
-- es: 'Usa los mismos átomos aunque cambie el tiempo verbal: «estudio» y «estudiaré» son la misma frase.'
-  en: 'Use the same atoms even if the tense changes: «I study» and «I will study» are the same sentence.'
+- es: 'Usa los mismos átomos aunque cambie el tiempo verbal: "estudio" y "estudiaré" son la misma frase.'
+  en: 'Use the same atoms even if the tense changes: "I study" and "I will study" are the same sentence.'
 explicacion:
   es: El [[razonamiento]] queda `M → A, D → S, M ∨ D ∴ A ∨ S`. Se demuestra con una prueba por casos (E∨) sobre
     `M ∨ D`.

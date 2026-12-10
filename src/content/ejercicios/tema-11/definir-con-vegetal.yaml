@@ -20,8 +20,8 @@ pruebas:
 solucion: |
   con_vegetal(X) :- lleva(X, Y), vegetal(Y).
 pistas:
-- es: La coma del cuerpo es «y».
-  en: The comma in the body is «and».
+- es: La coma del cuerpo es "y".
+  en: The comma in the body is "and".
 - es: Lo que tienen en común se escribe con la misma variable.
   en: What they share is written with the same variable.
 explicacion:

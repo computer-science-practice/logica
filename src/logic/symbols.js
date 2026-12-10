@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * Símbolos de un razonamiento para los botones de los ejercicios (átomos; o predicados, variables y
- * constantes) y las letras que se pueden añadir con el botón «Añadir».
+ * constantes) y las letras que se pueden añadir con el botón "Añadir".
  *
  * Las letras siguen la convención del temario: átomos y predicados en mayúscula; variables de la
  * `u` a la `z` (`u`, `v`, `w` libres y arbitrarias, las que deja E∀ y pide I∀; `x`, `y`, `z` ligadas
@@ -13,7 +13,7 @@ import { symbolsOf } from './skolem.js';
 /** @typedef {import('./formula.js').Formula} Formula */
 
 /**
- * Letras que ofrece «Añadir», agrupadas por su papel. `row` es la fila de botones a la que van.
+ * Letras que ofrece "Añadir", agrupadas por su papel. `row` es la fila de botones a la que van.
  * @type {Record<'propositional' | 'predicates', { group: string, row: 'atom' | 'variable' | 'constant', letters: string[] }[]>}
  */
 export const ADD_GROUPS = {

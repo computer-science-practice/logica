@@ -3,8 +3,8 @@ dificultad: baja
 conceptos:
 - predicado
 enunciado:
-  es: 'Con `A(x, y)`: «x admira a y», ¿qué dice `A(b, a)`?'
-  en: 'With `A(x, y)`: «x admires y», what does `A(b, a)` say?'
+  es: 'Con `A(x, y)`: "x admira a y", ¿qué dice `A(b, a)`?'
+  en: 'With `A(x, y)`: "x admires y", what does `A(b, a)` say?'
 opciones:
 - texto:
     es: Que `b` admira a `a`.

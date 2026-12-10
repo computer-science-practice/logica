@@ -29,8 +29,8 @@ De `∀x A(x)` se puede escribir `A(t)` con cualquier término `t`:
 
 Todas las `x` ligadas por ese cuantificador se cambian por el mismo término.
 
-El razonamiento del tema 6, «Todos los informáticos saben programar. Laura es informática. Por
-tanto, Laura sabe programar», se demuestra así:
+El razonamiento del tema 6, "Todos los informáticos saben programar. Laura es informática. Por
+tanto, Laura sabe programar", se demuestra así:
 
 ```deduccion
 (1) ∀x (I(x) → P(x))   P
@@ -47,15 +47,15 @@ En la línea 3 se elige la constante `a` porque es la que permite usar la línea
 
 **Introducción del cuantificador universal (I∀).** Si hemos demostrado algo de un objeto `u` sin
 suponer nada especial de él, vale para todos: de `A(u)` se puede escribir `∀x A(x)`. Es lo que
-hacemos en matemáticas al decir «sea `n` un número cualquiera…» y, al acabar, «como `n` era
-cualquiera, vale para todos».
+hacemos en matemáticas al decir "sea `n` un número cualquiera…" y, al acabar, "como `n` era
+cualquiera, vale para todos".
 
 La clave es que `u` sea de verdad **arbitraria**. Por eso la regla tiene condiciones:
 
 1. `u` **no puede aparecer en la hipótesis** de una subdeducción abierta. Si hemos supuesto algo
    de `u`, ya no es un objeto cualquiera.
 2. **Todas** las apariciones de `u` se cambian por `x`.
-3. La `x` elegida no puede quedar «capturada»: no puede aparecer ya libre en la fórmula.
+3. La `x` elegida no puede quedar "capturada": no puede aparecer ya libre en la fórmula.
 4. `u` no puede venir de un `∀` dentro de cuyo ámbito había un `∃` que se haya eliminado (lo
    vemos más abajo, en las restricciones).
 
@@ -80,7 +80,7 @@ La clave es que `u` sea de verdad **arbitraria**. Por eso la regla tiene condici
 (3) P(u) → ∀x P(x)   I→ 1-2
 ```
 
-Esto «demostraría» que, si un número es par, todos lo son.
+Esto "demostraría" que, si un número es par, todos lo son.
 
 </Explica>
 
@@ -90,7 +90,7 @@ Esto «demostraría» que, si un número es par, todos lo son.
 
 **Introducción del cuantificador existencial (I∃).** Si un objeto concreto cumple algo, entonces
 alguno lo cumple. De `A(t)` se puede escribir `∃x A(x)`, con `t` una constante o una variable
-libre. Por ejemplo, de «Laura sabe programar», `P(a)`, sale «alguien sabe programar»,
+libre. Por ejemplo, de "Laura sabe programar", `P(a)`, sale "alguien sabe programar",
 `∃x P(x)`.
 
 Como el dominio nunca está vacío, de un universal se puede llegar a un existencial:
@@ -110,8 +110,8 @@ podemos poner nombre: de `∃x A(x)` se escribe `A(a)`. La condición es que la 
 **nueva**: no puede haber aparecido antes en la deducción. Si ya nombraba a alguien, estaríamos
 suponiendo que el objeto que cumple `A` es justo ese, y no lo sabemos.
 
-**Ejemplo.** «Todos los que estudian aprueban. Alguien ha estudiado. Por tanto, alguien ha
-aprobado»: `∀x (E(x) → A(x)), ∃x E(x) ⊢ ∃x A(x)`.
+**Ejemplo.** "Todos los que estudian aprueban. Alguien ha estudiado. Por tanto, alguien ha
+aprobado": `∀x (E(x) → A(x)), ∃x E(x) ⊢ ∃x A(x)`.
 
 ```deduccion
 (1) ∀x (E(x) → A(x))   P
@@ -132,8 +132,8 @@ universal, con esa misma constante. Al revés no se podría: si la línea 3 fuer
 
 Hay dos errores más que las reglas tienen que evitar.
 
-**Dependencias entre cuantificadores.** «Todo el mundo conoce a alguien» no implica «hay alguien
-a quien todo el mundo conoce». Esta deducción lo «demostraría»:
+**Dependencias entre cuantificadores.** "Todo el mundo conoce a alguien" no implica "hay alguien
+a quien todo el mundo conoce". Esta deducción lo "demostraría":
 
 ```deduccion
 (1) ∀x ∃y C(x, y)   P
@@ -172,11 +172,11 @@ Con cuantificadores es fácil equivocarse, así que conviene usar atajos ya demo
 **De Morgan para cuantificadores.** Negar un cuantificador equivale a cambiarlo por el otro y
 negar lo que hay detrás:
 
-- `¬∀x A(x) ⊣⊢ ∃x ¬A(x)`: «no todos aprueban» es «alguien no aprueba».
-- `¬∃x A(x) ⊣⊢ ∀x ¬A(x)`: «nadie aprueba» es «todos suspenden» (todos cumplen «no aprobar»).
+- `¬∀x A(x) ⊣⊢ ∃x ¬A(x)`: "no todos aprueban" es "alguien no aprueba".
+- `¬∃x A(x) ⊣⊢ ∀x ¬A(x)`: "nadie aprueba" es "todos suspenden" (todos cumplen "no aprobar").
 
 Son la versión con cuantificadores de las [[leyes-de-morgan|leyes de De Morgan]], y se entienden
-igual: el universal es una «y» gigante y el existencial, una «o» gigante. Una dirección de la
+igual: el universal es una "y" gigante y el existencial, una "o" gigante. Una dirección de la
 segunda se demuestra así (`¬∃x P(x) ⊢ ∀x ¬P(x)`):
 
 ```deduccion
@@ -191,7 +191,7 @@ segunda se demuestra así (`¬∃x P(x) ⊢ ∀x ¬P(x)`):
 La I∀ de la línea 6 es correcta: se aplica fuera de la subdeducción, cuando la hipótesis `P(u)` ya
 está cerrada.
 
-Con De Morgan se ve por qué en el tema 6 «ningún estudiante suspende» se podía escribir de dos
+Con De Morgan se ve por qué en el tema 6 "ningún estudiante suspende" se podía escribir de dos
 formas:
 
 ```text

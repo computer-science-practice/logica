@@ -32,8 +32,8 @@ opciones:
     es: Es el modus ponens (E→).
     en: It is modus ponens (E→).
 pistas:
-- es: '«Tollens» viene de quitar: se niega algo.'
-  en: '«Tollens» comes from taking away: something is denied.'
+- es: '"Tollens" viene de quitar: se niega algo.'
+  en: '"Tollens" comes from taking away: something is denied.'
 explicacion:
   es: El modus tollens va de `A → B` y `¬B` a `¬A`. Negar el antecedente o afirmar el consecuente son falacias.
   en: Modus tollens goes from `A → B` and `¬B` to `¬A`. Denying the antecedent or affirming the consequent are fallacies.

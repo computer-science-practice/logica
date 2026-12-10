@@ -23,8 +23,8 @@ diccionario:
     en: I call technical support
 frases:
 - texto:
-    es: «Si el ordenador no arranca y la pantalla está en negro, llamo al servicio técnico».
-    en: «If the computer does not start and the screen is black, I call technical support».
+    es: '"Si el ordenador no arranca y la pantalla está en negro, llamo al servicio técnico".'
+    en: '"If the computer does not start and the screen is black, I call technical support".'
   solucion: (¬A ∧ N) → S
 pistas:
 - es: Tienen que pasar las dos cosas para que llame.

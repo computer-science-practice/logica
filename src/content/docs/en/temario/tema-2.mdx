@@ -18,13 +18,13 @@ route, natural deduction.
 
 <Explica concepto="valor-de-verdad">
 
-Logic does not care whether «it is raining» is true today in your city: the window tells you
+Logic does not care whether "it is raining" is true today in your city: the window tells you
 that, not logic. What it does is **consider every possibility**. It starts from a single
 assumption: each atom can be **true (T)** or **false (F)**, but not both at once. That is its
 **truth value**.
 
 Logic that works like this is called **classical**. Other logics allow more values (for example,
-«unknown»), but they are outside this course.
+"unknown"), but they are outside this course.
 
 </Explica>
 
@@ -44,12 +44,12 @@ Read by columns:
 
 - `¬P` is the opposite of `P`.
 - `P ∧ Q` is only T when both are T.
-- `P ∨ Q` is T when at least one is T (also when both are: the «or» is inclusive).
+- `P ∨ Q` is T when at least one is T (also when both are: the "or" is inclusive).
 - `P ↔ Q` is T when both have the same value.
 - `P → Q` is only **F** in one case: when `P` is T and `Q` is F.
 
-Implication is the one that surprises people most. Think of a promise: «If you pass, I will take
-you out to dinner». The promise is only broken if you pass and there is no dinner. If you do not
+Implication is the one that surprises people most. Think of a promise: "If you pass, I will take
+you out to dinner". The promise is only broken if you pass and there is no dinner. If you do not
 pass, I keep my word whether I take you out or not: I said nothing about that case. That is why
 `P → Q` is T whenever `P` is F. It fits what we saw in topic 1: `P → Q` only says that `P` does
 not happen without `Q`.
@@ -168,8 +168,8 @@ To check it, build a table with one column per premise and another for the concl
 rows where every premise is T and look at the conclusion in those rows. The other rows do not
 matter.
 
-**Example.** The argument from topic 1: «If it rains, the match is called off. If the match is
-called off, the tickets are refunded. The tickets have not been refunded. So it has not rained.»,
+**Example.** The argument from topic 1: "If it rains, the match is called off. If the match is
+called off, the tickets are refunded. The tickets have not been refunded. So it has not rained.",
 formalised `L → S, S → D, ¬D ∴ ¬L`.
 
 | L | S | D | `L → S` | `S → D` | `¬D` | `¬L` |  |
@@ -202,7 +202,7 @@ It is exactly what a valid argument cannot have, so:
 - If there is **any** counterexample, the argument is **not** valid. One is enough.
 - If there is **none**, it is valid.
 
-**Example.** «If it rains, the ground gets wet. The ground is wet. So it has rained.»
+**Example.** "If it rains, the ground gets wet. The ground is wet. So it has rained."
 Formalised: `L → M, M ∴ L`.
 
 | L | M | `L → M` | `M` | `L` |  |
@@ -270,8 +270,8 @@ confirms it: `P → Q` and `¬Q → ¬P` are equivalent; `Q → P` is not.
 In the second row, `Q → P` is T and `P → Q` is F: a single different row is enough for them not
 to be equivalent.
 
-**Example 2.** For sentences with a condition at the end, such as «if I study, I pass, when the
-exam is easy», we said two forms were right. Here is why: `(P ∧ Q) → R` and `P → (Q → R)` are
+**Example 2.** For sentences with a condition at the end, such as "if I study, I pass, when the
+exam is easy", we said two forms were right. Here is why: `(P ∧ Q) → R` and `P → (Q → R)` are
 equivalent. On the other hand, `(P → Q) → R` is something else: it differs in two rows.
 
 | P | Q | R | `(P ∧ Q) → R` | `P → (Q → R)` | `(P → Q) → R` |

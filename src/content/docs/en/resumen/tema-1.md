@@ -11,7 +11,7 @@ sidebar:
 - An [[razonamiento|argument]] starts from some [[premisa|premises]] and reaches a
   [[conclusion|conclusion]].
 - Logic cares whether the step is legitimate, not whether the sentences are true in the world.
-- Form: `A₁, …, Aₙ ∴ B`. «Therefore», «so»… only mark the conclusion.
+- Form: `A₁, …, Aₙ ∴ B`. "Therefore", "so"… only mark the conclusion.
 
 ## Propositional language
 
@@ -54,5 +54,5 @@ sidebar:
 | [[condicion-necesaria\|Necessary]]: no B without A | B only if A · only when A · B requires A | `B → A` or `¬A → ¬B` |
 | Necessary and sufficient | A if and only if B | `A ↔ B` |
 
-- «Only if» turns the arrow around.
+- "Only if" turns the arrow around.
 - `→` says nothing about causes or time.

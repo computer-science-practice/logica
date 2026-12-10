@@ -11,8 +11,8 @@ opciones:
     en: Assume `A`, reach `B` and close with I→
   correcta: true
   porque:
-    es: Es lo que hacemos al razonar «supongamos que…».
-    en: It is what we do when reasoning «suppose that…».
+    es: Es lo que hacemos al razonar "supongamos que…".
+    en: It is what we do when reasoning "suppose that…".
 - texto:
     es: Suponer `B` y llegar a `A`
     en: Assume `B` and reach `A`

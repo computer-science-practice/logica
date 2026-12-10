@@ -39,7 +39,7 @@ sidebar:
 - Truco: mira solo las filas con la conclusión F.
 - [[premisas-inconsistentes|Premisas inconsistentes]]: nunca son V a la vez → no hay
   contraejemplo → válido, sea cual sea la conclusión.
-- Válido no es «conclusión verdadera»: es «si las premisas son V, la conclusión también».
+- Válido no es "conclusión verdadera": es "si las premisas son V, la conclusión también".
 
 ## Equivalencia
 

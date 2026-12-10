@@ -28,8 +28,8 @@ diccionario:
     en: The goalkeeper is fit
 frases:
 - texto:
-    es: «Si el equipo entrena y no hay lesiones, solo gana la liga si el portero está en forma».
-    en: «If the team trains and there are no injuries, it only wins the league if the goalkeeper is fit».
+    es: '"Si el equipo entrena y no hay lesiones, solo gana la liga si el portero está en forma".'
+    en: '"If the team trains and there are no injuries, it only wins the league if the goalkeeper is fit".'
   solucion: (E ∧ ¬L) → (G → P)
 pistas:
 - es: Busca primero la condición que abarca toda la frase.

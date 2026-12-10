@@ -4,16 +4,16 @@ conceptos:
 - cuantificador-existencial
 - negacion
 enunciado:
-  es: ¿Cuál formaliza «Hay un estudiante al que no conoce nadie»?
-  en: Which one formalises «There is a student whom nobody knows»?
+  es: ¿Cuál formaliza "Hay un estudiante al que no conoce nadie"?
+  en: Which one formalises "There is a student whom nobody knows"?
 opciones:
 - texto:
     es: '`∃x (E(x) ∧ ¬∃y C(y, x))`'
     en: '`∃x (E(x) ∧ ¬∃y C(y, x))`'
   correcta: true
   porque:
-    es: El estudiante cumple «nadie lo conoce».
-    en: The student satisfies «nobody knows them».
+    es: El estudiante cumple "nadie lo conoce".
+    en: The student satisfies "nobody knows them".
 - texto:
     es: '`∃x (E(x) ∧ ¬∃y C(x, y))`'
     en: '`∃x (E(x) ∧ ¬∃y C(x, y))`'

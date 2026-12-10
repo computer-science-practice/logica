@@ -22,12 +22,12 @@ diccionario:
     en: I arrive late
 frases:
 - texto:
-    es: «Siempre que viajo, pierdo la maleta o llego con retraso».
-    en: «Whenever I travel, I lose my suitcase or I arrive late».
+    es: '"Siempre que viajo, pierdo la maleta o llego con retraso".'
+    en: '"Whenever I travel, I lose my suitcase or I arrive late".'
   solucion: V → (M ∨ R)
 pistas:
-- es: «Siempre que A, B» es una condición suficiente; aquí B es una disyunción.
-  en: «Whenever A, B» is a sufficient condition; here B is a disjunction.
+- es: '"Siempre que A, B" es una condición suficiente; aquí B es una disyunción.'
+  en: '"Whenever A, B" is a sufficient condition; here B is a disjunction.'
 explicacion:
   es: 'Viajar basta para que pase al menos una de las dos cosas: `V → (M ∨ R)`.'
   en: 'Travelling is enough for at least one of the two things to happen: `V → (M ∨ R)`.'

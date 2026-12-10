@@ -12,8 +12,8 @@ enunciado:
 formula: (P ↔ Q) ∧ (R ∨ ¬S)
 columnas: pasos
 pistas:
-- es: 'Mira primero dónde es V `P ↔ Q`: solo ahí puede ser V la «y».'
-  en: 'Look first at where `P ↔ Q` is T: only there can the «and» be T.'
+- es: 'Mira primero dónde es V `P ↔ Q`: solo ahí puede ser V la "y".'
+  en: 'Look first at where `P ↔ Q` is T: only there can the "and" be T.'
 explicacion:
   es: '`P ↔ Q` solo es V en las filas 1 a 4 y 13 a 16. De esas, `R ∨ ¬S` es F cuando `R` es F y `S` es V (filas
     3 y 15). Queda V en las filas 1, 2, 4, 13, 14 y 16.'

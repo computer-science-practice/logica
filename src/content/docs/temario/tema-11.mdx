@@ -22,14 +22,14 @@ de programación, no de lógica.
 
 <Explica concepto="programacion-logica">
 
-En casi todos los lenguajes, un programa es una lista de órdenes: «haz esto, después esto, repite
-hasta que…». En la **programación lógica**, el programa **describe** lo que es verdad en un
+En casi todos los lenguajes, un programa es una lista de órdenes: "haz esto, después esto, repite
+hasta que…". En la **programación lógica**, el programa **describe** lo que es verdad en un
 pequeño mundo, y el trabajo de buscar respuestas lo hace el ordenador, por resolución.
 
 Durante el tema usaremos un mundo concreto: las asignaturas de una carrera y cuáles hay que haber
-aprobado antes de cursar otras. Por ejemplo, «Compiladores requiere Algoritmos». Con unas pocas
-frases así, Prolog podrá responder preguntas que nadie le ha escrito, como «¿qué necesito haber
-aprobado, directa o indirectamente, para cursar Compiladores?».
+aprobado antes de cursar otras. Por ejemplo, "Compiladores requiere Algoritmos". Con unas pocas
+frases así, Prolog podrá responder preguntas que nadie le ha escrito, como "¿qué necesito haber
+aprobado, directa o indirectamente, para cursar Compiladores?".
 
 Hay una advertencia que conviene tener presente desde el principio: para la lógica, el orden en que
 se escriben las premisas no importa; para Prolog, sí. Prolog prueba las cláusulas de arriba abajo,
@@ -55,10 +55,10 @@ Dos convenios de escritura que en Prolog son obligatorios:
   Se pueden usar palabras enteras, con `_` si hace falta: `le_gusta`.
 - Las **variables** empiezan por **mayúscula** (o por `_`): `X`, `Asignatura`.
 
-Así que `requiere(compiladores, Algo).` no diría «Compiladores requiere Algo», sino «Compiladores
-lo requiere todo», porque `Algo` es una variable. Cuidado con las mayúsculas.
+Así que `requiere(compiladores, Algo).` no diría "Compiladores requiere Algo", sino "Compiladores
+lo requiere todo", porque `Algo` es una variable. Cuidado con las mayúsculas.
 
-Como fórmula, un hecho es una fórmula atómica. Con el diccionario `R(x, y)`: «x requiere y», `c`:
+Como fórmula, un hecho es una fórmula atómica. Con el diccionario `R(x, y)`: "x requiere y", `c`:
 Compiladores y `a`: Algoritmos, el primer hecho es `R(c, a)`.
 
 </Explica>
@@ -83,8 +83,8 @@ X = algoritmos ;
 X = logica.
 ```
 
-Un «no» de Prolog no significa «es falso», sino «no lo puedo demostrar con lo que sé». Si el
-programa no dice nada sobre Física, `?- requiere(fisica, matematicas).` responde «no», aunque en la
+Un "no" de Prolog no significa "es falso", sino "no lo puedo demostrar con lo que sé". Si el
+programa no dice nada sobre Física, `?- requiere(fisica, matematicas).` responde "no", aunque en la
 vida real fuera verdad.
 
 Pruébalo: cambia la consulta, o añade hechos al programa, y vuelve a ejecutar.
@@ -115,23 +115,23 @@ cuándo se cumple algo a partir de otras cosas:
 necesita(X, Y) :- requiere(X, Y).
 ```
 
-Se lee «X necesita Y **si** X requiere Y». La parte de la izquierda es la **cabeza**; la de la
+Se lee "X necesita Y **si** X requiere Y". La parte de la izquierda es la **cabeza**; la de la
 derecha, el **cuerpo**. El símbolo `:-` es una implicación escrita al revés: primero lo que se
 concluye y después la condición.
 
-Si el cuerpo tiene varios objetivos, la **coma** significa «y». Esta segunda regla dice que
+Si el cuerpo tiene varios objetivos, la **coma** significa "y". Esta segunda regla dice que
 también se necesita lo que necesitan las asignaturas requeridas:
 
 ```text
 necesita(X, Y) :- requiere(X, Z), necesita(Z, Y).
 ```
 
-«X necesita Y si X requiere alguna Z y Z necesita Y». Fíjate en que la regla usa `necesita` en su
+"X necesita Y si X requiere alguna Z y Z necesita Y". Fíjate en que la regla usa `necesita` en su
 propio cuerpo: es una **regla recursiva**. Funciona porque la primera regla da un caso que no
 depende de nada más, y en cada paso se avanza un eslabón en la cadena de requisitos.
 
 En una regla, las variables valen para cualquier objeto: la `X` y la `Y` de la cabeza están
-cuantificadas universalmente. La `Z`, que solo sale en el cuerpo, se puede leer como «alguna Z»,
+cuantificadas universalmente. La `Z`, que solo sale en el cuerpo, se puede leer como "alguna Z",
 como verás en el siguiente apartado.
 
 </Explica>
@@ -160,7 +160,7 @@ dos reglas, las respuestas son las mismas, pero salen en otro orden.
 <Explica concepto="clausula-de-horn">
 
 Todo lo anterior se puede escribir con la lógica de predicados de los temas 6 a 10. Con el
-diccionario `R(x, y)`: «x requiere y», `N(x, y)`: «x necesita y», `c`: Compiladores y `m`:
+diccionario `R(x, y)`: "x requiere y", `N(x, y)`: "x necesita y", `c`: Compiladores y `m`:
 Matemáticas:
 
 | Prolog | Fórmula | Cláusula |
@@ -170,12 +170,12 @@ Matemáticas:
 | `necesita(X, Y) :- requiere(X, Z), necesita(Z, Y).` | `∀x ∀y ∀z (R(x, z) ∧ N(z, y) → N(x, y))` | `¬R(x, z) ∨ ¬N(z, y) ∨ N(x, y)` |
 
 La segunda regla tiene la `z` cuantificada universalmente con las demás. Como `z` no sale en la
-cabeza, es lo mismo que decir «si hay **alguna** z con R(x, z) y N(z, y), entonces N(x, y)»; por eso
-se lee «alguna Z».
+cabeza, es lo mismo que decir "si hay **alguna** z con R(x, z) y N(z, y), entonces N(x, y)"; por eso
+se lee "alguna Z".
 
 Mira la última columna: cada cláusula tiene **como mucho un literal positivo** (la cabeza). Las
 cláusulas así se llaman **cláusulas de Horn**, y son las únicas que se pueden escribir como hechos
-o reglas de Prolog. Una frase como «toda asignatura es teórica o práctica» daría la cláusula
+o reglas de Prolog. Una frase como "toda asignatura es teórica o práctica" daría la cláusula
 `T(x) ∨ P(x)`, con dos literales positivos, y no tiene una regla equivalente.
 
 Una consulta es la **conclusión** que se quiere demostrar. `?- necesita(compiladores, matematicas).`
@@ -222,7 +222,7 @@ Ha llegado a ■, así que responde **sí**. La segunda fila es interesante: la 
 servía, porque Algoritmos no requiere directamente Programación 1, y Prolog tuvo que volver atrás y
 probar la siguiente cláusula. Eso es la vuelta atrás.
 
-Puedes ver esta traza, y la de cualquier otra consulta, pulsando «Ver cómo lo resuelve» bajo las
+Puedes ver esta traza, y la de cualquier otra consulta, pulsando "Ver cómo lo resuelve" bajo las
 respuestas:
 
 <Prolog
@@ -282,7 +282,7 @@ cualquiera de los programas de arriba.
 
 Dos costumbres evitan casi todos estos problemas:
 
-- Poner primero los casos que no son recursivos (los hechos y las reglas «de salida»).
+- Poner primero los casos que no son recursivos (los hechos y las reglas "de salida").
 - En las reglas recursivas, poner antes los objetivos que avanzan (aquí, `requiere`) que la
   llamada recursiva.
 

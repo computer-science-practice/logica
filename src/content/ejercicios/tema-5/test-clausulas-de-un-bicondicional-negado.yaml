@@ -12,8 +12,8 @@ opciones:
     en: '`P ∨ Q` and `¬P ∨ ¬Q`'
   correcta: true
   porque:
-    es: «Al menos uno, pero no los dos».
-    en: «At least one, but not both».
+    es: '"Al menos uno, pero no los dos".'
+    en: '"At least one, but not both".'
 - texto:
     es: '`¬P ∨ Q` y `P ∨ ¬Q`'
     en: '`¬P ∨ Q` and `P ∨ ¬Q`'

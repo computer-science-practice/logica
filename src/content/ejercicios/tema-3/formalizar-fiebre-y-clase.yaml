@@ -20,18 +20,18 @@ diccionario:
     en: I go to class
 frases:
 - texto:
-    es: «Si tengo fiebre, no voy a clase».
-    en: «If I have a fever, I do not go to class».
+    es: '"Si tengo fiebre, no voy a clase".'
+    en: '"If I have a fever, I do not go to class".'
   rol: premisa
   solucion: F → ¬C
 - texto:
-    es: «Voy a clase».
-    en: «I go to class».
+    es: '"Voy a clase".'
+    en: '"I go to class".'
   rol: premisa
   solucion: C
 - texto:
-    es: «Por tanto, no tengo fiebre».
-    en: «Therefore, I do not have a fever».
+    es: '"Por tanto, no tengo fiebre".'
+    en: '"Therefore, I do not have a fever".'
   rol: conclusion
   solucion: ¬F
 pistas:

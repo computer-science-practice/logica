@@ -35,5 +35,5 @@ pistas:
 - es: Prueba con dos objetos, cada uno con una propiedad.
   en: Try two objects, each with one property.
 explicacion:
-  es: '`∀` no se reparte sobre `∨`: «todos son P o Q» no es «todos son P, o todos son Q».'
-  en: '`∀` does not distribute over `∨`: «everyone is P or Q» is not «everyone is P, or everyone is Q».'
+  es: '`∀` no se reparte sobre `∨`: "todos son P o Q" no es "todos son P, o todos son Q".'
+  en: '`∀` does not distribute over `∨`: "everyone is P or Q" is not "everyone is P, or everyone is Q".'

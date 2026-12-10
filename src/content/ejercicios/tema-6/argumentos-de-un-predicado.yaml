@@ -3,8 +3,8 @@ dificultad: baja
 conceptos:
 - predicado
 enunciado:
-  es: '¿Cuántos argumentos tiene `E(x, y, z)`: «x está entre y y z»? Responde con un número.'
-  en: 'How many arguments does `E(x, y, z)`: «x is between y and z» have? Answer with a number.'
+  es: '¿Cuántos argumentos tiene `E(x, y, z)`: "x está entre y y z"? Responde con un número.'
+  en: 'How many arguments does `E(x, y, z)`: "x is between y and z" have? Answer with a number.'
 respuestas:
   es:
   - '3'

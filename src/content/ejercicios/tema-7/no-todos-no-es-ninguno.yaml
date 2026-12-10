@@ -22,8 +22,8 @@ solucion:
 pistas:
 - es: 'Con un solo objeto no basta: prueba con dos.'
   en: 'One object is not enough: try two.'
-- es: «No todos» deja que alguno cumpla `P`.
-  en: «Not all» lets some object satisfy `P`.
+- es: '"No todos" deja que alguno cumpla `P`.'
+  en: '"Not all" lets some object satisfy `P`.'
 explicacion:
   es: 'Un contraejemplo: `D = {1, 2}`; `P(1)` = V, `P(2)` = F. El objeto 2 no cumple `P`, así que no todos la cumplen;
     el 1 sí, así que la conclusión es F. Vale cualquier otro contraejemplo.'

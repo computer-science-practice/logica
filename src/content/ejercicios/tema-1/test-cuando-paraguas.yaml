@@ -4,8 +4,8 @@ conceptos:
 - implicacion
 - condicion-suficiente
 enunciado:
-  es: 'Con L: «Llueve» y P: «Llevo paraguas», ¿cómo se formaliza «Llevo paraguas cuando llueve»?'
-  en: 'With R: «It is raining» and U: «I carry an umbrella», how is «I carry an umbrella when it rains» formalised?'
+  es: 'Con L: "Llueve" y P: "Llevo paraguas", ¿cómo se formaliza "Llevo paraguas cuando llueve"?'
+  en: 'With R: "It is raining" and U: "I carry an umbrella", how is "I carry an umbrella when it rains" formalised?'
 opciones:
 - texto:
     es: '`L → P`'
@@ -27,8 +27,8 @@ opciones:
     es: Eso afirma que llueve ahora, y la frase no lo dice.
     en: That asserts it is raining now, and the sentence does not say so.
 pistas:
-- es: ¿Qué va detrás de «cuando»?
-  en: What follows «when»?
+- es: ¿Qué va detrás de "cuando"?
+  en: What follows "when"?
 explicacion:
-  es: '«Cuando» introduce la condición aunque vaya al final: `L → P`.'
-  en: '«When» introduces the condition even at the end: `R → U`.'
+  es: '"Cuando" introduce la condición aunque vaya al final: `L → P`.'
+  en: '"When" introduces the condition even at the end: `R → U`.'

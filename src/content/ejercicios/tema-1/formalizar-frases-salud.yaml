@@ -31,20 +31,20 @@ diccionario:
     en: I sleep well
 frases:
 - texto:
-    es: «Si hago deporte y como bien, estoy sano, cuando no me estreso».
-    en: «If I exercise and eat well, I am healthy, when I do not get stressed».
+    es: '"Si hago deporte y como bien, estoy sano, cuando no me estreso".'
+    en: '"If I exercise and eat well, I am healthy, when I do not get stressed".'
   solucion: ¬E → ((D ∧ C) → S)
 - texto:
-    es: «Para dormir bien es necesario no estresarse».
-    en: «Not getting stressed is necessary to sleep well».
+    es: '"Para dormir bien es necesario no estresarse".'
+    en: '"Not getting stressed is necessary to sleep well".'
   solucion: R → ¬E
 - texto:
-    es: «Cuando no duermo bien, ni hago deporte ni como bien».
-    en: «When I do not sleep well, I neither exercise nor eat well».
+    es: '"Cuando no duermo bien, ni hago deporte ni como bien".'
+    en: '"When I do not sleep well, I neither exercise nor eat well".'
   solucion: ¬R → (¬D ∧ ¬C)
 - texto:
-    es: «Solo estoy sano si duermo bien».
-    en: «I am only healthy if I sleep well».
+    es: '"Solo estoy sano si duermo bien".'
+    en: '"I am only healthy if I sleep well".'
   solucion: S → R
 pistas:
 - es: Cada frase se formaliza por separado, con los mismos átomos.

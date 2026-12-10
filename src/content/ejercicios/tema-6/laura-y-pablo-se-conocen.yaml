@@ -39,8 +39,8 @@ frases:
     en: Laura and Pablo know each other.
   solucion: C(a, b) ∧ C(b, a)
 pistas:
-- es: «Se conocen» es en los dos sentidos.
-  en: «Know each other» goes both ways.
+- es: '"Se conocen" es en los dos sentidos.'
+  en: '"Know each other" goes both ways.'
 explicacion:
   es: Se formaliza como `C(a, b) ∧ C(b, a)`.
   en: It is formalised as `C(a, b) ∧ C(b, a)`.

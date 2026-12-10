@@ -42,8 +42,8 @@ frases:
 pistas:
 - es: Hacen falta dos cuantificadores, cada uno con su variable.
   en: Two quantifiers are needed, each with its own variable.
-- es: La persona conocida cumple «no conoce a Laura».
-  en: The person known satisfies «does not know Laura».
+- es: La persona conocida cumple "no conoce a Laura".
+  en: The person known satisfies "does not know Laura".
 explicacion:
   es: Se formaliza como `∀x ∃y (C(x, y) ∧ ¬C(y, a))`.
   en: It is formalised as `∀x ∃y (C(x, y) ∧ ¬C(y, a))`.

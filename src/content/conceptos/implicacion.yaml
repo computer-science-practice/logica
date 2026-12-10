@@ -7,7 +7,7 @@ formula: "A → B"
 alias: { es: ["condicional", "si… entonces…", "antecedente", "consecuente"], en: ["conditional", "if… then…", "antecedent", "consequent"] }
 relacionados: [condicion-suficiente, condicion-necesaria, bicondicional]
 errores:
-  - es: "Leer A → B como «A causa B» o «A pasa antes que B». La implicación no habla de causas ni de tiempo, solo de que no se da A sin B."
-    en: "Reading A → B as «A causes B» or «A happens before B». Implication says nothing about causes or time, only that A does not happen without B."
+  - es: "Leer A → B como \"A causa B\" o \"A pasa antes que B\". La implicación no habla de causas ni de tiempo, solo de que no se da A sin B."
+    en: "Reading A → B as \"A causes B\" or \"A happens before B\". Implication says nothing about causes or time, only that A does not happen without B."
   - es: "Pensar que A → B también dice que de B se sigue A. Son condiciones distintas: B puede darse sin A."
     en: "Thinking that A → B also says that A follows from B. They are different conditions: B can happen without A."

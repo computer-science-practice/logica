@@ -43,7 +43,7 @@ pistas:
 - es: Cada regla es una fórmula.
   en: Each rule is a formula.
 explicacion:
-  es: '«`bebida(X) :- fria(X).`»: `∀x (F(x) → B(x))`. «`bebida(X) :- caliente(X).`»: `∀x (C(x) → B(x))`. Juntas
+  es: '"`bebida(X) :- fria(X).`": `∀x (F(x) → B(x))`. "`bebida(X) :- caliente(X).`": `∀x (C(x) → B(x))`. Juntas
     equivalen a `∀x (F(x) ∨ C(x) → B(x))`.'
-  en: '«`bebida(X) :- fria(X).`»: `∀x (F(x) → B(x))`. «`bebida(X) :- caliente(X).`»: `∀x (C(x) → B(x))`. Together
+  en: '"`bebida(X) :- fria(X).`": `∀x (F(x) → B(x))`. "`bebida(X) :- caliente(X).`": `∀x (C(x) → B(x))`. Together
     they are equivalent to `∀x (F(x) ∨ C(x) → B(x))`.'

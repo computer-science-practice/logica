@@ -32,8 +32,8 @@ opciones:
     es: I∨ permite añadir cualquier enunciado.
     en: I∨ lets you add any statement.
 pistas:
-- es: Piensa en cuándo es verdadera una «o».
-  en: Think about when an «or» is true.
+- es: Piensa en cuándo es verdadera una "o".
+  en: Think about when an "or" is true.
 explicacion:
   es: 'I∨ permite añadir cualquier enunciado: si `P` es verdadero, `P ∨ Q` también.'
   en: 'I∨ lets you add any statement: if `P` is true, so is `P ∨ Q`.'

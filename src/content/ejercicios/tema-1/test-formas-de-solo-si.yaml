@@ -5,10 +5,10 @@ conceptos:
 - implicacion
 - negacion
 enunciado:
-  es: 'Con V: «Voy a la cena» e I: «Me invitan», ¿qué fórmulas formalizan «Solo voy a la cena si me invitan»? Puede
+  es: 'Con V: "Voy a la cena" e I: "Me invitan", ¿qué fórmulas formalizan "Solo voy a la cena si me invitan"? Puede
     haber más de una.'
-  en: 'With D: «I go to the dinner» and I: «I am invited», which formulas formalise «I only go to the dinner if
-    I am invited»? There may be more than one.'
+  en: 'With D: "I go to the dinner" and I: "I am invited", which formulas formalise "I only go to the dinner if
+    I am invited"? There may be more than one.'
 opciones:
 - texto:
     es: '`V → I`'

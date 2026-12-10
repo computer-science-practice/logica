@@ -14,5 +14,5 @@ pistas:
 - es: ¿Hay alguna fila en la que fallen las dos implicaciones?
   en: Is there a row where both implications fail?
 explicacion:
-  es: 'Las dos implicaciones nunca fallan en la misma fila, así que la «o» es siempre V: [[tautologia|tautología]].'
-  en: 'The two implications never fail in the same row, so the «or» is always T: [[tautologia|tautology]].'
+  es: 'Las dos implicaciones nunca fallan en la misma fila, así que la "o" es siempre V: [[tautologia|tautología]].'
+  en: 'The two implications never fail in the same row, so the "or" is always T: [[tautologia|tautology]].'

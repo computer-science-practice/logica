@@ -129,7 +129,7 @@ function tokenize(text, predicates) {
 			i += atom[0].length;
 			continue;
 		}
-		throw new FormulaError('invalid-character', i, `Carácter no válido: «${char}».`, { character: char });
+		throw new FormulaError('invalid-character', i, `Carácter no válido: "${char}".`, { character: char });
 	}
 	return tokens;
 }

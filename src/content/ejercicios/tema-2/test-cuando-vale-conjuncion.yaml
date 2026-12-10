@@ -12,8 +12,8 @@ opciones:
     en: Only when `P` and `Q` are both true.
   correcta: true
   porque:
-    es: Una «y» pide las dos.
-    en: An «and» requires both.
+    es: Una "y" pide las dos.
+    en: An "and" requires both.
 - texto:
     es: Cuando alguna de las dos es verdadera.
     en: When at least one of them is true.
@@ -27,8 +27,8 @@ opciones:
     es: Eso es el bicondicional.
     en: That is the biconditional.
 pistas:
-- es: ¿Qué pide una «y»?
-  en: What does an «and» require?
+- es: ¿Qué pide una "y"?
+  en: What does an "and" require?
 explicacion:
   es: La [[conjuncion|conjunción]] solo es V en la fila con las dos V.
   en: '[[conjuncion|Conjunction]] is only T in the row with both T.'

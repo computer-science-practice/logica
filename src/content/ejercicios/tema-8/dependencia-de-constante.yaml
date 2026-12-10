@@ -50,5 +50,5 @@ pistas:
 - es: Repasa la restricción de dependencias.
   en: Review the dependency restriction.
 explicacion:
-  es: 'Es el error del tema: llevaría de «todos conocen a alguien» a «alguien es conocido por todos».'
-  en: 'It is the topic''s error: it would lead from «everyone knows someone» to «someone is known by everyone».'
+  es: 'Es el error del tema: llevaría de "todos conocen a alguien" a "alguien es conocido por todos".'
+  en: 'It is the topic''s error: it would lead from "everyone knows someone" to "someone is known by everyone".'

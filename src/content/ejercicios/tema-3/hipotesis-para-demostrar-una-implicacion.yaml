@@ -11,8 +11,8 @@ respuestas:
   en:
   - P
 pistas:
-- es: Se supone la parte del «si».
-  en: You assume the «if» part.
+- es: Se supone la parte del "si".
+  en: You assume the "if" part.
 explicacion:
   es: Se supone el antecedente, `P`, y se intenta llegar a `Q`.
   en: You assume the antecedent, `P`, and try to reach `Q`.

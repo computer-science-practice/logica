@@ -7,8 +7,8 @@ enunciado:
   en: The SNF `P(a) ∧ Q(b)` has two Skolem constants. Can `a` and `b` name the same object in an interpretation?
 opciones:
 - texto:
-    es: 'Sí: «nuevas» quiere decir símbolos nuevos, no objetos distintos.'
-    en: 'Yes: «new» means new symbols, not different objects.'
+    es: 'Sí: "nuevas" quiere decir símbolos nuevos, no objetos distintos.'
+    en: 'Yes: "new" means new symbols, not different objects.'
   correcta: true
   porque:
     es: Simplemente no se obliga a que sean el mismo.

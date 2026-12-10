@@ -1,8 +1,8 @@
 nombre: { es: "Formalización con cuantificadores", en: "Formalisation with quantifiers" }
 tipo: metodo
 definicion:
-  es: "Para formalizar una frase sobre «todos» o «algunos», se separa a quién se refiere (la selección) de lo que dice de ellos (las propiedades). Si es universal se unen con →; si es existencial, con ∧."
-  en: "To formalise a sentence about «all» or «some», separate whom it refers to (the selection) from what it says about them (the properties). If it is universal they are joined with →; if existential, with ∧."
+  es: "Para formalizar una frase sobre \"todos\" o \"algunos\", se separa a quién se refiere (la selección) de lo que dice de ellos (las propiedades). Si es universal se unen con →; si es existencial, con ∧."
+  en: "To formalise a sentence about \"all\" or \"some\", separate whom it refers to (the selection) from what it says about them (the properties). If it is universal they are joined with →; if existential, with ∧."
 formula: "∀x (S(x) → P(x))   ∃x (S(x) ∧ P(x))"
 alias: { es: ["selección", "propiedades de la selección", "todos", "algunos", "ningún"], en: ["selection", "properties of the selection", "all", "some", "no"] }
 relacionados: [formalizacion, cuantificador-universal, cuantificador-existencial]

@@ -27,12 +27,12 @@ diccionario:
     en: People go out into the street
 frases:
 - texto:
-    es: «Si gana el equipo local, hay fiesta, y si pierde, nadie sale a la calle».
-    en: «If the home team wins, there is a party, and if it loses, nobody goes out into the street».
+    es: '"Si gana el equipo local, hay fiesta, y si pierde, nadie sale a la calle".'
+    en: '"If the home team wins, there is a party, and if it loses, nobody goes out into the street".'
   solucion: (G → F) ∧ (P → ¬S)
 pistas:
-- es: '«Perder» no es lo mismo que «no ganar» (puede empatar): tiene su propio átomo.'
-  en: '«Losing» is not the same as «not winning» (it can draw): it has its own atom.'
+- es: '"Perder" no es lo mismo que "no ganar" (puede empatar): tiene su propio átomo.'
+  en: '"Losing" is not the same as "not winning" (it can draw): it has its own atom.'
 explicacion:
   es: 'Dos condicionales unidos por [[conjuncion|conjunción]]: `(G → F) ∧ (P → ¬S)`.'
   en: 'Two conditionals joined by [[conjuncion|conjunction]]: `(G → F) ∧ (P → ¬S)`.'

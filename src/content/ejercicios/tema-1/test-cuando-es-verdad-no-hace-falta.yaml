@@ -4,9 +4,9 @@ conceptos:
 - condicion-necesaria
 - negacion
 enunciado:
-  es: 'Con M: «Madrugo» y T: «Llego a tiempo», «No hace falta madrugar para llegar a tiempo» es `¬(T → M)`. ¿Qué
+  es: 'Con M: "Madrugo" y T: "Llego a tiempo", "No hace falta madrugar para llegar a tiempo" es `¬(T → M)`. ¿Qué
     situación la hace verdadera?'
-  en: 'With E: «I get up early» and T: «I arrive on time», «Getting up early is not needed to arrive on time» is
+  en: 'With E: "I get up early" and T: "I arrive on time", "Getting up early is not needed to arrive on time" is
     `¬(T → E)`. Which situation makes it true?'
 opciones:
 - texto:

@@ -18,12 +18,12 @@ diccionario:
     en: The concert is cancelled
 frases:
 - texto:
-    es: «Aunque llueve, el concierto no se suspende».
-    en: «Although it is raining, the concert is not cancelled».
+    es: '"Aunque llueve, el concierto no se suspende".'
+    en: '"Although it is raining, the concert is not cancelled".'
   solucion: L ∧ ¬S
 pistas:
-- es: '«Aunque» afirma las dos cosas: que llueve y que el concierto sigue.'
-  en: '«Although» asserts both things: that it is raining and that the concert goes on.'
+- es: '"Aunque" afirma las dos cosas: que llueve y que el concierto sigue.'
+  en: '"Although" asserts both things: that it is raining and that the concert goes on.'
 explicacion:
-  es: '«Aunque» no es una condición: dice que las dos cosas pasan. Es una [[conjuncion|conjunción]], `L ∧ ¬S`.'
-  en: '«Although» is not a condition: it says both things happen. It is a [[conjuncion|conjunction]], `L ∧ ¬S`.'
+  es: '"Aunque" no es una condición: dice que las dos cosas pasan. Es una [[conjuncion|conjunción]], `L ∧ ¬S`.'
+  en: '"Although" is not a condition: it says both things happen. It is a [[conjuncion|conjunction]], `L ∧ ¬S`.'

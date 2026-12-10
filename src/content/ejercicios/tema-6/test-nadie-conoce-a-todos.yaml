@@ -5,8 +5,8 @@ conceptos:
 - cuantificador-existencial
 - negacion
 enunciado:
-  es: ¿Cuál formaliza «Nadie conoce a todo el mundo»?
-  en: Which one formalises «Nobody knows everybody»?
+  es: ¿Cuál formaliza "Nadie conoce a todo el mundo"?
+  en: Which one formalises "Nobody knows everybody"?
 opciones:
 - texto:
     es: '`∀x ∃y ¬C(x, y)`'

@@ -18,7 +18,7 @@
  *   consts: Record<string, number>;
  *   atoms: Record<string, boolean>;
  * }} Model
- * Interpretación: dominio {1…size}; para cada predicado, las tuplas (como «1,2») que lo hacen
+ * Interpretación: dominio {1…size}; para cada predicado, las tuplas (como "1,2") que lo hacen
  * verdadero; el objeto de cada constante; y el valor de cada átomo sin argumentos.
  */
 
@@ -203,7 +203,7 @@ export function counterexampleIn(premises, conclusion) {
 }
 
 /**
- * Describe una interpretación: «D = {1, 2}; E(1) = V, E(2) = F; a = 1».
+ * Describe una interpretación: "D = {1, 2}; E(1) = V, E(2) = F; a = 1".
  * @param {Model} model
  * @param {Signature} signature
  * @param {{ truth: string; falsity: string }} letters

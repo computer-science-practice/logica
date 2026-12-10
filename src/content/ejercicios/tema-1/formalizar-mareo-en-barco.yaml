@@ -22,8 +22,8 @@ diccionario:
     en: I carry pills
 frases:
 - texto:
-    es: «Si siempre que viajo en barco me mareo, solo viajo en barco cuando llevo pastillas».
-    en: «If I get seasick whenever I travel by boat, I only travel by boat when I carry pills».
+    es: '"Si siempre que viajo en barco me mareo, solo viajo en barco cuando llevo pastillas".'
+    en: '"If I get seasick whenever I travel by boat, I only travel by boat when I carry pills".'
   solucion: (B → M) → (B → P)
 pistas:
 - es: 'La condición del principio es a su vez una implicación: va entre paréntesis.'

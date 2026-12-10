@@ -32,8 +32,8 @@ opciones:
     es: No hay ninguna regla así.
     en: There is no such rule.
 pistas:
-- es: '«Lineal»: cada paso sigue al anterior.'
-  en: '«Linear»: each step follows the previous one.'
+- es: '"Lineal": cada paso sigue al anterior.'
+  en: '"Linear": each step follows the previous one.'
 explicacion:
   es: En la [[resolucion-lineal|resolución lineal]], cada resolvente es la troncal siguiente; la lateral puede ser
     del conjunto o una troncal anterior.

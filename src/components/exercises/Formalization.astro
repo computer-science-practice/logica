@@ -150,7 +150,7 @@ const messages = Object.fromEntries(messageKeys.map((key) => [key, t(`logica.for
 			return truth ? this.messages.true : this.messages.false;
 		}
 
-		/** «L es verdadera y C es falsa». */
+		/** "L es verdadera y C es falsa". */
 		describe(interpretation: Record<string, boolean>) {
 			const parts = Object.entries(interpretation).map(([atom, truth]) =>
 				this.messages.value.replace('{atom}', atom).replace('{value}', this.value(truth)),

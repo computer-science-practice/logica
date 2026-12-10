@@ -78,7 +78,7 @@ The second is the one that moves the `∧` out of the brackets.
 <Explica concepto="absorcion">
 
 **Absorption** removes redundant parts: `A ∧ (A ∨ B) ≡ A`. If we already require `A`, also
-requiring «`A` or `B`» adds nothing. In the same way, `A ∨ (A ∧ B) ≡ A`.
+requiring "`A` or `B`" adds nothing. In the same way, `A ∨ (A ∧ B) ≡ A`.
 
 </Explica>
 
@@ -114,7 +114,7 @@ and neither is `P ∧ Q`.
 <Explica concepto="forma-normal-conjuntiva">
 
 A statement is in **conjunctive normal form (CNF)** if it is a conjunction of disjunctions of
-literals: **«and» outside, «or» inside**.
+literals: **"and" outside, "or" inside**.
 
 ```text
 (P ∨ ¬Q) ∧ (¬P ∨ R ∨ S) ∧ Q
@@ -148,14 +148,14 @@ Step 3 distributes twice: first `(¬P ∧ ¬Q) ∨ X` gives `(¬P ∨ X) ∧ (¬
 is spread over `X = R ∧ ¬P`. In step 5, `¬P` absorbs `¬P ∨ R` and `¬Q ∨ ¬P`, because both
 contain `¬P`.
 
-The result is easy to read: «`P` is false and, if `Q` is true, so is `R`».
+The result is easy to read: "`P` is false and, if `Q` is true, so is `R`".
 
 </Explica>
 
 <Explica concepto="forma-normal-disyuntiva">
 
 **Disjunctive normal form (DNF)** is the opposite: a disjunction of conjunctions of literals,
-**«or» outside, «and» inside**.
+**"or" outside, "and" inside**.
 
 ```text
 (P ∧ ¬Q) ∨ (¬P ∧ R ∧ S) ∨ Q

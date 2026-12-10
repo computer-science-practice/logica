@@ -41,8 +41,8 @@ frases:
 pistas:
 - es: 'Es existencial: `∃x (selección(x) ∧ propiedades(x))`.'
   en: 'It is existential: `∃x (selection(x) ∧ properties(x))`.'
-- es: Las propiedades de la selección son «no trabajar».
-  en: The property of the selection is «not working».
+- es: Las propiedades de la selección son "no trabajar".
+  en: The property of the selection is "not working".
 explicacion:
   es: Se formaliza como `∃x (E(x) ∧ ¬T(x))`.
   en: It is formalised as `∃x (E(x) ∧ ¬T(x))`.

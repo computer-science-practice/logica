@@ -4,8 +4,8 @@ definicion:
   es: "Enunciado con huecos, las variables, que se convierte en un enunciado verdadero o falso al llenarlos con objetos del dominio. Con una variable expresa una propiedad; con varias, una relación."
   en: "A statement with gaps, the variables, that becomes a true or false statement when they are filled with objects of the domain. With one variable it expresses a property; with several, a relation."
 ejemplo:
-  es: "E(x): «x es estudiante» (propiedad); A(x, y): «x admira a y» (relación)."
-  en: "S(x): «x is a student» (property); A(x, y): «x admires y» (relation)."
+  es: "E(x): \"x es estudiante\" (propiedad); A(x, y): \"x admira a y\" (relación)."
+  en: "S(x): \"x is a student\" (property); A(x, y): \"x admires y\" (relation)."
 alias: { es: ["propiedad", "relación", "predicado unario", "predicado binario"], en: ["property", "relation", "unary predicate", "binary predicate"] }
 relacionados: [dominio, termino, atomo]
 errores:

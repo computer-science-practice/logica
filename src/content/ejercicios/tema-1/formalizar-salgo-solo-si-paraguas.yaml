@@ -22,16 +22,16 @@ diccionario:
     en: I have an umbrella
 frases:
 - texto:
-    es: «Si llueve, salgo solo si tengo paraguas».
-    en: «If it is raining, I go out only if I have an umbrella».
+    es: '"Si llueve, salgo solo si tengo paraguas".'
+    en: '"If it is raining, I go out only if I have an umbrella".'
   solucion: L → (S → P)
 pistas:
-- es: 'La conectiva principal es «si llueve, …»: una condición suficiente.'
-  en: 'The main connective is «if it is raining, …»: a sufficient condition.'
-- es: 'Lo que pasa cuando llueve es otra condición: «salgo solo si tengo paraguas».'
-  en: 'What happens when it rains is another condition: «I go out only if I have an umbrella».'
+- es: 'La conectiva principal es "si llueve, …": una condición suficiente.'
+  en: 'The main connective is "if it is raining, …": a sufficient condition.'
+- es: 'Lo que pasa cuando llueve es otra condición: "salgo solo si tengo paraguas".'
+  en: 'What happens when it rains is another condition: "I go out only if I have an umbrella".'
 explicacion:
-  es: 'Por partes: «si llueve, X» es `L → X`, y X, «salgo solo si tengo paraguas», es una [[condicion-necesaria|condición
+  es: 'Por partes: "si llueve, X" es `L → X`, y X, "salgo solo si tengo paraguas", es una [[condicion-necesaria|condición
     necesaria]], `S → P`. Junto: `L → (S → P)`.'
-  en: 'Piece by piece: «if it is raining, X» is `L → X`, and X, «I go out only if I have an umbrella», is a [[condicion-necesaria|necessary
+  en: 'Piece by piece: "if it is raining, X" is `L → X`, and X, "I go out only if I have an umbrella", is a [[condicion-necesaria|necessary
     condition]], `S → P`. Together: `L → (S → P)`.'

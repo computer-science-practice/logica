@@ -39,8 +39,8 @@ frases:
     en: No student fails.
   solucion: ∀x (E(x) → ¬S(x))
 pistas:
-- es: «Ningún estudiante suspende» = «todos los estudiantes no suspenden».
-  en: «No student fails» = «every student does not fail».
+- es: '"Ningún estudiante suspende" = "todos los estudiantes no suspenden".'
+  en: '"No student fails" = "every student does not fail".'
 explicacion:
-  es: 'Se formaliza como `∀x (E(x) → ¬S(x))`. También vale `¬∃x (E(x) ∧ S(x))`: «no hay ningún estudiante que suspenda».'
-  en: 'It is formalised as `∀x (E(x) → ¬S(x))`. `¬∃x (E(x) ∧ S(x))` is also correct: «there is no student who fails».'
+  es: 'Se formaliza como `∀x (E(x) → ¬S(x))`. También vale `¬∃x (E(x) ∧ S(x))`: "no hay ningún estudiante que suspenda".'
+  en: 'It is formalised as `∀x (E(x) → ¬S(x))`. `¬∃x (E(x) ∧ S(x))` is also correct: "there is no student who fails".'

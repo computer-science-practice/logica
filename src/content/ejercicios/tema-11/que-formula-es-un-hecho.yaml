@@ -35,5 +35,5 @@ pistas:
 - es: Un hecho se cumple sin condiciones.
   en: A fact holds unconditionally.
 explicacion:
-  es: 'Un hecho es una fórmula atómica; con el diccionario `V(x)`: «x es vegetal», `t`: tomate, es `V(t)`.'
-  en: 'A fact is an atomic formula; with the dictionary `V(x)`: «x is a vegetable», `t`: tomato, it is `V(t)`.'
+  es: 'Un hecho es una fórmula atómica; con el diccionario `V(x)`: "x es vegetal", `t`: tomate, es `V(t)`.'
+  en: 'A fact is an atomic formula; with the dictionary `V(x)`: "x is a vegetable", `t`: tomato, it is `V(t)`.'

@@ -24,8 +24,8 @@ diccionario:
     en: Someone is in the way
 frases:
 - texto:
-    es: «Solo hago la foto si hay buena luz y no hay nadie delante».
-    en: «I only take the photo if the light is good and nobody is in the way».
+    es: '"Solo hago la foto si hay buena luz y no hay nadie delante".'
+    en: '"I only take the photo if the light is good and nobody is in the way".'
   solucion: F → (L ∧ ¬N)
 pistas:
 - es: Lo necesario son dos cosas, una de ellas negada.

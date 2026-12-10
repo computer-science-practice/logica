@@ -7,21 +7,21 @@ enunciado:
   en: Which of these sentences **cannot** be formalised?
 opciones:
 - texto:
-    es: «Madrid es la capital de Portugal».
-    en: «Madrid is the capital of Portugal».
+    es: '"Madrid es la capital de Portugal".'
+    en: '"Madrid is the capital of Portugal".'
   porque:
     es: 'Es falsa, pero declarativa: se puede formalizar.'
     en: 'It is false, but declarative: it can be formalised.'
 - texto:
-    es: «¡Ojalá apruebe!»
-    en: «I hope I pass!»
+    es: '"¡Ojalá apruebe!"'
+    en: '"I hope I pass!"'
   correcta: true
   porque:
     es: 'Es un deseo: no es verdadero ni falso.'
     en: 'It is a wish: it is neither true nor false.'
 - texto:
-    es: «Mañana lloverá».
-    en: «It will rain tomorrow».
+    es: '"Mañana lloverá".'
+    en: '"It will rain tomorrow".'
   porque:
     es: 'Aún no sabemos si es verdad, pero puede serlo o no: es declarativa.'
     en: 'We do not know yet whether it is true, but it can be: it is declarative.'

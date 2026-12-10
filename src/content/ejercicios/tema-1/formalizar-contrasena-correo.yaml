@@ -18,8 +18,8 @@ diccionario:
     en: I know the password
 frases:
 - texto:
-    es: «Es necesario saber la contraseña para entrar en el correo».
-    en: «Knowing the password is necessary to log into the email».
+    es: '"Es necesario saber la contraseña para entrar en el correo".'
+    en: '"Knowing the password is necessary to log into the email".'
   solucion: E → C
 pistas:
 - es: Busca qué es lo necesario y para qué.

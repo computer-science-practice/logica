@@ -4,25 +4,25 @@ conceptos:
 - conjuncion
 - negacion
 enunciado:
-  es: 'Con S: «Suena el móvil» y R: «Respondo», ¿qué frase dice `S ∧ ¬R`?'
-  en: 'With S: «The phone rings» and A: «I answer», which sentence does `S ∧ ¬A` say?'
+  es: 'Con S: "Suena el móvil" y R: "Respondo", ¿qué frase dice `S ∧ ¬R`?'
+  en: 'With S: "The phone rings" and A: "I answer", which sentence does `S ∧ ¬A` say?'
 opciones:
 - texto:
-    es: «Suena el móvil y no respondo».
-    en: «The phone rings and I do not answer».
+    es: '"Suena el móvil y no respondo".'
+    en: '"The phone rings and I do not answer".'
   correcta: true
   porque:
     es: Afirma la primera y niega la segunda.
     en: It asserts the first and denies the second.
 - texto:
-    es: «Si suena el móvil, no respondo».
-    en: «If the phone rings, I do not answer».
+    es: '"Si suena el móvil, no respondo".'
+    en: '"If the phone rings, I do not answer".'
   porque:
     es: Eso es una implicación, `S → ¬R`.
     en: That is an implication, `S → ¬A`.
 - texto:
-    es: «Ni suena el móvil ni respondo».
-    en: «The phone neither rings nor do I answer».
+    es: '"Ni suena el móvil ni respondo".'
+    en: '"The phone neither rings nor do I answer".'
   porque:
     es: 'Eso niega las dos: `¬S ∧ ¬R`.'
     en: 'That denies both: `¬S ∧ ¬A`.'
@@ -30,5 +30,5 @@ pistas:
 - es: 'Lee la fórmula de izquierda a derecha: ¿qué conectiva une las dos partes?'
   en: 'Read the formula from left to right: which connective joins the two parts?'
 explicacion:
-  es: '`∧` es «y» y `¬` solo niega `R`: «Suena el móvil y no respondo».'
-  en: '`∧` is «and» and `¬` only negates `A`: «The phone rings and I do not answer».'
+  es: '`∧` es "y" y `¬` solo niega `R`: "Suena el móvil y no respondo".'
+  en: '`∧` is "and" and `¬` only negates `A`: "The phone rings and I do not answer".'

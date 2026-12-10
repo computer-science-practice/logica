@@ -23,12 +23,12 @@ diccionario:
     en: I sit the exam
 frases:
 - texto:
-    es: «Para aprobar hay que entregar las prácticas y hacer el examen».
-    en: «To pass you have to hand in the assignments and sit the exam».
+    es: '"Para aprobar hay que entregar las prácticas y hacer el examen".'
+    en: '"To pass you have to hand in the assignments and sit the exam".'
   solucion: A → (P ∧ E)
 pistas:
-- es: «Hay que» marca lo necesario; aquí son dos cosas a la vez.
-  en: «You have to» marks what is necessary; here it is two things at once.
+- es: '"Hay que" marca lo necesario; aquí son dos cosas a la vez.'
+  en: '"You have to" marks what is necessary; here it is two things at once.'
 explicacion:
   es: 'Las dos cosas son [[condicion-necesaria|necesarias]] para aprobar: `A → (P ∧ E)`.'
   en: 'Both things are [[condicion-necesaria|necessary]] to pass: `A → (P ∧ E)`.'

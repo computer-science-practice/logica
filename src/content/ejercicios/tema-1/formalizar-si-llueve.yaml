@@ -8,13 +8,13 @@ diccionario:
   - { atomo: L, significado: { es: "Llueve", en: "It is raining" } }
   - { atomo: S, significado: { es: "Salgo", en: "I go out" } }
 frases:
-  - texto: { es: "«Si llueve, no salgo».", en: "«If it is raining, I do not go out»." }
+  - texto: { es: "\"Si llueve, no salgo\".", en: "\"If it is raining, I do not go out\"." }
     solucion: "L → ¬S"
 pistas:
-  - es: "«Si A, B» es una condición suficiente: `A → B`."
-    en: "«If A, B» is a sufficient condition: `A → B`."
-  - es: "«No salgo» es la negación de S."
-    en: "«I do not go out» is the negation of S."
+  - es: "\"Si A, B\" es una condición suficiente: `A → B`."
+    en: "\"If A, B\" is a sufficient condition: `A → B`."
+  - es: "\"No salgo\" es la negación de S."
+    en: "\"I do not go out\" is the negation of S."
 explicacion:
   es: "Llover basta para no salir: es una [[condicion-suficiente|condición suficiente]], `L → ¬S`. La negación va en la fórmula, no en el átomo."
   en: "Rain is enough for not going out: it is a [[condicion-suficiente|sufficient condition]], `L → ¬S`. The negation goes in the formula, not in the atom."

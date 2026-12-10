@@ -42,8 +42,8 @@ frases:
 pistas:
 - es: Formaliza primero la parte de dentro como una propiedad de `x` y después ponle el cuantificador de fuera.
   en: First formalise the inner part as a property of `x` and then add the outer quantifier.
-- es: «No hay ningún estudiante que admire a todos los profesores».
-  en: «There is no student who admires every teacher».
+- es: '"No hay ningún estudiante que admire a todos los profesores".'
+  en: '"There is no student who admires every teacher".'
 explicacion:
   es: Se formaliza como `¬∃x (E(x) ∧ ∀y (P(y) → A(x, y)))`.
   en: It is formalised as `¬∃x (E(x) ∧ ∀y (P(y) → A(x, y)))`.

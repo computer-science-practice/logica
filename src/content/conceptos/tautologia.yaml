@@ -10,5 +10,5 @@ ejemplo:
 alias: { es: ["enunciado válido", "verdad lógica"], en: ["valid statement", "logical truth"] }
 relacionados: [antinomia, enunciado-contingente, tabla-de-verdad]
 errores:
-  - es: "Confundir «verdadero en alguna fila» con tautología. Basta una F en la columna final para que no lo sea."
-    en: "Confusing «true in some row» with tautology. A single F in the final column means it is not one."
+  - es: "Confundir \"verdadero en alguna fila\" con tautología. Basta una F en la columna final para que no lo sea."
+    en: "Confusing \"true in some row\" with tautology. A single F in the final column means it is not one."

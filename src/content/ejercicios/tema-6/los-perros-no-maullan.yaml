@@ -41,8 +41,8 @@ frases:
 pistas:
 - es: 'Es universal: `∀x (selección(x) → propiedades(x))`.'
   en: 'It is universal: `∀x (selection(x) → properties(x))`.'
-- es: Las propiedades son «no maullar».
-  en: The property is «not meowing».
+- es: Las propiedades son "no maullar".
+  en: The property is "not meowing".
 explicacion:
   es: Se formaliza como `∀x (P(x) → ¬M(x))`.
   en: It is formalised as `∀x (P(x) → ¬M(x))`.

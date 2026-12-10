@@ -28,7 +28,7 @@ const groups = (exercise.reglas as (keyof typeof RULE_GROUPS)[]).map((group) => 
 
 const symbols = ['¬', '∧', '∨', '→', '↔', ...(predicates ? ['∀', '∃'] : []), '(', ')', ...(predicates ? [','] : [])];
 
-// Filas de símbolos: de entrada, solo los del razonamiento; con «Añadir» se elige una letra más,
+// Filas de símbolos: de entrada, solo los del razonamiento; con "Añadir" se elige una letra más,
 // agrupada por su papel (átomo; o variable libre, de cuantificador o constante). Los predicados se insertan con su paréntesis: `P(`.
 const own = argumentSymbols([...premises, conclusion].map((text) => parse(text, 'estricto', { predicates })));
 const rows = predicates
@@ -373,7 +373,7 @@ const messages = {
 			this.show('', '');
 		}
 
-		/** Añade a su fila la letra elegida en el menú de «Añadir» y la quita del menú. */
+		/** Añade a su fila la letra elegida en el menú de "Añadir" y la quita del menú. */
 		addSymbol(choice: HTMLElement) {
 			const kind = choice.dataset.add;
 			const symbol = choice.dataset.letter ?? '';
@@ -615,7 +615,7 @@ const messages = {
 		clip-path: inset(50%);
 	}
 
-	/* :global: los botones que pone «Añadir» se crean en el navegador, sin los atributos de estilo. */
+	/* :global: los botones que pone "Añadir" se crean en el navegador, sin los atributos de estilo. */
 	.logica-deduction-toolbar :global(button),
 	.logica-deduction-lines :global(.logica-deduction-actions button) {
 		min-width: 2.5rem;

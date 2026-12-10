@@ -23,8 +23,8 @@ diccionario:
     en: The plant grows
 frases:
 - texto:
-    es: «Si riego la planta y le da el sol, crece».
-    en: «If I water the plant and it gets sun, it grows».
+    es: '"Si riego la planta y le da el sol, crece".'
+    en: '"If I water the plant and it gets sun, it grows".'
   solucion: (R ∧ S) → C
 pistas:
 - es: Las dos cosas juntas son la condición.

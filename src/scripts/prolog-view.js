@@ -12,7 +12,7 @@ import { clauseHasVariables, formatBindings, formatClause, formatGoal, formatGoa
 export const fill = (/** @type {string} */ template, /** @type {Record<string, string | number>} */ values) =>
 	template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ''));
 
-/** Una respuesta como la escribe Prolog: `X = eva, Y = pau`, o «sí». */
+/** Una respuesta como la escribe Prolog: `X = eva, Y = pau`, o "sí". */
 export function answerText(/** @type {Map<string, import('../logic/formula.js').Term>} */ bindings, /** @type {Messages} */ messages) {
 	if (bindings.size === 0) return messages.yes;
 	return [...bindings].map(([name, term]) => `${name} = ${formatPrologTerm(term)}`).join(', ');

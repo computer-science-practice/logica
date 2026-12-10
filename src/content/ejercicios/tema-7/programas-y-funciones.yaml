@@ -6,11 +6,11 @@ conceptos:
 - cuantificador-universal
 - cuantificador-existencial
 enunciado:
-  es: '«Todo programa usa alguna función. Toda función que usa algún programa compila. Por tanto, todo programa
-    compila.» Con `P(x)`: «x es un programa», `F(x)`: «x es una función», `U(x, y)`: «x usa y» y `C(x)`: «x compila»,
+  es: '"Todo programa usa alguna función. Toda función que usa algún programa compila. Por tanto, todo programa
+    compila." Con `P(x)`: "x es un programa", `F(x)`: "x es una función", `U(x, y)`: "x usa y" y `C(x)`: "x compila",
     construye un contraejemplo.'
-  en: '«Every program uses some function. Every function used by some program compiles. Therefore, every program
-    compiles.» With `P(x)`: «x is a program», `F(x)`: «x is a function», `U(x, y)`: «x uses y» and `C(x)`: «x compiles»,
+  en: '"Every program uses some function. Every function used by some program compiles. Therefore, every program
+    compiles." With `P(x)`: "x is a program", `F(x)`: "x is a function", `U(x, y)`: "x uses y" and `C(x)`: "x compiles",
     build a counterexample.'
 premisas:
 - ∀x (P(x) → ∃y (F(y) ∧ U(x, y)))

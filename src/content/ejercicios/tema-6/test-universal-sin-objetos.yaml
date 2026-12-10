@@ -35,5 +35,5 @@ pistas:
 - es: ¿Qué vale `F → …`?
   en: What is `F → …`?
 explicacion:
-  es: 'Con el antecedente siempre falso, todas las implicaciones son V: el universal es verdadero «por vacío».'
+  es: 'Con el antecedente siempre falso, todas las implicaciones son V: el universal es verdadero "por vacío".'
   en: 'With the antecedent always false, every implication is T: the universal is vacuously true.'

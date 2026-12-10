@@ -36,5 +36,5 @@ pistas:
 - es: Fíjate en qué desaparece al aplicarla.
   en: Look at what disappears when it is applied.
 explicacion:
-  es: 'Es la [[absorcion|absorción]]: si ya se exige `P`, exigir «`P` o `Q`» no añade nada.'
-  en: 'It is [[absorcion|absorption]]: if `P` is already required, requiring «`P` or `Q`» adds nothing.'
+  es: 'Es la [[absorcion|absorción]]: si ya se exige `P`, exigir "`P` o `Q`" no añade nada.'
+  en: 'It is [[absorcion|absorption]]: if `P` is already required, requiring "`P` or `Q`" adds nothing.'

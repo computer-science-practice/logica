@@ -11,8 +11,8 @@ enunciado:
 formula: (P → Q) ∧ (Q → P)
 columnas: todas
 pistas:
-- es: Calcula las dos implicaciones y después la «y».
-  en: Work out both implications and then the «and».
+- es: Calcula las dos implicaciones y después la "y".
+  en: Work out both implications and then the "and".
 explicacion:
   es: 'Sale V en la primera y la última fila: es la misma columna que `P ↔ Q`.'
   en: 'It comes out T in the first and last rows: it is the same column as `P ↔ Q`.'

@@ -39,8 +39,8 @@ frases:
     en: Every student passes or fails.
   solucion: ∀x (E(x) → (A(x) ∨ S(x)))
 pistas:
-- es: Las propiedades de la selección son «aprueba o suspende».
-  en: The property of the selection is «passes or fails».
+- es: Las propiedades de la selección son "aprueba o suspende".
+  en: The property of the selection is "passes or fails".
 explicacion:
   es: Se formaliza como `∀x (E(x) → (A(x) ∨ S(x)))`.
   en: It is formalised as `∀x (E(x) → (A(x) ∨ S(x)))`.

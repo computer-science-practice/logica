@@ -4,8 +4,8 @@ conceptos:
 - cuantificador-universal
 - cuantificador-existencial
 enunciado:
-  es: ¿Cuál formaliza «Todo el que conoce a alguien es conocido por alguien»?
-  en: Which one formalises «Everyone who knows somebody is known by somebody»?
+  es: ¿Cuál formaliza "Todo el que conoce a alguien es conocido por alguien"?
+  en: Which one formalises "Everyone who knows somebody is known by somebody"?
 opciones:
 - texto:
     es: '`∀x (∃y C(x, y) → ∃z C(z, x))`'
@@ -33,8 +33,8 @@ opciones:
     es: Dice que dos personas se conocen mutuamente.
     en: It says two people know each other.
 pistas:
-- es: 'Selección: «conoce a alguien»; propiedad: «alguien lo conoce».'
-  en: 'Selection: «knows somebody»; property: «somebody knows them».'
+- es: 'Selección: "conoce a alguien"; propiedad: "alguien lo conoce".'
+  en: 'Selection: "knows somebody"; property: "somebody knows them".'
 explicacion:
   es: '`∀x (∃y C(x, y) → ∃z C(z, x))`.'
   en: '`∀x (∃y C(x, y) → ∃z C(z, x))`.'

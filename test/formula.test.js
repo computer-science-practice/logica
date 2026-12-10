@@ -20,7 +20,7 @@ function errorCode(text, convention) {
 		assert.ok(error instanceof FormulaError);
 		return error.code;
 	}
-	assert.fail(`«${text}» debería dar error con el convenio ${convention}`);
+	assert.fail(`"${text}" debería dar error con el convenio ${convention}`);
 }
 
 describe('lectura', () => {

@@ -19,8 +19,8 @@ pruebas:
 solucion: |
   entiende(X, Y) :- habla(X, L), habla(Y, L).
 pistas:
-- es: La coma del cuerpo es «y».
-  en: The comma in the body is «and».
+- es: La coma del cuerpo es "y".
+  en: The comma in the body is "and".
 - es: Lo que tienen en común se escribe con la misma variable.
   en: What they share is written with the same variable.
 explicacion:

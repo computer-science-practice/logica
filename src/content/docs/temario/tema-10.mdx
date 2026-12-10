@@ -21,8 +21,8 @@ conjunto de apoyo y el replanteamiento de la última decisión.
 
 ## Un ejemplo para empezar
 
-El razonamiento del tema 6: «Todos los informáticos saben programar. Laura es informática. Por
-tanto, Laura sabe programar»: `∀x (I(x) → P(x)), I(a) ∴ P(a)`.
+El razonamiento del tema 6: "Todos los informáticos saben programar. Laura es informática. Por
+tanto, Laura sabe programar": `∀x (I(x) → P(x)), I(a) ∴ P(a)`.
 
 Las formas de Skolem de las premisas y de la conclusión negada son `∀x (¬I(x) ∨ P(x))`, `I(a)` y
 `¬P(a)`. En las cláusulas no se escriben los cuantificadores: **todas las variables que quedan
@@ -51,7 +51,7 @@ Llegamos a ■: el razonamiento es válido.
 <Explica concepto="sustitucion">
 
 Una **sustitución** es una lista de cambios de variables por términos. Se escribe `x/a` para
-«cambiar `x` por `a`», y varias juntas así: `{x/a, y/f(z)}`. Reglas:
+"cambiar `x` por `a`", y varias juntas así: `{x/a, y/f(z)}`. Reglas:
 
 1. **Solo se sustituyen variables.** Una variable se puede cambiar por una constante, por otra
    variable o por una función. Las constantes y las funciones no se cambian por nada.
@@ -131,8 +131,8 @@ La **resolución en predicados** sigue estos pasos:
    **unificar** el literal de más a la derecha de la troncal con el contrario de la lateral.
 4. Si se llega a ■, el razonamiento es **válido**.
 
-**Ejemplo.** «Todos los que estudian aprueban. Alguien ha estudiado. Por tanto, alguien ha
-aprobado»: `∀x (E(x) → A(x)), ∃x E(x) ∴ ∃x A(x)`.
+**Ejemplo.** "Todos los que estudian aprueban. Alguien ha estudiado. Por tanto, alguien ha
+aprobado": `∀x (E(x) → A(x)), ∃x E(x) ∴ ∃x A(x)`.
 
 | Fórmula | Forma de Skolem | Cláusulas |
 |---|---|---|

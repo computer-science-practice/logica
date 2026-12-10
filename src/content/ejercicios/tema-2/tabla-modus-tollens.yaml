@@ -11,8 +11,8 @@ enunciado:
 formula: (P → Q) ∧ ¬Q
 columnas: todas
 pistas:
-- es: Calcula `P → Q` y `¬Q`, y después la «y».
-  en: Work out `P → Q` and `¬Q`, then the «and».
+- es: Calcula `P → Q` y `¬Q`, y después la "y".
+  en: Work out `P → Q` and `¬Q`, then the "and".
 explicacion:
   es: 'Solo es V en la última fila, con `P` y `Q` falsas: si se cumplen `P → Q` y `¬Q`, `P` tiene que ser F.'
   en: 'It is only T in the last row, with `P` and `Q` false: if `P → Q` and `¬Q` hold, `P` must be F.'

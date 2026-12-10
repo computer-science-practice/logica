@@ -4,8 +4,8 @@ conceptos:
 - negacion
 - conjuncion
 enunciado:
-  es: 'Con E: «Estudia» y T: «Trabaja», ¿cómo se formaliza «Ni estudia ni trabaja»?'
-  en: 'With S: «She studies» and W: «She works», how is «She neither studies nor works» formalised?'
+  es: 'Con E: "Estudia" y T: "Trabaja", ¿cómo se formaliza "Ni estudia ni trabaja"?'
+  en: 'With S: "She studies" and W: "She works", how is "She neither studies nor works" formalised?'
 opciones:
 - texto:
     es: '`¬E ∧ ¬T`'
@@ -27,8 +27,8 @@ opciones:
     es: 'Equivale a la anterior: no hace las dos cosas, pero puede hacer una.'
     en: 'It is equivalent to the previous one: she does not do both, but may do one.'
 pistas:
-- es: «Ni A ni B» niega las dos cosas a la vez.
-  en: «Neither A nor B» denies both at once.
+- es: '"Ni A ni B" niega las dos cosas a la vez.'
+  en: '"Neither A nor B" denies both at once.'
 explicacion:
-  es: '«Ni… ni…» niega las dos: `¬E ∧ ¬T`. `¬(E ∧ T)` es más débil: solo dice que no hace las dos a la vez.'
-  en: '«Neither… nor…» denies both: `¬S ∧ ¬W`. `¬(S ∧ W)` is weaker: it only says she does not do both at once.'
+  es: '"Ni… ni…" niega las dos: `¬E ∧ ¬T`. `¬(E ∧ T)` es más débil: solo dice que no hace las dos a la vez.'
+  en: '"Neither… nor…" denies both: `¬S ∧ ¬W`. `¬(S ∧ W)` is weaker: it only says she does not do both at once.'
