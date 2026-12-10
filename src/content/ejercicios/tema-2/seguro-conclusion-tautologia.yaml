@@ -1,0 +1,34 @@
+tipo: test
+dificultad: media
+conceptos:
+- razonamiento-valido
+- tautologia
+enunciado:
+  es: La conclusión de un razonamiento es una tautología. ¿Es válido el razonamiento, sean cuales sean las premisas?
+  en: The conclusion of an argument is a tautology. Is the argument valid, whatever the premises are?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: La conclusión es V en todas las filas, así que nunca puede haber premisas V y conclusión F.
+    en: The conclusion is T in every row, so there can never be premises T and conclusion F.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: Para un contraejemplo la conclusión tendría que ser F en alguna fila, y nunca lo es.
+    en: A counterexample would need the conclusion F in some row, and it never is.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'No hace falta conocer las premisas: la conclusión ya decide.'
+    en: 'There is no need to know the premises: the conclusion already decides it.'
+pistas:
+- es: ¿Puede ser F la conclusión en alguna fila?
+  en: Can the conclusion be F in any row?
+explicacion:
+  es: Seguro que sí. Una [[tautologia|tautología]] es V en todas las filas, así que no puede haber [[contraejemplo]].
+  en: Definitely yes. A [[tautologia|tautology]] is T in every row, so there can be no [[contraejemplo|counterexample]].

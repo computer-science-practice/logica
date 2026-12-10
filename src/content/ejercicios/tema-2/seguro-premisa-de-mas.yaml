@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- razonamiento-valido
+- contraejemplo
+enunciado:
+  es: Un razonamiento es válido. Se le añade una premisa más, sin tocar nada de lo demás. ¿Sigue siendo válido?
+  en: An argument is valid. One more premise is added, leaving everything else as it was. Is it still valid?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: Un contraejemplo del nuevo haría V también las premisas de antes con la conclusión F, y eso no existe.
+    en: A counterexample to the new one would also make the old premises T with the conclusion F, and that does
+      not exist.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: 'Añadir una premisa no puede crear un contraejemplo: solo pone una condición más.'
+    en: 'Adding a premise cannot create a counterexample: it only adds one more condition.'
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: No hace falta saber cuál es la premisa nueva.
+    en: There is no need to know what the new premise is.
+pistas:
+- es: 'Piensa en un contraejemplo del razonamiento nuevo: ¿qué diría del antiguo?'
+  en: 'Think of a counterexample to the new argument: what would it say about the old one?'
+explicacion:
+  es: 'Seguro que sí. Un [[contraejemplo]] del nuevo tendría todas las premisas V, también las antiguas, y la conclusión
+    F: sería contraejemplo del antiguo, que no tiene ninguno.'
+  en: 'Definitely yes. A [[contraejemplo|counterexample]] to the new one would have every premise T, the old ones
+    included, and the conclusion F: it would be a counterexample to the old one, which has none.'

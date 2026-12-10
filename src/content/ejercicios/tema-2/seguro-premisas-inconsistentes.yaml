@@ -1,0 +1,36 @@
+tipo: test
+dificultad: media
+conceptos:
+- premisas-inconsistentes
+- contraejemplo
+enunciado:
+  es: Las premisas de un razonamiento son inconsistentes. ¿Tiene el razonamiento algún contraejemplo?
+  en: The premises of an argument are inconsistent. Does the argument have any counterexample?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Un contraejemplo necesita todas las premisas V, y eso no pasa en ninguna fila.
+    en: A counterexample needs every premise T, and that happens in no row.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: Ninguna fila tiene todas las premisas V, así que ninguna puede ser contraejemplo.
+    en: No row has every premise T, so none can be a counterexample.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'No depende de la conclusión: sin filas con las premisas V no hay contraejemplo posible.'
+    en: 'It does not depend on the conclusion: with no rows where the premises are T there is no possible counterexample.'
+pistas:
+- es: ¿Qué necesita una fila para ser contraejemplo?
+  en: What does a row need to be a counterexample?
+explicacion:
+  es: 'Seguro que no. Con [[premisas-inconsistentes|premisas inconsistentes]] ninguna fila las hace V a la vez,
+    y un contraejemplo lo necesita: el razonamiento es válido.'
+  en: 'Definitely not. With [[premisas-inconsistentes|inconsistent premises]] no row makes them all T, and a counterexample
+    needs that: the argument is valid.'
