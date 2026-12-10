@@ -1,0 +1,36 @@
+tipo: test
+dificultad: media
+conceptos:
+- unificacion
+- algoritmo-de-unificacion
+enunciado:
+  es: ¿Se pueden unificar `P(x)` y `P(f(x))`?
+  en: Can `P(x)` and `P(f(x))` be unified?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Habría que cambiar `x` por `f(x)`, que contiene `x`.
+    en: '`x` would have to be replaced by `f(x)`, which contains `x`.'
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: Una variable no se puede cambiar por un término que la contiene.
+    en: A variable cannot be replaced by a term that contains it.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: el algoritmo de unificación se para aquí con un fallo.'
+    en: 'It is known: the unification algorithm stops here with a failure.'
+pistas:
+- es: ¿Qué tendría que valer `x`?
+  en: What would `x` have to be?
+explicacion:
+  es: Seguro que no. La única opción sería `x/f(x)`, y una variable no se puede sustituir por un término que la
+    contiene ([[algoritmo-de-unificacion|algoritmo de unificación]]).
+  en: Definitely not. The only option would be `x/f(x)`, and a variable cannot be replaced by a term that contains
+    it ([[algoritmo-de-unificacion|unification algorithm]]).

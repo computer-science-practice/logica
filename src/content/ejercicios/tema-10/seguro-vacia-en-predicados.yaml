@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- resolucion-en-predicados
+- clausula-vacia
+enunciado:
+  es: Al aplicar resolución en predicados a un razonamiento se llega a ■. ¿Es válido el razonamiento?
+  en: Applying resolution in predicate logic to an argument, ■ is reached. Is the argument valid?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: Como con enunciados, ■ demuestra que el razonamiento es válido.
+    en: As with propositional logic, ■ proves the argument is valid.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: ■ es la señal de validez, también con predicados.
+    en: ■ is the sign of validity, with predicates too.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: lo que no siempre se puede es demostrar lo contrario.'
+    en: 'It is known: what cannot always be done is proving the opposite.'
+pistas:
+- es: ¿Qué significa ■ en cualquier método de resolución?
+  en: What does ■ mean in any resolution method?
+explicacion:
+  es: Seguro que sí. En la [[resolucion-en-predicados|resolución en predicados]], llegar a ■ demuestra que el razonamiento
+    es válido.
+  en: Definitely yes. In [[resolucion-en-predicados|predicate resolution]], reaching ■ proves the argument is valid.

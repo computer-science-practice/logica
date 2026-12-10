@@ -1,0 +1,33 @@
+tipo: test
+dificultad: media
+conceptos:
+- unificacion
+enunciado:
+  es: ¿Se pueden unificar `Q(x, f(y))` y `Q(g(z), w)`?
+  en: Can `Q(x, f(y))` and `Q(g(z), w)` be unified?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: Con `{x/g(z), w/f(y)}` las dos quedan `Q(g(z), f(y))`.
+    en: With `{x/g(z), w/f(y)}` both become `Q(g(z), f(y))`.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: Cada función está frente a una variable que no aparece dentro de ella.
+    en: Each function faces a variable that does not occur inside it.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: el algoritmo lo encuentra en dos pasos.'
+    en: 'It is known: the algorithm finds it in two steps.'
+pistas:
+- es: ¿Qué hay frente a `g(z)`? ¿Y frente a `f(y)`?
+  en: What faces `g(z)`? And `f(y)`?
+explicacion:
+  es: 'Seguro que sí. `{x/g(z), w/f(y)}` es un [[unificacion|unificador]]: las dos quedan `Q(g(z), f(y))`.'
+  en: 'Definitely yes. `{x/g(z), w/f(y)}` is a [[unificacion|unifier]]: both become `Q(g(z), f(y))`.'

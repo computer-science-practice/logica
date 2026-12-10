@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- resolucion-en-predicados
+- conjunto-de-apoyo
+- premisas-inconsistentes
+enunciado:
+  es: La conclusión negada de un razonamiento da una sola cláusula, `¬A(y)`, y en ninguna cláusula de las premisas
+    aparece `A` sin negar. ¿Es válido el razonamiento?
+  en: The negated conclusion of an argument gives a single clause, `¬A(y)`, and `A` appears unnegated in no clause
+    of the premises. Is the argument valid?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: '`¬A(y)` no se puede resolver con nada: si las premisas son consistentes, no se llega a ■.'
+    en: '`¬A(y)` cannot be resolved with anything: if the premises are consistent, ■ is not reached.'
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: Si las premisas fueran inconsistentes, se llegaría a ■ sin `¬A(y)` y sería válido.
+    en: If the premises were inconsistent, ■ would be reached without `¬A(y)` and it would be valid.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  correcta: true
+  porque:
+    es: La conclusión no puede intervenir, así que todo depende de si las premisas son inconsistentes.
+    en: The conclusion cannot take part, so everything depends on whether the premises are inconsistent.
+pistas:
+- es: ¿Con qué cláusula se podría resolver `¬A(y)`?
+  en: Which clause could `¬A(y)` be resolved with?
+explicacion:
+  es: 'No se puede saber. `¬A(y)` no se resuelve con nada, así que solo se llegaría a ■ con las premisas: el razonamiento
+    es válido si y solo si son [[premisas-inconsistentes|inconsistentes]], y eso no se dice.'
+  en: 'It cannot be known. `¬A(y)` resolves with nothing, so ■ could only come from the premises: the argument is
+    valid if and only if they are [[premisas-inconsistentes|inconsistent]], and that is not stated.'

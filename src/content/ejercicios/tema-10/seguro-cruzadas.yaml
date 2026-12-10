@@ -1,0 +1,33 @@
+tipo: test
+dificultad: media
+conceptos:
+- unificacion
+enunciado:
+  es: ¿Se pueden unificar `P(a, x)` y `P(y, b)`, con `a` y `b` constantes?
+  en: Can `P(a, x)` and `P(y, b)` be unified, with `a` and `b` constants?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  correcta: true
+  porque:
+    es: Con `{y/a, x/b}` las dos quedan `P(a, b)`.
+    en: With `{y/a, x/b}` both become `P(a, b)`.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: 'Las constantes están en sitios distintos, frente a variables: no chocan.'
+    en: 'The constants are in different places, facing variables: they do not clash.'
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: el unificador se encuentra enseguida.'
+    en: 'It is known: the unifier is found right away.'
+pistas:
+- es: Compara argumento por argumento.
+  en: Compare argument by argument.
+explicacion:
+  es: 'Seguro que sí. `{y/a, x/b}` es un [[unificacion|unificador]]: las dos fórmulas quedan `P(a, b)`.'
+  en: 'Definitely yes. `{y/a, x/b}` is a [[unificacion|unifier]]: both formulas become `P(a, b)`.'

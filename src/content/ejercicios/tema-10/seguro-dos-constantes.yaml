@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- unificacion
+enunciado:
+  es: ¿Se pueden unificar `P(a)` y `P(b)`, con `a` y `b` constantes distintas?
+  en: Can `P(a)` and `P(b)` be unified, with `a` and `b` different constants?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: Una sustitución solo cambia variables, y aquí no hay ninguna.
+    en: A substitution only changes variables, and there are none here.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  correcta: true
+  porque:
+    es: Dos constantes distintas no se pueden igualar.
+    en: Two different constants cannot be made equal.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'Se sabe: sin variables, o son iguales o no se unifican.'
+    en: 'It is known: with no variables, either they are equal or they do not unify.'
+pistas:
+- es: ¿Qué cambia una sustitución?
+  en: What does a substitution change?
+explicacion:
+  es: Seguro que no. Una [[sustitucion|sustitución]] solo cambia variables; `a` y `b` son constantes distintas y
+    no se pueden igualar.
+  en: Definitely not. A [[sustitucion|substitution]] only changes variables; `a` and `b` are different constants
+    and cannot be made equal.
