@@ -16,6 +16,8 @@ de conceptos, resúmenes y ejercicios que se corrigen al momento.
 - **Resumen**: cada tema en una página, para repasar.
 - **Ejercicios**: entre 140 y 150 por tema, de nivel fácil, medio y difícil, con pistas y corrección al
   momento. Cada tema tiene además un examen.
+- **[Práctica rápida](practica-rapida/)**: ejercicios al azar de uno en uno, para un rato suelto.
+  Eliges los temas y el nivel, y lo dejas cuando quieras.
 - **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
   elijas, sin saber de cuál es cada una.
 - **Recursos**: enlaces externos útiles.
