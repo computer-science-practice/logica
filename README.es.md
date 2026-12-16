@@ -14,6 +14,7 @@ Web: https://computer-science-practice.github.io/logica/
 | Conceptos | Una ficha por concepto: definiciones, leyes, teoremas… |
 | Resumen | Versión condensada de cada tema, para repasar. |
 | Ejercicios | Ejercicios interactivos ligados a los conceptos que practican. |
+| Práctica rápida | Ejercicios al azar de uno en uno, de los temas y niveles que elijas. |
 | Examen final | Diez preguntas al azar de los temas que elijas. |
 | Recursos | Vídeos, apuntes abiertos y herramientas externas. |
 | Referencias | De dónde sale el material, con la bibliografía de la asignatura. |

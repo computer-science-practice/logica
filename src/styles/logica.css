@@ -8,6 +8,17 @@
 	white-space: nowrap;
 }
 
+/* En pantallas estrechas, una fórmula que no cabe en lo que queda de línea baja entera a la
+   siguiente, y solo se parte si es más ancha que la pantalla: así no ensancha la página.
+   En las tablas no hace falta: se desplazan de lado. */
+@media (max-width: 50rem) {
+	.sl-markdown-content :not(pre) > code:not(table code) {
+		display: inline-block;
+		max-width: 100%;
+		white-space: normal;
+	}
+}
+
 /* En el texto corrido, con su recuadro; en controles (opciones de test…), sin él. */
 .sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
 	padding: 0.05em 0.4em;

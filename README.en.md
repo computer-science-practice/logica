@@ -13,6 +13,7 @@ Website: https://computer-science-practice.github.io/logica/en/
 | Concepts | One card per concept: definitions, laws, theorems… |
 | Summary | A condensed version of each topic, for review. |
 | Exercises | Interactive exercises linked to the concepts they practise. |
+| Quick practice | Random exercises one at a time, from the topics and levels you choose. |
 | Final exam | Ten random questions from the topics you choose. |
 | Resources | Videos, open notes and external tools. |
 | References | Where the material comes from, with the subject's bibliography. |

@@ -18,6 +18,8 @@ This content follows the curricula of Spanish universities.
 - **Summary**: each topic on one page, for revision.
 - **Exercises**: 140 to 150 per topic, at easy, medium and hard level, with hints and instant checking.
   Each topic also has an exam.
+- **[Quick practice](practica-rapida/)**: random exercises one at a time, for when you have a
+  moment. You choose the topics and the level, and stop whenever you want.
 - **[Final exam](examen-final/)**: ten intermediate and hard questions from the topics you
   choose, without knowing which topic each one comes from.
 - **Resources**: useful external links.
