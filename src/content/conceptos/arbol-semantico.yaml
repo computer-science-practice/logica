@@ -1,0 +1,13 @@
+nombre: { es: "Árbol semántico", en: "Semantic tableau" }
+tipo: metodo
+definicion:
+  es: "Método que busca de forma ordenada una interpretación que haga verdaderas a la vez unas fórmulas: las descompone con reglas fijas y abre una rama por cada posibilidad. Si todas las ramas acaban en contradicción, esa interpretación no existe. Para ver si un razonamiento es válido, se empieza con las premisas y la conclusión negada."
+  en: "A method that looks in an orderly way for an interpretation making some formulas true at the same time: it breaks them down with fixed rules and opens one branch for each possibility. If every branch ends in a contradiction, no such interpretation exists. To see whether an argument is valid, you start with the premises and the negated conclusion."
+ejemplo:
+  es: "El árbol de P → Q, P, ¬Q se divide en ¬P y Q, y las dos ramas se cierran: P → Q, P ∴ Q es válido."
+  en: "The tableau of P → Q, P, ¬Q splits into ¬P and Q, and both branches close: P → Q, P ∴ Q is valid."
+alias: { es: ["tableau", "tabla semántica", "árbol de verdad", "tableaux"], en: ["tableau", "tableaux", "truth tree", "semantic tree"] }
+relacionados: [reglas-del-arbol, rama-cerrada, rama-completa, contraejemplo, metodo-de-resolucion]
+errores:
+  - es: "Empezar con la conclusión tal cual. Se empieza con su negación, porque se busca un contraejemplo."
+    en: "Starting with the conclusion as it is. You start with its negation, because you are looking for a counterexample."

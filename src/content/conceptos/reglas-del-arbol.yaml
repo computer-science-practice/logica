@@ -1,0 +1,15 @@
+nombre: { es: "Reglas del árbol semántico", en: "Tableau rules" }
+tipo: regla
+definicion:
+  es: "Cómo se descompone cada fórmula. Las que obligan a dos cosas a la vez siguen en la misma rama: A ∧ B, ¬(A ∨ B) y ¬(A → B). Las que dejan dos posibilidades dividen la rama: A ∨ B, ¬(A ∧ B), A → B, A ↔ B y ¬(A ↔ B)."
+  en: "How each formula is broken down. The ones that force two things at once continue on the same branch: A ∧ B, ¬(A ∨ B) and ¬(A → B). The ones that leave two possibilities split the branch: A ∨ B, ¬(A ∧ B), A → B, A ↔ B and ¬(A ↔ B)."
+ejemplo:
+  es: "De ¬(P → Q) salen P y ¬Q, en la misma rama. De P → Q salen dos ramas: ¬P en una y Q en la otra."
+  en: "From ¬(P → Q) come P and ¬Q, on the same branch. From P → Q come two branches: ¬P on one and Q on the other."
+alias: { es: ["reglas de los tableaux"], en: ["semantic tableau rules"] }
+relacionados: [arbol-semantico, leyes-de-morgan, reglas-del-arbol-con-cuantificadores]
+errores:
+  - es: "Dividir la rama con ¬(P → Q) en ¬P y ¬Q. Una implicación solo es falsa de una forma: antecedente verdadero y consecuente falso."
+    en: "Splitting the branch with ¬(P → Q) into ¬P and ¬Q. A conditional is false in only one way: true antecedent and false consequent."
+  - es: "Añadir lo que sale en una sola rama. Va en todas las ramas abiertas que pasan por la fórmula."
+    en: "Adding the result on a single branch. It goes on every open branch that passes through the formula."
