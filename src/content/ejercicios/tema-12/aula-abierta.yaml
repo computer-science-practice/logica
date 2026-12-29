@@ -1,0 +1,26 @@
+tipo: arbol
+dificultad: baja
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- modus-tollens
+enunciado:
+  es: '"Si hay clase, el aula está abierta. El aula no está abierta. Por lo tanto, no hay clase." Construye el árbol
+    semántico de este razonamiento y di si es válido.'
+  en: '"If there is a class, the room is open. The room is not open. Therefore, there is no class." Build the semantic
+    tableau of this argument and say whether it is valid.'
+premisas:
+- C → A
+- ¬A
+conclusion: ¬C
+pistas:
+- es: 'Aplica la regla de la fórmula 1: las dos ramas se cierran enseguida.'
+  en: 'Apply the rule of formula 1: both branches close at once.'
+- es: De `C → A` sale en una rama `¬C` y en la otra `A`.
+  en: From `C → A` you get `¬C` on one branch and `A` on the other.
+explicacion:
+  es: 'La conclusión negada, `¬¬C`, es lo mismo que `C`. Con eso, la implicación no puede ser verdadera de ninguna
+    de sus dos maneras. Todas las ramas se cierran: es válido.'
+  en: 'The negated conclusion, `¬¬C`, is the same as `C`. With it, the conditional cannot be true in either of its
+    two ways. Every branch closes: it is valid.'

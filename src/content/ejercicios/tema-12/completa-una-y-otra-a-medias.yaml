@@ -1,0 +1,37 @@
+tipo: test
+dificultad: media
+conceptos:
+- rama-completa
+- contraejemplo
+enunciado:
+  es: En el árbol de un razonamiento, una rama está abierta y completa, y a otra le faltan reglas por aplicar. ¿Hay
+    que terminar la segunda para saber si es válido?
+  en: In the tableau of an argument, one branch is open and complete, and another still has rules to apply. Do you
+    have to finish the second to know whether it is valid?
+opciones:
+- texto:
+    es: Sí, siempre hay que terminar todas
+    en: Yes, all of them must always be finished
+  porque:
+    es: Eso hace falta para decir que es válido, no para decir que no lo es.
+    en: That is needed to say it is valid, not to say it is not.
+- texto:
+    es: Sí, porque si se cierra, el razonamiento es válido
+    en: Yes, because if it closes, the argument is valid
+  porque:
+    es: Aunque esa se cierre, la otra sigue abierta.
+    en: Even if that one closes, the other stays open.
+- texto:
+    es: 'No: ya se sabe que no es válido'
+    en: 'No: it is already known not to be valid'
+  correcta: true
+  porque:
+    es: La rama completa da un contraejemplo, y con uno basta.
+    en: The complete branch gives a counterexample, and one is enough.
+pistas:
+- es: ¿Qué te da ya la primera rama?
+  en: What does the first branch already give you?
+explicacion:
+  es: 'La primera rama da un [[contraejemplo]]: pase lo que pase con la otra, el razonamiento no es válido.'
+  en: 'The first branch gives a [[contraejemplo|counterexample]]: whatever happens with the other, the argument
+    is not valid.'

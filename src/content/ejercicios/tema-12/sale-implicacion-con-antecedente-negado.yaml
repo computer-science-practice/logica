@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-del-arbol
+- doble-negacion
+enunciado:
+  es: En un árbol semántico, ¿qué se añade al aplicar la regla de `¬P → Q`?
+  en: In a semantic tableau, what is added when the rule of `¬P → Q` is applied?
+opciones:
+- texto:
+    es: '`¬P` en una rama y `Q` en la otra'
+    en: '`¬P` on one branch and `Q` on the other'
+  porque:
+    es: Hay que negar el antecedente, y el antecedente es `¬P`.
+    en: The antecedent has to be negated, and the antecedent is `¬P`.
+- texto:
+    es: '`P` en una rama y `Q` en la otra'
+    en: '`P` on one branch and `Q` on the other'
+  correcta: true
+  porque:
+    es: De una implicación salen la negación del antecedente y el consecuente; la negación de `¬P` es `P`.
+    en: A conditional gives the negation of the antecedent and the consequent; the negation of `¬P` is `P`.
+- texto:
+    es: '`¬P` en una rama y `¬Q` en la otra'
+    en: '`¬P` on one branch and `¬Q` on the other'
+  porque:
+    es: El consecuente va sin negar.
+    en: The consequent is not negated.
+- texto:
+    es: '`P` y `Q`, en la misma rama'
+    en: '`P` and `Q`, on the same branch'
+  porque:
+    es: 'Basta con una de las dos: la rama se divide.'
+    en: 'One of the two is enough: the branch splits.'
+pistas:
+- es: El antecedente es `¬P`. ¿Cuál es su negación?
+  en: The antecedent is `¬P`. What is its negation?
+explicacion:
+  es: De una implicación salen la negación del antecedente y el consecuente; la negación de `¬P` es `P`. Se añade
+    `P` en una rama y `Q` en la otra.
+  en: A conditional gives the negation of the antecedent and the consequent; the negation of `¬P` is `P`. You add
+    `P` on one branch and `Q` on the other.

@@ -1,0 +1,34 @@
+tipo: test
+dificultad: media
+conceptos:
+- arbol-semantico
+- tabla-de-verdad
+enunciado:
+  es: ¿Qué ventaja suele tener un árbol sobre una tabla de verdad?
+  en: What advantage does a tableau usually have over a truth table?
+opciones:
+- texto:
+    es: Que siempre tiene menos ramas que filas la tabla
+    en: It always has fewer branches than the table has rows
+  porque:
+    es: Casi siempre es más corto, pero hay fórmulas con las que crece más que la tabla.
+    en: It is usually shorter, but with some formulas it grows larger than the table.
+- texto:
+    es: Que descarta muchos casos de una vez, al cerrar una rama
+    en: It rules out many cases at once, when a branch closes
+  correcta: true
+  porque:
+    es: Cada rama cerrada equivale a muchas filas que ya no hay que mirar.
+    en: Each closed branch stands for many rows you no longer have to look at.
+- texto:
+    es: Que da un contraejemplo, y la tabla no
+    en: It gives a counterexample, and the table does not
+  porque:
+    es: 'La tabla también lo da: la fila con las premisas verdaderas y la conclusión falsa.'
+    en: 'The table gives one too: the row with true premises and a false conclusion.'
+pistas:
+- es: ¿A cuántas filas de la tabla corresponde una rama cerrada?
+  en: How many rows of the table does a closed branch correspond to?
+explicacion:
+  es: Al cerrar una rama se descartan de golpe todas las filas que cumplen lo escrito en ella.
+  en: Closing a branch rules out at one stroke every row that satisfies what is written on it.

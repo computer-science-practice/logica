@@ -1,0 +1,22 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol-con-cuantificadores
+- rama-cerrada
+- de-morgan-cuantificadores
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- ¬∀x P(x)
+conclusion: ∃x ¬P(x)
+predicados: true
+pistas:
+- es: 'Empieza por la fórmula 1: necesita una constante nueva, y conviene ponerla cuanto antes.'
+  en: 'Start with formula 1: it needs a new constant, and it is best to put it in early.'
+- es: De `¬∀x P(x)` sale `¬P(a)`, en la misma rama.
+  en: From `¬∀x P(x)` you get `¬P(a)`, on the same branch.
+explicacion:
+  es: 'Son las leyes de De Morgan de los cuantificadores, vistas con un árbol. Todas las ramas se cierran: es válido.'
+  en: 'These are De Morgan laws for quantifiers, seen with a tableau. Every branch closes: it is valid.'

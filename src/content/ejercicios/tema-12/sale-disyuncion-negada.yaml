@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-arbol
+- leyes-de-morgan
+enunciado:
+  es: En un árbol semántico, ¿qué se añade al aplicar la regla de `¬(P ∨ Q)`?
+  en: In a semantic tableau, what is added when the rule of `¬(P ∨ Q)` is applied?
+opciones:
+- texto:
+    es: '`¬P` en una rama y `¬Q` en la otra'
+    en: '`¬P` on one branch and `¬Q` on the other'
+  porque:
+    es: 'Basta que un lado sea verdadero para que la disyunción lo sea: tienen que fallar los dos.'
+    en: 'One true side is enough for the disjunction to be true: both have to fail.'
+- texto:
+    es: '`¬P` y `¬Q`, en la misma rama'
+    en: '`¬P` and `¬Q`, on the same branch'
+  correcta: true
+  porque:
+    es: '`P ∨ Q` solo es falsa si lo son sus dos lados.'
+    en: '`P ∨ Q` is false only if both of its sides are.'
+- texto:
+    es: '`P` en una rama y `Q` en la otra'
+    en: '`P` on one branch and `Q` on the other'
+  porque:
+    es: Esa es la regla de la disyunción sin negar.
+    en: That is the rule for the unnegated disjunction.
+pistas:
+- es: ¿Qué tiene que pasar para que `P ∨ Q` sea falsa?
+  en: What has to happen for `P ∨ Q` to be false?
+explicacion:
+  es: '`P ∨ Q` solo es falsa si lo son sus dos lados. Se añade `¬P` y `¬Q`, en la misma rama.'
+  en: '`P ∨ Q` is false only if both of its sides are. You add `¬P` and `¬Q`, on the same branch.'

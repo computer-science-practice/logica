@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-del-arbol
+- leyes-de-morgan
+enunciado:
+  es: En un árbol semántico, ¿qué se añade al aplicar la regla de `¬(¬P ∧ Q)`?
+  en: In a semantic tableau, what is added when the rule of `¬(¬P ∧ Q)` is applied?
+opciones:
+- texto:
+    es: '`¬P` en una rama y `¬Q` en la otra'
+    en: '`¬P` on one branch and `¬Q` on the other'
+  porque:
+    es: La negación de `¬P` es `P`.
+    en: The negation of `¬P` is `P`.
+- texto:
+    es: '`P` y `¬Q`, en la misma rama'
+    en: '`P` and `¬Q`, on the same branch'
+  porque:
+    es: 'Con que falle una parte es suficiente: la rama se divide.'
+    en: 'One part failing is enough: the branch splits.'
+- texto:
+    es: '`P` en una rama y `¬Q` en la otra'
+    en: '`P` on one branch and `¬Q` on the other'
+  correcta: true
+  porque:
+    es: Falla `¬P`, y entonces `P` es verdadera, o falla `Q`.
+    en: Either `¬P` fails, and then `P` is true, or `Q` fails.
+- texto:
+    es: '`P` en una rama y `Q` en la otra'
+    en: '`P` on one branch and `Q` on the other'
+  porque:
+    es: También hay que negar la segunda parte.
+    en: The second part has to be negated too.
+pistas:
+- es: Aplica De Morgan y quita la doble negación.
+  en: Apply De Morgan and remove the double negation.
+explicacion:
+  es: Falla `¬P`, y entonces `P` es verdadera, o falla `Q`. Se añade `P` en una rama y `¬Q` en la otra.
+  en: Either `¬P` fails, and then `P` is true, or `Q` fails. You add `P` on one branch and `¬Q` on the other.

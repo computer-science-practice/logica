@@ -1,0 +1,23 @@
+tipo: arbol
+dificultad: baja
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- conjunto-satisfacible
+enunciado:
+  es: Construye el árbol semántico de estas fórmulas y di si pueden ser verdaderas a la vez.
+  en: Build the semantic tableau of these formulas and say whether they can be true together.
+formulas:
+- P → Q
+- P
+- ¬Q
+pistas:
+- es: 'Aplica la regla de la fórmula 1: las dos ramas se cierran enseguida.'
+  en: 'Apply the rule of formula 1: both branches close at once.'
+- es: De `P → Q` sale en una rama `¬P` y en la otra `Q`.
+  en: From `P → Q` you get `¬P` on one branch and `Q` on the other.
+explicacion:
+  es: '`P` y `¬Q` describen el único caso en que `P → Q` es falsa. Todas las ramas se cierran: no pueden ser verdaderas
+    a la vez.'
+  en: '`P` and `¬Q` describe the only case in which `P → Q` is false. Every branch closes: they cannot be true together.'

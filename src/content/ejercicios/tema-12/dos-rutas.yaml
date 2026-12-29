@@ -1,0 +1,25 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+enunciado:
+  es: '"Voy en autobús o en bici. Si voy en autobús, llego tarde. Si voy en bici, me canso. Por lo tanto, llego
+    tarde o me canso." Construye el árbol semántico de este razonamiento y di si es válido.'
+  en: '"I go by bus or by bike. If I go by bus, I arrive late. If I go by bike, I get tired. Therefore, I arrive
+    late or I get tired." Build the semantic tableau of this argument and say whether it is valid.'
+premisas:
+- A ∨ B
+- A → R
+- B → S
+conclusion: R ∨ S
+pistas:
+- es: 'Empieza por la fórmula 4: lo que sale de ella no divide la rama.'
+  en: 'Start with formula 4: what follows from it does not split the branch.'
+- es: De `¬(R ∨ S)` salen `¬R` y `¬S`, en la misma rama.
+  en: From `¬(R ∨ S)` you get `¬R` and `¬S`, on the same branch.
+explicacion:
+  es: 'Por cualquiera de las dos rutas se llega a algo que la conclusión negada prohíbe. Todas las ramas se cierran:
+    es válido.'
+  en: 'Either route leads to something the negated conclusion forbids. Every branch closes: it is valid.'

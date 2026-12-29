@@ -1,0 +1,35 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reglas-del-arbol
+enunciado:
+  es: Un árbol empieza con `P ∨ Q`, `R ∨ S` y `¬P ∧ ¬Q`. ¿Cuál es el menor número de ramas con que se puede cerrar?
+  en: A tableau starts with `P ∨ Q`, `R ∨ S` and `¬P ∧ ¬Q`. What is the smallest number of branches it can close
+    with?
+opciones:
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Hace falta dividir `P ∨ Q`, que da dos ramas.
+    en: '`P ∨ Q` has to be split, which gives two branches.'
+- texto:
+    es: '2'
+    en: '2'
+  correcta: true
+  porque:
+    es: Con `¬P` y `¬Q` en el tronco, las dos ramas de `P ∨ Q` se cierran, y `R ∨ S` no se toca.
+    en: With `¬P` and `¬Q` on the trunk, both branches of `P ∨ Q` close, and `R ∨ S` is left alone.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: Eso pasa si también se divide `R ∨ S`, que no hace falta.
+    en: That happens if `R ∨ S` is split too, which is not needed.
+pistas:
+- es: ¿Qué fórmulas bastan para llegar a una contradicción?
+  en: Which formulas are enough to reach a contradiction?
+explicacion:
+  es: 'Primero la conjunción, que da `¬P` y `¬Q`, y después `P ∨ Q`: sus dos ramas se cierran. `R ∨ S` no hace falta.'
+  en: 'First the conjunction, which gives `¬P` and `¬Q`, and then `P ∨ Q`: both its branches close. `R ∨ S` is not
+    needed.'

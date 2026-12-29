@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- arbol-semantico
+- premisas-inconsistentes
+enunciado:
+  es: Alguien empieza el árbol con las premisas y la conclusión **sin negar**, y todas las ramas se cierran. Las
+    premisas son consistentes. ¿Qué ha demostrado?
+  en: Someone starts the tableau with the premises and the conclusion **not negated**, and every branch closes.
+    The premises are consistent. What have they proved?
+opciones:
+- texto:
+    es: Que el razonamiento es válido
+    en: That the argument is valid
+  porque:
+    es: 'Es al revés: la conclusión no se cumple nunca con esas premisas.'
+    en: 'It is the other way round: the conclusion never holds with those premises.'
+- texto:
+    es: Que de las premisas se deduce la negación de la conclusión
+    en: That the negation of the conclusion follows from the premises
+  correcta: true
+  porque:
+    es: Con las premisas verdaderas, la conclusión es siempre falsa.
+    en: With true premises, the conclusion is always false.
+- texto:
+    es: Nada, porque el árbol está mal empezado
+    en: Nothing, because the tableau was started wrongly
+  porque:
+    es: No contesta a la pregunta que se hacía, pero sí a otra.
+    en: It does not answer the question asked, but it does answer another one.
+pistas:
+- es: Las premisas y la conclusión no pueden ser verdaderas a la vez. Si se cumplen las premisas, ¿qué pasa con
+    la conclusión?
+  en: The premises and the conclusion cannot be true together. If the premises hold, what happens to the conclusion?
+explicacion:
+  es: Las premisas y la conclusión no pueden ser verdaderas a la vez, así que las premisas obligan a que la conclusión
+    sea falsa. Como son consistentes, el razonamiento de partida ni siquiera es válido.
+  en: The premises and the conclusion cannot be true together, so the premises force the conclusion to be false.
+    Since they are consistent, the original argument is not even valid.

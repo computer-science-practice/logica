@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-arbol
+- literal
+enunciado:
+  es: ¿A cuál de estas fórmulas **no** se le aplica ninguna regla del árbol?
+  en: To which of these formulas does **no** tableau rule apply?
+opciones:
+- texto:
+    es: '`¬(P ∧ Q)`'
+    en: '`¬(P ∧ Q)`'
+  porque:
+    es: Divide la rama en `¬P` y `¬Q`.
+    en: It splits the branch into `¬P` and `¬Q`.
+- texto:
+    es: '`¬P`'
+    en: '`¬P`'
+  correcta: true
+  porque:
+    es: 'Es un literal: ya no se puede descomponer.'
+    en: 'It is a literal: it cannot be broken down any further.'
+- texto:
+    es: '`P → Q`'
+    en: '`P → Q`'
+  porque:
+    es: Divide la rama en `¬P` y `Q`.
+    en: It splits the branch into `¬P` and `Q`.
+- texto:
+    es: '`P ∧ Q`'
+    en: '`P ∧ Q`'
+  porque:
+    es: Añade `P` y `Q` a la rama.
+    en: It adds `P` and `Q` to the branch.
+pistas:
+- es: Busca la que ya no se puede descomponer.
+  en: Look for the one that cannot be broken down any further.
+explicacion:
+  es: '`¬P` es un [[literal]], un átomo negado, y a los literales no se les aplica ninguna regla.'
+  en: '`¬P` is a [[literal]], a negated atom, and no rule applies to literals.'

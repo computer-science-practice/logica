@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-del-arbol
+- doble-negacion
+enunciado:
+  es: En un árbol semántico, ¿qué se añade al aplicar la regla de `¬(P → ¬Q)`?
+  en: In a semantic tableau, what is added when the rule of `¬(P → ¬Q)` is applied?
+opciones:
+- texto:
+    es: '`P` y `Q`, en la misma rama'
+    en: '`P` and `Q`, on the same branch'
+  correcta: true
+  porque:
+    es: El antecedente `P` es verdadero y el consecuente `¬Q`, falso, así que `Q` es verdadera.
+    en: The antecedent `P` is true and the consequent `¬Q` is false, so `Q` is true.
+- texto:
+    es: '`P` y `¬Q`, en la misma rama'
+    en: '`P` and `¬Q`, on the same branch'
+  porque:
+    es: El consecuente es `¬Q`, y lo que se añade es su negación.
+    en: The consequent is `¬Q`, and what you add is its negation.
+- texto:
+    es: '`¬P` en una rama y `¬Q` en la otra'
+    en: '`¬P` on one branch and `¬Q` on the other'
+  porque:
+    es: Esa es la regla de `P → ¬Q` sin negar.
+    en: That is the rule for `P → ¬Q` without the negation.
+- texto:
+    es: '`P` en una rama y `Q` en la otra'
+    en: '`P` on one branch and `Q` on the other'
+  porque:
+    es: 'Hacen falta las dos a la vez: la rama no se divide.'
+    en: 'Both are needed at once: the branch does not split.'
+pistas:
+- es: Antecedente verdadero y consecuente falso. ¿Cuál es el consecuente?
+  en: True antecedent and false consequent. What is the consequent?
+explicacion:
+  es: El antecedente `P` es verdadero y el consecuente `¬Q`, falso, así que `Q` es verdadera. Se añade `P` y `Q`,
+    en la misma rama.
+  en: The antecedent `P` is true and the consequent `¬Q` is false, so `Q` is true. You add `P` and `Q`, on the same
+    branch.

@@ -1,0 +1,24 @@
+tipo: arbol
+dificultad: baja
+conceptos:
+- arbol-semantico
+- reglas-del-arbol-con-cuantificadores
+- rama-cerrada
+- conjunto-satisfacible
+enunciado:
+  es: Construye el árbol semántico de estas fórmulas y di si pueden ser verdaderas a la vez.
+  en: Build the semantic tableau of these formulas and say whether they can be true together.
+formulas:
+- ∃x ¬P(x)
+- ∀x P(x)
+predicados: true
+pistas:
+- es: 'Empieza por la fórmula 1: necesita una constante nueva, y conviene ponerla cuanto antes.'
+  en: 'Start with formula 1: it needs a new constant, and it is best to put it in early.'
+- es: De `∃x ¬P(x)` sale `¬P(a)`, en la misma rama.
+  en: From `∃x ¬P(x)` you get `¬P(a)`, on the same branch.
+explicacion:
+  es: 'El existencial da un objeto que no cumple `P`, y el universal dice que todos la cumplen. Todas las ramas
+    se cierran: no pueden ser verdaderas a la vez.'
+  en: 'The existential gives an object that does not satisfy `P`, and the universal says all of them do. Every branch
+    closes: they cannot be true together.'

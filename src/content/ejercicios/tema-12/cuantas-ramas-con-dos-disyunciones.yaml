@@ -1,0 +1,33 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-arbol
+enunciado:
+  es: Un árbol empieza con `P ∨ Q` y `R ∨ S`. ¿Cuántas ramas tiene al terminar?
+  en: A tableau starts with `P ∨ Q` and `R ∨ S`. How many branches does it have when finished?
+opciones:
+- texto:
+    es: '2'
+    en: '2'
+  porque:
+    es: Eso es después de usar solo una de las dos.
+    en: That is after using only one of the two.
+- texto:
+    es: '3'
+    en: '3'
+  porque:
+    es: La segunda disyunción se aplica en las dos ramas que hay abiertas.
+    en: The second disjunction is applied on both open branches.
+- texto:
+    es: '4'
+    en: '4'
+  correcta: true
+  porque:
+    es: La primera abre dos ramas y la segunda divide cada una en dos.
+    en: The first opens two branches and the second splits each one in two.
+pistas:
+- es: ¿En cuántas ramas abiertas hay que escribir lo que sale de la segunda?
+  en: On how many open branches must the result of the second be written?
+explicacion:
+  es: 'Lo que sale de la segunda disyunción va en las dos ramas abiertas: 2 · 2 = 4, y ninguna se cierra.'
+  en: 'The result of the second disjunction goes on both open branches: 2 · 2 = 4, and none of them closes.'

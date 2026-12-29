@@ -1,0 +1,33 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-arbol-con-cuantificadores
+enunciado:
+  es: En una rama están `Q(a)` y `∃x P(x)`. ¿Qué se añade al aplicar la regla del existencial?
+  en: '`Q(a)` and `∃x P(x)` are on a branch. What is added when the existential rule is applied?'
+opciones:
+- texto:
+    es: '`P(a)`'
+    en: '`P(a)`'
+  porque:
+    es: Nadie ha dicho que el objeto que cumple `P` sea `a`.
+    en: Nobody has said that the object satisfying `P` is `a`.
+- texto:
+    es: '`P(x)`'
+    en: '`P(x)`'
+  porque:
+    es: Hay que cambiar la variable por una constante.
+    en: The variable must be replaced with a constant.
+- texto:
+    es: '`P(b)`'
+    en: '`P(b)`'
+  correcta: true
+  porque:
+    es: La constante tiene que ser nueva en la rama.
+    en: The constant has to be new to the branch.
+pistas:
+- es: ¿Se sabe qué objeto cumple `P`?
+  en: Do we know which object satisfies `P`?
+explicacion:
+  es: 'El existencial necesita una constante **nueva**: `a` ya está en la rama, así que se usa `b`.'
+  en: 'The existential needs a **new** constant: `a` is already on the branch, so `b` is used.'

@@ -1,0 +1,36 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arbol-semantico
+enunciado:
+  es: Quieres saber con un árbol si `P → Q, R ∨ P ∴ Q` es válido. ¿Con qué fórmulas empieza?
+  en: You want to find out with a tableau whether `P → Q, R ∨ P ∴ Q` is valid. Which formulas does it start with?
+opciones:
+- texto:
+    es: '`P → Q`, `R ∨ P` y `Q`'
+    en: '`P → Q`, `R ∨ P` and `Q`'
+  porque:
+    es: Así se vería si la conclusión puede ser verdadera con las premisas, que no es lo mismo que ver si está obligada.
+    en: That would show whether the conclusion can be true along with the premises, which is not the same as whether
+      it has to be.
+- texto:
+    es: '`P → Q`, `R ∨ P` y `¬Q`'
+    en: '`P → Q`, `R ∨ P` and `¬Q`'
+  correcta: true
+  porque:
+    es: 'Se busca un contraejemplo: premisas verdaderas y conclusión falsa.'
+    en: 'You are looking for a counterexample: true premises and a false conclusion.'
+- texto:
+    es: '`¬(P → Q)`, `¬(R ∨ P)` y `¬Q`'
+    en: '`¬(P → Q)`, `¬(R ∨ P)` and `¬Q`'
+  porque:
+    es: Las premisas no se niegan.
+    en: The premises are not negated.
+pistas:
+- es: ¿Cómo es un contraejemplo?
+  en: What does a counterexample look like?
+explicacion:
+  es: El [[arbol-semantico|árbol]] busca un contraejemplo, así que empieza con las premisas y la negación de la
+    conclusión.
+  en: The [[arbol-semantico|tableau]] looks for a counterexample, so it starts with the premises and the negation
+    of the conclusion.

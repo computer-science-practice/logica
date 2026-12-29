@@ -1,0 +1,25 @@
+tipo: arbol
+dificultad: alta
+conceptos:
+- arbol-semantico
+- reglas-del-arbol-con-cuantificadores
+- rama-cerrada
+enunciado:
+  es: '"Si un equipo gana a otro, el otro no le gana a él. Por lo tanto, el equipo a no se gana a sí mismo." Construye
+    el árbol semántico de este razonamiento y di si es válido.'
+  en: '"If one team beats another, the other does not beat it. Therefore, team a does not beat itself." Build the
+    semantic tableau of this argument and say whether it is valid.'
+premisas:
+- ∀x ∀y (G(x, y) → ¬G(y, x))
+conclusion: ¬G(a, a)
+predicados: true
+pistas:
+- es: Empieza por la fórmula 1, con una de las constantes que ya hay. Si no hay ninguna, usa `a`.
+  en: Start with formula 1, with one of the constants already there. If there are none, use `a`.
+- es: De `∀x ∀y (G(x, y) → ¬G(y, x))` sale `∀y (G(a, y) → ¬G(y, a))`, en la misma rama.
+  en: From `∀x ∀y (G(x, y) → ¬G(y, x))` you get `∀y (G(a, y) → ¬G(y, a))`, on the same branch.
+explicacion:
+  es: 'Los dos universales se pueden aplicar a la misma constante: `x` y `y` pueden ser el mismo objeto. Todas las
+    ramas se cierran: es válido.'
+  en: 'Both universals can be applied to the same constant: `x` and `y` can be the same object. Every branch closes:
+    it is valid.'

@@ -1,0 +1,23 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-completa
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- P → (Q ∨ R)
+- ¬Q
+conclusion: ¬P
+pistas:
+- es: Todas dividen la rama. Con la fórmula 1, una de las dos ramas se cierra enseguida.
+  en: They all split the branch. With formula 1, one of the two branches closes at once.
+- es: De `P → Q ∨ R` sale en una rama `¬P` y en la otra `Q ∨ R`.
+  en: From `P → Q ∨ R` you get `¬P` on one branch and `Q ∨ R` on the other.
+explicacion:
+  es: '`P` puede seguir siendo verdadera gracias a `R`. Queda una rama abierta y completa: no es válido, con {P
+    = V, Q = F, R = V}.'
+  en: '`P` can still be true thanks to `R`. An open and complete branch is left: it is not valid, with {P = T, Q
+    = F, R = T}.'

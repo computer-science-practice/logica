@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-del-arbol
+- bicondicional
+enunciado:
+  es: En un árbol semántico, ¿qué se añade al aplicar la regla de `¬(P ↔ Q)`?
+  en: In a semantic tableau, what is added when the rule of `¬(P ↔ Q)` is applied?
+opciones:
+- texto:
+    es: '`P` y `¬Q` en una rama y `¬P` y `Q` en la otra'
+    en: '`P` and `¬Q` on one branch and `¬P` and `Q` on the other'
+  correcta: true
+  porque:
+    es: Es falso cuando sus lados tienen valores contrarios.
+    en: It is false when its sides have opposite values.
+- texto:
+    es: '`¬P` y `¬Q`, en la misma rama'
+    en: '`¬P` and `¬Q`, on the same branch'
+  porque:
+    es: Con los dos falsos, el bicondicional es verdadero.
+    en: With both false, the biconditional is true.
+- texto:
+    es: '`P` y `Q` en una rama y `¬P` y `¬Q` en la otra'
+    en: '`P` and `Q` on one branch and `¬P` and `¬Q` on the other'
+  porque:
+    es: Esa es la regla del bicondicional sin negar.
+    en: That is the rule for the unnegated biconditional.
+- texto:
+    es: '`¬P` en una rama y `¬Q` en la otra'
+    en: '`¬P` on one branch and `¬Q` on the other'
+  porque:
+    es: Falta decir qué pasa con el otro átomo en cada rama.
+    en: What happens to the other atom on each branch is missing.
+pistas:
+- es: ¿Cuándo es falso un bicondicional?
+  en: When is a biconditional false?
+explicacion:
+  es: Es falso cuando sus lados tienen valores contrarios. Se añade `P` y `¬Q` en una rama y `¬P` y `Q` en la otra.
+  en: It is false when its sides have opposite values. You add `P` and `¬Q` on one branch and `¬P` and `Q` on the
+    other.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-arbol
+- implicacion
+enunciado:
+  es: En un árbol semántico, ¿qué se añade al aplicar la regla de `¬(P → Q)`?
+  en: In a semantic tableau, what is added when the rule of `¬(P → Q)` is applied?
+opciones:
+- texto:
+    es: '`¬P` y `¬Q`, en la misma rama'
+    en: '`¬P` and `¬Q`, on the same branch'
+  porque:
+    es: Si `P` fuera falsa, la implicación sería verdadera.
+    en: If `P` were false, the conditional would be true.
+- texto:
+    es: '`P` y `¬Q`, en la misma rama'
+    en: '`P` and `¬Q`, on the same branch'
+  correcta: true
+  porque:
+    es: Una implicación solo es falsa con el antecedente verdadero y el consecuente falso.
+    en: A conditional is false only with a true antecedent and a false consequent.
+- texto:
+    es: '`P` en una rama y `¬Q` en la otra'
+    en: '`P` on one branch and `¬Q` on the other'
+  porque:
+    es: Hacen falta las dos cosas a la vez.
+    en: Both are needed at once.
+- texto:
+    es: '`¬P` en una rama y `Q` en la otra'
+    en: '`¬P` on one branch and `Q` on the other'
+  porque:
+    es: Esa es la regla de la implicación sin negar.
+    en: That is the rule for the unnegated conditional.
+pistas:
+- es: ¿En qué fila de su tabla es falsa una implicación?
+  en: In which row of its table is a conditional false?
+explicacion:
+  es: Una implicación solo es falsa con el antecedente verdadero y el consecuente falso. Se añade `P` y `¬Q`, en
+    la misma rama.
+  en: A conditional is false only with a true antecedent and a false consequent. You add `P` and `¬Q`, on the same
+    branch.

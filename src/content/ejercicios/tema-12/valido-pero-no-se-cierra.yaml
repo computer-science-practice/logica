@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reglas-del-arbol-con-cuantificadores
+enunciado:
+  es: Un razonamiento con cuantificadores es válido, pero alguien lleva cien pasos y su árbol no se cierra. No hay
+    ningún paso mal. ¿Cómo puede ser?
+  en: An argument with quantifiers is valid, but someone has taken a hundred steps and their tableau does not close.
+    No step is wrong. How can that be?
+opciones:
+- texto:
+    es: 'No puede ser: si es válido, se cierra con cualquier orden'
+    en: 'It cannot be: if it is valid, it closes in any order'
+  porque:
+    es: Si se aplica siempre el mismo universal y se olvida otra fórmula, puede no cerrarse nunca.
+    en: If the same universal is always applied and another formula is forgotten, it may never close.
+- texto:
+    es: Puede que siempre use las mismas fórmulas y tenga otra olvidada
+    en: They may keep using the same formulas and have forgotten another
+  correcta: true
+  porque:
+    es: El cierre está asegurado solo si a todas les llega el turno.
+    en: Closing is guaranteed only if every formula gets its turn.
+- texto:
+    es: Es que los árboles no sirven para razonamientos con cuantificadores
+    en: Tableaux do not work for arguments with quantifiers
+  porque:
+    es: 'Sirven: si es válido y no se olvida ninguna regla, se acaba cerrando.'
+    en: 'They do: if it is valid and no rule is forgotten, it ends up closing.'
+pistas:
+- es: Un universal se puede aplicar una y otra vez. ¿Qué pasa con las demás fórmulas mientras tanto?
+  en: A universal can be applied again and again. What happens to the other formulas meanwhile?
+explicacion:
+  es: Un universal se puede aplicar sin fin. Para que el árbol de un razonamiento válido se cierre, hay que aplicar
+    las reglas por turnos, sin dejar ninguna olvidada.
+  en: A universal can be applied endlessly. For the tableau of a valid argument to close, the rules must be applied
+    in turn, without forgetting any.

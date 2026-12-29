@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rama-cerrada
+- doble-negacion
+enunciado:
+  es: En una rama están `¬P` y `¬¬P`. ¿Se puede cerrar?
+  en: '`¬P` and `¬¬P` are on a branch. Can it be closed?'
+opciones:
+- texto:
+    es: No, porque las dos son negaciones
+    en: No, because both are negations
+  porque:
+    es: La segunda es la negación de la primera.
+    en: The second is the negation of the first.
+- texto:
+    es: No, hasta que aparezca `P`
+    en: No, until `P` appears
+  porque:
+    es: '`¬¬P` ya es lo mismo que `P`.'
+    en: '`¬¬P` is already the same as `P`.'
+- texto:
+    es: Sí
+    en: 'Yes'
+  correcta: true
+  porque:
+    es: '`¬¬P` es la negación de `¬P`: no pueden ser verdaderas a la vez.'
+    en: '`¬¬P` is the negation of `¬P`: they cannot both be true.'
+pistas:
+- es: ¿Qué fórmula es la negación de `¬P`?
+  en: Which formula is the negation of `¬P`?
+explicacion:
+  es: 'Se puede cerrar: `¬¬P` es la negación de `¬P`.'
+  en: 'It can be closed: `¬¬P` is the negation of `¬P`.'

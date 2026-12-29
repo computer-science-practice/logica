@@ -1,0 +1,26 @@
+tipo: arbol
+dificultad: alta
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-completa
+- enunciados-equivalentes
+enunciado:
+  es: ¿Son equivalentes `(P ∨ Q) ∧ R` y `P ∨ (Q ∧ R)`? Compruébalo con el árbol semántico de la negación de su bicondicional.
+  en: Are `(P ∨ Q) ∧ R` and `P ∨ (Q ∧ R)` equivalent? Check it with the semantic tableau of the negation of their
+    biconditional.
+formulas:
+- ¬(((P ∨ Q) ∧ R) ↔ (P ∨ (Q ∧ R)))
+pistas:
+- es: Empieza por la fórmula 1, que divide la rama en dos.
+  en: Start with formula 1, which splits the branch in two.
+- es: De `¬((P ∨ Q) ∧ R ↔ P ∨ (Q ∧ R))` sale en una rama `(P ∨ Q) ∧ R` y `¬(P ∨ (Q ∧ R))` y en la otra `¬((P ∨ Q)
+    ∧ R)` y `P ∨ (Q ∧ R)`.
+  en: From `¬((P ∨ Q) ∧ R ↔ P ∨ (Q ∧ R))` you get `(P ∨ Q) ∧ R` and `¬(P ∨ (Q ∧ R))` on one branch and `¬((P ∨ Q)
+    ∧ R)` and `P ∨ (Q ∧ R)` on the other.
+explicacion:
+  es: 'No son equivalentes: si se cumple `P` y no se cumple `R`, la segunda es verdadera y la primera no. Queda
+    una rama abierta y completa: la fórmula de la que se parte puede ser verdadera, con {P = V, R = F}. `Q` puede
+    tener cualquier valor.'
+  en: 'They are not equivalent: if `P` holds and `R` does not, the second is true and the first is not. An open
+    and complete branch is left: the starting formula can be true, with {P = T, R = F}. `Q` can have any value.'

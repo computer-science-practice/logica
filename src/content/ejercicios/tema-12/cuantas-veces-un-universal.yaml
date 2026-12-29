@@ -1,0 +1,33 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-arbol-con-cuantificadores
+enunciado:
+  es: ¿Cuántas veces se puede aplicar la regla de `∀x P(x)` en una rama?
+  en: How many times can the rule of `∀x P(x)` be applied on a branch?
+opciones:
+- texto:
+    es: Una sola vez
+    en: Only once
+  porque:
+    es: Eso es para el existencial.
+    en: That is for the existential.
+- texto:
+    es: Las que hagan falta, con cada constante de la rama
+    en: As many as needed, with each constant on the branch
+  correcta: true
+  porque:
+    es: Vale para todos los objetos, también para los que aparezcan más tarde.
+    en: It holds for every object, including those that appear later.
+- texto:
+    es: 'Ninguna: no se puede descomponer'
+    en: 'None: it cannot be broken down'
+  porque:
+    es: Se descompone cambiando la variable por una constante.
+    en: It is broken down by replacing the variable with a constant.
+pistas:
+- es: ¿De cuántos objetos habla un universal?
+  en: How many objects does a universal talk about?
+explicacion:
+  es: 'Un universal vale para todos los objetos: se aplica a cada constante de la rama.'
+  en: 'A universal holds for every object: it is applied to each constant on the branch.'

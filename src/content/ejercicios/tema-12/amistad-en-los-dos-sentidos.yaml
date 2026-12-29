@@ -1,0 +1,26 @@
+tipo: arbol
+dificultad: alta
+conceptos:
+- arbol-semantico
+- reglas-del-arbol-con-cuantificadores
+- rama-cerrada
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- ∀x ∀y (R(x, y) → R(y, x))
+- R(a, b)
+conclusion: R(b, a)
+predicados: true
+pistas:
+- es: ¿Qué constantes hay que poner para que aparezca `R(a, b)`?
+  en: Which constants must be used for `R(a, b)` to appear?
+- es: Empieza por la fórmula 1, con una de las constantes que ya hay. Si no hay ninguna, usa `a`.
+  en: Start with formula 1, with one of the constants already there. If there are none, use `a`.
+- es: De `∀x ∀y (R(x, y) → R(y, x))` sale `∀y (R(a, y) → R(y, a))`, en la misma rama.
+  en: From `∀x ∀y (R(x, y) → R(y, x))` you get `∀y (R(a, y) → R(y, a))`, on the same branch.
+explicacion:
+  es: 'Primero se quita `∀x` con `a` y después `∀y` con `b`. Con otras constantes no se cierra. Todas las ramas
+    se cierran: es válido.'
+  en: 'First `∀x` is removed with `a` and then `∀y` with `b`. With other constants it does not close. Every branch
+    closes: it is valid.'

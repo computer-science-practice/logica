@@ -1,0 +1,23 @@
+tipo: contraejemplo
+dificultad: alta
+conceptos:
+- contraejemplo
+- rama-cerrada
+- arbol-semantico
+enunciado:
+  es: Haz en un papel el árbol semántico del razonamiento y da un contraejemplo, o indica que es válido.
+  en: Build the semantic tableau of the argument on paper and give a counterexample, or state that it is valid.
+premisas:
+- P ∨ Q
+- ¬(P ∧ Q)
+- P → R
+- Q → S
+conclusion: R ∨ S
+pistas:
+- es: Las fórmulas iniciales son `P ∨ Q`, `¬(P ∧ Q)`, `P → R`, `Q → S`, `¬(R ∨ S)`. Empieza por `¬(R ∨ S)`.
+  en: The initial formulas are `P ∨ Q`, `¬(P ∧ Q)`, `P → R`, `Q → S`, `¬(R ∨ S)`. Start with `¬(R ∨ S)`.
+explicacion:
+  es: 'Se cumpla `P` o `Q`, se llega a `R` o a `S`. La segunda premisa no hace falta. Todas las ramas se cierran:
+    es válido.'
+  en: 'Whether `P` or `Q` holds, you reach `R` or `S`. The second premise is not needed. Every branch closes: it
+    is valid.'

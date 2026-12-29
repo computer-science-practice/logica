@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-del-arbol
+enunciado:
+  es: Este árbol tiene un paso mal. ¿Cuál?
+  en: This tableau has a wrong step. Which one?
+opciones:
+- texto:
+    es: Lo que sale de la fórmula 1
+    en: What comes from formula 1
+  porque:
+    es: 'La disyunción divide la rama en sus dos lados: está bien.'
+    en: 'The disjunction splits the branch into its two sides: it is right.'
+- texto:
+    es: Lo que sale de la fórmula 2
+    en: What comes from formula 2
+  correcta: true
+  porque:
+    es: De `¬(P → R)` salen `P` y `¬R`, no `¬P` y `¬R`.
+    en: '`¬(P → R)` gives `P` and `¬R`, not `¬P` and `¬R`.'
+- texto:
+    es: Haber cerrado la rama de la izquierda
+    en: Having closed the left branch
+  porque:
+    es: '`¬P` y `P` se contradicen: el cierre es correcto con lo que hay escrito.'
+    en: '`¬P` and `P` contradict each other: the closing is right with what is written.'
+figura:
+  arbol:
+    formulas:
+    - P ∨ Q
+    - ¬(P → R)
+    pasos:
+    - '2: ¬P, ¬R'
+    - '1: P | Q'
+    - '✗ 5: 3, 5'
+    marcas: cerradas
+pistas:
+- es: 'Comprueba cada regla: ¿cuándo es falsa una implicación?'
+  en: 'Check each rule: when is a conditional false?'
+explicacion:
+  es: '`¬(P → R)` obliga a que el antecedente sea verdadero: tendrían que salir `P` y `¬R`.'
+  en: '`¬(P → R)` forces the antecedent to be true: it should give `P` and `¬R`.'

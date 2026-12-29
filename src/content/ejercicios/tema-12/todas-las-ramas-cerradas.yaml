@@ -1,0 +1,35 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arbol-semantico
+- razonamiento-valido
+enunciado:
+  es: Empiezas un árbol con las premisas y la conclusión negada, y todas sus ramas se cierran. ¿Qué has demostrado?
+  en: You start a tableau with the premises and the negated conclusion, and all its branches close. What have you
+    proved?
+opciones:
+- texto:
+    es: Que el razonamiento es válido
+    en: That the argument is valid
+  correcta: true
+  porque:
+    es: No hay ninguna interpretación con las premisas verdaderas y la conclusión falsa.
+    en: There is no interpretation with true premises and a false conclusion.
+- texto:
+    es: Que el razonamiento no es válido
+    en: That the argument is not valid
+  porque:
+    es: Para eso haría falta un contraejemplo, y no queda ninguna rama abierta.
+    en: That would need a counterexample, and no branch is left open.
+- texto:
+    es: Que la conclusión es falsa
+    en: That the conclusion is false
+  porque:
+    es: La conclusión se negó solo para ver qué pasaba.
+    en: The conclusion was negated only to see what would happen.
+pistas:
+- es: ¿Qué se buscaba con el árbol?
+  en: What was the tableau looking for?
+explicacion:
+  es: 'El árbol buscaba un contraejemplo y no lo hay: el razonamiento es [[razonamiento-valido|válido]].'
+  en: 'The tableau was looking for a counterexample and there is none: the argument is [[razonamiento-valido|valid]].'

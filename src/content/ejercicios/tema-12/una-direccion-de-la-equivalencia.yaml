@@ -1,0 +1,38 @@
+tipo: test
+dificultad: alta
+conceptos:
+- enunciados-equivalentes
+- arbol-semantico
+enunciado:
+  es: El árbol de `¬(A → B)` se cierra entero, y el de `¬(B → A)` tiene una rama abierta y completa. A y B son dos
+    fórmulas. ¿Qué relación tienen?
+  en: The tableau of `¬(A → B)` closes completely, and that of `¬(B → A)` has an open and complete branch. A and
+    B are two formulas. How are they related?
+opciones:
+- texto:
+    es: Son equivalentes
+    en: They are equivalent
+  porque:
+    es: Hay un caso con B verdadera y A falsa.
+    en: There is a case with B true and A false.
+- texto:
+    es: B se deduce de A, pero A no se deduce de B
+    en: B follows from A, but A does not follow from B
+  correcta: true
+  porque:
+    es: '`A → B` es una tautología y `B → A` no lo es.'
+    en: '`A → B` is a tautology and `B → A` is not.'
+- texto:
+    es: A se deduce de B, pero B no se deduce de A
+    en: A follows from B, but B does not follow from A
+  porque:
+    es: 'Es al revés: la que se cierra es la negación de `A → B`.'
+    en: 'It is the other way round: the one that closes is the negation of `A → B`.'
+pistas:
+- es: Un árbol de `¬(A → B)` cerrado quiere decir que `A → B` es una tautología.
+  en: A closed tableau of `¬(A → B)` means that `A → B` is a tautology.
+explicacion:
+  es: De A se deduce B, porque `A → B` es una tautología. Al revés no, porque la rama abierta da un caso con B verdadera
+    y A falsa.
+  en: B follows from A, because `A → B` is a tautology. Not the other way round, because the open branch gives a
+    case with B true and A false.

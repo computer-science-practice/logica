@@ -1,0 +1,37 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reglas-del-arbol-con-cuantificadores
+enunciado:
+  es: Un árbol empieza con `∀x (P(x) → Q(x))` y `∃x P(x)`. Primero se aplica el universal con `a` y después el existencial.
+    ¿Qué pasa?
+  en: A tableau starts with `∀x (P(x) → Q(x))` and `∃x P(x)`. First the universal is applied with `a` and then the
+    existential. What happens?
+opciones:
+- texto:
+    es: 'Es un error: los existenciales van siempre primero'
+    en: 'It is a mistake: existentials always go first'
+  porque:
+    es: Es un consejo para escribir menos, no una regla.
+    en: It is advice for writing less, not a rule.
+- texto:
+    es: El existencial puede usar `a`, porque la puso el universal
+    en: The existential can use `a`, because the universal put it there
+  porque:
+    es: 'Da igual quién la pusiera: ya está en la rama.'
+    en: 'It does not matter what put it there: it is already on the branch.'
+- texto:
+    es: El existencial necesita `b`, y hay que volver a aplicar el universal con `b`
+    en: The existential needs `b`, and the universal has to be applied again with `b`
+  correcta: true
+  porque:
+    es: 'Es correcto, pero más largo: el paso con `a` no ha servido de mucho.'
+    en: 'It is correct, but longer: the step with `a` was of little use.'
+pistas:
+- es: ¿Qué constante puede usar el existencial ahora?
+  en: Which constant can the existential use now?
+explicacion:
+  es: El existencial pide una constante nueva, `b`, y el universal tiene que aplicarse también a ella. Empezando
+    por el existencial se ahorra un paso con el universal.
+  en: The existential asks for a new constant, `b`, and the universal has to be applied to it too. Starting with
+    the existential saves one step with the universal.

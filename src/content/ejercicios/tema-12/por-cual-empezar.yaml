@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-del-arbol
+enunciado:
+  es: Un árbol empieza con `P ∨ Q`, `R → S` y `¬(Q ∨ S)`. ¿Qué fórmula conviene usar primero?
+  en: A tableau starts with `P ∨ Q`, `R → S` and `¬(Q ∨ S)`. Which formula is it best to use first?
+opciones:
+- texto:
+    es: '`P ∨ Q`, porque es la primera'
+    en: '`P ∨ Q`, because it is the first one'
+  porque:
+    es: El orden en que están escritas no importa.
+    en: The order in which they are written does not matter.
+- texto:
+    es: '`¬(Q ∨ S)`, porque no divide la rama'
+    en: '`¬(Q ∨ S)`, because it does not split the branch'
+  correcta: true
+  porque:
+    es: Da `¬Q` y `¬S`, y con ellas las otras dos cierran enseguida una rama.
+    en: It gives `¬Q` and `¬S`, and with them the other two close a branch at once.
+- texto:
+    es: '`R → S`, porque es una implicación'
+    en: '`R → S`, because it is a conditional'
+  porque:
+    es: Divide la rama, y todo lo de después se escribiría dos veces.
+    en: It splits the branch, and everything after that would be written twice.
+pistas:
+- es: ¿Cuál de las tres sigue en la misma rama?
+  en: Which of the three continues on the same branch?
+explicacion:
+  es: 'Primero lo que no divide: `¬(Q ∨ S)` da `¬Q` y `¬S`, que después cierran una rama de cada una de las otras
+    dos.'
+  en: 'First what does not split: `¬(Q ∨ S)` gives `¬Q` and `¬S`, which later close one branch of each of the other
+    two.'

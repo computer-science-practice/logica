@@ -1,0 +1,24 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- bicondicional
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- P ↔ Q
+- ¬Q
+conclusion: ¬P
+pistas:
+- es: 'Aplica la regla de la fórmula 1: las dos ramas se cierran enseguida.'
+  en: 'Apply the rule of formula 1: both branches close at once.'
+- es: De `P ↔ Q` sale en una rama `P` y `Q` y en la otra `¬P` y `¬Q`.
+  en: From `P ↔ Q` you get `P` and `Q` on one branch and `¬P` and `¬Q` on the other.
+explicacion:
+  es: 'Los dos lados de un bicondicional valen lo mismo: si uno es falso, el otro también. Todas las ramas se cierran:
+    es válido.'
+  en: 'Both sides of a biconditional have the same value: if one is false, so is the other. Every branch closes:
+    it is valid.'

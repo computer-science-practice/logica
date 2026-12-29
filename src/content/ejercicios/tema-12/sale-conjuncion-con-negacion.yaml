@@ -1,0 +1,33 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-arbol
+enunciado:
+  es: En un árbol semántico, ¿qué se añade al aplicar la regla de `P ∧ ¬Q`?
+  en: In a semantic tableau, what is added when the rule of `P ∧ ¬Q` is applied?
+opciones:
+- texto:
+    es: '`P` y `¬Q`, en la misma rama'
+    en: '`P` and `¬Q`, on the same branch'
+  correcta: true
+  porque:
+    es: Una conjunción solo es verdadera si lo son sus dos partes.
+    en: A conjunction is true only if both of its parts are.
+- texto:
+    es: '`P` en una rama y `¬Q` en la otra'
+    en: '`P` on one branch and `¬Q` on the other'
+  porque:
+    es: 'Una conjunción no deja elegir: se cumplen las dos partes a la vez.'
+    en: 'A conjunction leaves no choice: both parts hold at once.'
+- texto:
+    es: '`¬P` y `Q`, en la misma rama'
+    en: '`¬P` and `Q`, on the same branch'
+  porque:
+    es: Eso niega las dos partes, y la fórmula las afirma.
+    en: That negates both parts, and the formula asserts them.
+pistas:
+- es: ¿De cuántas maneras puede ser verdadera una conjunción?
+  en: In how many ways can a conjunction be true?
+explicacion:
+  es: Una conjunción solo es verdadera si lo son sus dos partes. Se añade `P` y `¬Q`, en la misma rama.
+  en: A conjunction is true only if both of its parts are. You add `P` and `¬Q`, on the same branch.

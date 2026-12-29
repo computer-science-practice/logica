@@ -1,0 +1,22 @@
+tipo: arbol
+dificultad: alta
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-completa
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- P → (Q → R)
+conclusion: (P → Q) → R
+pistas:
+- es: 'Empieza por la fórmula 2: lo que sale de ella no divide la rama.'
+  en: 'Start with formula 2: what follows from it does not split the branch.'
+- es: De `¬((P → Q) → R)` salen `P → Q` y `¬R`, en la misma rama.
+  en: From `¬((P → Q) → R)` you get `P → Q` and `¬R`, on the same branch.
+explicacion:
+  es: 'Cambiar los paréntesis de sitio cambia el significado: con `P` falsa la premisa se cumple sin que haga falta
+    `R`. Queda una rama abierta y completa: no es válido, con {P = F, R = F}. `Q` puede tener cualquier valor.'
+  en: 'Moving the brackets changes the meaning: with `P` false the premise holds without needing `R`. An open and
+    complete branch is left: it is not valid, with {P = F, R = F}. `Q` can have any value.'

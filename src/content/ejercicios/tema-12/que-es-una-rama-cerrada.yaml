@@ -1,0 +1,33 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rama-cerrada
+enunciado:
+  es: ¿Cuándo se cierra una rama de un árbol semántico?
+  en: When does a branch of a semantic tableau close?
+opciones:
+- texto:
+    es: Cuando ya no quedan reglas por aplicar en ella
+    en: When there are no rules left to apply on it
+  porque:
+    es: Eso es una rama completa, y puede estar abierta.
+    en: That is a complete branch, and it may be open.
+- texto:
+    es: Cuando todas sus fórmulas son literales
+    en: When all its formulas are literals
+  porque:
+    es: Los literales no se contradicen por ser literales.
+    en: Literals do not contradict each other just for being literals.
+- texto:
+    es: Cuando contiene una fórmula y su negación
+    en: When it contains a formula and its negation
+  correcta: true
+  porque:
+    es: Las dos no pueden ser verdaderas a la vez, así que ese camino es imposible.
+    en: They cannot both be true, so that path is impossible.
+pistas:
+- es: ¿Qué haría imposible que todo lo de la rama fuera verdadero?
+  en: What would make it impossible for everything on the branch to be true?
+explicacion:
+  es: Una [[rama-cerrada|rama se cierra]] cuando contiene una fórmula y su negación.
+  en: A [[rama-cerrada|branch closes]] when it contains a formula and its negation.

@@ -1,0 +1,38 @@
+tipo: test
+dificultad: alta
+conceptos:
+- rama-completa
+- interpretacion-en-predicados
+enunciado:
+  es: Los literales de una rama abierta y completa son `R(a, b)`, `¬R(b, a)`, `P(b)` y `¬P(a)`, y no hay más constantes.
+    ¿Qué interpretación da?
+  en: The literals on an open and complete branch are `R(a, b)`, `¬R(b, a)`, `P(b)` and `¬P(a)`, and there are no
+    other constants. Which interpretation does it give?
+opciones:
+- texto:
+    es: Dominio `{a}`, con `P(a)` = F
+    en: Domain `{a}`, with `P(a)` = F
+  porque:
+    es: La rama habla de dos objetos, y de `b` dice algo distinto que de `a`.
+    en: The branch talks about two objects, and says something different about `b` than about `a`.
+- texto:
+    es: Dominio `{a, b}`, con `P` verdadera solo para `b`, y `R` verdadera para el par `(a, b)`
+    en: Domain `{a, b}`, with `P` true only of `b`, and `R` true of the pair `(a, b)`
+  correcta: true
+  porque:
+    es: El dominio son las constantes de la rama, y se cumple lo que está sin negar.
+    en: The domain is the constants on the branch, and what is unnegated holds.
+- texto:
+    es: Dominio `{a, b}`, con `P` y `R` verdaderas para todos
+    en: Domain `{a, b}`, with `P` and `R` true of everything
+  porque:
+    es: En la rama están `¬P(a)` y `¬R(b, a)`.
+    en: '`¬P(a)` and `¬R(b, a)` are on the branch.'
+pistas:
+- es: Los objetos son las constantes que aparecen en la rama.
+  en: The objects are the constants that appear on the branch.
+explicacion:
+  es: El dominio son las constantes, `a` y `b`; `P` se cumple para `b` y `R`, para el par `(a, b)`. Lo que no aparece
+    sin negar se toma como falso.
+  en: The domain is the constants, `a` and `b`; `P` holds of `b` and `R` of the pair `(a, b)`. What does not appear
+    unnegated is taken as false.

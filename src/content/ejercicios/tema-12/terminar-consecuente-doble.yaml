@@ -1,0 +1,32 @@
+tipo: contraejemplo
+dificultad: media
+conceptos:
+- contraejemplo
+- rama-cerrada
+- arbol-semantico
+enunciado:
+  es: Este árbol semántico del razonamiento está a medias. Termínalo en un papel y da un contraejemplo, o indica
+    que es válido.
+  en: This semantic tableau of the argument is unfinished. Finish it on paper and give a counterexample, or state
+    that it is valid.
+premisas:
+- P → (Q ∧ R)
+- ¬Q ∨ ¬R
+conclusion: ¬P
+figura:
+  arbol:
+    premisas:
+    - P → (Q ∧ R)
+    - ¬Q ∨ ¬R
+    conclusion: ¬P
+    pasos:
+    - '1: ¬P | Q ∧ R'
+    marcas: cerradas
+pistas:
+- es: Mira qué ramas siguen abiertas y qué fórmulas quedan por descomponer en ellas.
+  en: See which branches are still open and which formulas are still to be broken down on them.
+explicacion:
+  es: 'Con `P` harían falta `Q` y `R`, y la segunda premisa no deja que se cumplan las dos. Todas las ramas se cierran:
+    es válido.'
+  en: 'With `P`, both `Q` and `R` would be needed, and the second premise does not let both hold. Every branch closes:
+    it is valid.'

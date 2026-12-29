@@ -1,0 +1,37 @@
+tipo: contraejemplo
+dificultad: media
+conceptos:
+- contraejemplo
+- rama-completa
+- arbol-semantico
+enunciado:
+  es: Este árbol semántico del razonamiento está a medias. Termínalo en un papel y da un contraejemplo, o indica
+    que es válido.
+  en: This semantic tableau of the argument is unfinished. Finish it on paper and give a counterexample, or state
+    that it is valid.
+premisas:
+- P ∨ Q
+- Q → R
+- ¬R
+conclusion: ¬P
+figura:
+  arbol:
+    premisas:
+    - P ∨ Q
+    - Q → R
+    - ¬R
+    conclusion: ¬P
+    pasos:
+    - '2: ¬Q | R'
+    - '✗ 6: 3, 6'
+    marcas: cerradas
+pistas:
+- es: Mira qué ramas siguen abiertas y qué fórmulas quedan por descomponer en ellas.
+  en: See which branches are still open and which formulas are still to be broken down on them.
+- es: 'Mira los literales de una rama abierta y completa: un átomo sin negar es V y uno negado es F.'
+  en: 'Look at the literals on an open and complete branch: an unnegated atom is T and a negated one is F.'
+explicacion:
+  es: '`¬R` impide `Q`, y entonces se cumple `P`. Queda una rama abierta y completa: no es válido, con {P = V, Q
+    = F, R = F}.'
+  en: '`¬R` prevents `Q`, so `P` holds. An open and complete branch is left: it is not valid, with {P = T, Q = F,
+    R = F}.'

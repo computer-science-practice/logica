@@ -1,0 +1,24 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol-con-cuantificadores
+- rama-completa
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- ∀x (P(x) → Q(x))
+- Q(a)
+conclusion: P(a)
+predicados: true
+pistas:
+- es: Empieza por la fórmula 1, con una de las constantes que ya hay. Si no hay ninguna, usa `a`.
+  en: Start with formula 1, with one of the constants already there. If there are none, use `a`.
+- es: De `∀x (P(x) → Q(x))` sale `P(a) → Q(a)`, en la misma rama.
+  en: From `∀x (P(x) → Q(x))` you get `P(a) → Q(a)`, on the same branch.
+explicacion:
+  es: 'La implicación no se puede leer al revés, tampoco con cuantificadores. Queda abierta una rama con `¬P(a)`
+    y `Q(a)`: no es válido. Es una interpretación con dominio {a}.'
+  en: 'The conditional cannot be read backwards, with quantifiers either. A branch with `¬P(a)` and `Q(a)` stays
+    open: it is not valid. It is an interpretation with domain {a}.'

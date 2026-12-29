@@ -1,0 +1,22 @@
+tipo: arbol
+dificultad: alta
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- tautologia
+enunciado:
+  es: ¿Es una tautología `((P → Q) → P) → P`? Compruébalo con el árbol semántico de su negación, que ya está escrita.
+  en: Is `((P → Q) → P) → P` a tautology? Check it with the semantic tableau of its negation, which is already written.
+formulas:
+- ¬(((P → Q) → P) → P)
+pistas:
+- es: 'Empieza por la fórmula 1: lo que sale de ella no divide la rama.'
+  en: 'Start with formula 1: what follows from it does not split the branch.'
+- es: De `¬(((P → Q) → P) → P)` salen `(P → Q) → P` y `¬P`, en la misma rama.
+  en: From `¬(((P → Q) → P) → P)` you get `(P → Q) → P` and `¬P`, on the same branch.
+explicacion:
+  es: 'Con `¬P` en la rama, `(P → Q) → P` exige que `P → Q` sea falsa, y para eso `P` tendría que ser verdadera.
+    Es una tautología. Todas las ramas se cierran: la fórmula de la que se parte no puede ser verdadera.'
+  en: 'With `¬P` on the branch, `(P → Q) → P` requires `P → Q` to be false, and for that `P` would have to be true.
+    It is a tautology. Every branch closes: the starting formula cannot be true.'

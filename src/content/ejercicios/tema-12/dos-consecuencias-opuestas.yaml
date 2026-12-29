@@ -1,0 +1,24 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- premisas-inconsistentes
+enunciado:
+  es: Construye el árbol semántico de estas fórmulas y di si pueden ser verdaderas a la vez.
+  en: Build the semantic tableau of these formulas and say whether they can be true together.
+formulas:
+- P → Q
+- P → ¬Q
+- P
+pistas:
+- es: Todas dividen la rama. Con la fórmula 1, una de las dos ramas se cierra enseguida.
+  en: They all split the branch. With formula 1, one of the two branches closes at once.
+- es: De `P → Q` sale en una rama `¬P` y en la otra `Q`.
+  en: From `P → Q` you get `¬P` on one branch and `Q` on the other.
+explicacion:
+  es: 'Con `P` verdadera harían falta `Q` y `¬Q`. Como premisas, serían [[premisas-inconsistentes|inconsistentes]].
+    Todas las ramas se cierran: no pueden ser verdaderas a la vez.'
+  en: 'With `P` true, both `Q` and `¬Q` would be needed. As premises, they would be [[premisas-inconsistentes|inconsistent]].
+    Every branch closes: they cannot be true together.'

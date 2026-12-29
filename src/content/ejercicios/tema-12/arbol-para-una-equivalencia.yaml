@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- enunciados-equivalentes
+- arbol-semantico
+enunciado:
+  es: ¿Con qué fórmula empieza el árbol para comprobar si `P → Q` y `¬Q → ¬P` son equivalentes?
+  en: Which formula does the tableau start with to check whether `P → Q` and `¬Q → ¬P` are equivalent?
+opciones:
+- texto:
+    es: '`(P → Q) ↔ (¬Q → ¬P)`'
+    en: '`(P → Q) ↔ (¬Q → ¬P)`'
+  porque:
+    es: Así solo verías si pueden tener el mismo valor alguna vez.
+    en: That would only show whether they can ever have the same value.
+- texto:
+    es: '`¬((P → Q) ↔ (¬Q → ¬P))`'
+    en: '`¬((P → Q) ↔ (¬Q → ¬P))`'
+  correcta: true
+  porque:
+    es: 'Se busca un caso en que tengan valores distintos: si no lo hay, son equivalentes.'
+    en: 'You look for a case in which their values differ: if there is none, they are equivalent.'
+- texto:
+    es: '`(P → Q) ∧ (¬Q → ¬P)`'
+    en: '`(P → Q) ∧ (¬Q → ¬P)`'
+  porque:
+    es: Así verías si pueden ser verdaderas a la vez.
+    en: That would show whether they can be true together.
+- texto:
+    es: '`¬(P → Q) ∧ ¬(¬Q → ¬P)`'
+    en: '`¬(P → Q) ∧ ¬(¬Q → ¬P)`'
+  porque:
+    es: Así verías si pueden ser falsas a la vez.
+    en: That would show whether they can be false together.
+pistas:
+- es: Dos fórmulas son equivalentes si su bicondicional es una tautología.
+  en: Two formulas are equivalent if their biconditional is a tautology.
+explicacion:
+  es: Son [[enunciados-equivalentes|equivalentes]] si su bicondicional es una tautología, y eso se comprueba con
+    el árbol de su negación.
+  en: They are [[enunciados-equivalentes|equivalent]] if their biconditional is a tautology, and that is checked
+    with the tableau of its negation.

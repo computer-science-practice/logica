@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-del-arbol
+- rama-cerrada
+enunciado:
+  es: Se va a aplicar la regla de la fórmula 2. ¿Cuántas ramas se dividen?
+  en: The rule of formula 2 is about to be applied. How many branches split?
+opciones:
+- texto:
+    es: Una
+    en: One
+  correcta: true
+  porque:
+    es: 'La de la izquierda está cerrada: no se sigue por ella.'
+    en: 'The left one is closed: you stop working on it.'
+- texto:
+    es: Dos
+    en: Two
+  porque:
+    es: Las dos pasan por la fórmula 2, pero una está cerrada.
+    en: Both pass through formula 2, but one is closed.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: '`Q → R` es una implicación: divide la rama.'
+    en: '`Q → R` is a conditional: it splits the branch.'
+figura:
+  arbol:
+    formulas:
+    - P ∨ Q
+    - Q → R
+    - ¬P
+    pasos:
+    - '1: P | Q'
+    - '✗ 4: 3, 4'
+    marcas: cerradas
+pistas:
+- es: Cuenta solo las ramas abiertas.
+  en: Count only the open branches.
+explicacion:
+  es: Solo se escribe en las ramas abiertas, y aquí queda una, la de `Q`.
+  en: You only write on open branches, and one is left here, that of `Q`.

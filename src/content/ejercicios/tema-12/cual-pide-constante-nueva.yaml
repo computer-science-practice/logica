@@ -1,0 +1,33 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-del-arbol-con-cuantificadores
+enunciado:
+  es: ¿Cuál de estas fórmulas se puede aplicar a constantes que ya están en la rama?
+  en: Which of these formulas can be applied to constants already on the branch?
+opciones:
+- texto:
+    es: '`∃x P(x)`'
+    en: '`∃x P(x)`'
+  porque:
+    es: Pide una constante nueva.
+    en: It asks for a new constant.
+- texto:
+    es: '`¬∀x P(x)`'
+    en: '`¬∀x P(x)`'
+  porque:
+    es: 'Equivale a un existencial, `∃x ¬P(x)`: pide una constante nueva.'
+    en: 'It is equivalent to an existential, `∃x ¬P(x)`: it asks for a new constant.'
+- texto:
+    es: '`¬∃x P(x)`'
+    en: '`¬∃x P(x)`'
+  correcta: true
+  porque:
+    es: Dice que ningún objeto cumple `P`, así que vale para cualquiera.
+    en: It says that no object satisfies `P`, so it holds for any of them.
+pistas:
+- es: Busca la que habla de todos los objetos.
+  en: Look for the one that talks about every object.
+explicacion:
+  es: '`¬∃x P(x)` equivale a `∀x ¬P(x)`, un universal: se aplica a cualquier constante de la rama.'
+  en: '`¬∃x P(x)` is equivalent to `∀x ¬P(x)`, a universal: it is applied to any constant on the branch.'

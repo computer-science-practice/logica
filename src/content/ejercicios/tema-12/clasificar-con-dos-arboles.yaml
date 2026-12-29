@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tautologia
+- antinomia
+- enunciado-contingente
+enunciado:
+  es: 'Haces dos árboles: uno empieza con la fórmula A y el otro con su negación. En los dos queda una rama abierta
+    y completa. ¿Qué es A?'
+  en: 'You build two tableaux: one starts with formula A and the other with its negation. Both have an open and
+    complete branch. What is A?'
+opciones:
+- texto:
+    es: Una tautología
+    en: A tautology
+  porque:
+    es: Entonces el árbol de su negación se habría cerrado.
+    en: Then the tableau of its negation would have closed.
+- texto:
+    es: Una antinomia
+    en: A contradiction
+  porque:
+    es: Entonces el árbol de A se habría cerrado.
+    en: Then the tableau of A would have closed.
+- texto:
+    es: Un enunciado contingente
+    en: A contingent statement
+  correcta: true
+  porque:
+    es: Hay un caso en que es verdadera y otro en que es falsa.
+    en: There is a case in which it is true and another in which it is false.
+- texto:
+    es: 'Es imposible: uno de los dos se tiene que cerrar'
+    en: 'It is impossible: one of the two must close'
+  porque:
+    es: Pasa con cualquier átomo, por ejemplo.
+    en: It happens with any atom, for example.
+pistas:
+- es: Cada rama abierta es un caso. ¿Cuánto vale A en cada uno?
+  en: Each open branch is a case. What is the value of A in each?
+explicacion:
+  es: 'A puede ser verdadera y puede ser falsa: es un [[enunciado-contingente|enunciado contingente]].'
+  en: 'A can be true and can be false: it is a [[enunciado-contingente|contingent statement]].'

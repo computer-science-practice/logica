@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- rama-cerrada
+enunciado:
+  es: ¿Qué falla en este árbol?
+  en: What is wrong with this tableau?
+opciones:
+- texto:
+    es: La rama de la derecha está mal cerrada
+    en: The right branch is wrongly closed
+  correcta: true
+  porque:
+    es: '`R` y `¬P` no se contradicen: no son una fórmula y su negación.'
+    en: '`R` and `¬P` do not contradict each other: they are not a formula and its negation.'
+- texto:
+    es: La rama de la izquierda está mal cerrada
+    en: The left branch is wrongly closed
+  porque:
+    es: '`P` y `¬P` sí se contradicen.'
+    en: '`P` and `¬P` do contradict each other.'
+- texto:
+    es: La disyunción no tenía que dividir la rama
+    en: The disjunction should not have split the branch
+  porque:
+    es: Una disyunción deja dos posibilidades y siempre divide la rama.
+    en: A disjunction leaves two possibilities and always splits the branch.
+figura:
+  arbol:
+    formulas:
+    - P ∨ R
+    - ¬P
+    pasos:
+    - '1: P | R'
+    - '✗ 3: 2, 3'
+    - '✗ 4: 2, 4'
+pistas:
+- es: Mira los números que hay al lado de cada ✗.
+  en: Look at the numbers next to each ✗.
+explicacion:
+  es: Una rama solo se cierra con una fórmula y su negación. `R` y `¬P` pueden ser verdaderas a la vez.
+  en: A branch closes only with a formula and its negation. `R` and `¬P` can be true together.

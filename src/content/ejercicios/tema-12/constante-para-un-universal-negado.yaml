@@ -1,0 +1,34 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-del-arbol-con-cuantificadores
+- de-morgan-cuantificadores
+enunciado:
+  es: En una rama están `P(a)` y `¬∀x P(x)`. ¿Qué se añade con la regla de la segunda?
+  en: '`P(a)` and `¬∀x P(x)` are on a branch. What does the rule of the second one add?'
+opciones:
+- texto:
+    es: '`¬P(a)`, y la rama se cierra'
+    en: '`¬P(a)`, and the branch closes'
+  porque:
+    es: '`¬∀` se comporta como un existencial: no se puede elegir una constante que ya estaba.'
+    en: '`¬∀` behaves like an existential: you cannot choose a constant that was already there.'
+- texto:
+    es: '`¬P(b)`'
+    en: '`¬P(b)`'
+  correcta: true
+  porque:
+    es: Alguno no cumple `P`, y hay que ponerle un nombre nuevo.
+    en: Some object does not satisfy `P`, and it needs a new name.
+- texto:
+    es: '`P(b)`'
+    en: '`P(b)`'
+  porque:
+    es: 'Falta la negación: lo que se dice es que alguno **no** cumple `P`.'
+    en: 'The negation is missing: what it says is that some object does **not** satisfy `P`.'
+pistas:
+- es: '`¬∀x P(x)` equivale a `∃x ¬P(x)`.'
+  en: '`¬∀x P(x)` is equivalent to `∃x ¬P(x)`.'
+explicacion:
+  es: '`¬∀x P(x)` equivale a `∃x ¬P(x)`: pide una constante nueva, y sale `¬P(b)`.'
+  en: '`¬∀x P(x)` is equivalent to `∃x ¬P(x)`: it asks for a new constant, giving `¬P(b)`.'

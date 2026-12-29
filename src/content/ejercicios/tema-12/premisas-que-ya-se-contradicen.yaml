@@ -1,0 +1,38 @@
+tipo: test
+dificultad: media
+conceptos:
+- premisas-inconsistentes
+- razonamiento-valido
+enunciado:
+  es: El árbol que empieza **solo con las premisas** de un razonamiento se cierra entero. ¿Qué se puede decir del
+    razonamiento?
+  en: The tableau starting **only with the premises** of an argument closes completely. What can be said about the
+    argument?
+opciones:
+- texto:
+    es: Que no es válido
+    en: That it is not valid
+  porque:
+    es: Para eso haría falta un caso con las premisas verdaderas, y no lo hay.
+    en: That would need a case with true premises, and there is none.
+- texto:
+    es: Nada, porque falta la conclusión
+    en: Nothing, because the conclusion is missing
+  porque:
+    es: Al añadir la conclusión negada, las ramas seguirían cerradas.
+    en: When the negated conclusion is added, the branches would still be closed.
+- texto:
+    es: Que es válido, sea cual sea la conclusión
+    en: That it is valid, whatever the conclusion
+  correcta: true
+  porque:
+    es: Si las premisas no pueden ser verdaderas a la vez, no hay ningún contraejemplo.
+    en: If the premises cannot be true together, there is no counterexample.
+pistas:
+- es: Un contraejemplo necesita todas las premisas verdaderas.
+  en: A counterexample needs all the premises to be true.
+explicacion:
+  es: 'Las premisas son [[premisas-inconsistentes|inconsistentes]]: no hay contraejemplo posible y el razonamiento
+    es válido con cualquier conclusión, aunque no sirva de mucho.'
+  en: 'The premises are [[premisas-inconsistentes|inconsistent]]: no counterexample is possible and the argument
+    is valid with any conclusion, though it is of little use.'

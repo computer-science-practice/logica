@@ -1,0 +1,25 @@
+tipo: arbol
+dificultad: baja
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- silogismo-disyuntivo
+enunciado:
+  es: '"Falla el cable o falla el monitor. El cable no falla. Por lo tanto, falla el monitor." Construye el árbol
+    semántico de este razonamiento y di si es válido.'
+  en: '"The cable is faulty or the monitor is faulty. The cable is not faulty. Therefore, the monitor is faulty."
+    Build the semantic tableau of this argument and say whether it is valid.'
+premisas:
+- C ∨ M
+- ¬C
+conclusion: M
+pistas:
+- es: 'Aplica la regla de la fórmula 1: las dos ramas se cierran enseguida.'
+  en: 'Apply the rule of formula 1: both branches close at once.'
+- es: De `C ∨ M` sale en una rama `C` y en la otra `M`.
+  en: From `C ∨ M` you get `C` on one branch and `M` on the other.
+explicacion:
+  es: 'La disyunción da dos ramas y cada una choca con una fórmula del tronco. Todas las ramas se cierran: es válido.'
+  en: 'The disjunction gives two branches and each one clashes with a formula on the trunk. Every branch closes:
+    it is valid.'

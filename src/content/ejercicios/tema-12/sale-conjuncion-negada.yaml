@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-arbol
+- leyes-de-morgan
+enunciado:
+  es: En un árbol semántico, ¿qué se añade al aplicar la regla de `¬(P ∧ Q)`?
+  en: In a semantic tableau, what is added when the rule of `¬(P ∧ Q)` is applied?
+opciones:
+- texto:
+    es: '`¬P` y `¬Q`, en la misma rama'
+    en: '`¬P` and `¬Q`, on the same branch'
+  porque:
+    es: Basta con que falle una de las dos partes.
+    en: It is enough for one of the two parts to fail.
+- texto:
+    es: '`P` en una rama y `¬Q` en la otra'
+    en: '`P` on one branch and `¬Q` on the other'
+  porque:
+    es: Que `P` sea verdadera no hace falsa la conjunción.
+    en: '`P` being true does not make the conjunction false.'
+- texto:
+    es: '`¬P` en una rama y `¬Q` en la otra'
+    en: '`¬P` on one branch and `¬Q` on the other'
+  correcta: true
+  porque:
+    es: Por De Morgan, `¬(P ∧ Q)` equivale a `¬P ∨ ¬Q`.
+    en: By De Morgan, `¬(P ∧ Q)` is equivalent to `¬P ∨ ¬Q`.
+pistas:
+- es: Usa las leyes de De Morgan.
+  en: Use De Morgan's laws.
+explicacion:
+  es: Por De Morgan, `¬(P ∧ Q)` equivale a `¬P ∨ ¬Q`. Se añade `¬P` en una rama y `¬Q` en la otra.
+  en: By De Morgan, `¬(P ∧ Q)` is equivalent to `¬P ∨ ¬Q`. You add `¬P` on one branch and `¬Q` on the other.

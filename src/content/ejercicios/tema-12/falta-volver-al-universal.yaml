@@ -1,0 +1,34 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-del-arbol-con-cuantificadores
+- rama-completa
+enunciado:
+  es: En una rama abierta están `∀x P(x)`, `P(a)` y `Q(b)`, y las tres se han usado ya. ¿Está completa?
+  en: '`∀x P(x)`, `P(a)` and `Q(b)` are on an open branch, and all three have been used. Is it complete?'
+opciones:
+- texto:
+    es: Sí, porque el universal ya se ha aplicado
+    en: Yes, because the universal has already been applied
+  porque:
+    es: Se ha aplicado a `a`, pero no a `b`.
+    en: It has been applied to `a`, but not to `b`.
+- texto:
+    es: No, falta `Q(a)`
+    en: No, `Q(a)` is missing
+  porque:
+    es: Nada dice que `a` cumpla `Q`.
+    en: Nothing says that `a` satisfies `Q`.
+- texto:
+    es: No, falta `P(b)`
+    en: No, `P(b)` is missing
+  correcta: true
+  porque:
+    es: El universal se tiene que aplicar a todas las constantes de la rama.
+    en: The universal has to be applied to every constant on the branch.
+pistas:
+- es: ¿Qué constantes hay en la rama?
+  en: Which constants are on the branch?
+explicacion:
+  es: 'Las constantes de la rama son `a` y `b`, y el universal solo se ha aplicado a `a`: falta `P(b)`.'
+  en: 'The constants on the branch are `a` and `b`, and the universal has only been applied to `a`: `P(b)` is missing.'

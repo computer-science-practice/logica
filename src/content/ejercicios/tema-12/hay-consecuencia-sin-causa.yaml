@@ -1,0 +1,24 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol-con-cuantificadores
+- rama-completa
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- ∀x (P(x) → Q(x))
+- ∃x Q(x)
+conclusion: ∃x P(x)
+predicados: true
+pistas:
+- es: 'Empieza por la fórmula 2: necesita una constante nueva, y conviene ponerla cuanto antes.'
+  en: 'Start with formula 2: it needs a new constant, and it is best to put it in early.'
+- es: De `∃x Q(x)` sale `Q(a)`, en la misma rama.
+  en: From `∃x Q(x)` you get `Q(a)`, on the same branch.
+explicacion:
+  es: 'Puede haber objetos que cumplen `Q` sin que ninguno cumpla `P`. Queda abierta una rama con `¬P(a)` y `Q(a)`:
+    no es válido. Es una interpretación con dominio {a}.'
+  en: 'There may be objects satisfying `Q` without any satisfying `P`. A branch with `¬P(a)` and `Q(a)` stays open:
+    it is not valid. It is an interpretation with domain {a}.'

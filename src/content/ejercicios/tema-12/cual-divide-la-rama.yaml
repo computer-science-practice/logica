@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-arbol
+enunciado:
+  es: ¿Cuál de estas fórmulas divide la rama en dos?
+  en: Which of these formulas splits the branch in two?
+opciones:
+- texto:
+    es: '`¬(P ∨ Q)`'
+    en: '`¬(P ∨ Q)`'
+  porque:
+    es: Obliga a `¬P` y `¬Q` a la vez.
+    en: It forces `¬P` and `¬Q` at once.
+- texto:
+    es: '`P ∧ Q`'
+    en: '`P ∧ Q`'
+  porque:
+    es: Obliga a `P` y `Q` a la vez.
+    en: It forces `P` and `Q` at once.
+- texto:
+    es: '`¬(P → Q)`'
+    en: '`¬(P → Q)`'
+  porque:
+    es: Obliga a `P` y `¬Q` a la vez.
+    en: It forces `P` and `¬Q` at once.
+- texto:
+    es: '`¬(P ∧ Q)`'
+    en: '`¬(P ∧ Q)`'
+  correcta: true
+  porque:
+    es: 'Puede fallar `P` o puede fallar `Q`: dos posibilidades.'
+    en: '`P` may fail or `Q` may fail: two possibilities.'
+pistas:
+- es: Busca la que se puede cumplir de más de una manera.
+  en: Look for the one that can hold in more than one way.
+explicacion:
+  es: '`¬(P ∧ Q)` equivale a `¬P ∨ ¬Q`, que deja dos posibilidades.'
+  en: '`¬(P ∧ Q)` is equivalent to `¬P ∨ ¬Q`, which leaves two possibilities.'
