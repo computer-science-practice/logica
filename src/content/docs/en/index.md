@@ -50,6 +50,10 @@ half covers propositional logic, and the second extends the same ideas to predic
 
 11. [Logic programming](temario/tema-11/) · [summary](resumen/tema-11/) · [exercises](ejercicios/tema-11/) · [exam](ejercicios/tema-11/examen/)
 
+### Further topics
+
+12. [Semantic tableaux](temario/tema-12/) · [summary](resumen/tema-12/) · [exercises](ejercicios/tema-12/) · [exam](ejercicios/tema-12/examen/)
+
 ## How to study each topic
 
 1. Read the lesson. If a term is unfamiliar, click on it.

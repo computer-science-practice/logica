@@ -23,7 +23,7 @@ Todo está en español y en inglés. El español es la versión de referencia.
 
 ## Temario
 
-Once temas en tres bloques:
+Doce temas en cuatro bloques:
 
 **Lógica de enunciados**
 
@@ -44,6 +44,10 @@ Once temas en tres bloques:
 **Programación lógica**
 
 11. [Programación lógica](https://computer-science-practice.github.io/logica/temario/tema-11/)
+
+**Ampliación**
+
+12. [Árboles semánticos](https://computer-science-practice.github.io/logica/temario/tema-12/)
 
 ## Estructura
 

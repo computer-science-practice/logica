@@ -22,7 +22,7 @@ Everything is available in Spanish and English. Spanish is the reference version
 
 ## Syllabus
 
-Eleven topics in three blocks:
+Twelve topics in four blocks:
 
 **Propositional logic**
 
@@ -43,6 +43,10 @@ Eleven topics in three blocks:
 **Logic programming**
 
 11. [Logic programming](https://computer-science-practice.github.io/logica/en/temario/tema-11/)
+
+**Further topics**
+
+12. [Semantic tableaux](https://computer-science-practice.github.io/logica/en/temario/tema-12/)
 
 ## Structure
 

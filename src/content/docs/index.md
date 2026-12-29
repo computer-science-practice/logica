@@ -48,6 +48,10 @@ trata la lógica de enunciados y la segunda amplía las mismas ideas a la lógic
 
 11. [Programación lógica](temario/tema-11/) · [resumen](resumen/tema-11/) · [ejercicios](ejercicios/tema-11/) · [examen](ejercicios/tema-11/examen/)
 
+### Ampliación
+
+12. [Árboles semánticos](temario/tema-12/) · [resumen](resumen/tema-12/) · [ejercicios](ejercicios/tema-12/) · [examen](ejercicios/tema-12/examen/)
+
 ## Cómo estudiar cada tema
 
 1. Lee el temario. Si un término no te suena, pulsa sobre él.

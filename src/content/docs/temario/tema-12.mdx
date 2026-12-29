@@ -1,0 +1,288 @@
+---
+title: 'Tema 12. Árboles semánticos'
+description: Un método que busca un contraejemplo de forma ordenada. Las reglas de cada conectiva y de los cuantificadores, cuándo se cierra una rama y qué dice un árbol terminado.
+sidebar:
+  label: '12. Árboles semánticos'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Arbol from '../../../components/Arbol.astro';
+
+Este tema es una **ampliación**: hay planes de estudio que lo incluyen y otros que no. Presenta otro
+método para saber si un razonamiento es válido, el de los **árboles semánticos** (en inglés,
+*tableaux*). Es mecánico, no obliga a preparar las fórmulas antes de empezar y, si el razonamiento no
+es válido, te da el contraejemplo.
+
+## La idea: buscar un contraejemplo
+
+<Explica concepto="arbol-semantico">
+
+Un [[contraejemplo|contraejemplo]] es una interpretación con las premisas verdaderas y la conclusión
+falsa. En el tema 2 lo buscábamos fila a fila en una tabla. Un **árbol semántico** lo busca sin
+probar todas las filas: escribe lo que tendría que ser verdadero y va sacando consecuencias.
+
+1. Se escriben, una debajo de otra, las premisas y la **negación de la conclusión**. Todo lo que hay en
+   una rama se supone **verdadero a la vez**.
+2. Se descompone cada fórmula en otras más cortas. Si puede ser verdadera de dos maneras, la rama se
+   divide en dos, una para cada manera.
+3. Si en una rama aparecen una fórmula y su negación, ese camino es imposible y se abandona.
+
+Si todos los caminos son imposibles, no hay contraejemplo: el razonamiento es **válido**. Si alguno
+llega hasta el final sin contradicción, ahí está el contraejemplo.
+
+</Explica>
+
+Usaremos el mismo ejemplo en todo el tema: la puerta de un laboratorio, que se abre con tarjeta o con
+un código.
+
+> "Paso la tarjeta o marco el código. Si paso la tarjeta, la puerta se abre. Si marco el código, la
+> puerta se abre. Por lo tanto, la puerta se abre."
+
+Con `P`: "paso la tarjeta", `C`: "marco el código" y `A`: "la puerta se abre", es
+`P ∨ C, P → A, C → A ∴ A`. Su árbol completo es este:
+
+<Arbol premisas={['P ∨ C', 'P → A', 'C → A']} conclusion="A" />
+
+Cada fórmula lleva un número y, entre paréntesis, de dónde sale. Todas las ramas acaban en ✗, con los
+números de las dos fórmulas que se contradicen, así que el razonamiento es válido. Vamos a ver cómo se
+construye.
+
+## Las reglas de las conectivas
+
+<Explica concepto="reglas-del-arbol">
+
+Cada regla responde a la misma pregunta: si esta fórmula es verdadera, ¿qué más tiene que serlo? Las
+respuestas salen de las tablas de verdad del tema 2.
+
+Unas fórmulas obligan a **dos cosas a la vez**. Lo que sale se escribe seguido, en la **misma rama**:
+
+| Fórmula | Se añade |
+|---|---|
+| `A ∧ B` | `A` y `B` |
+| `¬(A ∨ B)` | `¬A` y `¬B` |
+| `¬(A → B)` | `A` y `¬B` |
+
+Otras dejan **dos posibilidades**. La rama se **divide en dos**:
+
+| Fórmula | En una rama | En la otra |
+|---|---|---|
+| `A ∨ B` | `A` | `B` |
+| `¬(A ∧ B)` | `¬A` | `¬B` |
+| `A → B` | `¬A` | `B` |
+| `A ↔ B` | `A` y `B` | `¬A` y `¬B` |
+| `¬(A ↔ B)` | `A` y `¬B` | `¬A` y `B` |
+
+La **doble negación** se quita: `¬¬A` y `A` son lo mismo. En los ejercicios puedes quitarla
+directamente, sin gastar un paso.
+
+A un [[literal|literal]] (`P`, `¬P`) no se le aplica ninguna regla: ya no se puede descomponer.
+
+</Explica>
+
+No hace falta aprenderlas de memoria. La disyunción es verdadera si lo es alguno de sus lados: dos
+posibilidades. La implicación `A → B` equivale a `¬A ∨ B`: otras dos. Y las reglas de las negaciones son
+las [[leyes-de-morgan|leyes de De Morgan]] y la única fila en la que una implicación es falsa.
+
+**Dónde se escribe lo que sale.** Al final de **todas las ramas abiertas que pasan por la fórmula**, no
+solo de una. En las cerradas ya no se escribe nada: en el árbol de antes, la fórmula 1 se usa cuando la
+rama de la 6 ya está cerrada, y por eso su resultado aparece solo debajo de la 5.
+
+Cada fórmula se usa **una vez**: cuando su resultado está en todas esas ramas, no hay que volver a ella.
+Más adelante verás la única excepción, la del cuantificador universal.
+
+## Cuándo se cierra una rama
+
+<Explica concepto="rama-cerrada">
+
+Una rama se **cierra** cuando contiene una fórmula y su negación. Una **rama** es el camino completo
+desde la primera fórmula hasta el final: para cerrarla se mira todo lo que hay por encima, no solo lo
+último que se ha escrito.
+
+En el árbol de la puerta, la conclusión negada `¬A` está en el tronco. Por eso, en cuanto aparece `A`
+en una rama, esa rama se cierra.
+
+No hace falta llegar a los literales. Si una rama contiene `P ∧ Q` y `¬(P ∧ Q)`, ya se puede cerrar.
+
+Y dos fórmulas en ramas **distintas** no se contradicen: son dos posibilidades separadas.
+
+</Explica>
+
+## El orden importa para el tamaño
+
+Las reglas de las conectivas se pueden aplicar en cualquier orden y la respuesta siempre es la misma. Lo que cambia es
+cuánto hay que escribir. Estos dos árboles son de las mismas fórmulas, `P ∨ Q` y `¬P ∧ ¬Q`. En el
+primero se empieza dividiendo:
+
+<Arbol formulas={['P ∨ Q', '¬P ∧ ¬Q']} pasos={['1: P | Q', '2: ¬P, ¬Q', '✗ 6: 3, 5', '✗ 8: 4, 8']} />
+
+Como la fórmula 2 pasa por las dos ramas, hay que escribir su resultado dos veces. Si se empieza por
+ella, se escribe una sola vez:
+
+<Arbol formulas={['P ∨ Q', '¬P ∧ ¬Q']} pasos={['2: ¬P, ¬Q', '1: P | Q', '✗ 5: 3, 5', '✗ 6: 4, 6']} />
+
+De ahí salen tres consejos:
+
+1. Primero, las fórmulas que **siguen en la misma rama**.
+2. De las que dividen, mejor las que **cierran enseguida** una de las dos ramas.
+3. **Cierra** cada rama en cuanto puedas: lo cerrado ya no crece.
+
+## Leer un árbol terminado
+
+<Explica concepto="rama-completa">
+
+Un árbol está terminado cuando pasa una de estas dos cosas:
+
+- **Todas las ramas están cerradas.** No hay contraejemplo y el razonamiento es **válido**.
+- **Hay una rama abierta y completa**: no tiene contradicciones y se ha aplicado la regla de todas sus
+  fórmulas que no son literales. El razonamiento **no es válido**. Se marca con ○.
+
+En el segundo caso basta **una** rama. No importa que las demás estén cerradas o a medias, porque un solo
+contraejemplo es suficiente.
+
+El contraejemplo se lee en los **literales** de esa rama: si está `P`, el valor de `P` es V; si está
+`¬P`, es F. Si un átomo no aparece, puede tener cualquier valor.
+
+</Explica>
+
+Quitemos una premisa al ejemplo de la puerta: ya no sabemos qué pasa al marcar el código. Queda
+`P ∨ C, P → A ∴ A`:
+
+<Arbol premisas={['P ∨ C', 'P → A']} conclusion="A" />
+
+Una rama queda abierta, y en ella están `¬A`, `¬P` y `C`. El contraejemplo es
+\{P = F, C = V, A = F\}: no paso la tarjeta, marco el código y la puerta no se abre. Compruébalo siempre en
+las fórmulas de partida: `P ∨ C` es V por `C`, `P → A` es V porque `P` es F, y la conclusión `A` es F.
+
+**Un error habitual** es parar demasiado pronto. Que una rama no tenga contradicciones no basta: si queda
+alguna fórmula por descomponer, todavía se puede cerrar.
+
+Solo te puedes ahorrar una regla cuando lo que saldría de ella **ya está en la rama**. Con `P → Q` y `Q` en
+la misma rama, por ejemplo, esa implicación ya se cumple y descomponerla no aporta nada.
+
+## Tautologías, antinomias y equivalencias
+
+<Explica concepto="conjunto-satisfacible">
+
+El árbol contesta, en realidad, a una pregunta más general: ¿pueden ser verdaderas a la vez estas
+fórmulas? Si alguna interpretación las hace verdaderas a todas, son **satisfacibles**, y queda una rama
+abierta y completa. Si no hay ninguna, son **insatisfacibles** y todas las ramas se cierran.
+"Insatisfacibles" e "inconsistentes" son lo mismo: es la palabra que usamos en el tema 2 para las
+[[premisas-inconsistentes|premisas]].
+
+</Explica>
+
+Con esa pregunta se resuelven los demás problemas del tema 2. Solo hay que elegir bien con qué empieza
+el árbol:
+
+| Para saber si… | El árbol empieza con | Lo es si |
+|---|---|---|
+| `A` es una [[tautologia\|tautología]] | `¬A` | todas las ramas se cierran |
+| `A` es una [[antinomia\|antinomia]] | `A` | todas las ramas se cierran |
+| `A` y `B` son [[enunciados-equivalentes\|equivalentes]] | `¬(A ↔ B)` | todas las ramas se cierran |
+| unas premisas son inconsistentes | las premisas, sin la conclusión | todas las ramas se cierran |
+
+Por ejemplo, `(P ∧ Q) → P` es una tautología, porque el árbol de su negación se cierra:
+
+<Arbol formulas={['¬((P ∧ Q) → P)']} />
+
+Cuidado con el camino contrario. Si el árbol de `A` **no** se cierra, solo sabes que `A` no es una
+antinomia: puede ser una tautología o un [[enunciado-contingente|enunciado contingente]]. Ni siquiera
+sirve que queden abiertas todas las ramas: el árbol de `P ∨ Q` tiene las dos abiertas y `P ∨ Q` no es
+una tautología. Para saberlo hay que hacer el árbol de `¬A`.
+
+## Los cuantificadores
+
+<Explica concepto="reglas-del-arbol-con-cuantificadores">
+
+Con predicados, las conectivas funcionan igual y hacen falta dos reglas más. En las dos se quita el
+cuantificador y se cambia la variable por una **constante**, el nombre de un objeto.
+
+| Fórmula | Se añade | Con qué constante | Cuántas veces |
+|---|---|---|---|
+| `∃x A(x)` | `A(c)` | una **nueva** en la rama | una |
+| `¬∀x A(x)` | `¬A(c)` | una **nueva** en la rama | una |
+| `∀x A(x)` | `A(c)` | cualquiera de las de la rama | todas las que haga falta |
+| `¬∃x A(x)` | `¬A(c)` | cualquiera de las de la rama | todas las que haga falta |
+
+Un existencial dice que hay algún objeto, pero no cuál. Por eso se le pone un nombre que **no se haya
+usado**: con uno que ya estuviera, afirmaríamos algo que nadie ha dicho. Es la misma precaución que en la
+[[eliminacion-del-cuantificador-existencial|eliminación del existencial]] del tema 8.
+
+Un universal vale para todos los objetos, así que se puede aplicar a cada constante de la rama. Si más
+tarde aparece otra, **hay que volver a aplicarlo** con ella. Si la rama no tiene ninguna constante, se
+usa una cualquiera, porque el dominio nunca está vacío.
+
+</Explica>
+
+Volvemos a la puerta, con `T(x)`: "x tiene tarjeta" y `E(x)`: "x entra". "Todo el que tiene tarjeta
+entra; alguien tiene tarjeta; por lo tanto, alguien entra":
+
+<Arbol predicados premisas={['∀x (T(x) → E(x))', '∃x T(x)']} conclusion="∃x E(x)" />
+
+La fórmula 4 sale del existencial, con la constante nueva `a`. Los dos universales, la fórmula 1 y la 3
+(que es `¬∃`), se aplican después, ya con esa `a`. Este es el consejo que se añade a los de antes:
+**primero los existenciales y después los universales**.
+
+### El contraejemplo de una rama abierta
+
+"Alguien tiene tarjeta, alguien entra; por lo tanto, alguien tiene tarjeta y entra" no es válido:
+
+<Arbol predicados premisas={['∃x T(x)', '∃x E(x)']} conclusion="∃x (T(x) ∧ E(x))" />
+
+Cada existencial ha necesitado su propia constante, y el universal `¬∃` se ha aplicado a las dos. Con
+cuantificadores, una rama está completa cuando, además de lo de antes, cada universal se ha aplicado a
+**todas las constantes de la rama**.
+
+La rama abierta da una [[interpretacion-en-predicados|interpretación]] como las del tema 7. El dominio son
+las constantes de la rama, `D = {a, b}`, y un predicado es verdadero solo para los objetos que lo tienen
+sin negar en la rama: `T(a)` = V, `T(b)` = F, `E(a)` = F y `E(b)` = V. Quien tiene tarjeta no entra, y
+quien entra no tiene tarjeta.
+
+### Un árbol puede no terminar
+
+Con las conectivas, el árbol termina siempre: cada regla da fórmulas más cortas y se usa una vez. Con
+cuantificadores ya no. Mira `∀x ∃y S(x, y)`, "todo el mundo sigue a alguien":
+
+<Arbol predicados formulas={['∀x ∃y S(x, y)']} pasos={['1: ∃y S(a, y)', '2: S(a, b)', '1: ∃y S(b, y)', '4: S(b, c)', '1: ∃y S(c, y)', '6: S(c, d)']} marcas="cerradas" />
+
+El existencial obliga a poner una constante nueva y, por cada constante nueva, hay que volver a aplicar el
+universal, que da otro existencial. El árbol crece para siempre, y eso que la fórmula tiene un modelo
+muy sencillo: un solo objeto que se sigue a sí mismo.
+
+No es un defecto de este método. Si un razonamiento es válido y las reglas se aplican por turnos, sin dejar
+ninguna olvidada, el árbol acaba cerrándose. Si no lo es, puede quedar una rama abierta y completa o
+**no acabar nunca**. Mientras el árbol crece, no se sabe si falta poco para que se
+cierre. Es la misma limitación que vimos en los temas 7 y 10: con predicados no hay un método que decida
+siempre si un razonamiento es válido.
+
+En los ejercicios, todos los árboles terminan.
+
+## Qué método elegir
+
+| Qué se compara | Tablas de verdad | Deducción natural | Resolución | Árboles |
+|---|---|---|---|---|
+| Es mecánico | sí | no, hay que tener ideas | sí | sí |
+| Hay que preparar las fórmulas | no | no | sí, pasarlas a cláusulas | no |
+| Si es válido | lo dice | lo demuestra | lo dice (■) | lo dice (todo cerrado) |
+| Si no es válido | da el contraejemplo | no dice nada | lo dice, pero no da el contraejemplo | da el contraejemplo |
+| Sirve con predicados | no | sí | sí | sí |
+
+- Las **tablas** tienen siempre 2ⁿ filas, con n átomos. El árbol suele ser más corto, porque descarta muchas
+  de una vez, pero no siempre: con fórmulas que dividen mucho puede ser más largo.
+- La **resolución** y los árboles parten de lo mismo: las premisas y la conclusión negada. La resolución
+  busca una contradicción combinando cláusulas; el árbol la busca descomponiendo fórmulas.
+- La **deducción natural** es la única que explica el razonamiento paso a paso, de las premisas a la
+  conclusión. Si no sabes si es válido, haz antes el árbol: si no lo es, te ahorras buscar una
+  demostración que no existe.
+
+Los árboles también tienen relación con el tema 4. Si se completan todas las ramas abiertas del árbol de
+una fórmula, y se unen con `∨` las conjunciones de los literales de cada una, sale una
+[[forma-normal-disyuntiva|forma normal disyuntiva]] de esa fórmula.
+
+## Para practicar
+
+- Haz el árbol de `P → Q, Q → R ∴ P → R`. ¿Con qué fórmula conviene empezar?
+- Con un árbol, da un contraejemplo de `P → Q, ¬P ∴ ¬Q`.
+- Comprueba con un árbol que `¬(P ∧ Q)` y `¬P ∨ ¬Q` son equivalentes.
+- Haz el árbol de `∀x (P(x) ∨ Q(x)) ∴ ∀x P(x) ∨ ∀x Q(x)` y lee el contraejemplo en la rama abierta.

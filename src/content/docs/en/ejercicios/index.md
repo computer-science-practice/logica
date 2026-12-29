@@ -27,3 +27,7 @@ Interactive exercises, each linked to the concepts it practises.
 ## Logic programming
 
 11. [Logic programming](tema-11/) · [exam](tema-11/examen/)
+
+## Further topics
+
+12. [Semantic tableaux](tema-12/) · [exam](tema-12/examen/)

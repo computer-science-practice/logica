@@ -27,3 +27,7 @@ A condensed version of each topic, meant for review.
 ## Logic programming
 
 11. [Logic programming](tema-11/)
+
+## Further topics
+
+12. [Semantic tableaux](tema-12/)

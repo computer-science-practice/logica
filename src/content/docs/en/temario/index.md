@@ -27,3 +27,7 @@ A full explanation of each topic of the course.
 ## Logic programming
 
 11. [Logic programming](tema-11/)
+
+## Further topics
+
+12. [Semantic tableaux](tema-12/)

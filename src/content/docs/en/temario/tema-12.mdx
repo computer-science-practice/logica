@@ -1,0 +1,291 @@
+---
+title: 'Topic 12. Semantic tableaux'
+description: A method that looks for a counterexample in an orderly way. The rules for each connective and for the quantifiers, when a branch closes and what a finished tableau tells you.
+sidebar:
+  label: '12. Semantic tableaux'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Arbol from '../../../../components/Arbol.astro';
+
+This topic is an **extension**: some degree courses include it and others do not. It presents another
+method for finding out whether an argument is valid, **semantic tableaux**, also called truth trees. It
+is mechanical, it does not make you prepare the formulas before starting and, if the argument is not
+valid, it gives you the counterexample.
+
+## The idea: looking for a counterexample
+
+<Explica concepto="arbol-semantico">
+
+A [[contraejemplo|counterexample]] is an interpretation with true premises and a false conclusion. In
+topic 2 we looked for it row by row in a table. A **semantic tableau** looks for it without trying every
+row: it writes down what would have to be true and draws consequences from it.
+
+1. Write the premises and the **negation of the conclusion**, one below the other. Everything on a branch
+   is assumed to be **true at the same time**.
+2. Break each formula down into shorter ones. If it can be true in two ways, the branch splits in two,
+   one for each way.
+3. If a formula and its negation appear on a branch, that path is impossible and is abandoned.
+
+If every path is impossible, there is no counterexample: the argument is **valid**. If one gets to the
+end with no contradiction, there is the counterexample.
+
+</Explica>
+
+We will use the same example throughout the topic: the door of a laboratory, which opens with a card or
+with a code.
+
+> "I swipe the card or I enter the code. If I swipe the card, the door opens. If I enter the code, the door
+> opens. Therefore, the door opens."
+
+With `P`: "I swipe the card", `C`: "I enter the code" and `A`: "the door opens", it is
+`P ∨ C, P → A, C → A ∴ A`. This is its whole tableau:
+
+<Arbol premisas={['P ∨ C', 'P → A', 'C → A']} conclusion="A" />
+
+Each formula has a number and, in brackets, where it comes from. Every branch ends in ✗, with the numbers
+of the two formulas that contradict each other, so the argument is valid. Let us see how it is built.
+
+## The rules for the connectives
+
+<Explica concepto="reglas-del-arbol">
+
+Every rule answers the same question: if this formula is true, what else has to be? The answers come from
+the truth tables in topic 2.
+
+Some formulas force **two things at once**. What follows is written one below the other, on the **same
+branch**:
+
+| Formula | Add |
+|---|---|
+| `A ∧ B` | `A` and `B` |
+| `¬(A ∨ B)` | `¬A` and `¬B` |
+| `¬(A → B)` | `A` and `¬B` |
+
+Others leave **two possibilities**. The branch **splits in two**:
+
+| Formula | On one branch | On the other |
+|---|---|---|
+| `A ∨ B` | `A` | `B` |
+| `¬(A ∧ B)` | `¬A` | `¬B` |
+| `A → B` | `¬A` | `B` |
+| `A ↔ B` | `A` and `B` | `¬A` and `¬B` |
+| `¬(A ↔ B)` | `A` and `¬B` | `¬A` and `B` |
+
+A **double negation** is removed: `¬¬A` and `A` are the same. In the exercises you can remove it
+directly, without spending a step.
+
+No rule applies to a [[literal|literal]] (`P`, `¬P`): it cannot be broken down any further.
+
+</Explica>
+
+There is no need to learn them by heart. A disjunction is true if either side is: two possibilities. The
+conditional `A → B` is equivalent to `¬A ∨ B`: another two. And the rules for the negations are
+[[leyes-de-morgan|De Morgan's laws]] and the only row in which a conditional is false.
+
+**Where the result is written.** At the end of **every open branch that passes through the formula**, not
+just one. Nothing more is written on closed branches: in the tableau above, formula 1 is used when the
+branch of formula 6 is already closed, so its result appears only below formula 5.
+
+Each formula is used **once**: when its result is on all those branches, there is no need to go back to
+it. Later you will see the only exception, the universal quantifier.
+
+## When a branch closes
+
+<Explica concepto="rama-cerrada">
+
+A branch **closes** when it contains a formula and its negation. A **branch** is the whole path from the
+first formula to the end: to close it you look at everything above, not only at the last thing written.
+
+In the door tableau, the negated conclusion `¬A` is on the trunk. That is why, as soon as `A` appears on a
+branch, that branch closes.
+
+You do not have to reach the literals. If a branch contains `P ∧ Q` and `¬(P ∧ Q)`, it can already be
+closed.
+
+And two formulas on **different** branches do not contradict each other: they are two separate
+possibilities.
+
+</Explica>
+
+## The order affects the size
+
+The rules for the connectives can be applied in any order and the answer is always the same. What changes
+is how much you have to write. These two tableaux are for the same formulas, `P ∨ Q` and `¬P ∧ ¬Q`. The
+first one starts by splitting:
+
+<Arbol formulas={['P ∨ Q', '¬P ∧ ¬Q']} pasos={['1: P | Q', '2: ¬P, ¬Q', '✗ 6: 3, 5', '✗ 8: 4, 8']} />
+
+Since both branches pass through formula 2, its result has to be written twice. If you start with it, it is
+written only once:
+
+<Arbol formulas={['P ∨ Q', '¬P ∧ ¬Q']} pasos={['2: ¬P, ¬Q', '1: P | Q', '✗ 5: 3, 5', '✗ 6: 4, 6']} />
+
+This gives three pieces of advice:
+
+1. First, the formulas that **continue on the same branch**.
+2. Among the ones that split, prefer those that **close one of the two branches at once**.
+3. **Close** each branch as soon as you can: what is closed no longer grows.
+
+## Reading a finished tableau
+
+<Explica concepto="rama-completa">
+
+A tableau is finished when one of these two things happens:
+
+- **Every branch is closed.** There is no counterexample and the argument is **valid**.
+- **There is an open and complete branch**: it has no contradictions, and the rule of every formula on it
+  that is not a literal has been applied. The argument **is not valid**. It is marked with ○.
+
+In the second case, **one** branch is enough. It does not matter whether the others are closed or
+unfinished, because a single counterexample is enough.
+
+The counterexample is read off the **literals** of that branch: if `P` is there, the value of `P` is T; if
+`¬P` is there, it is F. If an atom does not appear, it can have any value.
+
+</Explica>
+
+Let us remove a premise from the door example: we no longer know what happens when the code is entered.
+What is left is `P ∨ C, P → A ∴ A`:
+
+<Arbol premisas={['P ∨ C', 'P → A']} conclusion="A" />
+
+One branch stays open, and on it are `¬A`, `¬P` and `C`. The counterexample is
+\{P = F, C = T, A = F\}: I do not swipe the card, I enter the code and the door does not open. Always check it on
+the initial formulas: `P ∨ C` is T because of `C`, `P → A` is T because `P` is F, and the conclusion `A`
+is F.
+
+**A common mistake** is stopping too early. It is not enough for a branch to have no contradictions: if a
+formula is still to be broken down, it may still close.
+
+You can skip a rule only when what would follow from it is **already on the branch**. With `P → Q` and `Q` on
+the same branch, for example, that conditional already holds and breaking it down adds nothing.
+
+## Tautologies, contradictions and equivalences
+
+<Explica concepto="conjunto-satisfacible">
+
+The tableau really answers a more general question: can these formulas be true at the same time? If some
+interpretation makes all of them true, they are **satisfiable**, and an open and complete branch is left.
+If there is none, they are **unsatisfiable** and every branch closes. "Unsatisfiable" and "inconsistent"
+mean the same: it is the word we used in topic 2 for [[premisas-inconsistentes|premises]].
+
+</Explica>
+
+That question solves the other problems in topic 2. You only have to choose well what the tableau starts
+with:
+
+| To find out whether… | The tableau starts with | It is if |
+|---|---|---|
+| `A` is a [[tautologia\|tautology]] | `¬A` | every branch closes |
+| `A` is a [[antinomia\|contradiction]] | `A` | every branch closes |
+| `A` and `B` are [[enunciados-equivalentes\|equivalent]] | `¬(A ↔ B)` | every branch closes |
+| some premises are inconsistent | the premises, without the conclusion | every branch closes |
+
+For example, `(P ∧ Q) → P` is a tautology, because the tableau of its negation closes:
+
+<Arbol formulas={['¬((P ∧ Q) → P)']} />
+
+Be careful with the opposite direction. If the tableau of `A` does **not** close, all you know is that `A`
+is not a contradiction: it may be a tautology or a [[enunciado-contingente|contingent statement]]. Not even
+having every branch open is enough: the tableau of `P ∨ Q` has both open, and `P ∨ Q` is not a tautology.
+To find out, you have to build the tableau of `¬A`.
+
+## The quantifiers
+
+<Explica concepto="reglas-del-arbol-con-cuantificadores">
+
+With predicates, the connectives work in the same way and two more rules are needed. In both, the
+quantifier is removed and the variable is replaced with a **constant**, the name of an object.
+
+| Formula | Add | With which constant | How many times |
+|---|---|---|---|
+| `∃x A(x)` | `A(c)` | one **new** to the branch | once |
+| `¬∀x A(x)` | `¬A(c)` | one **new** to the branch | once |
+| `∀x A(x)` | `A(c)` | any of those on the branch | as many as needed |
+| `¬∃x A(x)` | `¬A(c)` | any of those on the branch | as many as needed |
+
+An existential says that there is some object, but not which one. That is why it is given a name that has
+**not been used**: with one already there, we would be claiming something nobody has said. It is the same
+precaution as in [[eliminacion-del-cuantificador-existencial|existential elimination]] in topic 8.
+
+A universal holds for every object, so it can be applied to each constant on the branch. If another one
+appears later, **it has to be applied again** to that one. If the branch has no constants, any one is used,
+because the domain is never empty.
+
+</Explica>
+
+Back to the door, with `T(x)`: "x has a card" and `E(x)`: "x gets in". "Everyone who has a card gets in;
+someone has a card; therefore, someone gets in":
+
+<Arbol predicados premisas={['∀x (T(x) → E(x))', '∃x T(x)']} conclusion="∃x E(x)" />
+
+Formula 4 comes from the existential, with the new constant `a`. The two universals, formula 1 and formula
+3 (which is `¬∃`), are applied later, using that `a`. This is the advice to add to the earlier ones:
+**existentials first and universals afterwards**.
+
+### The counterexample of an open branch
+
+"Someone has a card, someone gets in; therefore, someone has a card and gets in" is not valid:
+
+<Arbol predicados premisas={['∃x T(x)', '∃x E(x)']} conclusion="∃x (T(x) ∧ E(x))" />
+
+Each existential needed its own constant, and the universal `¬∃` has been applied to both. With
+quantifiers, a branch is complete when, besides what we said before, every universal has been applied to
+**every constant on the branch**.
+
+The open branch gives an [[interpretacion-en-predicados|interpretation]] like the ones in topic 7. The
+domain is the constants on the branch, `D = {a, b}`, and a predicate is true only of the objects that have
+it unnegated on the branch: `T(a)` = T, `T(b)` = F, `E(a)` = F and `E(b)` = T. The one with a card does not
+get in, and the one who gets in has no card.
+
+### A tableau may never finish
+
+With the connectives, the tableau always finishes: each rule gives shorter formulas and is used once. With
+quantifiers this is no longer so. Look at `∀x ∃y S(x, y)`, "everyone follows someone":
+
+<Arbol predicados formulas={['∀x ∃y S(x, y)']} pasos={['1: ∃y S(a, y)', '2: S(a, b)', '1: ∃y S(b, y)', '4: S(b, c)', '1: ∃y S(c, y)', '6: S(c, d)']} marcas="cerradas" />
+
+The existential forces a new constant and, for each new constant, the universal has to be applied again,
+which gives another existential. The tableau grows for ever, even though the formula has a very simple
+model: a single object that follows itself.
+
+This is not a flaw of this method. If an argument is valid and the rules are applied in turn, without
+forgetting any, the tableau ends up closing. If it is not, an open and complete branch may be left, or it
+may **never finish**. While the tableau is growing, there is no way to know whether it is about to close. It
+is the same limitation we saw in topics 7 and 10: with predicates there is no method that always decides
+whether an argument is valid.
+
+In the exercises, every tableau finishes.
+
+## Which method to choose
+
+| What is compared | Truth tables | Natural deduction | Resolution | Tableaux |
+|---|---|---|---|---|
+| It is mechanical | yes | no, it takes ideas | yes | yes |
+| Formulas must be prepared | no | no | yes, turned into clauses | no |
+| If it is valid | tells you | proves it | tells you (■) | tells you (all closed) |
+| If it is not valid | gives the counterexample | tells you nothing | tells you, but gives no counterexample | gives the counterexample |
+| Works with predicates | no | yes | yes | yes |
+
+- **Tables** always have 2ⁿ rows, with n atoms. The tableau is usually shorter, because it rules out many at
+  once, but not always: with formulas that split a lot it can be longer.
+- **Resolution** and tableaux start from the same thing: the premises and the negated conclusion.
+  Resolution looks for a contradiction by combining clauses; the tableau looks for it by breaking formulas
+  down.
+- **Natural deduction** is the only one that explains the argument step by step, from the premises to the
+  conclusion. If you do not know whether it is valid, build the tableau first: if it is not, you save
+  yourself looking for a proof that does not exist.
+
+Tableaux are also related to topic 4. If you complete every open branch of the tableau of a formula, and
+join with `∨` the conjunctions of the literals on each one, you get a
+[[forma-normal-disyuntiva|disjunctive normal form]] of that formula.
+
+## Practice
+
+- Build the tableau of `P → Q, Q → R ∴ P → R`. Which formula is it best to start with?
+- Use a tableau to give a counterexample to `P → Q, ¬P ∴ ¬Q`.
+- Check with a tableau that `¬(P ∧ Q)` and `¬P ∨ ¬Q` are equivalent.
+- Build the tableau of `∀x (P(x) ∨ Q(x)) ∴ ∀x P(x) ∨ ∀x Q(x)` and read the counterexample off the open
+  branch.
