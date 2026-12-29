@@ -27,3 +27,7 @@ Ejercicios interactivos, cada uno ligado a los conceptos que practica.
 ## Programación lógica
 
 11. [Programación lógica](tema-11/) · [examen](tema-11/examen/)
+
+## Ampliación
+
+12. [Árboles semánticos](tema-12/) · [examen](tema-12/examen/)

@@ -27,3 +27,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## Programación lógica
 
 11. [Programación lógica](tema-11/)
+
+## Ampliación
+
+12. [Árboles semánticos](tema-12/)

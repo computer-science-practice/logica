@@ -14,15 +14,19 @@ export default defineSubject({
 		resolucion: './src/components/exercises/Resolution.astro',
 		unificacion: './src/components/exercises/Unification.astro',
 		modelo: './src/components/exercises/Model.astro',
+		arbol: './src/components/exercises/Tableau.astro',
 		consulta: './src/components/exercises/PrologQuery.astro',
 		programa: './src/components/exercises/PrologProgram.astro',
 	},
+	// Árboles semánticos en los enunciados y en las opciones.
+	figures: './src/exercises/figures.js',
 	parts: [
 		{ label: { es: 'Lógica de enunciados', en: 'Propositional logic' }, topics: [1, 2, 3, 4, 5] },
 		{ label: { es: 'Lógica de predicados', en: 'Predicate logic' }, topics: [6, 7, 8, 9, 10] },
 		{ label: { es: 'Programación lógica', en: 'Logic programming' }, topics: [11] },
+		{ label: { es: 'Ampliación', en: 'Further topics' }, topics: [12] },
 	],
-	starlight: { customCss: ['./src/styles/logica.css'] },
+	starlight: { customCss: ['./src/styles/logica.css', './src/styles/arbol.css'] },
 	// Demostraciones del temario con colores (bloques `deduccion`).
 	astro: { integrations: [proofsIntegration()] },
 	name: { es: 'Lógica', en: 'Logic' },
