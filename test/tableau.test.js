@@ -56,6 +56,16 @@ describe('resolutor', () => {
 		}
 		assert.ok(count > 300);
 	});
+	test('una fórmula y su negación, con dobles negaciones, coinciden con la tabla de verdad', () => {
+		const not = (arg) => ({ type: 'not', arg });
+		for (const f of formulas(2)) {
+			for (const g of [not(f), not(not(f)), { type: 'iff', left: not(f), right: f }, { type: 'and', left: not(not(f)), right: p('P') }]) {
+				const check = checkTree([g], solve([g]).steps);
+				assert.ok(check.ok);
+				assert.equal(check.abiertas.length > 0, interpretations(['P', 'Q']).some((row) => evaluate(g, row)));
+			}
+		}
+	});
 	test('una rama abierta y completa da una interpretación que cumple todas las fórmulas', () => {
 		for (const f of formulas(2)) {
 			const tree = solve([f]);
@@ -105,7 +115,11 @@ describe('corrección', () => {
 		assert.equal(code([p('¬P → Q')], [regla(1, ['P'], ['Q'])]), 'ok');
 		assert.equal(code([p('¬P → Q')], [regla(1, ['¬¬P'], ['Q'])]), 'ok');
 		assert.equal(code([p('¬¬P')], [regla(1, ['P'])]), 'ok');
-		assert.equal(code([p('¬¬P')], [regla(1, ['¬¬P'])]), 'result');
+		assert.equal(code([p('¬¬P')], [regla(1, ['¬¬P'])]), 'literal');
+		assert.equal(code([p('¬¬(P ∧ Q)')], [regla(1, ['P', 'Q'])]), 'ok');
+		assert.equal(code([p('¬¬(P ∧ Q)')], [regla(1, ['P ∧ Q']), regla(2, ['P', 'Q'])]), 'ok');
+		assert.equal(code([p('¬¬(P ∧ Q)')], []), 'unfinished');
+		assert.equal(code([p('¬¬(P ∧ Q)')], [regla(1, ['P ∧ Q'])]), 'unfinished');
 	});
 	test('cada fallo tiene su código', () => {
 		assert.equal(code(mp, [regla(1, ['¬P', 'Q'])]), 'split');
