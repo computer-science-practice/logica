@@ -1,0 +1,573 @@
+---
+// Respuesta de un ejercicio de árbol semántico: el alumno lo construye. Pulsa una fórmula, escribe lo que
+// sale de ella (en la misma rama o dividida en dos) y se añade a todas las ramas abiertas que pasan por
+// ella; cierra las ramas señalando dos fórmulas que se contradicen y, al final, dice qué significa el
+// resultado. "Comprobar" señala el primer paso que falla (ver src/logic/tableau.js). La tarjeta común
+// (toolkit) pone el resto.
+import { atoms } from '../../logic/semantics.js';
+import { initialFrom, treeHtml } from '../../logic/tableau-view.js';
+import { createTree } from '../../logic/tableau.js';
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	inline: (text: string) => string;
+	id: string;
+}
+
+const { exercise, lang, id } = Astro.props;
+const t = (key: string) => Astro.locals.t(key as any) as string;
+
+const predicates: boolean = exercise.predicados;
+const { initial, premises } = initialFrom(exercise);
+const isArgument = premises !== null;
+const names = predicates ? [] : atoms(...initial);
+// Los átomos o los predicados y constantes del ejercicio, para tener un botón de cada uno.
+const texts: string[] = [...exercise.premisas, ...(exercise.conclusion ? [exercise.conclusion] : []), ...(exercise.formulas ?? [])];
+const letters = predicates ? [...new Set(texts.join(' ').match(/[A-Z]\d*/g) ?? [])].sort() : names;
+const symbols = predicates ? ['¬', '∧', '∨', '→', '↔', '∀', '∃', '(', ')', ','] : ['¬', '∧', '∨', '→', '↔', '(', ')'];
+
+const codes = [
+	'literal', 'no-open', 'split', 'no-split', 'result', 'result-split', 'instance', 'one-instance', 'not-new', 'repeated', 'not-contradictory', 'unclosed', 'unfinished',
+	'unfinished-universal', 'formula', 'empty-side', 'verdict', 'verdict-closed', 'verdict-open', 'values', 'value-false',
+];
+const messages = {
+	...Object.fromEntries(codes.map((code) => [`error.${code}`, t(`logica.tableau.error.${code}`)])),
+	...Object.fromEntries(['start', 'chosen', 'closing', 'closingSecond', 'side', 'sideOne', 'correct'].map((key) => [key, t(`logica.tableau.${key}`)])),
+};
+const data = { premisas: exercise.premisas, conclusion: exercise.conclusion, formulas: exercise.formulas, predicados: predicates };
+---
+
+<logica-tableau-answer
+	class="logica-tableau not-content"
+	data-csp-answer
+	data-exercise={JSON.stringify(data)}
+	data-lang={lang}
+	data-messages={JSON.stringify(messages)}
+>
+	{
+		isArgument && (
+			<p class="logica-tableau-argument">
+				{exercise.premisas.map((premise: string, index: number) => (
+					<>
+						<code>{premise}</code>
+						{index < exercise.premisas.length - 1 ? ', ' : ' '}
+					</>
+				))}
+				∴ <code>{exercise.conclusion}</code>
+			</p>
+		)
+	}
+	<div class="logica-tableau-tree" set:html={treeHtml(createTree(initial), { lang, premises, interactive: true })} />
+
+	<p class="logica-tableau-status" aria-live="polite">{messages.start}</p>
+
+	<div class="logica-tableau-form" hidden>
+		<label class="logica-tableau-split">
+			<input type="checkbox" />
+			<span>{t('logica.tableau.split')}</span>
+		</label>
+		<div class="logica-tableau-sides">
+			{
+				[0, 1].map((side) => (
+					<fieldset data-side={side} hidden={side === 1}>
+						<legend>{side === 0 ? messages.sideOne : messages.side.replace('{n}', '2')}</legend>
+						{[0, 1].map((line) => (
+							<input
+								type="text"
+								autocomplete="off"
+								autocapitalize="off"
+								spellcheck="false"
+								aria-label={`${t('logica.tableau.formula')} ${line + 1}`}
+								placeholder={line === 0 ? t('logica.tableau.formula') : t('logica.tableau.optional')}
+							/>
+						))}
+					</fieldset>
+				))
+			}
+		</div>
+		<div class="logica-tableau-toolbar" role="group" aria-label={t('logica.formula.symbols')}>
+			{[...symbols, ...letters].map((symbol) => <button type="button" data-insert={symbol}>{symbol}</button>)}
+		</div>
+		<div class="logica-tableau-actions">
+			<button type="button" data-do="add">{t('logica.tableau.add')}</button>
+			<button type="button" data-do="cancel">{t('logica.tableau.cancel')}</button>
+		</div>
+	</div>
+
+	<div class="logica-tableau-actions">
+		<button type="button" data-do="undo" disabled>{t('logica.tableau.undo')}</button>
+		<button type="button" data-do="restart" disabled>{t('logica.tableau.restart')}</button>
+	</div>
+
+	<fieldset class="logica-tableau-verdict">
+		<legend>{t('logica.tableau.question')}</legend>
+		{
+			(['closed', 'open'] as const).map((value) => (
+				<label>
+					<input type="radio" name={`${id}-resultado`} value={value} />
+					<span>{t(`logica.tableau.${isArgument ? 'argument' : 'set'}.${value}`)}</span>
+				</label>
+			))
+		}
+		{
+			names.length > 0 && (
+				<div class="logica-tableau-values" hidden>
+					<p>{t(isArgument ? 'logica.tableau.valuesArgument' : 'logica.tableau.valuesSet')}</p>
+					{names.map((name) => (
+						<label>
+							<span>{name}</span>
+							<select data-atom={name}>
+								<option value="">–</option>
+								<option value="true">{t('logica.truthTable.true')}</option>
+								<option value="false">{t('logica.truthTable.false')}</option>
+							</select>
+						</label>
+					))}
+				</div>
+			)
+		}
+	</fieldset>
+	<p class="logica-tableau-result" aria-live="polite"></p>
+</logica-tableau-answer>
+
+<script>
+	import { format, parse } from '../../logic/formula.js';
+	import { evaluate } from '../../logic/semantics.js';
+	import { branch, buildTree, checkTree, isDouble, nodeOf, openLeaves, ruleOf, simplify, solve } from '../../logic/tableau.js';
+	import { initialFrom, treeHtml } from '../../logic/tableau-view.js';
+	import { loadConvention } from '../../scripts/convention.js';
+	import { insertAt } from '../../scripts/formula-feedback.js';
+
+	type Step = import('../../logic/tableau.js').Step;
+	type Formula = import('../../logic/formula.js').Formula;
+
+	class TableauAnswer extends HTMLElement {
+		exercise = JSON.parse(this.dataset.exercise ?? '{}');
+		messages: Record<string, string> = JSON.parse(this.dataset.messages ?? '{}');
+		lang = (this.dataset.lang === 'en' ? 'en' : 'es') as 'es' | 'en';
+		initial: Formula[] = [];
+		premises: number | null = null;
+		steps: Step[] = [];
+		/** La fórmula elegida para aplicarle su regla. */
+		chosen: number | null = null;
+		/** La rama que se está cerrando (su hoja) y las fórmulas ya señaladas. */
+		closing: number | null = null;
+		pair: number[] = [];
+		error: number | null = null;
+		focused: HTMLInputElement | null = null;
+		view = this.querySelector('.logica-tableau-tree') as HTMLElement;
+		status = this.querySelector('.logica-tableau-status') as HTMLElement;
+		form = this.querySelector('.logica-tableau-form') as HTMLElement;
+		splitBox = this.querySelector('.logica-tableau-split input') as HTMLInputElement;
+		result = this.querySelector('.logica-tableau-result') as HTMLElement;
+		values = this.querySelector('.logica-tableau-values') as HTMLElement | null;
+
+		connectedCallback() {
+			Object.assign(this, initialFrom(this.exercise));
+			this.view.addEventListener('click', (event) => {
+				const button = (event.target as Element).closest<HTMLButtonElement>('button');
+				if (button?.dataset.node) this.pick(Number(button.dataset.node));
+				else if (button?.dataset.close) this.startClosing(Number(button.dataset.close));
+			});
+			this.addEventListener('click', (event) => {
+				const action = (event.target as Element).closest<HTMLButtonElement>('[data-do]')?.dataset.do;
+				if (action === 'add') this.add();
+				else if (action === 'cancel') this.idle();
+				else if (action === 'undo') this.change(this.steps.slice(0, -1));
+				else if (action === 'restart') this.change([]);
+			});
+			this.splitBox.addEventListener('change', () => this.syncSides());
+			this.form.querySelectorAll<HTMLInputElement>('fieldset input').forEach((input) => {
+				input.addEventListener('focus', () => (this.focused = input));
+				input.addEventListener('input', () => this.validate(input));
+				input.addEventListener('keydown', (event) => {
+					if (event.key !== 'Enter') return;
+					event.preventDefault();
+					this.add();
+				});
+			});
+			this.form.querySelectorAll<HTMLButtonElement>('[data-insert]').forEach((button) => {
+				button.addEventListener('mousedown', (event) => event.preventDefault());
+				button.addEventListener('click', () => this.insert(button.dataset.insert ?? ''));
+			});
+			this.addEventListener('change', () => this.show('', ''));
+			this.querySelectorAll<HTMLInputElement>('.logica-tableau-verdict input').forEach((input) => input.addEventListener('change', () => this.syncValues()));
+		}
+
+		tree() {
+			return buildTree(this.initial, this.steps);
+		}
+
+		draw() {
+			const active = document.activeElement instanceof HTMLElement && this.view.contains(document.activeElement) ? document.activeElement.dataset : null;
+			const { scrollLeft } = this.view.firstElementChild ?? { scrollLeft: 0 };
+			this.view.innerHTML = treeHtml(this.tree(), {
+				lang: this.lang, premises: this.premises, interactive: true, error: this.error, closing: this.closing,
+				selected: this.closing !== null ? this.pair : this.chosen !== null ? [this.chosen] : [],
+			});
+			this.view.firstElementChild!.scrollLeft = scrollLeft;
+			// Al redibujar se pierde el foco del teclado: vuelve al mismo botón, si sigue estando.
+			const again = active?.node ? `[data-node="${active.node}"]` : active?.close ? `[data-close="${active.close}"]` : null;
+			if (again) this.view.querySelector<HTMLElement>(again)?.focus({ preventScroll: true });
+			this.querySelectorAll<HTMLButtonElement>('[data-do="undo"], [data-do="restart"]').forEach((button) => (button.disabled = this.steps.length === 0));
+		}
+
+		say(message: string) {
+			this.status.textContent = message;
+		}
+
+		/** Sin nada a medias. */
+		idle(message = this.messages.start) {
+			this.chosen = null;
+			this.closing = null;
+			this.pair = [];
+			this.form.hidden = true;
+			this.say(message);
+			this.draw();
+		}
+
+		change(steps: Step[]) {
+			this.steps = steps;
+			this.error = null;
+			this.show('', '');
+			this.idle();
+		}
+
+		text(id: number) {
+			return format(nodeOf(this.tree(), id).formula, 'estricto');
+		}
+
+		pick(id: number) {
+			this.error = null;
+			this.show('', '');
+			if (this.closing !== null) return this.pickPair(id);
+			const tree = this.tree();
+			const { formula } = nodeOf(tree, id);
+			if (!ruleOf(formula) && !isDouble(formula)) return this.idle(this.messages['error.literal']);
+			if (openLeaves(tree, id).length === 0) return this.idle(this.messages['error.no-open']);
+			this.chosen = id;
+			this.say(this.messages.chosen.replace('{n}', String(id)).replace('{formula}', this.text(id)));
+			this.form.querySelectorAll<HTMLInputElement>('fieldset input').forEach((input) => {
+				input.value = '';
+				input.removeAttribute('aria-invalid');
+			});
+			this.splitBox.checked = false;
+			this.syncSides();
+			this.form.hidden = false;
+			this.draw();
+			(this.form.querySelector('fieldset input') as HTMLInputElement).focus();
+		}
+
+		startClosing(leaf: number) {
+			this.error = null;
+			this.show('', '');
+			if (this.closing === leaf) return this.idle();
+			this.chosen = null;
+			this.form.hidden = true;
+			this.closing = leaf;
+			this.pair = [];
+			this.say(this.messages.closing);
+			this.draw();
+		}
+
+		pickPair(id: number) {
+			this.pair = this.pair.includes(id) ? this.pair.filter((other) => other !== id) : [...this.pair, id];
+			if (this.pair.length < 2) {
+				this.say(this.pair.length === 1 ? this.messages.closingSecond.replace('{n}', String(this.pair[0])) : this.messages.closing);
+				return this.draw();
+			}
+			const [a, b] = this.pair.sort((x, y) => x - y);
+			this.change([...this.steps, { tipo: 'cierre', hoja: this.closing!, con: [a, b] }]);
+		}
+
+		syncSides() {
+			const split = this.splitBox.checked;
+			const [first, second] = this.form.querySelectorAll<HTMLFieldSetElement>('fieldset');
+			second.hidden = !split;
+			first.querySelector('legend')!.textContent = split ? this.messages.side.replace('{n}', '1') : this.messages.sideOne;
+		}
+
+		syncValues() {
+			if (this.values) this.values.hidden = this.verdict() !== 'open';
+		}
+
+		read(text: string) {
+			return parse(text, loadConvention(), { predicates: this.exercise.predicados });
+		}
+
+		validate(input: HTMLInputElement) {
+			input.removeAttribute('aria-invalid');
+			if (!input.value.trim()) return;
+			try {
+				this.read(input.value);
+			} catch {
+				input.setAttribute('aria-invalid', 'true');
+			}
+		}
+
+		insert(symbol: string) {
+			const input = this.focused;
+			if (!input) return;
+			const start = input.selectionStart ?? input.value.length;
+			const { text, cursor } = insertAt(input.value, start, input.selectionEnd ?? start, symbol);
+			input.value = text;
+			input.focus();
+			input.setSelectionRange(cursor, cursor);
+			this.validate(input);
+		}
+
+		/** Añade al árbol lo escrito. Solo se exige que se lea: si es correcto lo dice "Comprobar". */
+		add() {
+			if (this.chosen === null) return;
+			const ramas: Formula[][] = [];
+			for (const side of this.form.querySelectorAll<HTMLFieldSetElement>('fieldset:not([hidden])')) {
+				const formulas: Formula[] = [];
+				for (const input of side.querySelectorAll('input')) {
+					if (!input.value.trim()) continue;
+					try {
+						formulas.push(this.read(input.value));
+					} catch {
+						input.setAttribute('aria-invalid', 'true');
+						input.focus();
+						return this.say(this.messages['error.formula']);
+					}
+				}
+				if (formulas.length === 0) {
+					side.querySelector('input')!.focus();
+					return this.say(this.messages['error.empty-side']);
+				}
+				ramas.push(formulas);
+			}
+			const from = this.chosen;
+			const before = this.tree().nodes.length;
+			this.change([...this.steps, { tipo: 'regla', de: from, ramas }]);
+			this.view.querySelector<HTMLElement>(`[data-node="${before + 1}"]`)?.focus();
+		}
+
+		verdict() {
+			return this.querySelector<HTMLInputElement>('.logica-tableau-verdict input:checked')?.value ?? null;
+		}
+
+		fail(code: string, details: Record<string, string> = {}, node: number | null = null) {
+			this.error = node;
+			this.draw();
+			const template = this.messages[`error.${code}`] ?? code;
+			this.show(template.replace(/\{(\w+)\}/g, (_, key) => details[key] ?? ''), 'incorrect');
+			return { correct: false, score: 0 };
+		}
+
+		check() {
+			const verdict = this.verdict();
+			if (this.steps.length === 0 && verdict === null) return null;
+			this.error = null;
+			this.idle();
+			const check = checkTree(this.initial, this.steps);
+			if (!check.ok) return this.fail(check.code, { n: String(check.nodo ?? ''), ...check.details }, check.nodo);
+			const closed = check.abiertas.length === 0;
+			if (verdict === null) return this.fail('verdict');
+			if (closed !== (verdict === 'closed')) return this.fail(closed ? 'verdict-closed' : 'verdict-open');
+			if (!closed && this.values) {
+				const row: Record<string, boolean> = {};
+				for (const select of this.values.querySelectorAll('select')) {
+					if (!select.value) return this.fail('values');
+					row[select.dataset.atom!] = select.value === 'true';
+				}
+				const wrong = this.initial.findIndex((formula) => !evaluate(formula, row));
+				if (wrong !== -1) return this.fail('value-false', { n: String(wrong + 1), formula: format(this.initial[wrong], 'estricto') }, wrong + 1);
+			}
+			this.show(this.messages.correct, 'correct');
+			return { correct: true, score: 1 };
+		}
+
+		reveal() {
+			const tree = solve(this.initial)!;
+			this.change(tree.steps);
+			const check = checkTree(this.initial, tree.steps);
+			const leaf = check.ok ? check.completa : null;
+			(this.querySelector(`.logica-tableau-verdict input[value="${leaf === null ? 'closed' : 'open'}"]`) as HTMLInputElement).checked = true;
+			this.syncValues();
+			if (leaf !== null && this.values) {
+				const literals = branch(tree, leaf).map((node) => simplify(node.formula));
+				for (const select of this.values.querySelectorAll('select')) {
+					select.value = String(literals.some((formula) => formula.type === 'atom' && formula.name === select.dataset.atom));
+				}
+			}
+			this.show('', 'correct');
+		}
+
+		show(message: string, result: string) {
+			this.result.textContent = message;
+			if (result) this.dataset.result = result;
+			else delete this.dataset.result;
+		}
+	}
+
+	if (!customElements.get('logica-tableau-answer')) customElements.define('logica-tableau-answer', TableauAnswer);
+</script>
+
+<style>
+	.logica-tableau {
+		display: grid;
+		gap: 0.75rem;
+		margin-top: 1rem;
+	}
+
+	.logica-tableau > *,
+	.logica-tableau-tree {
+		min-width: 0;
+		margin: 0;
+	}
+
+	.logica-tableau-tree :global(.logica-arbol) {
+		margin: 0;
+	}
+
+	.logica-tableau-argument {
+		padding: 0.75rem 1rem;
+		font-size: var(--sl-text-lg);
+		background: var(--sl-color-gray-6);
+		border-radius: 0.5rem;
+	}
+
+	.logica-tableau-status {
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+
+	.logica-tableau-form {
+		display: grid;
+		gap: 0.75rem;
+		padding: 0.75rem 1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+	}
+
+	.logica-tableau [hidden] {
+		display: none;
+	}
+
+	.logica-tableau-split,
+	.logica-tableau-verdict > label {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		cursor: pointer;
+	}
+
+	.logica-tableau-sides {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+		gap: 0.75rem;
+	}
+
+	.logica-tableau fieldset {
+		display: grid;
+		gap: 0.375rem;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.logica-tableau legend {
+		padding: 0;
+		margin-bottom: 0.375rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+
+	.logica-tableau-sides input {
+		width: 100%;
+		min-height: 2.5rem;
+		padding: 0.25rem 0.5rem;
+		font-size: var(--sl-text-base);
+		color: var(--sl-color-white);
+		background: var(--sl-color-black);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.375rem;
+	}
+
+	.logica-tableau-sides input[aria-invalid='true'] {
+		border-color: var(--sl-color-red);
+	}
+
+	.logica-tableau-toolbar,
+	.logica-tableau-actions,
+	.logica-tableau-values {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.375rem;
+	}
+
+	.logica-tableau-toolbar button,
+	.logica-tableau-actions button {
+		min-width: 2.5rem;
+		min-height: 2.5rem;
+		padding: 0 0.75rem;
+		font: inherit;
+		color: var(--sl-color-white);
+		background: var(--sl-color-gray-6);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		cursor: pointer;
+	}
+
+	.logica-tableau-toolbar button:hover,
+	.logica-tableau-actions button:hover:not(:disabled) {
+		border-color: var(--sl-color-text-accent);
+	}
+
+	.logica-tableau-actions button:disabled {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+
+	.logica-tableau-values {
+		gap: 0.75rem;
+		margin-top: 0.25rem;
+	}
+
+	.logica-tableau-values p {
+		flex-basis: 100%;
+		margin: 0;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+
+	.logica-tableau-values label {
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+		font-weight: 700;
+	}
+
+	.logica-tableau-values select {
+		min-height: 2.5rem;
+		padding: 0.25rem 0.5rem;
+		font: inherit;
+		color: var(--sl-color-white);
+		background: var(--sl-color-black);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.375rem;
+	}
+
+	.logica-tableau-result {
+		font-size: var(--sl-text-sm);
+		animation: csp-appear var(--csp-duration-slow) var(--csp-ease);
+	}
+
+	.logica-tableau-result:empty {
+		display: none;
+	}
+
+	.logica-tableau[data-result='correct'] .logica-tableau-result {
+		color: var(--sl-color-green);
+	}
+
+	.logica-tableau[data-result='incorrect'] .logica-tableau-result {
+		color: var(--sl-color-red-high);
+	}
+</style>
