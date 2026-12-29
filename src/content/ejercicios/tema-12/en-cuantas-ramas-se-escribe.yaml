@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-del-arbol
+enunciado:
+  es: Falta aplicar la regla de la fórmula 2. ¿Dónde se escriben `R` y `S`?
+  en: The rule of formula 2 is still to be applied. Where are `R` and `S` written?
+opciones:
+- texto:
+    es: Debajo de la fórmula 2, antes de la división
+    en: Below formula 2, before the split
+  porque:
+    es: Lo nuevo va siempre al final de las ramas.
+    en: New formulas always go at the end of the branches.
+- texto:
+    es: Al final de la rama que quieras
+    en: At the end of whichever branch you like
+  porque:
+    es: La fórmula 2 tiene que cumplirse en las dos.
+    en: Formula 2 has to hold on both.
+- texto:
+    es: Al final de las dos ramas
+    en: At the end of both branches
+  correcta: true
+  porque:
+    es: Las dos pasan por la fórmula 2 y las dos están abiertas.
+    en: Both pass through formula 2 and both are open.
+figura:
+  arbol:
+    formulas:
+    - P ∨ Q
+    - R ∧ S
+    pasos:
+    - '1: P | Q'
+    marcas: cerradas
+pistas:
+- es: ¿Qué ramas pasan por la fórmula 2?
+  en: Which branches pass through formula 2?
+explicacion:
+  es: 'Lo que sale de una fórmula se escribe al final de todas las ramas abiertas que pasan por ella: aquí, las
+    dos.'
+  en: 'The result of a formula is written at the end of every open branch passing through it: here, both.'

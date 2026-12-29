@@ -1,0 +1,22 @@
+tipo: arbol
+dificultad: baja
+conceptos:
+- arbol-semantico
+- reglas-del-arbol-con-cuantificadores
+- rama-cerrada
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- ∀x (P(x) → Q(x))
+- P(a)
+conclusion: Q(a)
+predicados: true
+pistas:
+- es: Empieza por la fórmula 1, con una de las constantes que ya hay. Si no hay ninguna, usa `a`.
+  en: Start with formula 1, with one of the constants already there. If there are none, use `a`.
+- es: De `∀x (P(x) → Q(x))` sale `P(a) → Q(a)`, en la misma rama.
+  en: From `∀x (P(x) → Q(x))` you get `P(a) → Q(a)`, on the same branch.
+explicacion:
+  es: 'El universal se aplica a `a`, la única constante que hay. Todas las ramas se cierran: es válido.'
+  en: 'The universal is applied to `a`, the only constant there is. Every branch closes: it is valid.'

@@ -1,0 +1,33 @@
+tipo: contraejemplo
+dificultad: baja
+conceptos:
+- contraejemplo
+- rama-cerrada
+- arbol-semantico
+enunciado:
+  es: Este es el árbol semántico terminado del razonamiento. Lee en él un contraejemplo, o indica que es válido.
+  en: This is the finished semantic tableau of the argument. Read a counterexample off it, or state that it is valid.
+premisas:
+- P ∨ Q
+- ¬Q ∨ R
+- ¬R
+conclusion: P
+figura:
+  arbol:
+    premisas:
+    - P ∨ Q
+    - ¬Q ∨ R
+    - ¬R
+    conclusion: P
+    pasos:
+    - '1: P | Q'
+    - '✗ 5: 4, 5'
+    - '2: ¬Q | R'
+    - '✗ 7: 6, 7'
+    - '✗ 8: 3, 8'
+pistas:
+- es: ¿Queda alguna rama abierta?
+  en: Is any branch still open?
+explicacion:
+  es: 'No queda ninguna rama en la que leer un contraejemplo. Todas las ramas se cierran: es válido.'
+  en: 'There is no branch left to read a counterexample off. Every branch closes: it is valid.'

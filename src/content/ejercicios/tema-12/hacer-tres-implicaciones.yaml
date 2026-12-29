@@ -1,0 +1,24 @@
+tipo: contraejemplo
+dificultad: alta
+conceptos:
+- contraejemplo
+- rama-completa
+- arbol-semantico
+enunciado:
+  es: Haz en un papel el árbol semántico del razonamiento y da un contraejemplo, o indica que es válido.
+  en: Build the semantic tableau of the argument on paper and give a counterexample, or state that it is valid.
+premisas:
+- P → Q
+- Q → R
+- S → R
+conclusion: S → P
+pistas:
+- es: Las fórmulas iniciales son `P → Q`, `Q → R`, `S → R`, `¬(S → P)`. Empieza por `S → R`.
+  en: The initial formulas are `P → Q`, `Q → R`, `S → R`, `¬(S → P)`. Start with `S → R`.
+- es: 'Mira los literales de una rama abierta y completa: un átomo sin negar es V y uno negado es F.'
+  en: 'Look at the literals on an open and complete branch: an unnegated atom is T and a negated one is F.'
+explicacion:
+  es: '`S` obliga a `R`, pero de `R` no se vuelve a `P`. Queda una rama abierta y completa: no es válido, con {P
+    = F, Q = F, R = V, S = V}.'
+  en: '`S` forces `R`, but there is no way back from `R` to `P`. An open and complete branch is left: it is not
+    valid, with {P = F, Q = F, R = T, S = T}.'

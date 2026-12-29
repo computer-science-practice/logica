@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reglas-del-arbol-con-cuantificadores
+enunciado:
+  es: Este árbol se cierra, pero el razonamiento no es válido. ¿Qué paso está mal?
+  en: This tableau closes, but the argument is not valid. Which step is wrong?
+opciones:
+- texto:
+    es: La fórmula 4, porque `a` no estaba en la rama
+    en: Formula 4, because `a` was not on the branch
+  porque:
+    es: Precisamente por eso se puede usar.
+    en: That is precisely why it can be used.
+- texto:
+    es: La fórmula 5, porque `a` ya estaba en la rama
+    en: Formula 5, because `a` was already on the branch
+  correcta: true
+  porque:
+    es: 'Es un existencial: hacía falta una constante nueva, `b`.'
+    en: 'It is an existential: a new constant, `b`, was needed.'
+- texto:
+    es: La fórmula 6, porque `a` ya estaba en la rama
+    en: Formula 6, because `a` was already on the branch
+  porque:
+    es: '`¬∃` se comporta como un universal: se aplica a las constantes que ya hay.'
+    en: '`¬∃` behaves like a universal: it is applied to the constants already there.'
+figura:
+  arbol:
+    predicados: true
+    premisas:
+    - ∃x P(x)
+    - ∃x Q(x)
+    conclusion: ∃x (P(x) ∧ Q(x))
+    pasos:
+    - '1: P(a)'
+    - '2: Q(a)'
+    - '3: ¬(P(a) ∧ Q(a))'
+    - '6: ¬P(a) | ¬Q(a)'
+    - '✗ 7: 4, 7'
+    - '✗ 8: 5, 8'
+pistas:
+- es: ¿Qué fórmulas piden una constante nueva?
+  en: Which formulas ask for a new constant?
+explicacion:
+  es: La fórmula 5 sale de un existencial y necesitaba una constante nueva. Con `a` se afirma, sin motivo, que el
+    mismo objeto cumple las dos cosas.
+  en: Formula 5 comes from an existential and needed a new constant. Using `a` claims, for no reason, that the same
+    object satisfies both.

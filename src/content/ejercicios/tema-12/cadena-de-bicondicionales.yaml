@@ -1,0 +1,24 @@
+tipo: arbol
+dificultad: alta
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- bicondicional
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- P ↔ Q
+- Q ↔ R
+conclusion: P ↔ R
+pistas:
+- es: Empieza por la fórmula 1, que divide la rama en dos.
+  en: Start with formula 1, which splits the branch in two.
+- es: De `P ↔ Q` sale en una rama `P` y `Q` y en la otra `¬P` y `¬Q`.
+  en: From `P ↔ Q` you get `P` and `Q` on one branch and `¬P` and `¬Q` on the other.
+explicacion:
+  es: 'Todas las fórmulas dividen la rama, pero los valores se transmiten de `P` a `Q` y de `Q` a `R`. Todas las
+    ramas se cierran: es válido.'
+  en: 'Every formula splits the branch, but the values are passed on from `P` to `Q` and from `Q` to `R`. Every
+    branch closes: it is valid.'

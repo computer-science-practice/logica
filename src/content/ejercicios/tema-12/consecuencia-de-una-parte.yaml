@@ -1,0 +1,23 @@
+tipo: arbol
+dificultad: alta
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- P → (Q ∧ R)
+- (Q ∨ S) → T
+conclusion: P → T
+pistas:
+- es: 'Empieza por la fórmula 3: lo que sale de ella no divide la rama.'
+  en: 'Start with formula 3: what follows from it does not split the branch.'
+- es: De `¬(P → T)` salen `P` y `¬T`, en la misma rama.
+  en: From `¬(P → T)` you get `P` and `¬T`, on the same branch.
+explicacion:
+  es: 'De `P` sale `Q`, y con `Q` ya se cumple `Q ∨ S`. `R` y `S` no hacen falta para cerrar. Todas las ramas se
+    cierran: es válido.'
+  en: '`P` gives `Q`, and with `Q` the disjunction `Q ∨ S` already holds. `R` and `S` are not needed to close. Every
+    branch closes: it is valid.'

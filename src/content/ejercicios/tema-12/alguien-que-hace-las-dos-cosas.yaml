@@ -1,0 +1,24 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol-con-cuantificadores
+- rama-cerrada
+enunciado:
+  es: '"Alguien estudia y trabaja. Todo el que estudia tiene carné. Por lo tanto, alguien trabaja y tiene carné."
+    Construye el árbol semántico de este razonamiento y di si es válido.'
+  en: '"Someone studies and works. Everyone who studies has a student card. Therefore, someone works and has a student
+    card." Build the semantic tableau of this argument and say whether it is valid.'
+premisas:
+- ∃x (S(x) ∧ T(x))
+- ∀x (S(x) → C(x))
+conclusion: ∃x (T(x) ∧ C(x))
+predicados: true
+pistas:
+- es: 'Empieza por la fórmula 1: necesita una constante nueva, y conviene ponerla cuanto antes.'
+  en: 'Start with formula 1: it needs a new constant, and it is best to put it in early.'
+- es: De `∃x (S(x) ∧ T(x))` sale `S(a) ∧ T(a)`, en la misma rama.
+  en: From `∃x (S(x) ∧ T(x))` you get `S(a) ∧ T(a)`, on the same branch.
+explicacion:
+  es: 'El objeto que da el existencial es el que sirve para la conclusión. Todas las ramas se cierran: es válido.'
+  en: 'The object the existential gives is the one that works for the conclusion. Every branch closes: it is valid.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-del-arbol
+- bicondicional
+enunciado:
+  es: En un árbol semántico, ¿qué se añade al aplicar la regla de `P ↔ Q`?
+  en: In a semantic tableau, what is added when the rule of `P ↔ Q` is applied?
+opciones:
+- texto:
+    es: '`P` y `¬Q` en una rama y `¬P` y `Q` en la otra'
+    en: '`P` and `¬Q` on one branch and `¬P` and `Q` on the other'
+  porque:
+    es: 'Esa es la regla del bicondicional negado: valores contrarios.'
+    en: 'That is the rule for the negated biconditional: opposite values.'
+- texto:
+    es: '`P` y `Q`, en la misma rama'
+    en: '`P` and `Q`, on the same branch'
+  porque:
+    es: 'Falta la otra posibilidad: que los dos sean falsos.'
+    en: 'The other possibility is missing: both being false.'
+- texto:
+    es: '`¬P` y `Q` en una rama y `P` y `Q` en la otra'
+    en: '`¬P` and `Q` on one branch and `P` and `Q` on the other'
+  porque:
+    es: Con `P` falsa y `Q` verdadera, el bicondicional es falso.
+    en: With `P` false and `Q` true, the biconditional is false.
+- texto:
+    es: '`P` y `Q` en una rama y `¬P` y `¬Q` en la otra'
+    en: '`P` and `Q` on one branch and `¬P` and `¬Q` on the other'
+  correcta: true
+  porque:
+    es: Un bicondicional es verdadero cuando sus dos lados tienen el mismo valor.
+    en: A biconditional is true when both sides have the same value.
+pistas:
+- es: ¿En qué dos filas de su tabla es verdadero?
+  en: In which two rows of its table is it true?
+explicacion:
+  es: Un bicondicional es verdadero cuando sus dos lados tienen el mismo valor. Se añade `P` y `Q` en una rama y
+    `¬P` y `¬Q` en la otra.
+  en: A biconditional is true when both sides have the same value. You add `P` and `Q` on one branch and `¬P` and
+    `¬Q` on the other.

@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tautologia
+- arbol-semantico
+enunciado:
+  es: Quieres saber si una fórmula es una tautología. ¿Con qué empieza el árbol?
+  en: You want to know whether a formula is a tautology. What does the tableau start with?
+opciones:
+- texto:
+    es: Con la negación de la fórmula
+    en: With the negation of the formula
+  correcta: true
+  porque:
+    es: Si la negación no puede ser verdadera, la fórmula lo es siempre.
+    en: If the negation cannot be true, the formula always is.
+- texto:
+    es: Con la fórmula
+    en: With the formula
+  porque:
+    es: Así se ve si puede ser verdadera alguna vez, no si lo es siempre.
+    en: That shows whether it can ever be true, not whether it always is.
+- texto:
+    es: Con los átomos de la fórmula
+    en: With the atoms of the formula
+  porque:
+    es: Los átomos aparecen al final, al descomponerla.
+    en: The atoms appear at the end, when it is broken down.
+pistas:
+- es: El árbol busca una interpretación que haga verdadero lo que escribes al principio.
+  en: The tableau looks for an interpretation that makes what you write at the start true.
+explicacion:
+  es: 'Se empieza con la negación: si todas las ramas se cierran, la fórmula no puede ser falsa y es una [[tautologia|tautología]].'
+  en: 'You start with the negation: if every branch closes, the formula cannot be false and it is a [[tautologia|tautology]].'

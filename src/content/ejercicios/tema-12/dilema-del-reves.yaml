@@ -1,0 +1,28 @@
+tipo: arbol
+dificultad: alta
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-completa
+enunciado:
+  es: '"Si activo el ahorro, la pantalla baja el brillo. Si activo el modo avión, se corta la red. Ha bajado el
+    brillo o se ha cortado la red. Por lo tanto, he activado el ahorro o el modo avión." Construye el árbol semántico
+    de este razonamiento y di si es válido.'
+  en: '"If I turn on battery saving, the screen dims. If I turn on aeroplane mode, the network is cut off. The screen
+    has dimmed or the network has been cut off. Therefore, I have turned on battery saving or aeroplane mode." Build
+    the semantic tableau of this argument and say whether it is valid.'
+premisas:
+- A → T
+- M → C
+- T ∨ C
+conclusion: A ∨ M
+pistas:
+- es: 'Empieza por la fórmula 4: lo que sale de ella no divide la rama.'
+  en: 'Start with formula 4: what follows from it does not split the branch.'
+- es: De `¬(A ∨ M)` salen `¬A` y `¬M`, en la misma rama.
+  en: From `¬(A ∨ M)` you get `¬A` and `¬M`, on the same branch.
+explicacion:
+  es: 'Que se cumpla algún efecto no obliga a que se haya dado una de estas causas. Queda una rama abierta y completa:
+    no es válido, con {A = F, M = F, T = V}. `C` puede tener cualquier valor.'
+  en: 'One of the effects holding does not force one of these causes to have happened. An open and complete branch
+    is left: it is not valid, with {A = F, M = F, T = T}. `C` can have any value.'

@@ -1,0 +1,21 @@
+tipo: arbol
+dificultad: alta
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- bicondicional
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- ¬(P ↔ Q)
+conclusion: P ↔ ¬Q
+pistas:
+- es: Empieza por la fórmula 1, que divide la rama en dos.
+  en: Start with formula 1, which splits the branch in two.
+- es: De `¬(P ↔ Q)` sale en una rama `P` y `¬Q` y en la otra `¬P` y `Q`.
+  en: From `¬(P ↔ Q)` you get `P` and `¬Q` on one branch and `¬P` and `Q` on the other.
+explicacion:
+  es: 'Negar un bicondicional es decir que sus lados tienen valores contrarios. Todas las ramas se cierran: es válido.'
+  en: 'Negating a biconditional says that its sides have opposite values. Every branch closes: it is valid.'

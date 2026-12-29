@@ -1,0 +1,23 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- enunciados-equivalentes
+enunciado:
+  es: ¿Son equivalentes `P → Q` y `¬Q → ¬P`? Compruébalo con el árbol semántico de la negación de su bicondicional.
+  en: Are `P → Q` and `¬Q → ¬P` equivalent? Check it with the semantic tableau of the negation of their biconditional.
+formulas:
+- ¬((P → Q) ↔ (¬Q → ¬P))
+pistas:
+- es: Empieza por la fórmula 1, que divide la rama en dos.
+  en: Start with formula 1, which splits the branch in two.
+- es: De `¬(P → Q ↔ ¬Q → ¬P)` sale en una rama `P → Q` y `¬(¬Q → ¬P)` y en la otra `¬(P → Q)` y `¬Q → ¬P`.
+  en: From `¬(P → Q ↔ ¬Q → ¬P)` you get `P → Q` and `¬(¬Q → ¬P)` on one branch and `¬(P → Q)` and `¬Q → ¬P` on the
+    other.
+explicacion:
+  es: 'Una implicación y su [[contrarreciproco|contrarrecíproco]] son equivalentes. Todas las ramas se cierran:
+    la fórmula de la que se parte no puede ser verdadera.'
+  en: 'A conditional and its [[contrarreciproco|contrapositive]] are equivalent. Every branch closes: the starting
+    formula cannot be true.'

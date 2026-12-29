@@ -1,0 +1,22 @@
+tipo: arbol
+dificultad: baja
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- leyes-de-morgan
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- ¬(P ∧ Q)
+- P
+conclusion: ¬Q
+pistas:
+- es: 'Aplica la regla de la fórmula 1: las dos ramas se cierran enseguida.'
+  en: 'Apply the rule of formula 1: both branches close at once.'
+- es: De `¬(P ∧ Q)` sale en una rama `¬P` y en la otra `¬Q`.
+  en: From `¬(P ∧ Q)` you get `¬P` on one branch and `¬Q` on the other.
+explicacion:
+  es: 'Si no se cumplen los dos y uno sí, el otro no. Todas las ramas se cierran: es válido.'
+  en: 'If they do not both hold and one does, the other does not. Every branch closes: it is valid.'

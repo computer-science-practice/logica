@@ -1,0 +1,22 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-completa
+- enunciados-equivalentes
+enunciado:
+  es: ¿Son equivalentes `P → Q` y `Q → P`? Compruébalo con el árbol semántico de la negación de su bicondicional.
+  en: Are `P → Q` and `Q → P` equivalent? Check it with the semantic tableau of the negation of their biconditional.
+formulas:
+- ¬((P → Q) ↔ (Q → P))
+pistas:
+- es: Empieza por la fórmula 1, que divide la rama en dos.
+  en: Start with formula 1, which splits the branch in two.
+- es: De `¬(P → Q ↔ Q → P)` sale en una rama `P → Q` y `¬(Q → P)` y en la otra `¬(P → Q)` y `Q → P`.
+  en: From `¬(P → Q ↔ Q → P)` you get `P → Q` and `¬(Q → P)` on one branch and `¬(P → Q)` and `Q → P` on the other.
+explicacion:
+  es: 'Hay valores que hacen verdadera una y falsa la otra: no son equivalentes. Queda una rama abierta y completa:
+    la fórmula de la que se parte puede ser verdadera, con {P = F, Q = V}.'
+  en: 'There are values that make one true and the other false: they are not equivalent. An open and complete branch
+    is left: the starting formula can be true, with {P = F, Q = T}.'

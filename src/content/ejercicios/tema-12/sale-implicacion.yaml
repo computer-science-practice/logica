@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-arbol
+- implicacion
+enunciado:
+  es: En un árbol semántico, ¿qué se añade al aplicar la regla de `P → Q`?
+  en: In a semantic tableau, what is added when the rule of `P → Q` is applied?
+opciones:
+- texto:
+    es: '`P` en una rama y `Q` en la otra'
+    en: '`P` on one branch and `Q` on the other'
+  porque:
+    es: Con `P` verdadera la implicación todavía puede ser falsa.
+    en: With `P` true the conditional can still be false.
+- texto:
+    es: '`¬P` y `Q`, en la misma rama'
+    en: '`¬P` and `Q`, on the same branch'
+  porque:
+    es: 'Basta con una de las dos cosas: hay que dividir la rama.'
+    en: 'One of the two is enough: the branch must be split.'
+- texto:
+    es: '`¬P` en una rama y `Q` en la otra'
+    en: '`¬P` on one branch and `Q` on the other'
+  correcta: true
+  porque:
+    es: '`P → Q` equivale a `¬P ∨ Q`.'
+    en: '`P → Q` is equivalent to `¬P ∨ Q`.'
+- texto:
+    es: '`P` y `Q`, en la misma rama'
+    en: '`P` and `Q`, on the same branch'
+  porque:
+    es: La implicación también se cumple cuando `P` es falsa.
+    en: The conditional also holds when `P` is false.
+pistas:
+- es: Escríbela como una disyunción.
+  en: Write it as a disjunction.
+explicacion:
+  es: '`P → Q` equivale a `¬P ∨ Q`. Se añade `¬P` en una rama y `Q` en la otra.'
+  en: '`P → Q` is equivalent to `¬P ∨ Q`. You add `¬P` on one branch and `Q` on the other.'

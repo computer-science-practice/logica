@@ -1,0 +1,38 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-disyuntiva
+- rama-completa
+enunciado:
+  es: El árbol terminado de una fórmula tiene dos ramas abiertas y completas, con los literales `P` y `¬Q` en una
+    y `R` en la otra. ¿Qué forma normal disyuntiva se lee en él?
+  en: The finished tableau of a formula has two open and complete branches, with the literals `P` and `¬Q` on one
+    and `R` on the other. Which disjunctive normal form can be read off it?
+opciones:
+- texto:
+    es: '`(P ∨ ¬Q) ∧ R`'
+    en: '`(P ∨ ¬Q) ∧ R`'
+  porque:
+    es: Eso es una forma normal conjuntiva, y los papeles están cambiados.
+    en: That is a conjunctive normal form, and the roles are swapped.
+- texto:
+    es: '`(P ∧ ¬Q) ∨ R`'
+    en: '`(P ∧ ¬Q) ∨ R`'
+  correcta: true
+  porque:
+    es: Lo de una rama va junto, con `∧`; las ramas son posibilidades, con `∨`.
+    en: What is on a branch goes together, with `∧`; the branches are possibilities, with `∨`.
+- texto:
+    es: '`(¬P ∧ Q) ∨ ¬R`'
+    en: '`(¬P ∧ Q) ∨ ¬R`'
+  porque:
+    es: Los literales se toman tal como están.
+    en: The literals are taken as they are.
+pistas:
+- es: Todo lo de una rama se cumple a la vez. Y las ramas, ¿qué son entre sí?
+  en: Everything on a branch holds at once. And what are the branches to each other?
+explicacion:
+  es: 'Se unen con `∧` los literales de cada rama y con `∨` las ramas: `(P ∧ ¬Q) ∨ R`, una [[forma-normal-disyuntiva|forma
+    normal disyuntiva]].'
+  en: 'The literals on each branch are joined with `∧` and the branches with `∨`: `(P ∧ ¬Q) ∨ R`, a [[forma-normal-disyuntiva|disjunctive
+    normal form]].'

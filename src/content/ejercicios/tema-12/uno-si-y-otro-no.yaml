@@ -1,0 +1,24 @@
+tipo: arbol
+dificultad: alta
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-completa
+- conjunto-satisfacible
+enunciado:
+  es: Construye el árbol semántico de estas fórmulas y di si pueden ser verdaderas a la vez.
+  en: Build the semantic tableau of these formulas and say whether they can be true together.
+formulas:
+- P ↔ ¬Q
+- Q → R
+- ¬(P ∧ R)
+pistas:
+- es: Empieza por la fórmula 1, que divide la rama en dos.
+  en: Start with formula 1, which splits the branch in two.
+- es: De `P ↔ ¬Q` sale en una rama `P` y `¬Q` y en la otra `¬P` y `Q`.
+  en: From `P ↔ ¬Q` you get `P` and `¬Q` on one branch and `¬P` and `Q` on the other.
+explicacion:
+  es: '`P` y `Q` tienen valores contrarios, y eso todavía deja sitio a las otras dos fórmulas. Queda una rama abierta
+    y completa: pueden ser verdaderas a la vez, con {P = V, Q = F, R = F}.'
+  en: '`P` and `Q` have opposite values, and that still leaves room for the other two formulas. An open and complete
+    branch is left: they can be true together, with {P = T, Q = F, R = F}.'

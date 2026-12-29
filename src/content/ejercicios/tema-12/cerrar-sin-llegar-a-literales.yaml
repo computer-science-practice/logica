@@ -1,0 +1,33 @@
+tipo: test
+dificultad: media
+conceptos:
+- rama-cerrada
+enunciado:
+  es: En una rama están `(P ∨ Q) → R` y `¬((P ∨ Q) → R)`. ¿Qué es lo mejor?
+  en: '`(P ∨ Q) → R` and `¬((P ∨ Q) → R)` are on a branch. What is the best thing to do?'
+opciones:
+- texto:
+    es: Cerrar ya la rama
+    en: Close the branch now
+  correcta: true
+  porque:
+    es: 'Son una fórmula y su negación: no hace falta descomponerlas.'
+    en: 'They are a formula and its negation: there is no need to break them down.'
+- texto:
+    es: Descomponer las dos hasta llegar a los literales
+    en: Break both down until reaching literals
+  porque:
+    es: Se acabaría cerrando igual, pero con muchos más pasos.
+    en: It would end up closing anyway, but with many more steps.
+- texto:
+    es: Descomponer solo la negada, que no divide
+    en: Break down only the negated one, which does not split
+  porque:
+    es: No hace falta ningún paso más.
+    en: No further step is needed.
+pistas:
+- es: ¿Pueden ser verdaderas a la vez?
+  en: Can they be true together?
+explicacion:
+  es: Una rama se cierra con cualquier fórmula y su negación, no solo con literales.
+  en: A branch closes with any formula and its negation, not only with literals.

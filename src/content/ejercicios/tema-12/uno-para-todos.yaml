@@ -1,0 +1,24 @@
+tipo: arbol
+dificultad: alta
+conceptos:
+- arbol-semantico
+- reglas-del-arbol-con-cuantificadores
+- rama-cerrada
+- conmutatividad-de-los-cuantificadores
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- ∃y ∀x R(x, y)
+conclusion: ∀x ∃y R(x, y)
+predicados: true
+pistas:
+- es: 'Empieza por la fórmula 1: necesita una constante nueva, y conviene ponerla cuanto antes.'
+  en: 'Start with formula 1: it needs a new constant, and it is best to put it in early.'
+- es: De `∃y ∀x R(x, y)` sale `∀x R(x, a)`, en la misma rama.
+  en: From `∃y ∀x R(x, y)` you get `∀x R(x, a)`, on the same branch.
+explicacion:
+  es: 'Hacen falta dos constantes nuevas distintas, una por cada fórmula que las pide. Todas las ramas se cierran:
+    es válido.'
+  en: 'Two different new constants are needed, one for each formula that asks for one. Every branch closes: it is
+    valid.'

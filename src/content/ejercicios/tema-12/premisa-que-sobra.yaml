@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- arbol-semantico
+- razonamiento-valido
+enunciado:
+  es: Todas las ramas se cierran sin haber usado la fórmula 3. ¿Qué se puede decir de esa premisa?
+  en: Every branch closes without formula 3 having been used. What can be said about that premise?
+opciones:
+- texto:
+    es: Que es falsa
+    en: That it is false
+  porque:
+    es: El árbol no dice si es verdadera o falsa.
+    en: The tableau does not say whether it is true or false.
+- texto:
+    es: Que hay que usarla antes de dar el árbol por terminado
+    en: That it has to be used before the tableau is finished
+  porque:
+    es: Con todas las ramas cerradas, el árbol está terminado.
+    en: With every branch closed, the tableau is finished.
+- texto:
+    es: Que se deduce de las otras
+    en: That it follows from the others
+  porque:
+    es: '`R ∨ S` no tiene nada que ver con las demás.'
+    en: '`R ∨ S` has nothing to do with the others.'
+- texto:
+    es: 'Que sobra: el razonamiento es válido sin ella'
+    en: 'That it is not needed: the argument is valid without it'
+  correcta: true
+  porque:
+    es: Al quitarla, el árbol se cierra con los mismos pasos.
+    en: When it is removed, the tableau closes with the same steps.
+figura:
+  arbol:
+    premisas:
+    - P → Q
+    - P
+    - R ∨ S
+    conclusion: Q
+    pasos:
+    - '1: ¬P | Q'
+    - '✗ 5: 2, 5'
+    - '✗ 6: 4, 6'
+pistas:
+- es: ¿Cambiaría algo en el árbol si la quitas?
+  en: Would anything change in the tableau if you removed it?
+explicacion:
+  es: 'Ninguna rama la ha necesitado, ni para descomponerla ni para cerrar: el razonamiento sigue siendo [[razonamiento-valido|válido]]
+    sin ella.'
+  en: 'No branch needed it, either to break it down or to close: the argument is still [[razonamiento-valido|valid]]
+    without it.'

@@ -1,0 +1,23 @@
+tipo: arbol
+dificultad: baja
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- conjunto-satisfacible
+enunciado:
+  es: Construye el árbol semántico de estas fórmulas y di si pueden ser verdaderas a la vez.
+  en: Build the semantic tableau of these formulas and say whether they can be true together.
+formulas:
+- P ∧ Q
+- ¬P ∨ ¬Q
+pistas:
+- es: 'Empieza por la fórmula 1: lo que sale de ella no divide la rama.'
+  en: 'Start with formula 1: what follows from it does not split the branch.'
+- es: De `P ∧ Q` salen `P` y `Q`, en la misma rama.
+  en: From `P ∧ Q` you get `P` and `Q`, on the same branch.
+explicacion:
+  es: 'La segunda fórmula equivale a `¬(P ∧ Q)`, la negación de la primera. Todas las ramas se cierran: no pueden
+    ser verdaderas a la vez.'
+  en: 'The second formula is equivalent to `¬(P ∧ Q)`, the negation of the first. Every branch closes: they cannot
+    be true together.'

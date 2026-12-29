@@ -1,0 +1,29 @@
+tipo: contraejemplo
+dificultad: baja
+conceptos:
+- contraejemplo
+- rama-completa
+- arbol-semantico
+enunciado:
+  es: Este es el árbol semántico terminado del razonamiento. Lee en él un contraejemplo, o indica que es válido.
+  en: This is the finished semantic tableau of the argument. Read a counterexample off it, or state that it is valid.
+premisas:
+- P → (Q ∧ R)
+- ¬R
+conclusion: P
+figura:
+  arbol:
+    premisas:
+    - P → (Q ∧ R)
+    - ¬R
+    conclusion: P
+    pasos:
+    - '1: ¬P | Q ∧ R'
+pistas:
+- es: 'Mira los literales de una rama abierta y completa: un átomo sin negar es V y uno negado es F.'
+  en: 'Look at the literals on an open and complete branch: an unnegated atom is T and a negated one is F.'
+explicacion:
+  es: 'La implicación se cumple por la rama de `¬P`. Queda una rama abierta y completa: no es válido, con {P = F,
+    R = F}. `Q` puede tener cualquier valor.'
+  en: 'The conditional holds because of the `¬P` branch. An open and complete branch is left: it is not valid, with
+    {P = F, R = F}. `Q` can have any value.'

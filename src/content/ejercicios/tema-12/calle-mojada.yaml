@@ -1,0 +1,25 @@
+tipo: arbol
+dificultad: baja
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-completa
+enunciado:
+  es: '"Si ha llovido, la calle está mojada. La calle está mojada. Por lo tanto, ha llovido." Construye el árbol
+    semántico de este razonamiento y di si es válido.'
+  en: '"If it has rained, the street is wet. The street is wet. Therefore, it has rained." Build the semantic tableau
+    of this argument and say whether it is valid.'
+premisas:
+- L → M
+- M
+conclusion: L
+pistas:
+- es: Empieza por la fórmula 1, que divide la rama en dos.
+  en: Start with formula 1, which splits the branch in two.
+- es: De `L → M` sale en una rama `¬L` y en la otra `M`.
+  en: From `L → M` you get `¬L` on one branch and `M` on the other.
+explicacion:
+  es: 'Que se cumpla el consecuente no obliga al antecedente: la calle puede estar mojada por otra causa. Queda
+    una rama abierta y completa: no es válido, con {L = F, M = V}.'
+  en: 'The consequent being true does not force the antecedent: the street may be wet for another reason. An open
+    and complete branch is left: it is not valid, with {L = F, M = T}.'

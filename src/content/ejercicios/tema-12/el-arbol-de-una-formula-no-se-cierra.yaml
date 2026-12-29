@@ -1,0 +1,37 @@
+tipo: test
+dificultad: media
+conceptos:
+- tautologia
+- enunciado-contingente
+- antinomia
+enunciado:
+  es: El árbol que empieza con la fórmula A tiene una rama abierta y completa. ¿Qué sabes de A?
+  en: The tableau starting with formula A has an open and complete branch. What do you know about A?
+opciones:
+- texto:
+    es: Que es una tautología
+    en: That it is a tautology
+  porque:
+    es: Solo sabes que es verdadera en algún caso.
+    en: You only know that it is true in some case.
+- texto:
+    es: Que es contingente
+    en: That it is contingent
+  porque:
+    es: También podría ser una tautología.
+    en: It could also be a tautology.
+- texto:
+    es: Que no es una antinomia
+    en: That it is not a contradiction
+  correcta: true
+  porque:
+    es: Hay al menos una interpretación que la hace verdadera.
+    en: There is at least one interpretation making it true.
+pistas:
+- es: La rama abierta da una interpretación en la que A es verdadera. ¿Dice algo de las demás?
+  en: The open branch gives an interpretation in which A is true. Does it say anything about the others?
+explicacion:
+  es: Hay una interpretación que hace verdadera A, así que no es una [[antinomia]]. Para distinguir entre tautología
+    y contingente hay que hacer el árbol de su negación.
+  en: Some interpretation makes A true, so it is not a [[antinomia|contradiction]]. To tell a tautology from a contingent
+    statement, build the tableau of its negation.

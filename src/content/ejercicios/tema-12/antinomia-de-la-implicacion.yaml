@@ -1,0 +1,22 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- antinomia
+enunciado:
+  es: ¿Es una antinomia `(P → Q) ∧ (P ∧ ¬Q)`? Compruébalo con su árbol semántico.
+  en: Is `(P → Q) ∧ (P ∧ ¬Q)` a contradiction? Check it with its semantic tableau.
+formulas:
+- (P → Q) ∧ (P ∧ ¬Q)
+pistas:
+- es: 'Empieza por la fórmula 1: lo que sale de ella no divide la rama.'
+  en: 'Start with formula 1: what follows from it does not split the branch.'
+- es: De `(P → Q) ∧ (P ∧ ¬Q)` salen `P → Q` y `P ∧ ¬Q`, en la misma rama.
+  en: From `(P → Q) ∧ (P ∧ ¬Q)` you get `P → Q` and `P ∧ ¬Q`, on the same branch.
+explicacion:
+  es: 'La fórmula es una [[antinomia]]: afirma una implicación y, a la vez, el caso en que falla. Todas las ramas
+    se cierran: la fórmula de la que se parte no puede ser verdadera.'
+  en: 'The formula is a [[antinomia|contradiction]]: it states a conditional and, at the same time, the case in
+    which it fails. Every branch closes: the starting formula cannot be true.'

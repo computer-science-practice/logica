@@ -1,0 +1,22 @@
+tipo: arbol
+dificultad: baja
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- tautologia
+enunciado:
+  es: ¿Es una tautología `P → (P ∨ Q)`? Compruébalo con el árbol semántico de su negación, que ya está escrita.
+  en: Is `P → (P ∨ Q)` a tautology? Check it with the semantic tableau of its negation, which is already written.
+formulas:
+- ¬(P → (P ∨ Q))
+pistas:
+- es: 'Empieza por la fórmula 1: lo que sale de ella no divide la rama.'
+  en: 'Start with formula 1: what follows from it does not split the branch.'
+- es: De `¬(P → P ∨ Q)` salen `P` y `¬(P ∨ Q)`, en la misma rama.
+  en: From `¬(P → P ∨ Q)` you get `P` and `¬(P ∨ Q)`, on the same branch.
+explicacion:
+  es: 'La única forma de que la implicación falle es `P` verdadera y `P ∨ Q` falsa, y eso es imposible. Es una tautología.
+    Todas las ramas se cierran: la fórmula de la que se parte no puede ser verdadera.'
+  en: 'The only way for the conditional to fail is `P` true and `P ∨ Q` false, which is impossible. It is a tautology.
+    Every branch closes: the starting formula cannot be true.'

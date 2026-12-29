@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rama-cerrada
+enunciado:
+  es: La fórmula 3 es `P` y la 4 es `¬P`. ¿Se puede cerrar alguna rama con ellas?
+  en: Formula 3 is `P` and formula 4 is `¬P`. Can any branch be closed with them?
+opciones:
+- texto:
+    es: Sí, las dos ramas
+    en: Yes, both branches
+  porque:
+    es: Ninguna de las dos ramas contiene las dos fórmulas.
+    en: Neither branch contains both formulas.
+- texto:
+    es: No, porque están en ramas distintas
+    en: No, because they are on different branches
+  correcta: true
+  porque:
+    es: 'Son dos posibilidades separadas: en una `P` es verdadera y en la otra, falsa.'
+    en: 'They are two separate possibilities: in one `P` is true and in the other it is false.'
+- texto:
+    es: Sí, pero solo la de la izquierda
+    en: Yes, but only the left one
+  porque:
+    es: En la rama de la izquierda no está `¬P`.
+    en: '`¬P` is not on the left branch.'
+figura:
+  arbol:
+    formulas:
+    - P ∨ ¬P
+    - Q
+    pasos:
+    - '1: P | ¬P'
+    marcas: cerradas
+pistas:
+- es: Una rama es el camino de arriba abajo. ¿Hay alguno que pase por la 3 y por la 4?
+  en: A branch is the path from top to bottom. Is there one going through both 3 and 4?
+explicacion:
+  es: Para cerrar una rama, las dos fórmulas tienen que estar en ella. Aquí la 3 y la 4 están en ramas distintas.
+  en: To close a branch, both formulas have to be on it. Here 3 and 4 are on different branches.

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reglas-del-arbol
+- implicacion
+enunciado:
+  es: En un árbol semántico, ¿qué se añade al aplicar la regla de `¬((P ∧ Q) → R)`?
+  en: In a semantic tableau, what is added when the rule of `¬((P ∧ Q) → R)` is applied?
+opciones:
+- texto:
+    es: '`P` y `Q` y `¬R` en una rama y `R` en la otra'
+    en: '`P` and `Q` and `¬R` on one branch and `R` on the other'
+  porque:
+    es: La implicación negada no divide la rama.
+    en: The negated conditional does not split the branch.
+- texto:
+    es: '`P ∧ Q` y `¬R`, en la misma rama'
+    en: '`P ∧ Q` and `¬R`, on the same branch'
+  correcta: true
+  porque:
+    es: El antecedente entero, `P ∧ Q`, es verdadero y el consecuente es falso. La conjunción se descompone después,
+      con su propia regla.
+    en: The whole antecedent, `P ∧ Q`, is true and the consequent is false. The conjunction is broken down later,
+      with its own rule.
+- texto:
+    es: '`¬(P ∧ Q)` en una rama y `R` en la otra'
+    en: '`¬(P ∧ Q)` on one branch and `R` on the other'
+  porque:
+    es: Esa es la regla de la implicación sin negar.
+    en: That is the rule for the unnegated conditional.
+- texto:
+    es: '`¬(P ∧ Q)` y `¬R`, en la misma rama'
+    en: '`¬(P ∧ Q)` and `¬R`, on the same branch'
+  porque:
+    es: El antecedente tiene que ser verdadero.
+    en: The antecedent has to be true.
+pistas:
+- es: Solo se mira la conectiva principal; lo de dentro queda para otro paso.
+  en: Only the main connective matters; what is inside is left for another step.
+explicacion:
+  es: El antecedente entero, `P ∧ Q`, es verdadero y el consecuente es falso. La conjunción se descompone después,
+    con su propia regla. Se añade `P ∧ Q` y `¬R`, en la misma rama.
+  en: The whole antecedent, `P ∧ Q`, is true and the consequent is false. The conjunction is broken down later,
+    with its own rule. You add `P ∧ Q` and `¬R`, on the same branch.

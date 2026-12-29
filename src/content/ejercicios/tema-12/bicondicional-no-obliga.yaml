@@ -1,0 +1,23 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-completa
+- bicondicional
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- P ↔ Q
+conclusion: P ∨ Q
+pistas:
+- es: 'Empieza por la fórmula 2: lo que sale de ella no divide la rama.'
+  en: 'Start with formula 2: what follows from it does not split the branch.'
+- es: De `¬(P ∨ Q)` salen `¬P` y `¬Q`, en la misma rama.
+  en: From `¬(P ∨ Q)` you get `¬P` and `¬Q`, on the same branch.
+explicacion:
+  es: 'El bicondicional también se cumple cuando los dos son falsos. Queda una rama abierta y completa: no es válido,
+    con {P = F, Q = F}.'
+  en: 'The biconditional also holds when both are false. An open and complete branch is left: it is not valid, with
+    {P = F, Q = F}.'

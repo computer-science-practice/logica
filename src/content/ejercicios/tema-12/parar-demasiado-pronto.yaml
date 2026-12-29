@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- rama-completa
+enunciado:
+  es: Este es el árbol de un razonamiento. Queda una rama sin contradicciones. ¿Se puede decir ya que no es válido?
+  en: This is the tableau of an argument. One branch is left with no contradictions. Can you already say that it
+    is not valid?
+opciones:
+- texto:
+    es: Sí, porque hay una rama abierta
+    en: Yes, because there is an open branch
+  porque:
+    es: 'No está completa: todavía se puede cerrar.'
+    en: 'It is not complete: it may still close.'
+- texto:
+    es: No, falta aplicar alguna regla
+    en: No, some rule is still to be applied
+  correcta: true
+  porque:
+    es: Queda por descomponer la fórmula 2, y al hacerlo la rama puede cerrarse.
+    en: Formula 2 is still to be broken down, and doing so may close the branch.
+- texto:
+    es: No, porque ya se ve que es válido
+    en: No, because it is already clear that it is valid
+  porque:
+    es: Para eso tienen que estar cerradas todas las ramas.
+    en: For that, every branch has to be closed.
+figura:
+  arbol:
+    premisas:
+    - P ∨ Q
+    - P → R
+    - ¬Q
+    conclusion: R
+    pasos:
+    - '1: P | Q'
+    - '✗ 6: 3, 6'
+    marcas: cerradas
+pistas:
+- es: ¿Se han usado todas las fórmulas que no son literales?
+  en: Have all the formulas that are not literals been used?
+explicacion:
+  es: 'Hay que seguir: falta la regla de la fórmula 2. Una rama abierta solo da un contraejemplo cuando está [[rama-completa|completa]].'
+  en: 'You have to go on: the rule of formula 2 is missing. An open branch gives a counterexample only when it is
+    [[rama-completa|complete]].'

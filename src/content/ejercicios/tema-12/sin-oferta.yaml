@@ -1,0 +1,25 @@
+tipo: arbol
+dificultad: baja
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-completa
+enunciado:
+  es: '"Si está de oferta, lo compro. No está de oferta. Por lo tanto, no lo compro." Construye el árbol semántico
+    de este razonamiento y di si es válido.'
+  en: '"If it is on offer, I buy it. It is not on offer. Therefore, I do not buy it." Build the semantic tableau
+    of this argument and say whether it is valid.'
+premisas:
+- O → C
+- ¬O
+conclusion: ¬C
+pistas:
+- es: Empieza por la fórmula 1, que divide la rama en dos.
+  en: Start with formula 1, which splits the branch in two.
+- es: De `O → C` sale en una rama `¬O` y en la otra `C`.
+  en: From `O → C` you get `¬O` on one branch and `C` on the other.
+explicacion:
+  es: 'La implicación no dice qué pasa cuando no hay oferta: puede comprarlo igual. Queda una rama abierta y completa:
+    no es válido, con {C = V, O = F}.'
+  en: 'The conditional does not say what happens when there is no offer: it may be bought anyway. An open and complete
+    branch is left: it is not valid, with {C = T, O = F}.'

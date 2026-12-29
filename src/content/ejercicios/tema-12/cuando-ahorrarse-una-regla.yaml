@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- rama-completa
+- reglas-del-arbol
+enunciado:
+  es: En una rama sin contradicciones quedan los literales `¬P` y `R`, y una sola fórmula por usar. ¿En qué caso
+    se puede dar ya la rama por completa?
+  en: A branch with no contradictions has the literals `¬P` and `R`, and only one formula left to use. In which
+    case can the branch already be considered complete?
+opciones:
+- texto:
+    es: Si la fórmula es `P → Q`
+    en: If the formula is `P → Q`
+  correcta: true
+  porque:
+    es: '`¬P` ya está en la rama, así que la implicación se cumple.'
+    en: '`¬P` is already on the branch, so the conditional holds.'
+- texto:
+    es: Si la fórmula es `P ∨ Q`
+    en: If the formula is `P ∨ Q`
+  porque:
+    es: Con `¬P` hace falta `Q`, que no está en la rama.
+    en: With `¬P`, `Q` is needed, and it is not on the branch.
+- texto:
+    es: Si la fórmula es `R → Q`
+    en: If the formula is `R → Q`
+  porque:
+    es: Con `R` hace falta `Q`, que no está en la rama.
+    en: With `R`, `Q` is needed, and it is not on the branch.
+- texto:
+    es: Si la fórmula es `R ∧ Q`
+    en: If the formula is `R ∧ Q`
+  porque:
+    es: Obliga también a `Q`, que no está en la rama.
+    en: It also forces `Q`, which is not on the branch.
+pistas:
+- es: Busca la fórmula que ya se cumple con lo que hay en la rama.
+  en: Look for the formula that already holds with what is on the branch.
+explicacion:
+  es: 'De `P → Q` saldría `¬P` en una de las ramas, y ya está: descomponerla no aporta nada. Las otras tres necesitan
+    `Q`.'
+  en: '`P → Q` would give `¬P` on one of the branches, and it is already there: breaking it down adds nothing. The
+    other three need `Q`.'

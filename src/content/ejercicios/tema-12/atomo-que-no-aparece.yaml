@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- rama-completa
+- contraejemplo
+enunciado:
+  es: Un razonamiento tiene los átomos `P`, `Q` y `R`. En la rama abierta y completa solo están `P` y `¬Q`. ¿Qué
+    valor hay que dar a `R` en el contraejemplo?
+  en: An argument has the atoms `P`, `Q` and `R`. The open and complete branch only has `P` and `¬Q`. What value
+    must `R` have in the counterexample?
+opciones:
+- texto:
+    es: V
+    en: T
+  porque:
+    es: Vale, pero no es obligatorio.
+    en: It works, but it is not required.
+- texto:
+    es: F
+    en: F
+  porque:
+    es: Vale, pero no es obligatorio.
+    en: It works, but it is not required.
+- texto:
+    es: Cualquiera de los dos
+    en: Either one
+  correcta: true
+  porque:
+    es: Con `P` verdadera y `Q` falsa ya se cumple todo lo de la rama.
+    en: With `P` true and `Q` false, everything on the branch already holds.
+- texto:
+    es: 'Ninguno: falta aplicar alguna regla'
+    en: 'None: some rule is still to be applied'
+  porque:
+    es: La rama está completa; simplemente no ha hecho falta `R`.
+    en: The branch is complete; `R` was simply not needed.
+pistas:
+- es: ¿Depende de `R` alguna de las fórmulas de la rama?
+  en: Does anything on the branch depend on `R`?
+explicacion:
+  es: 'Si un átomo no aparece en la rama, su valor da igual: con los dos sale un [[contraejemplo]].'
+  en: 'If an atom does not appear on the branch, its value does not matter: both give a [[contraejemplo|counterexample]].'

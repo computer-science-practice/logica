@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reglas-del-arbol-con-cuantificadores
+enunciado:
+  es: 'Llevas mucho rato con el árbol de un razonamiento con cuantificadores: siguen apareciendo constantes nuevas
+    y no se cierra. ¿Qué puedes concluir?'
+  en: 'You have spent a long time on the tableau of an argument with quantifiers: new constants keep appearing and
+    it does not close. What can you conclude?'
+opciones:
+- texto:
+    es: Que el razonamiento no es válido
+    en: That the argument is not valid
+  porque:
+    es: Puede que se cierre más adelante.
+    en: It may close later on.
+- texto:
+    es: Que el razonamiento es válido
+    en: That the argument is valid
+  porque:
+    es: Para eso tendrían que haberse cerrado todas las ramas.
+    en: For that, every branch would have to be closed.
+- texto:
+    es: Que hay alguna regla mal aplicada
+    en: That some rule has been wrongly applied
+  porque:
+    es: Un árbol bien hecho también puede no terminar.
+    en: A well-built tableau may also never finish.
+- texto:
+    es: Nada, de momento
+    en: Nothing, for now
+  correcta: true
+  porque:
+    es: Ni está cerrado ni hay una rama completa. Quizá se cierre más tarde o quizá no acabe nunca.
+    en: It is not closed and no branch is complete. It may close later or it may never finish.
+pistas:
+- es: ¿Se ha cerrado todo? ¿Hay alguna rama completa?
+  en: Has everything closed? Is any branch complete?
+explicacion:
+  es: Mientras el árbol crece no se sabe nada. Con predicados no hay ningún método que decida siempre si un razonamiento
+    es válido.
+  en: While the tableau is growing, nothing is known. With predicates no method always decides whether an argument
+    is valid.

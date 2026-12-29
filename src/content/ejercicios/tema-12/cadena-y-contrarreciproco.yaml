@@ -1,0 +1,22 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+- contrarreciproco
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- P → Q
+- Q → R
+conclusion: ¬R → ¬P
+pistas:
+- es: 'Empieza por la fórmula 3: lo que sale de ella no divide la rama.'
+  en: 'Start with formula 3: what follows from it does not split the branch.'
+- es: De `¬(¬R → ¬P)` salen `¬R` y `P`, en la misma rama.
+  en: From `¬(¬R → ¬P)` you get `¬R` and `P`, on the same branch.
+explicacion:
+  es: 'De la conclusión negada salen `¬R` y `P`, los dos extremos de la cadena. Todas las ramas se cierran: es válido.'
+  en: 'The negated conclusion gives `¬R` and `P`, the two ends of the chain. Every branch closes: it is valid.'

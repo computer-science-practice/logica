@@ -1,0 +1,26 @@
+tipo: arbol
+dificultad: alta
+conceptos:
+- arbol-semantico
+- reglas-del-arbol-con-cuantificadores
+- rama-completa
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- ∃x (P(x) ∧ Q(x))
+- ∃x (Q(x) ∧ R(x))
+conclusion: ∃x (P(x) ∧ R(x))
+predicados: true
+pistas:
+- es: 'Empieza por la fórmula 1: necesita una constante nueva, y conviene ponerla cuanto antes.'
+  en: 'Start with formula 1: it needs a new constant, and it is best to put it in early.'
+- es: De `∃x (P(x) ∧ Q(x))` sale `P(a) ∧ Q(a)`, en la misma rama.
+  en: From `∃x (P(x) ∧ Q(x))` you get `P(a) ∧ Q(a)`, on the same branch.
+explicacion:
+  es: 'Los dos existenciales pueden hablar de objetos distintos, y por eso cada uno necesita su constante. Queda
+    abierta una rama con `P(a)`, `¬P(b)`, `Q(a)`, `Q(b)`, `¬R(a)` y `R(b)`: no es válido. Es una interpretación
+    con dominio {a, b}.'
+  en: 'The two existentials may be about different objects, which is why each needs its own constant. A branch with
+    `P(a)`, `¬P(b)`, `Q(a)`, `Q(b)`, `¬R(a)` and `R(b)` stays open: it is not valid. It is an interpretation with
+    domain {a, b}.'

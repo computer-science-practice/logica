@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rama-completa
+- contraejemplo
+enunciado:
+  es: En el árbol de un razonamiento, dos ramas se han cerrado y una está abierta y completa. ¿Es válido?
+  en: In the tableau of an argument, two branches have closed and one is open and complete. Is it valid?
+opciones:
+- texto:
+    es: Sí, porque la mayoría se han cerrado
+    en: Yes, because most of them have closed
+  porque:
+    es: Tienen que cerrarse todas.
+    en: All of them have to close.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: 'La rama ya está completa: no va a cambiar.'
+    en: 'The branch is already complete: it is not going to change.'
+- texto:
+    es: 'No'
+    en: 'No'
+  correcta: true
+  porque:
+    es: La rama abierta y completa da un contraejemplo, y con uno basta.
+    en: The open and complete branch gives a counterexample, and one is enough.
+pistas:
+- es: ¿Cuántos contraejemplos hacen falta?
+  en: How many counterexamples are needed?
+explicacion:
+  es: 'No es válido: la [[rama-completa|rama abierta y completa]] da un [[contraejemplo]].'
+  en: 'It is not valid: the [[rama-completa|open and complete branch]] gives a [[contraejemplo|counterexample]].'

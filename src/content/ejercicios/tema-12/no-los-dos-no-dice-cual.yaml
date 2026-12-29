@@ -1,0 +1,23 @@
+tipo: arbol
+dificultad: baja
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-completa
+- leyes-de-morgan
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- ¬(P ∧ Q)
+conclusion: ¬P
+pistas:
+- es: Todas dividen la rama. Con la fórmula 1, una de las dos ramas se cierra enseguida.
+  en: They all split the branch. With formula 1, one of the two branches closes at once.
+- es: De `¬(P ∧ Q)` sale en una rama `¬P` y en la otra `¬Q`.
+  en: From `¬(P ∧ Q)` you get `¬P` on one branch and `¬Q` on the other.
+explicacion:
+  es: 'Negar una conjunción solo dice que falla alguno de los dos, no cuál. Queda una rama abierta y completa: no
+    es válido, con {P = V, Q = F}.'
+  en: 'Negating a conjunction only says that one of the two fails, not which one. An open and complete branch is
+    left: it is not valid, with {P = T, Q = F}.'

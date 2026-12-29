@@ -1,0 +1,36 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reglas-del-arbol
+- implicacion
+enunciado:
+  es: En un árbol semántico, ¿qué se añade al aplicar la regla de `(P → Q) → R`?
+  en: In a semantic tableau, what is added when the rule of `(P → Q) → R` is applied?
+opciones:
+- texto:
+    es: '`P → Q` en una rama y `R` en la otra'
+    en: '`P → Q` on one branch and `R` on the other'
+  porque:
+    es: Falta negar el antecedente.
+    en: The antecedent still has to be negated.
+- texto:
+    es: '`¬P → ¬Q` en una rama y `R` en la otra'
+    en: '`¬P → ¬Q` on one branch and `R` on the other'
+  porque:
+    es: Negar una implicación no es negar sus dos partes por separado.
+    en: Negating a conditional is not negating its two parts separately.
+- texto:
+    es: '`¬(P → Q)` en una rama y `R` en la otra'
+    en: '`¬(P → Q)` on one branch and `R` on the other'
+  correcta: true
+  porque:
+    es: Se niega el antecedente entero, `P → Q`, en una rama, y el consecuente va en la otra.
+    en: The whole antecedent, `P → Q`, is negated on one branch, and the consequent goes on the other.
+pistas:
+- es: El antecedente es `P → Q`, entero.
+  en: The antecedent is the whole of `P → Q`.
+explicacion:
+  es: Se niega el antecedente entero, `P → Q`, en una rama, y el consecuente va en la otra. Se añade `¬(P → Q)`
+    en una rama y `R` en la otra.
+  en: The whole antecedent, `P → Q`, is negated on one branch, and the consequent goes on the other. You add `¬(P
+    → Q)` on one branch and `R` on the other.

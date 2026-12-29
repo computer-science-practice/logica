@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rama-cerrada
+enunciado:
+  es: La rama de la derecha se puede cerrar. ¿Con qué dos fórmulas?
+  en: The branch on the right can be closed. With which two formulas?
+opciones:
+- texto:
+    es: Con la 3 y la 5
+    en: With 3 and 5
+  correcta: true
+  porque:
+    es: Son `¬Q` y `Q`, y las dos están en esa rama.
+    en: They are `¬Q` and `Q`, and both are on that branch.
+- texto:
+    es: Con la 4 y la 5
+    en: With 4 and 5
+  porque:
+    es: Están en ramas distintas y, además, no se contradicen.
+    en: They are on different branches and, besides, they do not contradict each other.
+- texto:
+    es: Con la 1 y la 5
+    en: With 1 and 5
+  porque:
+    es: '`Q` no es la negación de `P → Q`.'
+    en: '`Q` is not the negation of `P → Q`.'
+figura:
+  arbol:
+    formulas:
+    - P → Q
+    - P
+    - ¬Q
+    pasos:
+    - '1: ¬P | Q'
+    - '✗ 4: 2, 4'
+    marcas: cerradas
+pistas:
+- es: Recorre la rama desde arriba y busca una fórmula y su negación.
+  en: Go down the branch from the top and look for a formula and its negation.
+explicacion:
+  es: La rama contiene `¬Q` (3) y `Q` (5), una fórmula y su negación.
+  en: The branch contains `¬Q` (3) and `Q` (5), a formula and its negation.

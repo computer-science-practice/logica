@@ -1,0 +1,38 @@
+tipo: test
+dificultad: media
+conceptos:
+- arbol-semantico
+- deduccion-natural
+enunciado:
+  es: No sabes si un razonamiento con conectivas es válido. ¿Por qué conviene hacer un árbol antes que una deducción
+    natural?
+  en: You do not know whether an argument with connectives is valid. Why is it better to build a tableau than to
+    try natural deduction first?
+opciones:
+- texto:
+    es: Porque la deducción natural no sirve para razonamientos válidos
+    en: Because natural deduction does not work for valid arguments
+  porque:
+    es: Es justo para lo que sirve.
+    en: That is exactly what it is for.
+- texto:
+    es: Porque la deducción natural necesita cláusulas
+    en: Because natural deduction needs clauses
+  porque:
+    es: Las cláusulas son de la resolución.
+    en: Clauses belong to resolution.
+- texto:
+    es: Porque, si no es válido, el árbol lo dice y la deducción no
+    en: Because, if it is not valid, the tableau tells you and the deduction does not
+  correcta: true
+  porque:
+    es: No encontrar una demostración no prueba que no exista.
+    en: Not finding a proof does not show that there is none.
+pistas:
+- es: ¿Qué aprendes si después de un rato no encuentras la demostración?
+  en: What do you learn if after a while you cannot find the proof?
+explicacion:
+  es: Con conectivas, el árbol siempre termina y responde. En la [[deduccion-natural|deducción natural]], no encontrar
+    la demostración no dice nada.
+  en: With connectives, the tableau always finishes and gives an answer. In [[deduccion-natural|natural deduction]],
+    not finding the proof tells you nothing.

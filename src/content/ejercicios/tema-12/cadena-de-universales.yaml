@@ -1,0 +1,24 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol-con-cuantificadores
+- rama-cerrada
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- ∀x (P(x) → Q(x))
+- ∀x (Q(x) → R(x))
+conclusion: ∀x (P(x) → R(x))
+predicados: true
+pistas:
+- es: 'Empieza por la fórmula 3: necesita una constante nueva, y conviene ponerla cuanto antes.'
+  en: 'Start with formula 3: it needs a new constant, and it is best to put it in early.'
+- es: De `¬∀x (P(x) → R(x))` sale `¬(P(a) → R(a))`, en la misma rama.
+  en: From `¬∀x (P(x) → R(x))` you get `¬(P(a) → R(a))`, on the same branch.
+explicacion:
+  es: 'La conclusión negada empieza por `¬∀`: da un objeto nuevo, y las dos premisas se aplican a él. Todas las
+    ramas se cierran: es válido.'
+  en: 'The negated conclusion starts with `¬∀`: it gives a new object, and both premises are applied to it. Every
+    branch closes: it is valid.'

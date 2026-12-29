@@ -1,0 +1,36 @@
+tipo: test
+dificultad: media
+conceptos:
+- arbol-semantico
+- metodo-de-resolucion
+enunciado:
+  es: ¿Qué hay que hacer antes de empezar con la resolución y no hace falta con los árboles?
+  en: What do you have to do before starting with resolution that is not needed with tableaux?
+opciones:
+- texto:
+    es: Negar la conclusión
+    en: Negate the conclusion
+  porque:
+    es: Se niega en los dos métodos.
+    en: It is negated in both methods.
+- texto:
+    es: Pasar las fórmulas a forma normal conjuntiva
+    en: Put the formulas in conjunctive normal form
+  correcta: true
+  porque:
+    es: La resolución trabaja con cláusulas; el árbol, con las fórmulas tal como están.
+    en: Resolution works with clauses; the tableau, with the formulas as they are.
+- texto:
+    es: Comprobar que las premisas son consistentes
+    en: Check that the premises are consistent
+  porque:
+    es: No hace falta en ninguno de los dos.
+    en: It is not needed in either of them.
+pistas:
+- es: ¿Con qué clase de fórmulas trabaja la resolución?
+  en: What kind of formulas does resolution work with?
+explicacion:
+  es: La [[metodo-de-resolucion|resolución]] necesita [[clausula|cláusulas]], que salen de la forma normal conjuntiva.
+    El árbol descompone las fórmulas directamente.
+  en: '[[metodo-de-resolucion|Resolution]] needs [[clausula|clauses]], which come from the conjunctive normal form.
+    The tableau breaks the formulas down directly.'

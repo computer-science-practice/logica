@@ -1,0 +1,36 @@
+tipo: test
+dificultad: media
+conceptos:
+- tautologia
+- rama-completa
+enunciado:
+  es: En el árbol que empieza con la fórmula A, **todas** las ramas quedan abiertas y completas. ¿Es A una tautología?
+  en: In the tableau starting with formula A, **every** branch is open and complete. Is A a tautology?
+opciones:
+- texto:
+    es: Seguro que sí
+    en: Definitely yes
+  porque:
+    es: En el árbol de `P ∨ Q` quedan abiertas las dos ramas, y no es una tautología.
+    en: In the tableau of `P ∨ Q` both branches stay open, and it is not a tautology.
+- texto:
+    es: Seguro que no
+    en: Definitely not
+  porque:
+    es: En el árbol de `P ∨ ¬P` también quedan abiertas las dos, y sí lo es.
+    en: In the tableau of `P ∨ ¬P` both also stay open, and it is one.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  correcta: true
+  porque:
+    es: Las ramas abiertas dicen cuándo es verdadera A, no si puede ser falsa.
+    en: The open branches tell you when A is true, not whether it can be false.
+pistas:
+- es: Compara los árboles de `P ∨ Q` y de `P ∨ ¬P`.
+  en: Compare the tableaux of `P ∨ Q` and `P ∨ ¬P`.
+explicacion:
+  es: 'No se puede saber: pasa lo mismo con `P ∨ Q`, que es contingente, y con `P ∨ ¬P`, que es una [[tautologia|tautología]].
+    Hay que hacer el árbol de la negación.'
+  en: 'It cannot be known: the same happens with `P ∨ Q`, which is contingent, and with `P ∨ ¬P`, which is a [[tautologia|tautology]].
+    You have to build the tableau of the negation.'

@@ -1,0 +1,22 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-completa
+- tautologia
+enunciado:
+  es: ¿Es una tautología `(P → Q) → (Q → P)`? Compruébalo con el árbol semántico de su negación, que ya está escrita.
+  en: Is `(P → Q) → (Q → P)` a tautology? Check it with the semantic tableau of its negation, which is already written.
+formulas:
+- ¬((P → Q) → (Q → P))
+pistas:
+- es: 'Empieza por la fórmula 1: lo que sale de ella no divide la rama.'
+  en: 'Start with formula 1: what follows from it does not split the branch.'
+- es: De `¬((P → Q) → (Q → P))` salen `P → Q` y `¬(Q → P)`, en la misma rama.
+  en: From `¬((P → Q) → (Q → P))` you get `P → Q` and `¬(Q → P)`, on the same branch.
+explicacion:
+  es: 'Una implicación no permite darle la vuelta. No es una tautología. Queda una rama abierta y completa: la fórmula
+    de la que se parte puede ser verdadera, con {P = F, Q = V}.'
+  en: 'A conditional cannot be turned around. It is not a tautology. An open and complete branch is left: the starting
+    formula can be true, with {P = F, Q = T}.'

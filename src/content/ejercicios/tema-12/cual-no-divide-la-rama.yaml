@@ -1,0 +1,33 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-arbol
+enunciado:
+  es: ¿Cuál de estas fórmulas sigue en la misma rama, sin dividirla?
+  en: Which of these formulas continues on the same branch, without splitting it?
+opciones:
+- texto:
+    es: '`P → Q`'
+    en: '`P → Q`'
+  porque:
+    es: Divide la rama en `¬P` y `Q`.
+    en: It splits the branch into `¬P` and `Q`.
+- texto:
+    es: '`¬(P → Q)`'
+    en: '`¬(P → Q)`'
+  correcta: true
+  porque:
+    es: 'Solo hay una forma de que una implicación sea falsa: `P` y `¬Q`.'
+    en: 'There is only one way for a conditional to be false: `P` and `¬Q`.'
+- texto:
+    es: '`P ↔ Q`'
+    en: '`P ↔ Q`'
+  porque:
+    es: 'Deja dos posibilidades: los dos verdaderos o los dos falsos.'
+    en: 'It leaves two possibilities: both true or both false.'
+pistas:
+- es: Busca la que solo se puede cumplir de una manera.
+  en: Look for the one that can hold in only one way.
+explicacion:
+  es: '`¬(P → Q)` obliga a `P` y `¬Q` a la vez, así que no divide la rama.'
+  en: '`¬(P → Q)` forces `P` and `¬Q` at once, so it does not split the branch.'

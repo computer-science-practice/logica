@@ -1,0 +1,35 @@
+tipo: test
+dificultad: alta
+conceptos:
+- rama-completa
+- tabla-de-verdad
+enunciado:
+  es: El árbol de `P ∨ Q` tiene dos ramas abiertas. ¿En cuántas filas de su tabla es verdadera?
+  en: The tableau of `P ∨ Q` has two open branches. In how many rows of its table is it true?
+opciones:
+- texto:
+    es: En dos, una por rama
+    en: In two, one per branch
+  porque:
+    es: En cada rama falta un átomo, así que da dos filas.
+    en: Each branch is missing an atom, so it gives two rows.
+- texto:
+    es: En tres
+    en: In three
+  correcta: true
+  porque:
+    es: La rama de `P` da dos filas y la de `Q`, otras dos, pero la de los dos verdaderos se repite.
+    en: The `P` branch gives two rows and the `Q` branch another two, but the one with both true is repeated.
+- texto:
+    es: En cuatro, dos por rama
+    en: In four, two per branch
+  porque:
+    es: Una de las filas sale en las dos ramas.
+    en: One of the rows appears on both branches.
+pistas:
+- es: En la rama de `P` no aparece `Q`. ¿Cuántas filas salen de ella?
+  en: '`Q` does not appear on the `P` branch. How many rows does it give?'
+explicacion:
+  es: Son tres filas. Una rama puede dar varias, si le falta algún átomo, y la misma fila puede salir de dos ramas.
+  en: There are three rows. A branch can give several, if some atom is missing, and the same row can come from two
+    branches.

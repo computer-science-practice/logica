@@ -1,0 +1,21 @@
+tipo: arbol
+dificultad: media
+conceptos:
+- arbol-semantico
+- reglas-del-arbol
+- rama-cerrada
+enunciado:
+  es: Construye el árbol semántico de este razonamiento y di si es válido.
+  en: Build the semantic tableau of this argument and say whether it is valid.
+premisas:
+- P → (Q ∨ R)
+- ¬Q
+conclusion: P → R
+pistas:
+- es: 'Empieza por la fórmula 3: lo que sale de ella no divide la rama.'
+  en: 'Start with formula 3: what follows from it does not split the branch.'
+- es: De `¬(P → R)` salen `P` y `¬R`, en la misma rama.
+  en: From `¬(P → R)` you get `P` and `¬R`, on the same branch.
+explicacion:
+  es: 'Descartada `Q`, la única consecuencia posible de `P` es `R`. Todas las ramas se cierran: es válido.'
+  en: 'With `Q` ruled out, the only possible consequence of `P` is `R`. Every branch closes: it is valid.'
