@@ -306,6 +306,10 @@ export function stepProblem(tree, step) {
 	return null;
 }
 
+/** Si se ha aplicado ya la regla de una fórmula, o de otra igual de la rama. @param {Tree} tree @param {Node[]} nodes @param {Formula} formula */
+const applied = (tree, nodes, formula) =>
+	nodes.some((node) => alike(node.formula, formula) && tree.steps.some((step) => step.tipo === 'regla' && step.de === node.id && nodes.some((other) => other.source === node.id)));
+
 /** Dos fórmulas de una rama que se contradicen, o null. @param {Node[]} nodes @returns {[number, number] | null} */
 export function contradiction(nodes) {
 	for (const [index, node] of nodes.entries()) {
@@ -316,11 +320,14 @@ export function contradiction(nodes) {
 }
 
 /**
- * La primera fórmula de una rama cuya regla falta por aplicar, o null si la rama está completa.
+ * La primera fórmula de una rama cuya regla falta por aplicar, o null si la rama está completa. Si lo que
+ * saldría de una fórmula ya está en la rama, no hace falta aplicarla; con `tree`, sí se exige en las
+ * conectivas (así se resuelve y se dibuja, como en la teoría; al corregir no se pide).
  * @param {Node[]} nodes
+ * @param {Tree} [tree]
  * @returns {{ node: Node; constant?: string } | null}
  */
-export function pending(nodes) {
+export function pending(nodes, tree) {
 	const formulas = nodes.map((node) => node.formula);
 	const has = (/** @type {Formula} */ formula) => formulas.some((other) => alike(other, formula));
 	const constants = constantsOf(formulas);
@@ -328,7 +335,7 @@ export function pending(nodes) {
 		const rule = ruleOf(node.formula);
 		if (!rule) continue;
 		if ('ramas' in rule) {
-			if (!rule.ramas.some((part) => part.every(has))) return { node };
+			if (!(tree ? applied(tree, nodes, node.formula) : rule.ramas.some((part) => part.every(has)))) return { node };
 		} else if (rule.kind === 'existencial') {
 			if (!(constants.length > 0 ? constants : ['a']).some((constant) => has(rule.con(constant)))) return { node };
 		} else {
@@ -411,7 +418,7 @@ function options(tree) {
 		const below = openLeaves(tree, id).map((leaf) => branch(tree, leaf).map((node) => node.formula));
 		const earlier = tree.steps.filter((other) => other.tipo === 'regla' && other.de === id);
 		if ('ramas' in rule) {
-			if (earlier.length > 0 || below.every((formulas) => rule.ramas.some((part) => part.every((f) => formulas.some((other) => alike(other, f)))))) continue;
+			if (openLeaves(tree, id).every((leaf) => applied(tree, branch(tree, leaf), nodeOf(tree, id).formula))) continue;
 			groups[rule.kind === 'seguida' ? 0 : 3].push({ tipo: 'regla', de: id, ramas: rule.ramas.map(unique) });
 			continue;
 		}
@@ -435,7 +442,7 @@ function options(tree) {
 /** Si no queda ninguna rama por cerrar y están todas cerradas o hay una completa. @param {Tree} tree */
 function finished(tree) {
 	const paths = openLeaves(tree).map((leaf) => branch(tree, leaf));
-	return paths.every((nodes) => contradiction(nodes) === null) && (paths.length === 0 || paths.some((nodes) => pending(nodes) === null));
+	return paths.every((nodes) => contradiction(nodes) === null) && (paths.length === 0 || paths.some((nodes) => pending(nodes, tree) === null));
 }
 
 /** Cuántas ramas abiertas y sin contradicción quedan tras un paso. @param {Formula[]} initial @param {Tree} tree @param {Step} step */
