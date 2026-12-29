@@ -1,0 +1,12 @@
+nombre: { es: "Rama cerrada", en: "Closed branch" }
+tipo: definicion
+definicion:
+  es: "Rama de un árbol semántico que contiene una fórmula y su negación. No hay ninguna interpretación que haga verdaderas todas sus fórmulas, así que no se sigue por ella. Se marca con ✗."
+  en: "A branch of a semantic tableau containing a formula and its negation. No interpretation makes all its formulas true, so you stop working on it. It is marked with ✗."
+ejemplo:
+  es: "Una rama con P ∨ Q, ¬P y P está cerrada, por ¬P y P."
+  en: "A branch with P ∨ Q, ¬P and P is closed, because of ¬P and P."
+relacionados: [arbol-semantico, rama-completa, principio-de-no-contradiccion]
+errores:
+  - es: "Cerrar una rama con dos fórmulas que están en ramas distintas. Las dos tienen que estar en el camino que va de la raíz al final de esa rama."
+    en: "Closing a branch with two formulas from different branches. Both must be on the path from the root to the end of that branch."

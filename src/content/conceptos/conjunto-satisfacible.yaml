@@ -1,0 +1,13 @@
+nombre: { es: "Fórmulas satisfacibles", en: "Satisfiable formulas" }
+tipo: definicion
+definicion:
+  es: "Unas fórmulas son satisfacibles si alguna interpretación las hace verdaderas a todas a la vez. Si no hay ninguna, son insatisfacibles, también llamadas inconsistentes."
+  en: "Some formulas are satisfiable if some interpretation makes all of them true at the same time. If there is none, they are unsatisfiable, also called inconsistent."
+ejemplo:
+  es: "P ∨ Q y ¬P son satisfacibles, con P = F y Q = V. Si se añade ¬Q, dejan de serlo."
+  en: "P ∨ Q and ¬P are satisfiable, with P = F and Q = T. If ¬Q is added, they no longer are."
+alias: { es: ["satisfacible", "insatisfacible"], en: ["satisfiable", "unsatisfiable"] }
+relacionados: [premisas-inconsistentes, antinomia, arbol-semantico]
+errores:
+  - es: "Mirar si cada fórmula puede ser verdadera por separado. Tienen que serlo todas con la misma interpretación."
+    en: "Checking whether each formula can be true on its own. All of them must be true under the same interpretation."

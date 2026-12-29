@@ -1,0 +1,13 @@
+nombre: { es: "Rama abierta y completa", en: "Open and complete branch" }
+tipo: definicion
+definicion:
+  es: "Rama sin ninguna contradicción en la que ya se ha aplicado la regla de todas las fórmulas que no son literales. Sus literales dan una interpretación que hace verdaderas todas las fórmulas iniciales. Se marca con ○."
+  en: "A branch with no contradiction on which the rule of every formula that is not a literal has been applied. Its literals give an interpretation making all the initial formulas true. It is marked with ○."
+ejemplo:
+  es: "Si una rama completa tiene los literales ¬P y Q, las fórmulas iniciales son verdaderas con P = F y Q = V."
+  en: "If a complete branch has the literals ¬P and Q, the initial formulas are true with P = F and Q = T."
+alias: { es: ["rama completa", "rama abierta"], en: ["complete branch", "open branch"] }
+relacionados: [arbol-semantico, rama-cerrada, contraejemplo, literal]
+errores:
+  - es: "Dar por buena una rama abierta en la que falta aplicar alguna regla. Todavía se puede cerrar."
+    en: "Accepting an open branch on which some rule is still to be applied. It may still close."

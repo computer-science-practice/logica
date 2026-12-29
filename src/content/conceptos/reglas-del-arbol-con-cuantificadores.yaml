@@ -1,0 +1,14 @@
+nombre: { es: "Reglas del árbol con cuantificadores", en: "Tableau rules for quantifiers" }
+tipo: regla
+definicion:
+  es: "Se quita el cuantificador y se cambia la variable por una constante. Con ∃x A(x) y ¬∀x A(x), una constante nueva en la rama, y una sola vez. Con ∀x A(x) y ¬∃x A(x), cualquiera de las constantes de la rama, tantas veces como haga falta."
+  en: "The quantifier is removed and the variable is replaced with a constant. With ∃x A(x) and ¬∀x A(x), a constant new to the branch, and only once. With ∀x A(x) and ¬∃x A(x), any of the constants on the branch, as many times as needed."
+ejemplo:
+  es: "De ∃x P(x) sale P(a), con a nueva. De ∀x Q(x), si en la rama están a y b, salen Q(a) y Q(b)."
+  en: "From ∃x P(x) comes P(a), with a new. From ∀x Q(x), if a and b are on the branch, come Q(a) and Q(b)."
+relacionados: [arbol-semantico, reglas-del-arbol, eliminacion-del-cuantificador-existencial, eliminacion-del-cuantificador-universal, de-morgan-cuantificadores]
+errores:
+  - es: "Usar en ∃x Q(x) la constante que ya salió de ∃x P(x). Nada dice que sea el mismo objeto."
+    en: "Using in ∃x Q(x) the constant that already came from ∃x P(x). Nothing says it is the same object."
+  - es: "Dar por usado un universal después de aplicarlo una vez. Si aparece otra constante en la rama, hay que aplicarlo también con ella."
+    en: "Considering a universal used up after applying it once. If another constant appears on the branch, it must be applied to that one too."
