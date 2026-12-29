@@ -1,0 +1,18 @@
+---
+// Árbol semántico en la teoría: <Arbol premisas={['P → Q', 'P']} conclusion="Q" />. Sin `pasos`, se
+// resuelve solo. Las opciones, en `src/logic/tableau-view.js`.
+import { drawTree } from '../logic/tableau-view.js';
+
+interface Props {
+	premisas?: string[];
+	conclusion?: string;
+	formulas?: string[];
+	predicados?: boolean;
+	pasos?: string[];
+	marcas?: 'todas' | 'cerradas';
+}
+
+const lang = Astro.currentLocale === 'en' ? 'en' : 'es';
+---
+
+<Fragment set:html={drawTree(Astro.props, lang)} />

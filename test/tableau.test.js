@@ -98,6 +98,11 @@ describe('resolutor', () => {
 			assert.equal(counterexampleIn(premises.map(q), q(conclusion)) === null, valid);
 		}
 	});
+	test('la solución aplica todas las reglas, aunque al corregir baste con que ya se cumplan', () => {
+		const initial = initialOf([p('P → Q'), p('Q')], p('P'));
+		assert.equal(solve(initial).steps.length, 1);
+		assert.ok(checkTree(initial, []).ok);
+	});
 	test('un árbol que no termina se detiene', () => assert.equal(solve([q('∀x ∃y R(x, y)')]), null));
 });
 
