@@ -115,12 +115,20 @@ export function instantiate(f, variable, constant) {
  *   | { kind: 'universal' | 'existencial'; con: (constant: string) => Formula }} Rule
  */
 
+/** Quita las dobles negaciones del principio. @param {Formula} f @returns {Formula} */
+const strip = (f) => (f.type === 'not' && f.arg.type === 'not' ? strip(f.arg.arg) : f);
+
+/** Si empieza por una doble negación, que se puede quitar. @param {Formula} f */
+export const isDouble = (f) => strip(f) !== f;
+
 /**
- * La regla que corresponde a una fórmula, o null si es un literal y no se le aplica ninguna.
- * @param {Formula} f
+ * La regla que corresponde a una fórmula, o null si es un literal y no se le aplica ninguna. La de una
+ * doble negación es la de la fórmula sin ella: quitarla no gasta un paso, aunque se puede (`isDouble`).
+ * @param {Formula} formula
  * @returns {Rule | null}
  */
-export function ruleOf(f) {
+export function ruleOf(formula) {
+	const f = strip(formula);
 	switch (f.type) {
 		case 'and':
 			return { kind: 'seguida', ramas: [[f.left, f.right]] };
@@ -141,8 +149,6 @@ export function ruleOf(f) {
 	}
 	const inner = f.arg;
 	switch (inner.type) {
-		case 'not':
-			return { kind: 'seguida', ramas: [[inner.arg]] };
 		case 'and':
 			return { kind: 'dividida', ramas: [[negate(inner.left)], [negate(inner.right)]] };
 		case 'or':
@@ -238,6 +244,10 @@ const witnesses = (make, result) => [...new Set([...constantsOf([result]), 'a'])
 const text = (/** @type {Formula} */ f) => format(f, 'estricto');
 const list = (/** @type {Formula[]} */ formulas) => formulas.map(text).join(', ');
 
+/** Si el paso solo quita la doble negación de la fórmula: de `¬¬A`, `A`. @param {Formula} formula @param {Step} step */
+const isRemoval = (formula, step) =>
+	step.tipo === 'regla' && step.ramas.length === 1 && step.ramas[0].length === 1 && alike(step.ramas[0][0], formula) && !sameFormula(step.ramas[0][0], formula);
+
 /**
  * El fallo de un paso sobre el árbol que hay antes de darlo, o null si es correcto. Códigos:
  * - `literal`: a un literal no se le aplica ninguna regla;
@@ -259,10 +269,14 @@ export function stepProblem(tree, step) {
 	}
 	const { formula } = nodeOf(tree, step.de);
 	const rule = ruleOf(formula);
-	if (!rule) return { code: 'literal' };
+	const removes = isDouble(formula) && isRemoval(formula, step);
+	if (!rule && !removes) return { code: 'literal' };
 	const leaves = openLeaves(tree, step.de);
 	if (leaves.length === 0) return { code: 'no-open' };
-	const earlier = tree.steps.filter((other) => other.tipo === 'regla' && other.de === step.de);
+	const every = tree.steps.filter((other) => other.tipo === 'regla' && other.de === step.de);
+	if (removes) return every.some((other) => isRemoval(formula, other)) ? { code: 'repeated' } : null;
+	if (!rule) return { code: 'literal' };
+	const earlier = every.filter((other) => !isRemoval(formula, other));
 
 	if ('ramas' in rule) {
 		if (rule.kind === 'dividida' && step.ramas.length === 1) return { code: 'split' };
